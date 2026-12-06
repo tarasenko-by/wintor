@@ -44,7 +44,7 @@
   <data name="SettingsAboutHeader.Text" xml:space="preserve"><value>Про програму</value></data>
   <data name="AboutCard.Header" xml:space="preserve"><value>Wintor</value></data>
   <data name="LicenseCard.Header" xml:space="preserve"><value>Ліцензія</value></data>
-  <data name="LicenseCard.Description" xml:space="preserve"><value>Вільне програмне забезпечення з відкритим кодом, GPL-3.0-or-later.</value></data>
+  <data name="About_License" xml:space="preserve"><value>© 2026 {0} і учасники Wintor. Вільне програмне забезпечення з відкритим кодом, GPL-3.0-or-later.</value></data>
   <data name="EngineCard.Header" xml:space="preserve"><value>Торент-рушій</value></data>
   <data name="EngineCard.Description" xml:space="preserve"><value>MonoTorrent (MIT)</value></data>
   <data name="Status_Stopped" xml:space="preserve"><value>Зупинено</value></data>
@@ -302,7 +302,7 @@
   <data name="OfflineInfoBar.Message" xml:space="preserve"><value>Торенти продовжать завантаження, щойно з’явиться мережа.</value></data>
   <data name="AddDialog_NotEnoughSpace" xml:space="preserve"><value>Недостатньо місця на диску: вільно {0}, потрібно {1}.</value></data>
   <data name="A11y_CurrentLabel" xml:space="preserve"><value>Поточна мітка</value></data>
-  <data name="About_Description" xml:space="preserve"><value>Версія {0} · © 2026 {1} і учасники Wintor</value></data>
+  <data name="About_Version" xml:space="preserve"><value>Версія {0}</value></data>
   <data name="LanguageCard.Header" xml:space="preserve"><value>Мова</value></data>
   <data name="LanguageCard.Description" xml:space="preserve"><value>Застосується після перезапуску Wintor.</value></data>
   <data name="LanguageBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Мова</value></data>
@@ -369,4 +369,6 @@
   <data name="WhatsNew_041_Pause" xml:space="preserve"><value>Торрент, поставлений на паузу посеред завантаження, більше не застрягає наприкінці з підключеними сидами.</value></data>
   <data name="WhatsNew_041_Progress" xml:space="preserve"><value>У торрентах із пропущеними файлами враховуються лише вибрані файли: вони доходять до 100% і потрапляють у «Готові». А 100% тепер завжди означає, що завантажено все.</value></data>
   <data name="WhatsNew_041_Availability" xml:space="preserve"><value>«Доступність» у подробицях показується в копіях («25,9 копії»); наведіть на неї, щоб дізнатися, що це означає.</value></data>
+  <data name="WhatsNew_042_Rate" xml:space="preserve"><value>Нове посилання «Оцінити Wintor» у Параметрах → Про програму відкриває сторінку в Microsoft Store, де можна поставити оцінку.</value></data>
+  <data name="WhatsNew_042_Ask" xml:space="preserve"><value>Після кількох завершених завантажень Wintor може один раз запитати, чи не хочете ви оцінити його в Microsoft Store. Що б ви не відповіли, він більше не запитає.</value></data>
 </root>

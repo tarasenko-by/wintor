@@ -44,7 +44,7 @@
   <data name="SettingsAboutHeader.Text" xml:space="preserve"><value>关于</value></data>
   <data name="AboutCard.Header" xml:space="preserve"><value>Wintor</value></data>
   <data name="LicenseCard.Header" xml:space="preserve"><value>许可证</value></data>
-  <data name="LicenseCard.Description" xml:space="preserve"><value>自由开源软件，遵循 GPL-3.0-or-later 许可。</value></data>
+  <data name="About_License" xml:space="preserve"><value>© 2026 {0} 及 Wintor 贡献者。自由开源软件，遵循 GPL-3.0-or-later 许可。</value></data>
   <data name="EngineCard.Header" xml:space="preserve"><value>BitTorrent 引擎</value></data>
   <data name="EngineCard.Description" xml:space="preserve"><value>MonoTorrent (MIT)</value></data>
   <data name="Status_Stopped" xml:space="preserve"><value>已停止</value></data>
@@ -302,7 +302,7 @@
   <data name="OfflineInfoBar.Message" xml:space="preserve"><value>重新联网后，Torrent 将继续。</value></data>
   <data name="AddDialog_NotEnoughSpace" xml:space="preserve"><value>此驱动器空间不足：可用 {0}，需要 {1}。</value></data>
   <data name="A11y_CurrentLabel" xml:space="preserve"><value>当前标签</value></data>
-  <data name="About_Description" xml:space="preserve"><value>版本 {0} · © 2026 {1} 及 Wintor 贡献者</value></data>
+  <data name="About_Version" xml:space="preserve"><value>版本 {0}</value></data>
   <data name="LanguageCard.Header" xml:space="preserve"><value>语言</value></data>
   <data name="LanguageCard.Description" xml:space="preserve"><value>重启 Wintor 后生效。</value></data>
   <data name="LanguageBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>语言</value></data>
@@ -369,4 +369,6 @@
   <data name="WhatsNew_041_Pause" xml:space="preserve"><value>下载途中暂停后再继续的种子，不会再在已连接做种者的情况下卡在快结束的地方。</value></data>
   <data name="WhatsNew_041_Progress" xml:space="preserve"><value>包含跳过文件的种子只计算你选择的文件：它们会达到 100% 并移到“已完成”。现在 100% 一定表示全部下载完毕。</value></data>
   <data name="WhatsNew_041_Availability" xml:space="preserve"><value>详细信息窗格中的可用性以份数显示（“25.9 份”）；将鼠标悬停在上面可查看其含义。</value></data>
+  <data name="WhatsNew_042_Rate" xml:space="preserve"><value>“设置 → 关于”中新增“为 Wintor 评分”链接，可打开 Microsoft Store 页面留下评分。</value></data>
+  <data name="WhatsNew_042_Ask" xml:space="preserve"><value>完成几次下载后，Wintor 可能会询问一次你是否愿意在 Microsoft Store 中为它评分。无论你如何回答，都不会再次询问。</value></data>
 </root>

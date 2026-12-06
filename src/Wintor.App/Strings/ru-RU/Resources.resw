@@ -44,7 +44,7 @@
   <data name="SettingsAboutHeader.Text" xml:space="preserve"><value>О программе</value></data>
   <data name="AboutCard.Header" xml:space="preserve"><value>Wintor</value></data>
   <data name="LicenseCard.Header" xml:space="preserve"><value>Лицензия</value></data>
-  <data name="LicenseCard.Description" xml:space="preserve"><value>Свободное ПО с открытым кодом, GPL-3.0-or-later.</value></data>
+  <data name="About_License" xml:space="preserve"><value>© 2026 {0} и участники Wintor. Свободное ПО с открытым кодом, GPL-3.0-or-later.</value></data>
   <data name="EngineCard.Header" xml:space="preserve"><value>Торрент-движок</value></data>
   <data name="EngineCard.Description" xml:space="preserve"><value>MonoTorrent (MIT)</value></data>
   <data name="Status_Stopped" xml:space="preserve"><value>Остановлен</value></data>
@@ -302,7 +302,7 @@
   <data name="OfflineInfoBar.Message" xml:space="preserve"><value>Торренты продолжат загрузку, когда сеть появится.</value></data>
   <data name="AddDialog_NotEnoughSpace" xml:space="preserve"><value>Не хватает места на диске: свободно {0}, нужно {1}.</value></data>
   <data name="A11y_CurrentLabel" xml:space="preserve"><value>Текущая метка</value></data>
-  <data name="About_Description" xml:space="preserve"><value>Версия {0} · © 2026 {1} и участники Wintor</value></data>
+  <data name="About_Version" xml:space="preserve"><value>Версия {0}</value></data>
   <data name="LanguageCard.Header" xml:space="preserve"><value>Язык</value></data>
   <data name="LanguageCard.Description" xml:space="preserve"><value>Применится после перезапуска Wintor.</value></data>
   <data name="LanguageBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Язык</value></data>
@@ -369,4 +369,6 @@
   <data name="WhatsNew_041_Pause" xml:space="preserve"><value>Торрент, поставленный на паузу посреди загрузки, больше не застревает в конце при подключённых сидах.</value></data>
   <data name="WhatsNew_041_Progress" xml:space="preserve"><value>У торрентов с пропущенными файлами учитываются только выбранные файлы: они доходят до 100% и попадают в «Готовые». А 100% теперь всегда значит, что скачано всё.</value></data>
   <data name="WhatsNew_041_Availability" xml:space="preserve"><value>«Доступность» в подробностях показывается в копиях («25,9 копии»); наведите на неё, чтобы узнать, что это значит.</value></data>
+  <data name="WhatsNew_042_Rate" xml:space="preserve"><value>Новая ссылка «Оценить Wintor» в Параметрах → О программе открывает страницу в Microsoft Store, где можно поставить оценку.</value></data>
+  <data name="WhatsNew_042_Ask" xml:space="preserve"><value>После нескольких завершённых загрузок Wintor может один раз спросить, не хотите ли вы оценить его в Microsoft Store. Что бы вы ни ответили, он больше не спросит.</value></data>
 </root>

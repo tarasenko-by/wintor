@@ -50,13 +50,11 @@ Quellcode, Fehlermeldungen und Ideen: https://github.com/tarasenko-by/wintor
 
 ## What's new in this version
 
-Version 0.4.1:
-- Ein mitten im Download pausierter und fortgesetzter Torrent bleibt nicht mehr kurz vor dem Ende hängen, obwohl
-  Seeds verbunden sind.
-- Bei Torrents mit übersprungenen Dateien zählen nur die gewählten Dateien: Sie erreichen 100 % und landen unter
-  Fertig. Und 100 % heißt jetzt immer: alles da.
-- Die Verfügbarkeit im Detailbereich wird in Kopien angezeigt („25,9 Kopien“); zeigen Sie darauf, um zu sehen, was
-  sie bedeutet.
+Version 0.4.2:
+- Neuer Link „Wintor bewerten" unter Einstellungen → Info: Er öffnet die Seite im Microsoft Store, wo Sie Wintor
+  bewerten können.
+- Nach einigen fertigen Downloads fragt Wintor vielleicht einmal, ob Sie es im Microsoft Store bewerten möchten.
+  Danach nie wieder, egal wie Sie antworten.
 
 ## Product features
 

@@ -48,13 +48,11 @@ Kaynak kodu, hata bildirimleri ve fikirler: https://github.com/tarasenko-by/wint
 
 ## What's new in this version
 
-Sürüm 0.4.1:
-- İndirmenin ortasında duraklatılıp sürdürülen bir torrent, bağlı göndericiler varken artık sona yakın takılıp
-  kalmıyor.
-- Atlanan dosyaları olan torrentlerde yalnızca seçtiğiniz dosyalar sayılır: %100'e ulaşır ve Tamamlananlar'a
-  geçer. %100 artık her zaman tamamı demek.
-- Ayrıntılar bölmesindeki kullanılabilirlik kopya olarak gösterilir ("25,9 kopya"); ne anlama geldiğini görmek
-  için üzerine gelin.
+Sürüm 0.4.2:
+- Ayarlar → Hakkında bölümünde yeni "Wintor'u değerlendir" bağlantısı: Microsoft Store sayfasını açar, orada puan
+  verebilirsiniz.
+- Birkaç indirme tamamlandıktan sonra Wintor, Microsoft Store'da değerlendirmek isteyip istemediğinizi bir kez
+  sorabilir. Yanıtınız ne olursa olsun bir daha sormaz.
 
 ## Product features
 

@@ -49,12 +49,10 @@ Kod źródłowy, zgłoszenia i pomysły: https://github.com/tarasenko-by/wintor
 
 ## What's new in this version
 
-Wersja 0.4.1:
-- Torrent wstrzymany w trakcie pobierania i wznowiony nie zatrzymuje się już tuż przed końcem mimo połączonych
-  seedów.
-- W torrentach z pominiętymi plikami liczą się tylko wybrane pliki: dochodzą do 100% i trafiają do Ukończonych.
-  A 100% oznacza teraz zawsze całość.
-- Dostępność w panelu szczegółów jest podawana w kopiach („25,9 kopii”); najedź na nią, aby zobaczyć, co oznacza.
+Wersja 0.4.2:
+- Nowy link „Oceń Wintor" w Ustawieniach → Informacje otwiera stronę w Microsoft Store, gdzie możesz wystawić ocenę.
+- Po kilku ukończonych pobraniach Wintor może raz zapytać, czy chcesz ocenić go w Microsoft Store. Bez względu na
+  odpowiedź nie zapyta ponownie.
 
 ## Product features
 

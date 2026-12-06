@@ -123,8 +123,12 @@ public partial class SettingsViewModel : ObservableObject
         }
     }
 
-    /// <summary>"Version 0.2.0 · © 2026 … and Wintor contributors" under the About card.</summary>
-    public string AboutDescription => Strings.Format("About_Description", Version, Author);
+    /// <summary>"Version 0.4.2" under the About card. Only the version: with the copyright too it wrapped next to the
+    /// header links.</summary>
+    public string AboutDescription => Strings.Format("About_Version", Version);
+
+    /// <summary>"© 2026 … and Wintor contributors. Free and open source under GPL-3.0-or-later." on the License row.</summary>
+    public string LicenseDescription => Strings.Format("About_License", Author);
 
     public async Task LoadStartupAsync()
     {
