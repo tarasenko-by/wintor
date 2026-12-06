@@ -37,7 +37,9 @@ About links to the Store. Kept here for a future fork or a second app.
    (`winapp package … --generate-cert --install-cert`), install, add a legal torrent, quit from the tray, restart.
 5. **Submission**: the product → Start submission.
    - Packages: upload `Wintor.msixbundle`.
-   - Store listings → English: paste from [listing.md](listing.md), upload the screenshots it names.
+   - Store listings → English: paste from [listing.md](listing.md), upload the screenshots it names. The other
+     languages: paste each from [listings/](listings/) (see "Store listings and localized names" below) — at least
+     the release notes, which change every version.
    - Properties: category, privacy policy URL, support contact (all in listing.md).
    - Age ratings: answer the questionnaire as in listing.md.
    - Submission options → notes for certification and the `runFullTrust` justification from listing.md.
@@ -46,3 +48,39 @@ About links to the Store. Kept here for a future fork or a second app.
    by e-mail and in Partner Center; fix, raise the version, upload again.
 7. After it is live: tag the commit (`git tag v<version>`), push the tag, and attach the same bundle to a GitHub
    release if you also offer it there.
+
+## Store listings and localized names
+
+Store search weighs the product name most, so every listing language gets a name in its own language. Texts:
+English in [listing.md](listing.md), the other 11 languages in [listings/](listings/). First done for 0.4.1
+(2026-12-06); repeat the paste steps whenever the texts change.
+
+1. **Reserve the names**: the product → Product management → Product identity → Reserve more names. One at a time:
+
+   | Name | For |
+   |---|---|
+   | Wintor - Torrent Client | English (reserved already) |
+   | Wintor – Torrent-Client | German |
+   | Wintor – cliente torrent | Spanish |
+   | Wintor – client torrent | French and Italian (one name, two listings) |
+   | Wintor – klient torrent | Polish |
+   | Wintor – cliente de torrent | Portuguese (Brazil) |
+   | Wintor — торрент-клиент | Russian |
+   | Wintor — торрент-клієнт | Ukrainian |
+   | Wintor – Torrent İstemcisi | Turkish |
+   | Wintor – トレントクライアント | Japanese |
+   | Wintor – 种子下载工具 | Chinese (Simplified) |
+
+   Copy the names from this table: the dashes (–, —) are part of them. If a name is taken, use the alternative the
+   language's file gives, or keep the English name for that language.
+2. **Start a submission** (a listing-only one is fine: no new package needed) → Store listings. The 12 languages
+   come from the package's resources; if one is missing, add it under Manage additional languages.
+3. **For each language**: open its listing, pick its product name from the list of reserved names, then paste
+   from its file — short description, description, what's new, product features (one per box), keywords (one per
+   box) and the screenshot captions. Upload the same English screenshots in the same order.
+4. The fields that stay in English (copyright, additional license terms, website, support contact, privacy policy)
+   are per listing too: fill them from listing.md, "Other fields", where a listing has them empty.
+5. **Submit.** A listing-only submission goes through certification too. If a keyword or name is rejected, write
+   the reason into listing.md next to the other keyword bans, so it is not tried again.
+6. A few weeks later, check the search ranks on apps.microsoft.com for the main terms of each language (they are
+   in the first line of each file's keywords) and note them in listing.md, "Search notes".
