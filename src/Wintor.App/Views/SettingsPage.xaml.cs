@@ -90,6 +90,8 @@ public sealed partial class SettingsPage : Page, ISearchablePage
 
     public Uri StoreUri { get; } = new($"ms-windows-store://pdp/?ProductId={SettingsViewModel.StoreProductId}");
 
+    public Uri RateUri => StoreReview.ReviewUri;
+
     private void WhatsNew_Click(object sender, RoutedEventArgs e) => _ = WhatsNewDialog.ShowAsync(XamlRoot);
 
     private async void ChangeFolder_Click(object sender, RoutedEventArgs e)

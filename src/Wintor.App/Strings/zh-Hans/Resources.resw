@@ -311,6 +311,7 @@
   <data name="WhatsNewLink.Content" xml:space="preserve"><value>新增功能</value></data>
   <data name="GitHubLink.Content" xml:space="preserve"><value>GitHub</value></data>
   <data name="StoreLink.Content" xml:space="preserve"><value>Microsoft Store</value></data>
+  <data name="RateLink.Content" xml:space="preserve"><value>为 Wintor 评分</value></data>
   <data name="WhatsNewAutoCard.Header" xml:space="preserve"><value>更新后显示新增功能</value></data>
   <data name="WhatsNewAutoCard.Description" xml:space="preserve"><value>仅在更新后首次打开 Wintor 时显示一次。</value></data>
   <data name="WhatsNewAutoSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>更新后显示新增功能</value></data>

@@ -232,6 +232,11 @@
                         AutomationProperties.AutomationId="StoreLink"
                         NavigateUri="{x:Bind StoreUri, Mode=OneTime}"
                         Visibility="{x:Bind ViewModel.HasStoreListing, Mode=OneTime}" />
+                    <HyperlinkButton
+                        x:Uid="RateLink"
+                        AutomationProperties.AutomationId="RateLink"
+                        NavigateUri="{x:Bind RateUri, Mode=OneTime}"
+                        Visibility="{x:Bind ViewModel.HasStoreListing, Mode=OneTime}" />
                 </StackPanel>
                 <toolkit:SettingsExpander.Items>
                     <!--  Right padding as on the other cards, so the switch lines up with theirs (the default leaves room for a chevron).  -->

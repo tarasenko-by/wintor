@@ -326,6 +326,9 @@ try {
         if (-not $toggle) { throw 'About expander toggle not found.' }
         Invoke-Ui @('invoke', $toggle)
         Invoke-Ui @('wait-for', $toggle, '-p', 'ExpandCollapseState', '--value', 'Expanded', '-t', '2000')
+        foreach ($id in 'WhatsNewLink', 'GitHubLink', 'PrivacyLink', 'StoreLink', 'RateLink') {
+            Invoke-Ui @('wait-for', $id, '-t', '2000') | Out-Null
+        }
         Start-Sleep -Milliseconds 400
         Save-Screenshot '05-settings.png'
     }

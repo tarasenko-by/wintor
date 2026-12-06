@@ -130,6 +130,7 @@ public partial class App : Application
             .AddSingleton(settings)
             .AddSingleton<ITorrentEngine>(_ => demo ?? (ITorrentEngine)new MonoTorrentEngine(settings.ToEngineOptions()))
             .AddSingleton<NotificationService>()
+            .AddSingleton<StoreReview>()
             .AddSingleton(history)
             .AddSingleton<TorrentsViewModel>()
             .AddSingleton<WhenDoneService>()
