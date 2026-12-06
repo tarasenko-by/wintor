@@ -3,18 +3,38 @@
 Copy these into Partner Center → the app → Store listings → English. Field limits are Partner Center's.
 Keep the wording about legal use: torrent clients get a closer look in certification.
 
+This is the master listing. The other 11 Store listing languages are in [listings/](listings/), one file per
+language, with the same sections; when this file changes, change them too. How to paste them and which product
+names to reserve: [release.md](release.md), "Store listings and localized names".
+
+## Search notes
+
+Checked on 2026-12-06 on apps.microsoft.com: Wintor ranks 11–12 for «торрент» in Russia but is not in the top 40
+for "torrent", "torrent client", "torrent downloader" or "magnet" in the US. Store search weighs the product name
+most, then the keywords, then the start of the description. So:
+
+- Each language has its own product name in the form "Wintor – <torrent client in that language>" (reserved
+  separately in Partner Center). Nothing more in the name: the Store policies forbid keyword stuffing in product names, and a
+  name that lists search terms reads like the spam apps around it.
+- The first ~200 characters of the description name what people search for: torrent client, torrent downloader,
+  magnet links, .torrent files, open source. They are also what the search results page shows.
+- Keywords use the phrases people type in that language, not a literal translation of the English ones.
+
 ## Product name
 
 Wintor - Torrent Client (reserved in Partner Center; Start and the title bar say "Wintor")
 
 ## Short description (up to 100 characters, shown on some surfaces)
 
-A modern, open-source BitTorrent client made for Windows 11. No ads, no telemetry.
+Open-source torrent client and downloader for magnet links and .torrent files. No ads, no telemetry.
 
 ## Description (up to 10,000 characters)
 
+Wintor is an open-source torrent client and torrent downloader for Windows. Open magnet links and .torrent files,
+pick the files you want and download them in a clean Fluent interface — no ads, no telemetry, no bundled offers.
+
 Wintor is a BitTorrent client that feels like it belongs on Windows 11: Fluent design, a calm torrent table and
-sensible defaults, with no ads, no telemetry and no bundled offers. It is free and open source (GPL-3.0).
+sensible defaults. It is free and open source (GPL-3.0).
 
 Add a magnet link or a .torrent file — or double-click one in File Explorer, or click a magnet link in your
 browser — choose the folder and the files you want, and Wintor does the rest. Progress is colored by state:
@@ -28,6 +48,9 @@ keep your own order, and pick which columns to show. A download queue keeps a fe
 while the rest wait their turn. Set speed limits for everything or for a single torrent.
 When the window is closed, Wintor keeps seeding quietly from the notification area and lets you know when a
 download finishes.
+
+Watch a video or listen to a song while it is still downloading, in your own player. When the downloads are done,
+Wintor can put the PC to sleep or shut it down.
 
 When something goes wrong, Wintor says so in plain words — files that were moved or deleted, a full disk, no
 network — and Resume puts it right.
@@ -49,7 +72,7 @@ Version 0.4.1:
 
 ## Product features (up to 20, up to 200 characters each)
 
-1. Magnet links and .torrent files, from the app, File Explorer or your browser
+1. Open magnet links and .torrent files from the app, File Explorer or your browser
 2. Choose the folder and the files before a download starts
 3. Progress colored by state: downloading, done and seeding, paused
 4. Details pane with piece map, files and priorities, peers, trackers and a live speed graph
@@ -67,14 +90,18 @@ Version 0.4.1:
 
 ## Keywords (up to 7, 40 characters each, no more than 21 words in total)
 
-torrent client, torrent downloader, magnet link, p2p file sharing, open source torrent, torrent manager,
-download manager
+torrent client, torrent downloader, magnet link, torrent app, magnet downloader, open source torrent,
+p2p file sharing
+
+Dropped on 2026-12-06: "download manager" (too broad: it competes with download managers, not torrent clients)
+and "torrent manager" (also the title of another app in the Store, so policy 10.1.3 may count it as a product name).
 
 No other products' names, "Windows 11" included: certification rejected "windows 11 torrent" (policy 10.1.3).
 No "free" either: certification rejected "free torrent app" for 0.3.0 (policy 10.1.3, rules updated in October 2026).
 No "bittorrent": a Store health review on 2026-11-02 flagged it as another publisher's product title (policy 10.1.3),
 even though it is also the protocol's name. The descriptions may still say "BitTorrent client".
-Each of the 12 Store listing languages has its own translated keywords; these rules apply to all of them.
+Each of the 12 Store listing languages has its own translated keywords; these rules apply to all of them, and to
+their translations ("kostenlos", «бесплатный», "gratis"…).
 
 ## Screenshots (1366×768 or larger, PNG)
 
@@ -87,6 +114,8 @@ From `docs/screenshots` (retake with `tools/screenshots.ps1`), in this order, ea
 5. `torrents-dark.png` — Labels and status filters keep things tidy, in light or dark
 6. `peers-light.png` — See who you are connected to
 7. `settings-light.png` — Sensible defaults, everything else one click away
+
+The screenshots are in English for every listing (they come from `wintor --demo`); only the captions are translated.
 
 ## Other fields
 
