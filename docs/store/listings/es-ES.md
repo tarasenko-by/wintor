@@ -50,13 +50,11 @@ Código fuente, incidencias e ideas: https://github.com/tarasenko-by/wintor
 
 ## What's new in this version
 
-Versión 0.4.1:
-- Un torrent pausado a mitad de la descarga y reanudado ya no se queda atascado cerca del final con semillas
-  conectadas.
-- En los torrents con archivos omitidos solo cuentan los archivos elegidos: llegan al 100 % y pasan a Completados.
-  Y el 100 % ahora siempre significa todo.
-- La disponibilidad en el panel de detalles se muestra en copias («25,9 copias»); pasa el puntero por encima para
-  ver qué significa.
+Versión 0.4.2:
+- Nuevo enlace «Valorar Wintor» en Configuración → Acerca de: abre la página de Microsoft Store, donde puedes dejar
+  una valoración.
+- Tras algunas descargas completadas, Wintor puede preguntarte una sola vez si quieres valorarlo en Microsoft Store.
+  No vuelve a preguntar, respondas lo que respondas.
 
 ## Product features
 

@@ -207,6 +207,11 @@
                 x:Uid="AboutCard"
                 AutomationProperties.AutomationId="AboutCard"
                 Description="{x:Bind ViewModel.AboutDescription, Mode=OneTime}">
+                <!--  Five header links need far more room than the toolkit's 476 px: below this width they move under
+                      the title instead of squeezing it to nothing (the longest translations need about 820).  -->
+                <toolkit:SettingsExpander.Resources>
+                    <x:Double x:Key="SettingsCardWrapThreshold">820</x:Double>
+                </toolkit:SettingsExpander.Resources>
                 <toolkit:SettingsExpander.HeaderIcon>
                     <BitmapIcon ShowAsMonochrome="False" UriSource="ms-appx:///Assets/StoreLogo.png" />
                 </toolkit:SettingsExpander.HeaderIcon>
@@ -244,12 +249,16 @@
                         x:Uid="WhatsNewAutoCard"
                         Padding="58,8,16,8"
                         AutomationProperties.AutomationId="WhatsNewAutoCard">
+                        <!--  The toolkit's own threshold again: the About card's wider one is for its header links only.  -->
+                        <toolkit:SettingsCard.Resources>
+                            <x:Double x:Key="SettingsCardWrapThreshold">476</x:Double>
+                        </toolkit:SettingsCard.Resources>
                         <ToggleSwitch
                             x:Uid="WhatsNewAutoSwitch"
                             AutomationProperties.AutomationId="WhatsNewAutoSwitch"
                             IsOn="{x:Bind ViewModel.ShowWhatsNewAfterUpdates, Mode=TwoWay}" />
                     </toolkit:SettingsCard>
-                    <toolkit:SettingsCard x:Uid="LicenseCard" />
+                    <toolkit:SettingsCard x:Uid="LicenseCard" Description="{x:Bind ViewModel.LicenseDescription, Mode=OneTime}" />
                     <toolkit:SettingsCard x:Uid="EngineCard" />
                     <toolkit:SettingsCard x:Uid="IconsCard" />
                 </toolkit:SettingsExpander.Items>

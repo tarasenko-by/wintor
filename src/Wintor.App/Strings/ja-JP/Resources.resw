@@ -44,7 +44,7 @@
   <data name="SettingsAboutHeader.Text" xml:space="preserve"><value>バージョン情報</value></data>
   <data name="AboutCard.Header" xml:space="preserve"><value>Wintor</value></data>
   <data name="LicenseCard.Header" xml:space="preserve"><value>ライセンス</value></data>
-  <data name="LicenseCard.Description" xml:space="preserve"><value>GPL-3.0-or-later のもとで公開されている無料のオープンソース ソフトウェアです。</value></data>
+  <data name="About_License" xml:space="preserve"><value>© 2026 {0} および Wintor の貢献者。GPL-3.0-or-later のもとで公開されている無料のオープンソース ソフトウェアです。</value></data>
   <data name="EngineCard.Header" xml:space="preserve"><value>BitTorrent エンジン</value></data>
   <data name="EngineCard.Description" xml:space="preserve"><value>MonoTorrent (MIT)</value></data>
   <data name="Status_Stopped" xml:space="preserve"><value>停止済み</value></data>
@@ -302,7 +302,7 @@
   <data name="OfflineInfoBar.Message" xml:space="preserve"><value>オンラインに戻ると、トレントは再開されます。</value></data>
   <data name="AddDialog_NotEnoughSpace" xml:space="preserve"><value>このドライブの空き容量が不足しています: 空き {0}、必要 {1}。</value></data>
   <data name="A11y_CurrentLabel" xml:space="preserve"><value>現在のラベル</value></data>
-  <data name="About_Description" xml:space="preserve"><value>バージョン {0} · © 2026 {1} および Wintor の貢献者</value></data>
+  <data name="About_Version" xml:space="preserve"><value>バージョン {0}</value></data>
   <data name="LanguageCard.Header" xml:space="preserve"><value>言語</value></data>
   <data name="LanguageCard.Description" xml:space="preserve"><value>Wintor の再起動後に適用されます。</value></data>
   <data name="LanguageBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>言語</value></data>
@@ -369,4 +369,6 @@
   <data name="WhatsNew_041_Pause" xml:space="preserve"><value>ダウンロードの途中で一時停止して再開したトレントが、シードに接続したまま終わり近くで止まることはなくなりました。</value></data>
   <data name="WhatsNew_041_Progress" xml:space="preserve"><value>スキップしたファイルがあるトレントは、選んだファイルだけを数えます。100% に達すると「完了」に移ります。また、100% は常にすべて完了を意味するようになりました。</value></data>
   <data name="WhatsNew_041_Availability" xml:space="preserve"><value>詳細ウィンドウの可用性はコピー数で表示されます（「25.9 コピー」）。ポイントすると意味が表示されます。</value></data>
+  <data name="WhatsNew_042_Rate" xml:space="preserve"><value>設定 → バージョン情報に「Wintor を評価」リンクを追加しました。Microsoft Store のページが開き、評価を投稿できます。</value></data>
+  <data name="WhatsNew_042_Ask" xml:space="preserve"><value>いくつかのダウンロードが完了すると、Microsoft Store で評価するかどうかを Wintor が一度だけ尋ねることがあります。どう答えても、二度と尋ねません。</value></data>
 </root>

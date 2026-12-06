@@ -122,6 +122,11 @@ while testing; tick them off after a look by hand. Newest on top.
       shows the link; Copy link puts it on the clipboard.
 - [ ] **Files tab** — video and audio rows have a Play button (same column for every row), others leave it empty;
       Narrator reads it as "Play".
+- [ ] **About header in long languages** — Settings → About in Russian and German (longest link texts): at the
+      default window size the five links sit on one line next to "Wintor / Version …"; narrower, they move under
+      the title instead of squeezing it. Checked in English only (light, dark, wide, narrow).
+- [ ] **About links in a very narrow window** — below about 560 px the header links are cut off after GitHub
+      (a horizontal row cannot wrap). Known, not fixed in 0.4.2.
 
 ## Done
 

@@ -64,11 +64,10 @@ Source code, issues and ideas: https://github.com/tarasenko-by/wintor
 
 ## What's new in this version (release notes)
 
-Version 0.4.1:
-- A torrent paused in the middle of a download and resumed no longer gets stuck near the end with seeds connected.
-- Torrents with skipped files count only the files you chose: they reach 100% and move to Completed. And 100% now
-  always means all of it.
-- Availability in the details pane reads as copies ("25.9 copies"); hover it to see what it means.
+Version 0.4.2:
+- A new "Rate Wintor" link in Settings → About opens the Microsoft Store page, where you can leave a rating.
+- After a few finished downloads, Wintor may ask once whether you would like to rate it in the Microsoft Store. It
+  never asks again, whatever you answer.
 
 ## Product features (up to 20, up to 200 characters each)
 

@@ -44,7 +44,7 @@
   <data name="SettingsAboutHeader.Text" xml:space="preserve"><value>About</value></data>
   <data name="AboutCard.Header" xml:space="preserve"><value>Wintor</value></data>
   <data name="LicenseCard.Header" xml:space="preserve"><value>License</value></data>
-  <data name="LicenseCard.Description" xml:space="preserve"><value>Free and open source under GPL-3.0-or-later.</value></data>
+  <data name="About_License" xml:space="preserve"><value>© 2026 {0} and Wintor contributors. Free and open source under GPL-3.0-or-later.</value></data>
   <data name="EngineCard.Header" xml:space="preserve"><value>BitTorrent engine</value></data>
   <data name="EngineCard.Description" xml:space="preserve"><value>MonoTorrent (MIT)</value></data>
   <data name="Status_Stopped" xml:space="preserve"><value>Stopped</value></data>
@@ -302,7 +302,7 @@
   <data name="OfflineInfoBar.Message" xml:space="preserve"><value>Torrents will continue when you're back online.</value></data>
   <data name="AddDialog_NotEnoughSpace" xml:space="preserve"><value>Not enough space on this drive: {0} free, {1} needed.</value></data>
   <data name="A11y_CurrentLabel" xml:space="preserve"><value>Current label</value></data>
-  <data name="About_Description" xml:space="preserve"><value>Version {0} · © 2026 {1} and Wintor contributors</value></data>
+  <data name="About_Version" xml:space="preserve"><value>Version {0}</value></data>
   <data name="LanguageCard.Header" xml:space="preserve"><value>Language</value></data>
   <data name="LanguageCard.Description" xml:space="preserve"><value>Applies after Wintor restarts.</value></data>
   <data name="LanguageBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Language</value></data>
@@ -369,4 +369,6 @@
   <data name="WhatsNew_041_Pause" xml:space="preserve"><value>A torrent paused in the middle of a download and resumed no longer gets stuck near the end with seeds connected.</value></data>
   <data name="WhatsNew_041_Progress" xml:space="preserve"><value>Torrents with skipped files count only the files you chose: they reach 100% and move to Completed. And 100% now always means all of it.</value></data>
   <data name="WhatsNew_041_Availability" xml:space="preserve"><value>Availability in the details pane reads as copies (“25.9 copies”); hover it to see what it means.</value></data>
+  <data name="WhatsNew_042_Rate" xml:space="preserve"><value>A new “Rate Wintor” link in Settings → About opens the Microsoft Store page, where you can leave a rating.</value></data>
+  <data name="WhatsNew_042_Ask" xml:space="preserve"><value>After a few finished downloads, Wintor may ask once whether you would like to rate it in the Microsoft Store. It never asks again, whatever you answer.</value></data>
 </root>

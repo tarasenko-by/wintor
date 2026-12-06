@@ -44,7 +44,7 @@
   <data name="SettingsAboutHeader.Text" xml:space="preserve"><value>Sobre</value></data>
   <data name="AboutCard.Header" xml:space="preserve"><value>Wintor</value></data>
   <data name="LicenseCard.Header" xml:space="preserve"><value>Licença</value></data>
-  <data name="LicenseCard.Description" xml:space="preserve"><value>Software livre e de código aberto sob a GPL-3.0-or-later.</value></data>
+  <data name="About_License" xml:space="preserve"><value>© 2026 {0} e colaboradores do Wintor. Software livre e de código aberto sob a GPL-3.0-or-later.</value></data>
   <data name="EngineCard.Header" xml:space="preserve"><value>Mecanismo BitTorrent</value></data>
   <data name="EngineCard.Description" xml:space="preserve"><value>MonoTorrent (MIT)</value></data>
   <data name="Status_Stopped" xml:space="preserve"><value>Parado</value></data>
@@ -302,7 +302,7 @@
   <data name="OfflineInfoBar.Message" xml:space="preserve"><value>Os torrents continuarão quando você voltar a ficar online.</value></data>
   <data name="AddDialog_NotEnoughSpace" xml:space="preserve"><value>Espaço insuficiente nesta unidade: {0} livres, {1} necessários.</value></data>
   <data name="A11y_CurrentLabel" xml:space="preserve"><value>Rótulo atual</value></data>
-  <data name="About_Description" xml:space="preserve"><value>Versão {0} · © 2026 {1} e colaboradores do Wintor</value></data>
+  <data name="About_Version" xml:space="preserve"><value>Versão {0}</value></data>
   <data name="LanguageCard.Header" xml:space="preserve"><value>Idioma</value></data>
   <data name="LanguageCard.Description" xml:space="preserve"><value>Aplicado após reiniciar o Wintor.</value></data>
   <data name="LanguageBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Idioma</value></data>
@@ -369,4 +369,6 @@
   <data name="WhatsNew_041_Pause" xml:space="preserve"><value>Um torrent pausado no meio do download e retomado não fica mais travado perto do fim com seeds conectados.</value></data>
   <data name="WhatsNew_041_Progress" xml:space="preserve"><value>Em torrents com arquivos ignorados, só contam os arquivos escolhidos: eles chegam a 100% e vão para Concluídos. E 100% agora sempre significa tudo.</value></data>
   <data name="WhatsNew_041_Availability" xml:space="preserve"><value>A disponibilidade no painel de detalhes aparece em cópias (“25,9 cópias”); passe o ponteiro sobre ela para ver o que significa.</value></data>
+  <data name="WhatsNew_042_Rate" xml:space="preserve"><value>Novo link “Avaliar o Wintor” em Configurações → Sobre: ele abre a página da Microsoft Store, onde você pode deixar uma avaliação.</value></data>
+  <data name="WhatsNew_042_Ask" xml:space="preserve"><value>Depois de alguns downloads concluídos, o Wintor pode perguntar uma única vez se você quer avaliá-lo na Microsoft Store. Ele não pergunta de novo, seja qual for a resposta.</value></data>
 </root>

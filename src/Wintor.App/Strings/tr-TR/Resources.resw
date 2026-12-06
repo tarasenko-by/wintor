@@ -44,7 +44,7 @@
   <data name="SettingsAboutHeader.Text" xml:space="preserve"><value>Hakkında</value></data>
   <data name="AboutCard.Header" xml:space="preserve"><value>Wintor</value></data>
   <data name="LicenseCard.Header" xml:space="preserve"><value>Lisans</value></data>
-  <data name="LicenseCard.Description" xml:space="preserve"><value>GPL-3.0-or-later altında özgür ve açık kaynaklı yazılım.</value></data>
+  <data name="About_License" xml:space="preserve"><value>© 2026 {0} ve Wintor’a katkıda bulunanlar. GPL-3.0-or-later altında özgür ve açık kaynaklı yazılım.</value></data>
   <data name="EngineCard.Header" xml:space="preserve"><value>BitTorrent altyapısı</value></data>
   <data name="EngineCard.Description" xml:space="preserve"><value>MonoTorrent (MIT)</value></data>
   <data name="Status_Stopped" xml:space="preserve"><value>Durduruldu</value></data>
@@ -302,7 +302,7 @@
   <data name="OfflineInfoBar.Message" xml:space="preserve"><value>Yeniden çevrimiçi olduğunuzda torrent’ler devam edecek.</value></data>
   <data name="AddDialog_NotEnoughSpace" xml:space="preserve"><value>Bu sürücüde yeterli alan yok: boş alan {0}, gereken {1}.</value></data>
   <data name="A11y_CurrentLabel" xml:space="preserve"><value>Geçerli etiket</value></data>
-  <data name="About_Description" xml:space="preserve"><value>Sürüm {0} · © 2026 {1} ve Wintor’a katkıda bulunanlar</value></data>
+  <data name="About_Version" xml:space="preserve"><value>Sürüm {0}</value></data>
   <data name="LanguageCard.Header" xml:space="preserve"><value>Dil</value></data>
   <data name="LanguageCard.Description" xml:space="preserve"><value>Wintor yeniden başlatıldığında uygulanır.</value></data>
   <data name="LanguageBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Dil</value></data>
@@ -369,4 +369,6 @@
   <data name="WhatsNew_041_Pause" xml:space="preserve"><value>İndirmenin ortasında duraklatılıp sürdürülen bir torrent, bağlı göndericiler varken artık sona yakın takılıp kalmıyor.</value></data>
   <data name="WhatsNew_041_Progress" xml:space="preserve"><value>Atlanan dosyaları olan torrentlerde yalnızca seçtiğiniz dosyalar sayılır: %100’e ulaşır ve Tamamlananlar’a geçer. %100 artık her zaman tamamı demek.</value></data>
   <data name="WhatsNew_041_Availability" xml:space="preserve"><value>Ayrıntılar bölmesindeki kullanılabilirlik kopya olarak gösterilir (“25,9 kopya”); ne anlama geldiğini görmek için üzerine gelin.</value></data>
+  <data name="WhatsNew_042_Rate" xml:space="preserve"><value>Ayarlar → Hakkında bölümünde yeni “Wintor'u değerlendir” bağlantısı: Microsoft Store sayfasını açar, orada puan verebilirsiniz.</value></data>
+  <data name="WhatsNew_042_Ask" xml:space="preserve"><value>Birkaç indirme tamamlandıktan sonra Wintor, Microsoft Store’da değerlendirmek isteyip istemediğinizi bir kez sorabilir. Yanıtınız ne olursa olsun bir daha sormaz.</value></data>
 </root>
