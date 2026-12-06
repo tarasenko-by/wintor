@@ -32,6 +32,7 @@ public sealed partial class MainWindow : Window
     private readonly TorrentsViewModel _torrents = App.Services.GetRequiredService<TorrentsViewModel>();
     private readonly NotificationService _notifications = App.Services.GetRequiredService<NotificationService>();
     private readonly WhenDoneService _whenDone = App.Services.GetRequiredService<WhenDoneService>();
+    private readonly StoreReview _storeReview = App.Services.GetRequiredService<StoreReview>();
     private TrayIcon? _tray;
     private bool _exiting;
     private bool _restartAfterExit;
@@ -39,6 +40,7 @@ public sealed partial class MainWindow : Window
     private bool _shuttingDown;
     private bool _trayHintShown;
     private bool _engineStopped;
+    private bool _isActive;
 
     public MainWindow()
     {
@@ -84,6 +86,8 @@ public sealed partial class MainWindow : Window
         NavView.RegisterPropertyChangedCallback(NavigationView.IsPaneOpenProperty, (_, _) => UpdateLabelsHeader());
         NavView.SelectedItem = NavAll;
         Activated += OfferWhatsNew;
+        Activated += (_, e) => _isActive = e.WindowActivationState != WindowActivationState.Deactivated;
+        _storeReview.Start();
     }
 
     /// <summary>
@@ -611,6 +615,9 @@ public sealed partial class MainWindow : Window
         {
             _notifications.ShowCompleted(torrent.Name, torrent.ContentPath);
         }
+
+        // A happy moment the user is looking at: never from the tray or behind another window.
+        _storeReview.OnTorrentCompleted(Win32Interop.GetWindowFromWindowId(AppWindow.Id), _isActive && AppWindow.IsVisible);
     }
 
     private async void AppWindow_Closing(AppWindow sender, AppWindowClosingEventArgs args)

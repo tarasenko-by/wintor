@@ -5,6 +5,14 @@ while testing; tick them off after a look by hand. Newest on top.
 
 ## Open
 
+- [ ] **Store rating question** — only in the build installed from the Microsoft Store (a `winapp run` / sideloaded
+      package and `wintor --demo` never ask). With Wintor first launched at least 3 days ago, let the 3rd torrent
+      finish while the window is open and active: the system "Rate and review" dialog opens over Wintor, once. Close it
+      without rating: it never comes back (settings.json has `"ReviewPromptShown": true`), also after a restart and
+      more finished torrents. A torrent finishing while Wintor sits in the tray or behind another window only counts
+      (`"CompletedTorrents"`) and asks nothing. Offline: nothing appears, no error. Settings → About → "Rate Wintor"
+      opens the Store's ratings page; the About header links fit in a narrow window in English, German and Russian.
+
 - [ ] **Availability as copies** — select a downloading torrent with peers (or `wintor --demo`): General →
       "Availability" reads like "25.9 copies" ("25,9 копии" in Russian), one decimal, and fits its column without
       trimming in English, German and Russian; the bars do not shift as the number changes; "—" without peers.

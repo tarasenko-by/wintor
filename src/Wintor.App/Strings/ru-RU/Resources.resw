@@ -311,6 +311,7 @@
   <data name="WhatsNewLink.Content" xml:space="preserve"><value>Что нового</value></data>
   <data name="GitHubLink.Content" xml:space="preserve"><value>GitHub</value></data>
   <data name="StoreLink.Content" xml:space="preserve"><value>Microsoft Store</value></data>
+  <data name="RateLink.Content" xml:space="preserve"><value>Оценить Wintor</value></data>
   <data name="WhatsNewAutoCard.Header" xml:space="preserve"><value>Показывать «Что нового» после обновлений</value></data>
   <data name="WhatsNewAutoCard.Description" xml:space="preserve"><value>Один раз, при первом запуске после обновления.</value></data>
   <data name="WhatsNewAutoSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Показывать «Что нового» после обновлений</value></data>

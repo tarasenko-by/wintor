@@ -72,6 +72,17 @@ public sealed class AppSettings
     /// <summary>The last version whose "What's new" was shown or skipped ("0.2.0"); empty before the first launch.</summary>
     public string WhatsNewSeenVersion { get; set; } = "";
 
+    /// <summary>
+    /// When Wintor first ran with this settings file. Null only in a file from before the Store rating question,
+    /// until <see cref="Load"/> fills it in.
+    /// </summary>
+    public DateTimeOffset? FirstLaunch { get; set; }
+
+    /// <summary>Torrents that finished while Wintor was running (Core/ReviewPrompt).</summary>
+    public int CompletedTorrents { get; set; }
+
+    /// <summary>The one-time Store rating question was asked (whatever the answer): it never comes again.</summary>
+    public bool ReviewPromptShown { get; set; }
 
     /// <summary>The user's own order of torrents (the № column), by id. The download queue starts torrents in it.</summary>
     public List<string> Queue { get; set; } = [];
@@ -137,6 +148,8 @@ public sealed class AppSettings
 
         // An update must not suddenly hold back downloads the user has running: only a new install starts with a limit.
         settings.MaxActiveDownloads ??= existed ? 0 : DefaultMaxActiveDownloads;
+        // An older install starts counting its days of use from this update. StoreReview saves it at startup.
+        settings.FirstLaunch ??= DateTimeOffset.Now;
         settings._filePath = path;
         settings.EngineDirectory = Path.Combine(dataDirectory, "engine");
         return settings;

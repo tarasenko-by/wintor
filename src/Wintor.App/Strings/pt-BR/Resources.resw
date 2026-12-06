@@ -311,6 +311,7 @@
   <data name="WhatsNewLink.Content" xml:space="preserve"><value>Novidades</value></data>
   <data name="GitHubLink.Content" xml:space="preserve"><value>GitHub</value></data>
   <data name="StoreLink.Content" xml:space="preserve"><value>Microsoft Store</value></data>
+  <data name="RateLink.Content" xml:space="preserve"><value>Avaliar o Wintor</value></data>
   <data name="WhatsNewAutoCard.Header" xml:space="preserve"><value>Mostrar as novidades após atualizações</value></data>
   <data name="WhatsNewAutoCard.Description" xml:space="preserve"><value>Uma única vez, na primeira abertura do Wintor após uma atualização.</value></data>
   <data name="WhatsNewAutoSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Mostrar as novidades após atualizações</value></data>
