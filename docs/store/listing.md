@@ -101,6 +101,9 @@ No "bittorrent": a Store health review on 2026-11-02 flagged it as another publi
 even though it is also the protocol's name. The descriptions may still say "BitTorrent client".
 Each of the 12 Store listing languages has its own translated keywords; these rules apply to all of them, and to
 their translations ("kostenlos", «бесплатный», "gratis"…).
+No translations of other apps' titles either: "torrent manager" became "gestionnaire de torrents" (fr),
+"gestore torrent" (it) and "gestor de descargas torrent" (es) in the 0.4.2 keywords; they were replaced on 2026-12-07
+before certification. Translate the meaning ("torrent app"), not a title.
 
 ## Screenshots (1366×768 or larger, PNG)
 

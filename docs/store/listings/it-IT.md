@@ -78,7 +78,7 @@ Versione 0.4.2:
 
 ## Keywords
 
-client torrent, scaricare torrent, programma torrent, gestore torrent, link magnet, condivisione file p2p,
+client torrent, scaricare torrent, programma torrent, app torrent, link magnet, condivisione file p2p,
 torrent open source
 
 ## Screenshot captions

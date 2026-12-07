@@ -78,7 +78,7 @@ Version 0.4.2 :
 
 ## Keywords
 
-client torrent, télécharger torrent, logiciel torrent, gestionnaire de torrents, lien magnet,
+client torrent, télécharger torrent, logiciel torrent, application torrent, lien magnet,
 partage de fichiers p2p, torrent open source
 
 ## Screenshot captions
