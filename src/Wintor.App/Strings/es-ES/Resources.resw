@@ -306,4 +306,29 @@
   <data name="WhatsNew_020_Problems" xml:space="preserve"><value>Los archivos eliminados, un disco lleno o una red perdida se explican con palabras sencillas, y «Reanudar» los soluciona.</value></data>
   <data name="WhatsNew_020_Languages" xml:space="preserve"><value>Doce idiomas de interfaz, con un selector de idioma en Configuración.</value></data>
   <data name="PrivacyLink.Content" xml:space="preserve"><value>Privacidad</value></data>
+  <data name="NavActionsItem.Content" xml:space="preserve"><value>Acciones</value></data>
+  <data name="WhenDone_Menu" xml:space="preserve"><value>Al terminar</value></data>
+  <data name="WhenDone_Off" xml:space="preserve"><value>Desactivado</value></data>
+  <data name="WhenDone_Quit_Downloads" xml:space="preserve"><value>Salir de Wintor al terminar las descargas</value></data>
+  <data name="WhenDone_Quit_All" xml:space="preserve"><value>Salir de Wintor al terminar las descargas y la siembra</value></data>
+  <data name="WhenDone_Sleep_Downloads" xml:space="preserve"><value>Suspender al terminar las descargas</value></data>
+  <data name="WhenDone_Sleep_All" xml:space="preserve"><value>Suspender al terminar las descargas y la siembra</value></data>
+  <data name="WhenDone_Hibernate_Downloads" xml:space="preserve"><value>Hibernar al terminar las descargas</value></data>
+  <data name="WhenDone_Hibernate_All" xml:space="preserve"><value>Hibernar al terminar las descargas y la siembra</value></data>
+  <data name="WhenDone_Restart_Downloads" xml:space="preserve"><value>Reiniciar al terminar las descargas</value></data>
+  <data name="WhenDone_Restart_All" xml:space="preserve"><value>Reiniciar al terminar las descargas y la siembra</value></data>
+  <data name="WhenDone_ShutDown_Downloads" xml:space="preserve"><value>Apagar al terminar las descargas</value></data>
+  <data name="WhenDone_ShutDown_All" xml:space="preserve"><value>Apagar al terminar las descargas y la siembra</value></data>
+  <data name="WhenDone_Title_Downloads" xml:space="preserve"><value>Descargas terminadas</value></data>
+  <data name="WhenDone_Title_All" xml:space="preserve"><value>Descargas y siembra terminadas</value></data>
+  <data name="WhenDone_Countdown_Quit" xml:space="preserve"><value>Wintor se cerrará en {0} s.</value></data>
+  <data name="WhenDone_Countdown_Sleep" xml:space="preserve"><value>El equipo se suspenderá en {0} s.</value></data>
+  <data name="WhenDone_Countdown_Hibernate" xml:space="preserve"><value>El equipo hibernará en {0} s.</value></data>
+  <data name="WhenDone_Countdown_Restart" xml:space="preserve"><value>Windows se reiniciará en {0} s.</value></data>
+  <data name="WhenDone_Countdown_ShutDown" xml:space="preserve"><value>Windows se apagará en {0} s.</value></data>
+  <data name="WhenDone_Now_Quit" xml:space="preserve"><value>Salir ahora</value></data>
+  <data name="WhenDone_Now_Sleep" xml:space="preserve"><value>Suspender ahora</value></data>
+  <data name="WhenDone_Now_Hibernate" xml:space="preserve"><value>Hibernar ahora</value></data>
+  <data name="WhenDone_Now_Restart" xml:space="preserve"><value>Reiniciar ahora</value></data>
+  <data name="WhenDone_Now_ShutDown" xml:space="preserve"><value>Apagar ahora</value></data>
 </root>
