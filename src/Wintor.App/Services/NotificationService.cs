@@ -27,13 +27,14 @@ public sealed class NotificationService
                 return;
             }
 
-            AppNotificationManager.Default.NotificationInvoked += (_, args) => Raise(args.Arguments);
+            AppNotificationManager.Default.NotificationInvoked += (_, args) => Raise(args.Arguments.AsReadOnly());
             AppNotificationManager.Default.Register();
             IsAvailable = true;
         }
-        catch (Exception)
+        catch (Exception ex)
         {
             IsAvailable = false; // e.g. an unpackaged run without the COM activator
+            Log.Write("notifications", "Notifications are not available", ex);
         }
     }
 
@@ -55,7 +56,7 @@ public sealed class NotificationService
     }
 
     /// <summary>Handles a launch that came from clicking a notification while Wintor was closed.</summary>
-    public void HandleActivation(AppNotificationActivatedEventArgs args) => Raise(args.Arguments);
+    public void HandleActivation(IReadOnlyDictionary<string, string> arguments) => Raise(arguments);
 
     public void ShowCompleted(string torrentName, string folder) => Show(new AppNotificationBuilder()
         .AddArgument("action", ActionShow)
@@ -81,13 +82,15 @@ public sealed class NotificationService
         {
             AppNotificationManager.Default.Show(builder.BuildNotification());
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            // Notifications are a convenience; turned off by the user or by policy is fine.
+            // Notifications are a convenience; turned off by the user or by policy, or the notification service not
+            // answering (RPC_S_SERVER_UNAVAILABLE), is fine: this one is not shown.
+            Log.Write("notifications", "A notification was not shown", ex);
         }
     }
 
-    private void Raise(IDictionary<string, string> arguments)
+    private void Raise(IReadOnlyDictionary<string, string> arguments)
     {
         if (arguments.TryGetValue("action", out string? action))
         {

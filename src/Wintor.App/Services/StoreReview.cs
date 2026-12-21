@@ -57,9 +57,11 @@ public sealed class StoreReview(AppSettings settings)
             WinRT.Interop.InitializeWithWindow.Initialize(context, hwnd);
             await context.RequestRateAndReviewAppAsync();
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            // No Store, no network, an account problem: the question is a courtesy and fails silently.
+            // No Store, no network, an account problem, the Store broker not answering: the question is a courtesy
+            // and fails without a word to the user (it was marked as asked, so it does not come back).
+            Log.Write("store", "The rating question did not open", ex);
         }
         finally
         {

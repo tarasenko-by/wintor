@@ -1,8 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
-using Microsoft.Windows.AppNotifications;
-using Windows.ApplicationModel.Activation;
 using Windows.Storage;
 using Wintor.App.Services;
 using Wintor.App.ViewModels;
@@ -24,6 +22,20 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
+        UnhandledException += OnUnhandledException;
+    }
+
+    /// <summary>
+    /// Last resort for an error no one caught on the UI thread. A call into another process that went away (see
+    /// <see cref="RemoteFailure"/>) leaves Wintor's own state intact, so Wintor keeps running and logs it; anything
+    /// else is a bug, logged and left to end the app as before.
+    /// </summary>
+    private static void OnUnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e)
+    {
+        bool survive = RemoteFailure.IsPeerGone(e.Exception) || RemoteFailure.IsPeerGone(e.Exception?.HResult ?? 0);
+        Log.Write("unhandled", (survive ? "Kept running after a failed call into another process: " : "Closing after an error: ")
+            + e.Message, e.Exception);
+        e.Handled = survive;
     }
 
     protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
@@ -34,15 +46,15 @@ public partial class App : Application
         notifications.Register();
         notifications.Invoked += (action, path) => Window.DispatcherQueue.TryEnqueue(() => OnNotification(action, path));
 
-        AppActivationArguments activation = AppInstance.GetCurrent().GetActivatedEventArgs();
-        if (IsQuitRequest(activation))
+        ActivationRequest? activation = ActivationRequest.Read(AppInstance.GetCurrent().GetActivatedEventArgs(), "first");
+        if (activation?.IsQuit == true)
         {
             Exit(); // nothing was running
             return;
         }
 
         var settings = Services.GetRequiredService<AppSettings>();
-        bool startHidden = activation.Kind == ExtendedActivationKind.StartupTask && settings.CloseToTray;
+        bool startHidden = activation?.Kind == ExtendedActivationKind.StartupTask && settings.CloseToTray;
 
         Window = new MainWindow();
         _ = Services.GetRequiredService<TorrentsViewModel>().InitializeAsync();
@@ -51,56 +63,59 @@ public partial class App : Application
             Window.Activate();
         }
 
-        Route(activation);
+        if (activation is not null)
+        {
+            Route(activation);
+        }
     }
 
-    /// <summary>A second launch redirected here (any thread).</summary>
-    public static void OnRedirected(AppActivationArguments activation) =>
+    /// <summary>
+    /// A second launch redirected here, on a background thread. The arguments are read now, before returning: the
+    /// launching process waits only until this handler is done, then exits, and its arguments go with it.
+    /// </summary>
+    public static void OnRedirected(AppActivationArguments arguments)
+    {
+        ActivationRequest? activation = ActivationRequest.Read(arguments, "redirected");
         Window?.DispatcherQueue.TryEnqueue(() =>
         {
-            if (IsQuitRequest(activation))
+            if (activation?.IsQuit == true)
             {
                 Window.Exit();
                 return;
             }
 
+            // Unreadable (null): the user still asked for Wintor, so it comes to the front.
             Window.ShowAndActivate();
-            Route(activation);
+            if (activation is not null)
+            {
+                Route(activation);
+            }
         });
+    }
 
-    /// <summary>"wintor --quit" in a terminal (scripts, tests): quit gracefully, saving the torrent state.</summary>
-    private static bool IsQuitRequest(AppActivationArguments activation) =>
-        activation.Kind == ExtendedActivationKind.Launch
-        && activation.Data is ILaunchActivatedEventArgs launch
-        && launch.Arguments?.Split(' ', StringSplitOptions.RemoveEmptyEntries).Contains("--quit") == true;
-
-    private static void Route(AppActivationArguments activation)
+    private static void Route(ActivationRequest activation)
     {
         var torrents = Services.GetRequiredService<TorrentsViewModel>();
         switch (activation.Kind)
         {
-            case ExtendedActivationKind.File when activation.Data is IFileActivatedEventArgs file:
-                foreach (IStorageItem item in file.Files)
+            case ExtendedActivationKind.File:
+                foreach (string path in activation.TorrentFiles)
                 {
-                    if (TorrentInput.IsTorrentFile(item.Path))
-                    {
-                        torrents.RequestAdd(AddRequest.File(item.Path));
-                    }
+                    torrents.RequestAdd(AddRequest.File(path));
                 }
 
                 Window.ShowTorrents();
                 break;
-            case ExtendedActivationKind.Protocol when activation.Data is IProtocolActivatedEventArgs protocol:
-                string link = protocol.Uri.OriginalString;
-                if (TorrentInput.IsMagnetLink(link))
+            case ExtendedActivationKind.Protocol:
+                if (activation.MagnetLink is { } link)
                 {
                     torrents.RequestAdd(AddRequest.Magnet(link));
                 }
 
                 Window.ShowTorrents();
                 break;
-            case ExtendedActivationKind.AppNotification when activation.Data is AppNotificationActivatedEventArgs notification:
-                Services.GetRequiredService<NotificationService>().HandleActivation(notification);
+            case ExtendedActivationKind.AppNotification when activation.NotificationArguments is { } arguments:
+                Services.GetRequiredService<NotificationService>().HandleActivation(arguments);
                 break;
         }
     }

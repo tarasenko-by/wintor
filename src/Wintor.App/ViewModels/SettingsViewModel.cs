@@ -137,9 +137,10 @@ public partial class SettingsViewModel : ObservableObject
             StartupTask task = await StartupTask.GetAsync(StartupTaskId);
             ShowStartup(task.State);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
             CanChangeStartup = false;
+            Log.Write("startup", "Start with Windows is not available", ex);
         }
     }
 
@@ -262,9 +263,10 @@ public partial class SettingsViewModel : ObservableObject
                 ShowStartup(task.State);
             }
         }
-        catch (Exception)
+        catch (Exception ex)
         {
             CanChangeStartup = false;
+            Log.Write("startup", "Start with Windows is not available", ex);
         }
     }
 

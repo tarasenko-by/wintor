@@ -294,9 +294,11 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
                 prefill = TorrentInput.IsMagnetLink(text) ? text.Trim() : null;
             }
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            // The clipboard can be locked by another app; prefilling is only a convenience.
+            // The clipboard can be locked by another app, or its owner gone (RPC_S_SERVER_UNAVAILABLE); prefilling is
+            // only a convenience, the dialog opens empty.
+            Log.Write("clipboard", "Could not read the clipboard to prefill a magnet link", ex);
         }
 
         await AddMagnetWithDialogAsync(prefill);
@@ -397,29 +399,54 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
         }
     }
 
+    // The dragged data lives in the app it is dragged from: if that app closes or hangs mid-drag, every read fails with
+    // RPC_S_SERVER_UNAVAILABLE. The drop is then ignored (and logged), never the end of Wintor.
     private void Page_DragOver(object sender, DragEventArgs e)
     {
-        if (e.DataView.Contains(StandardDataFormats.StorageItems) || e.DataView.Contains(StandardDataFormats.Text))
+        try
         {
-            e.AcceptedOperation = DataPackageOperation.Copy;
-            e.DragUIOverride.Caption = Strings.Get("Drop_Caption");
+            if (e.DataView.Contains(StandardDataFormats.StorageItems) || e.DataView.Contains(StandardDataFormats.Text))
+            {
+                e.AcceptedOperation = DataPackageOperation.Copy;
+                e.DragUIOverride.Caption = Strings.Get("Drop_Caption");
+            }
+        }
+        catch (Exception ex) when (RemoteFailure.IsPeerGone(ex))
+        {
+            Log.Write("drop", "The app the data is dragged from stopped answering", ex);
         }
     }
 
     private async void Page_Drop(object sender, DragEventArgs e)
     {
-        if (e.DataView.Contains(StandardDataFormats.StorageItems))
+        List<string> files = [];
+        string? magnet = null;
+        try
         {
-            IReadOnlyList<IStorageItem> items = await e.DataView.GetStorageItemsAsync();
-            await AddTorrentFilesAsync(items.Select(i => i.Path).Where(TorrentInput.IsTorrentFile).ToList());
-        }
-        else if (e.DataView.Contains(StandardDataFormats.Text))
-        {
-            string text = await e.DataView.GetTextAsync();
-            if (TorrentInput.IsMagnetLink(text))
+            if (e.DataView.Contains(StandardDataFormats.StorageItems))
             {
-                await AddMagnetWithDialogAsync(text.Trim());
+                IReadOnlyList<IStorageItem> items = await e.DataView.GetStorageItemsAsync();
+                files = items.Select(i => i.Path).Where(TorrentInput.IsTorrentFile).ToList();
             }
+            else if (e.DataView.Contains(StandardDataFormats.Text))
+            {
+                string text = await e.DataView.GetTextAsync();
+                magnet = TorrentInput.IsMagnetLink(text) ? text.Trim() : null;
+            }
+        }
+        catch (Exception ex) when (RemoteFailure.IsPeerGone(ex))
+        {
+            Log.Write("drop", "The app the data was dropped from stopped answering", ex);
+            return;
+        }
+
+        if (files.Count > 0)
+        {
+            await AddTorrentFilesAsync(files);
+        }
+        else if (magnet is not null)
+        {
+            await AddMagnetWithDialogAsync(magnet);
         }
     }
 

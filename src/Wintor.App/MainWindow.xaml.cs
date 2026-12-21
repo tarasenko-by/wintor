@@ -227,9 +227,10 @@ public sealed partial class MainWindow : Window
             var entries = await Windows.ApplicationModel.Package.Current.GetAppListEntriesAsync();
             await entries[0].LaunchAsync();
         }
-        catch (Exception)
+        catch (Exception ex)
         {
             // Could not relaunch: Wintor simply closes, and the user starts it again.
+            Log.Write("restart", "Could not start Wintor again", ex);
         }
     }
 
