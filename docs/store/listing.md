@@ -24,9 +24,10 @@ most, then the keywords, then the start of the description. So:
 
 Wintor - Torrent Client (reserved in Partner Center; Start and the title bar say "Wintor")
 
-## Short description (up to 100 characters, shown on some surfaces)
+## Short description (shown on some surfaces)
 
-Open-source torrent client and downloader for magnet links and .torrent files. No ads, no telemetry.
+Torrent client for Windows: open magnet links and .torrent files, pick the files you need and download them in a
+clean, modern app. Open source, no ads, no telemetry, no bundled offers.
 
 ## Description (up to 10,000 characters)
 
@@ -71,17 +72,17 @@ Version 0.4.3:
 
 ## Product features (up to 20, up to 200 characters each)
 
-1. Open magnet links and .torrent files from the app, File Explorer or your browser
+1. Torrent downloader for magnet links and .torrent files — from the app, File Explorer or your browser
 2. Choose the folder and the files before a download starts
-3. Progress colored by state: downloading, done and seeding, paused
-4. Details pane with piece map, files and priorities, peers, trackers and a live speed graph
-5. Status filters and colored labels; search from the title bar
-6. Sortable, resizable columns; pick which ones to show; keep your own order
-7. Download queue: a few torrents download at a time, the rest start by themselves in your order
-8. Speed limits for all torrents and for each one
-9. Keeps seeding from the notification area, with a color or monochrome icon; "download finished" notifications
-10. Clear explanations for missing files, a full disk or no network
-11. Play a video or a song while it downloads, in your own player; download in order
+3. Play a video or a song while it downloads, in your own player; download in order
+4. Progress colored by state: downloading, done and seeding, paused
+5. Details pane with piece map, files and priorities, peers, trackers and a live speed graph
+6. Status filters and colored labels; search from the title bar
+7. Sortable, resizable columns; pick which ones to show; keep your own order
+8. Download queue: a few torrents download at a time, the rest start by themselves in your order
+9. Speed limits for all torrents and for each one
+10. Keeps seeding from the notification area, with a color or monochrome icon; "download finished" notifications
+11. Clear explanations for missing files, a full disk or no network
 12. When done: quit, sleep, hibernate, restart or shut down the PC after the downloads
 13. Light, dark and high-contrast themes; optional Mica or Acrylic
 14. 12 interface languages
@@ -89,8 +90,10 @@ Version 0.4.3:
 
 ## Keywords (up to 7, 40 characters each, no more than 21 words in total)
 
-torrent client, torrent downloader, magnet link, torrent app, magnet downloader, open source torrent,
-p2p file sharing
+torrent, torrent downloader, torrent client, torrent app, magnet link, p2p file sharing, magnet downloader
+
+Changed on 2026-12-21: "torrent" (~500K Bing impressions in 3 months) replaced "open source torrent" (almost none);
+open source is still said in the short description and the description.
 
 Dropped on 2026-12-06: "download manager" (too broad: it competes with download managers, not torrent clients)
 and "torrent manager" (also the title of another app in the Store, so policy 10.1.3 may count it as a product name).
@@ -106,7 +109,7 @@ their translations ("kostenlos", «бесплатный», "gratis"…).
 
 From `docs/screenshots` (retake with `tools/screenshots.ps1`), in this order, each with its caption:
 
-1. `details-light.png` — Your torrents at a glance, with details for the one you pick
+1. `details-light.png` — Torrent client for Windows: all your torrents at a glance, with details for the one you pick
 2. `speed-dark.png` — A live speed graph for every torrent
 3. `row-menu-light.png` — Play a video while it downloads, or fetch it from start to end
 4. `when-done-dark.png` — Sleep, hibernate or shut down the PC when downloads finish
