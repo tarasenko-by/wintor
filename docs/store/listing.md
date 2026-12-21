@@ -64,10 +64,10 @@ Source code, issues and ideas: https://github.com/tarasenko-by/wintor
 
 ## What's new in this version (release notes)
 
-Version 0.4.2:
-- A new "Rate Wintor" link in Settings → About opens the Microsoft Store page, where you can leave a rating.
-- After a few finished downloads, Wintor may ask once whether you would like to rate it in the Microsoft Store. It
-  never asks again, whatever you answer.
+Version 0.4.3:
+- Wintor no longer closes when you open a torrent file or a magnet link while it runs in the notification area.
+- If another app stops responding while you drag a file onto Wintor, choose a file or copy a link, Wintor now stays
+  open.
 
 ## Product features (up to 20, up to 200 characters each)
 

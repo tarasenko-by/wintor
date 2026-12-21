@@ -371,4 +371,6 @@
   <data name="WhatsNew_041_Availability" xml:space="preserve"><value>«Доступность» в подробностях показывается в копиях («25,9 копии»); наведите на неё, чтобы узнать, что это значит.</value></data>
   <data name="WhatsNew_042_Rate" xml:space="preserve"><value>Новая ссылка «Оценить Wintor» в Параметрах → О программе открывает страницу в Microsoft Store, где можно поставить оценку.</value></data>
   <data name="WhatsNew_042_Ask" xml:space="preserve"><value>После нескольких завершённых загрузок Wintor может один раз спросить, не хотите ли вы оценить его в Microsoft Store. Что бы вы ни ответили, он больше не спросит.</value></data>
+  <data name="WhatsNew_043_Tray" xml:space="preserve"><value>Wintor больше не закрывается, когда вы открываете торрент-файл или magnet-ссылку, пока он работает в области уведомлений.</value></data>
+  <data name="WhatsNew_043_OtherApps" xml:space="preserve"><value>Если другое приложение перестаёт отвечать, пока вы перетаскиваете файл в Wintor, выбираете файл или копируете ссылку, Wintor теперь остаётся открытым.</value></data>
 </root>

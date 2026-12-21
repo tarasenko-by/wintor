@@ -48,9 +48,9 @@ Wintor 不包含任何种子搜索或内容目录。请仅用于你有权下载�
 
 ## What's new in this version
 
-版本 0.4.2：
-- "设置 → 关于"中新增"为 Wintor 评分"链接，可打开 Microsoft Store 页面留下评分。
-- 完成几次下载后，Wintor 可能会询问一次你是否愿意在 Microsoft Store 中为它评分。无论你如何回答，都不会再次询问。
+版本 0.4.3：
+- Wintor 在通知区域运行时，打开种子文件或磁力链接不会再导致它关闭。
+- 将文件拖到 Wintor、选择文件或复制链接时，即使其他应用停止响应，Wintor 现在也会保持打开。
 
 ## Product features
 

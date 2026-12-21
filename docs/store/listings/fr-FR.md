@@ -52,11 +52,11 @@ Code source, signalements et idées : https://github.com/tarasenko-by/wintor
 
 ## What's new in this version
 
-Version 0.4.2 :
-- Nouveau lien « Noter Wintor » dans Paramètres → À propos : il ouvre la page du Microsoft Store, où vous pouvez
-  laisser une note.
-- Après quelques téléchargements terminés, Wintor peut vous demander une seule fois si vous souhaitez le noter dans le
-  Microsoft Store. Il ne redemande jamais, quelle que soit votre réponse.
+Version 0.4.3 :
+- Wintor ne se ferme plus quand vous ouvrez un fichier torrent ou un lien magnet alors qu’il tourne dans la zone de
+  notification.
+- Si une autre application cesse de répondre pendant que vous faites glisser un fichier sur Wintor, choisissez un
+  fichier ou copiez un lien, Wintor reste désormais ouvert.
 
 ## Product features
 
