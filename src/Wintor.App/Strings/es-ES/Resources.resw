@@ -371,4 +371,6 @@
   <data name="WhatsNew_041_Availability" xml:space="preserve"><value>La disponibilidad en el panel de detalles se muestra en copias («25,9 copias»); pasa el puntero por encima para ver qué significa.</value></data>
   <data name="WhatsNew_042_Rate" xml:space="preserve"><value>Nuevo enlace «Valorar Wintor» en Configuración → Acerca de: abre la página de Microsoft Store, donde puedes dejar una valoración.</value></data>
   <data name="WhatsNew_042_Ask" xml:space="preserve"><value>Tras algunas descargas completadas, Wintor puede preguntarte una sola vez si quieres valorarlo en Microsoft Store. No vuelve a preguntar, respondas lo que respondas.</value></data>
+  <data name="WhatsNew_043_Tray" xml:space="preserve"><value>Wintor ya no se cierra al abrir un archivo torrent o un enlace magnet mientras se ejecuta en el área de notificaciones.</value></data>
+  <data name="WhatsNew_043_OtherApps" xml:space="preserve"><value>Si otra aplicación deja de responder mientras arrastras un archivo a Wintor, eliges un archivo o copias un enlace, Wintor ahora sigue abierto.</value></data>
 </root>

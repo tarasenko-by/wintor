@@ -371,4 +371,6 @@
   <data name="WhatsNew_041_Availability" xml:space="preserve"><value>詳細ウィンドウの可用性はコピー数で表示されます（「25.9 コピー」）。ポイントすると意味が表示されます。</value></data>
   <data name="WhatsNew_042_Rate" xml:space="preserve"><value>設定 → バージョン情報に「Wintor を評価」リンクを追加しました。Microsoft Store のページが開き、評価を投稿できます。</value></data>
   <data name="WhatsNew_042_Ask" xml:space="preserve"><value>いくつかのダウンロードが完了すると、Microsoft Store で評価するかどうかを Wintor が一度だけ尋ねることがあります。どう答えても、二度と尋ねません。</value></data>
+  <data name="WhatsNew_043_Tray" xml:space="preserve"><value>Wintor が通知領域で動作しているときにトレント ファイルやマグネットリンクを開いても、Wintor が終了しなくなりました。</value></data>
+  <data name="WhatsNew_043_OtherApps" xml:space="preserve"><value>ファイルを Wintor にドラッグしたり、ファイルを選んだり、リンクをコピーしたりしている間にほかのアプリが応答しなくなっても、Wintor は開いたままになりました。</value></data>
 </root>

@@ -49,10 +49,10 @@ Kod źródłowy, zgłoszenia i pomysły: https://github.com/tarasenko-by/wintor
 
 ## What's new in this version
 
-Wersja 0.4.2:
-- Nowy link „Oceń Wintor" w Ustawieniach → Informacje otwiera stronę w Microsoft Store, gdzie możesz wystawić ocenę.
-- Po kilku ukończonych pobraniach Wintor może raz zapytać, czy chcesz ocenić go w Microsoft Store. Bez względu na
-  odpowiedź nie zapyta ponownie.
+Wersja 0.4.3:
+- Wintor nie zamyka się już, gdy otwierasz plik torrent lub link magnet, kiedy działa w obszarze powiadomień.
+- Jeśli inna aplikacja przestanie odpowiadać, gdy przeciągasz plik do Wintor, wybierasz plik lub kopiujesz link,
+  Wintor pozostaje teraz otwarty.
 
 ## Product features
 

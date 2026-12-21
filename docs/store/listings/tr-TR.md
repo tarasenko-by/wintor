@@ -48,11 +48,10 @@ Kaynak kodu, hata bildirimleri ve fikirler: https://github.com/tarasenko-by/wint
 
 ## What's new in this version
 
-Sürüm 0.4.2:
-- Ayarlar → Hakkında bölümünde yeni "Wintor'u değerlendir" bağlantısı: Microsoft Store sayfasını açar, orada puan
-  verebilirsiniz.
-- Birkaç indirme tamamlandıktan sonra Wintor, Microsoft Store'da değerlendirmek isteyip istemediğinizi bir kez
-  sorabilir. Yanıtınız ne olursa olsun bir daha sormaz.
+Sürüm 0.4.3:
+- Wintor bildirim alanında çalışırken bir torrent dosyası veya magnet bağlantısı açtığınızda artık kapanmıyor.
+- Wintor'a dosya sürüklerken, dosya seçerken veya bağlantı kopyalarken başka bir uygulama yanıt vermeyi keserse Wintor
+  artık açık kalıyor.
 
 ## Product features
 
