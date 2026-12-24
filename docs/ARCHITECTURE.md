@@ -71,6 +71,8 @@ can lose the last few seconds of progress, which a recheck recovers.
 ## Tests
 
 - `tests/Wintor.Core.Tests` — pure logic, fast.
+- `wintor --demo --fault=enqueue:800706BA` (Debug builds) — throws that error on purpose, to check what survives and
+  what the log says; the other places are in `App/Services/FaultInjection.cs`.
 - `tests/Wintor.Engine.MonoTorrent.Tests` — the real engine against temporary folders: a legal magnet link that
   stays in the metadata phase and small torrents made from generated files. No downloads.
 - `tests/ui/ui-tests.ps1` — UI Automation in the background (or in Windows Sandbox). What it cannot judge goes

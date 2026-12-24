@@ -22,13 +22,15 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
+        UiThread.Initialize();
         UnhandledException += OnUnhandledException;
     }
 
     /// <summary>
-    /// Last resort for an error no one caught on the UI thread. A call into another process that went away (see
-    /// <see cref="RemoteFailure"/>) leaves Wintor's own state intact, so Wintor keeps running and logs it; anything
-    /// else is a bug, logged and left to end the app as before.
+    /// Last resort for an error no one caught in a XAML event or an async method on the UI thread (callbacks of the
+    /// dispatcher queue and its timers never get here: <see cref="UiThread"/> guards those). A call into another process
+    /// that went away (see <see cref="RemoteFailure"/>) leaves Wintor's own state intact, so Wintor keeps running and
+    /// logs it; anything else is a bug, logged and left to end the app as before.
     /// </summary>
     private static void OnUnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e)
     {
@@ -44,11 +46,12 @@ public partial class App : Application
 
         var notifications = Services.GetRequiredService<NotificationService>();
         notifications.Register();
-        notifications.Invoked += (action, path) => Window.DispatcherQueue.TryEnqueue(() => OnNotification(action, path));
+        notifications.Invoked += (action, path) => UiThread.Post("notifications", () => OnNotification(action, path));
 
         ActivationRequest? activation = ActivationRequest.Read(AppInstance.GetCurrent().GetActivatedEventArgs(), "first");
         if (activation?.IsQuit == true)
         {
+            UiThread.BeginClosing(); // there is no window to post to
             Exit(); // nothing was running
             return;
         }
@@ -58,6 +61,9 @@ public partial class App : Application
 
         Window = new MainWindow();
         _ = Services.GetRequiredService<TorrentsViewModel>().InitializeAsync();
+#if DEBUG
+        startHidden |= FaultInjection.IsOn;
+#endif
         if (!startHidden)
         {
             Window.Activate();
@@ -67,6 +73,10 @@ public partial class App : Application
         {
             Route(activation);
         }
+
+#if DEBUG
+        FaultInjection.Start();
+#endif
     }
 
     /// <summary>
@@ -76,7 +86,7 @@ public partial class App : Application
     public static void OnRedirected(AppActivationArguments arguments)
     {
         ActivationRequest? activation = ActivationRequest.Read(arguments, "redirected");
-        Window?.DispatcherQueue.TryEnqueue(() =>
+        UiThread.Post("activation", () =>
         {
             if (activation?.IsQuit == true)
             {
@@ -95,6 +105,7 @@ public partial class App : Application
 
     private static void Route(ActivationRequest activation)
     {
+        Log.Action("launch: " + activation.Kind);
         var torrents = Services.GetRequiredService<TorrentsViewModel>();
         switch (activation.Kind)
         {
@@ -122,6 +133,7 @@ public partial class App : Application
 
     private static void OnNotification(string action, string? path)
     {
+        Log.Action("notification clicked");
         if (action == NotificationService.ActionOpenFolder && path is not null)
         {
             Shell.OpenFolder(path);

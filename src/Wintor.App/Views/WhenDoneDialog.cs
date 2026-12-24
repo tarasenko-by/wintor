@@ -44,27 +44,27 @@ public static class WhenDoneDialog
         }
 
         Show();
-        DispatcherTimer timer = new() { Interval = TimeSpan.FromSeconds(1) };
-        timer.Tick += (_, _) =>
+        UiTimer? timer = null;
+        timer = new UiTimer("whendone", TimeSpan.FromSeconds(1), () =>
         {
             left--;
             Show();
             if (left == 0)
             {
                 expired = true;
-                timer.Stop();
+                timer!.Stop();
                 dialog.Hide();
             }
-        };
+        });
         dialog.Opened += (_, _) =>
         {
             timer.Start();
             // Narrator reads the countdown once when it opens, not every second.
             FrameworkElementAutomationPeer.FromElement(text)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
         };
-        dialog.Closed += (_, _) => timer.Stop();
 
         ContentDialogResult result = await dialog.ShowQueuedAsync();
+        timer.Dispose(); // also when the dialog could not be shown and never closed
         return expired || result == ContentDialogResult.Primary;
     }
 }

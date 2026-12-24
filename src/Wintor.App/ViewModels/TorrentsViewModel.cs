@@ -1,8 +1,8 @@
 using System.Collections.ObjectModel;
 using System.Net.NetworkInformation;
+using System.Runtime.CompilerServices;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Microsoft.UI.Dispatching;
 using Wintor.App.Services;
 using Wintor.Core;
 
@@ -13,7 +13,7 @@ public partial class TorrentsViewModel : ObservableObject
     private readonly ITorrentEngine _engine;
     private readonly AppSettings _settings;
     private readonly SpeedHistory _speedHistory;
-    private readonly DispatcherQueueTimer _timer;
+    private readonly UiTimer _timer;
     private readonly Dictionary<string, TorrentItemViewModel> _items = [];
     private readonly Queue<AddRequest> _pendingAdds = [];
     private IReadOnlyList<TorrentSnapshot> _snapshots = [];
@@ -38,19 +38,16 @@ public partial class TorrentsViewModel : ObservableObject
         }
 
         // Created on the UI thread, so the timer ticks there too.
-        _timer = DispatcherQueue.GetForCurrentThread().CreateTimer();
-        _timer.Interval = TimeSpan.FromSeconds(1);
-        _timer.Tick += (_, _) =>
+        _timer = new UiTimer("refresh", TimeSpan.FromSeconds(1), () =>
         {
             Refresh();
             // Only on the tick, not on every filter or search change: one sample per second.
             _speedHistory.Record(_snapshots);
-        };
+        });
 
         // Without a network torrents just sit at 0 B/s; say why instead of leaving the user to guess.
-        DispatcherQueue queue = DispatcherQueue.GetForCurrentThread();
         IsOffline = !NetworkInterface.GetIsNetworkAvailable();
-        NetworkChange.NetworkAvailabilityChanged += (_, e) => queue.TryEnqueue(() => IsOffline = !e.IsAvailable);
+        NetworkChange.NetworkAvailabilityChanged += (_, e) => UiThread.Post("network", () => IsOffline = !e.IsAvailable);
     }
 
     [ObservableProperty]
@@ -542,8 +539,9 @@ public partial class TorrentsViewModel : ObservableObject
         }
     }
 
-    private async Task RunAsync(Func<Task> action)
+    private async Task RunAsync(Func<Task> action, [CallerMemberName] string name = "")
     {
+        Log.Action(name);
         _userActions++;
         ErrorMessage = null;
         try
@@ -574,6 +572,11 @@ public partial class TorrentsViewModel : ObservableObject
         if (_engine is null)
         {
             return; // property callbacks during construction
+        }
+
+        if (UiThread.IsClosing)
+        {
+            return; // an action that finishes while Wintor quits: the engine and then the window are gone
         }
 
         _snapshots = _engine.GetSnapshots();

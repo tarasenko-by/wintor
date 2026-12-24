@@ -1,4 +1,3 @@
-using Microsoft.UI.Dispatching;
 using Wintor.Core;
 
 namespace Wintor.App.Services;
@@ -11,15 +10,13 @@ public sealed class WhenDoneService
 {
     private readonly ITorrentEngine _engine;
     private readonly WhenDoneWatch _watch = new();
-    private readonly DispatcherQueueTimer _timer;
+    private readonly UiTimer _timer;
 
     public WhenDoneService(ITorrentEngine engine)
     {
         _engine = engine;
         // Created on the UI thread, so the timer ticks there too.
-        _timer = DispatcherQueue.GetForCurrentThread().CreateTimer();
-        _timer.Interval = TimeSpan.FromSeconds(2);
-        _timer.Tick += (_, _) => Check();
+        _timer = new UiTimer("whendone", TimeSpan.FromSeconds(2), Check);
     }
 
     public WhenDoneRule Rule => _watch.Rule;

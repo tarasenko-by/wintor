@@ -31,12 +31,14 @@ About links to the Store. Kept here for a future fork or a second app.
 2. Run the tests (`dotnet test Wintor.sln -p:Platform=x64`) and the UI tests.
 3. Build the upload, unsigned, for both architectures:
    ```powershell
-   winapp package src\Wintor.App\Wintor.App.csproj -c Release --arch x64 --arch arm64 --no-sign --output Wintor.msixbundle
+   .\tools\store-package.ps1
    ```
+   It writes `Wintor.msixupload` (the bundle plus the symbols, which Partner Center uses to name functions in crash
+   reports) and `Wintor.msixbundle` (the bundle alone, for step 4 and GitHub).
 4. Optional check on a clean machine (Windows Sandbox): sign a copy with a test certificate
    (`winapp package … --generate-cert --install-cert`), install, add a legal torrent, quit from the tray, restart.
 5. **Submission**: the product → Start submission.
-   - Packages: upload `Wintor.msixbundle`.
+   - Packages: upload `Wintor.msixupload`.
    - Store listings → English: paste from [listing.md](listing.md), upload the screenshots it names. The other
      languages: paste each from [listings/](listings/) (see "Store listings and localized names" below) — at least
      the release notes, which change every version.

@@ -86,5 +86,7 @@
     <PublishReadyToRun Condition="'$(Configuration)' != 'Debug'">True</PublishReadyToRun>
     <!-- MonoTorrent is not annotated for trimming; keep it off until that is verified. -->
     <PublishTrimmed>False</PublishTrimmed>
+    <!-- Wintor's .pdb files go into the package: the stacks in the diagnostic log then name the source line. -->
+    <AppxPackageIncludePrivateSymbols>true</AppxPackageIncludePrivateSymbols>
   </PropertyGroup>
 </Project>
