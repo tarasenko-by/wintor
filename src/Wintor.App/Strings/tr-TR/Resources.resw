@@ -373,4 +373,6 @@
   <data name="WhatsNew_042_Ask" xml:space="preserve"><value>Birkaç indirme tamamlandıktan sonra Wintor, Microsoft Store’da değerlendirmek isteyip istemediğinizi bir kez sorabilir. Yanıtınız ne olursa olsun bir daha sormaz.</value></data>
   <data name="WhatsNew_043_Tray" xml:space="preserve"><value>Wintor bildirim alanında çalışırken bir torrent dosyası veya magnet bağlantısı açtığınızda artık kapanmıyor.</value></data>
   <data name="WhatsNew_043_OtherApps" xml:space="preserve"><value>Wintor’a dosya sürüklerken, dosya seçerken veya bağlantı kopyalarken başka bir uygulama yanıt vermeyi keserse Wintor artık açık kalıyor.</value></data>
+  <data name="WhatsNew_044_Icon" xml:space="preserve"><value>Wintor’un yeni bir simgesi var, bir tepsinin üzerinde şimşek: Başlat menüsünde, görev çubuğunda ve bildirim alanında.</value></data>
+  <data name="WhatsNew_044_Stability" xml:space="preserve"><value>Daha az beklenmedik kapanma: Wintor artık Windows’taki ve diğer uygulamalardaki daha fazla hataya dayanıyor; çıkış sırasında oluşabilen bir çökme de düzeltildi.</value></data>
 </root>

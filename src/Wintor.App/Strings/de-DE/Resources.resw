@@ -373,4 +373,6 @@
   <data name="WhatsNew_042_Ask" xml:space="preserve"><value>Nach einigen fertigen Downloads fragt Wintor vielleicht einmal, ob Sie es im Microsoft Store bewerten möchten. Danach nie wieder, egal wie Sie antworten.</value></data>
   <data name="WhatsNew_043_Tray" xml:space="preserve"><value>Wintor schließt sich nicht mehr, wenn Sie eine Torrent-Datei oder einen Magnet-Link öffnen, während es im Infobereich läuft.</value></data>
   <data name="WhatsNew_043_OtherApps" xml:space="preserve"><value>Reagiert eine andere App nicht mehr, während Sie eine Datei auf Wintor ziehen, eine Datei auswählen oder einen Link kopieren, bleibt Wintor jetzt geöffnet.</value></data>
+  <data name="WhatsNew_044_Icon" xml:space="preserve"><value>Wintor hat ein neues Symbol, einen Blitz über einer Ablage: im Startmenü, in der Taskleiste und im Infobereich.</value></data>
+  <data name="WhatsNew_044_Stability" xml:space="preserve"><value>Weniger unerwartetes Schließen: Wintor übersteht jetzt mehr Fehler in Windows und anderen Apps, und ein möglicher Absturz beim Beenden ist behoben.</value></data>
 </root>

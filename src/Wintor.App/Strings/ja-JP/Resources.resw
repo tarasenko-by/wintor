@@ -373,4 +373,6 @@
   <data name="WhatsNew_042_Ask" xml:space="preserve"><value>いくつかのダウンロードが完了すると、Microsoft Store で評価するかどうかを Wintor が一度だけ尋ねることがあります。どう答えても、二度と尋ねません。</value></data>
   <data name="WhatsNew_043_Tray" xml:space="preserve"><value>Wintor が通知領域で動作しているときにトレント ファイルやマグネットリンクを開いても、Wintor が終了しなくなりました。</value></data>
   <data name="WhatsNew_043_OtherApps" xml:space="preserve"><value>ファイルを Wintor にドラッグしたり、ファイルを選んだり、リンクをコピーしたりしている間にほかのアプリが応答しなくなっても、Wintor は開いたままになりました。</value></data>
+  <data name="WhatsNew_044_Icon" xml:space="preserve"><value>Wintor のアイコンが新しくなりました。トレイの上に稲妻を描いたデザインで、スタート メニュー、タスク バー、通知領域に表示されます。</value></data>
+  <data name="WhatsNew_044_Stability" xml:space="preserve"><value>予期せず終了することが少なくなりました。Windows やほかのアプリで起きた障害に、これまでより多くの場面で耐えられるようになり、終了時に発生することがあったクラッシュも修正しました。</value></data>
 </root>

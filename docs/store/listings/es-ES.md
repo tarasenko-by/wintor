@@ -50,11 +50,11 @@ Código fuente, incidencias e ideas: https://github.com/tarasenko-by/wintor
 
 ## What's new in this version
 
-Versión 0.4.3:
-- Wintor ya no se cierra al abrir un archivo torrent o un enlace magnet mientras se ejecuta en el área de
+Versión 0.4.4:
+- Wintor tiene un icono nuevo, un rayo sobre una bandeja: en el menú Inicio, en la barra de tareas y en el área de
   notificaciones.
-- Si otra aplicación deja de responder mientras arrastras un archivo a Wintor, eliges un archivo o copias un enlace,
-  Wintor ahora sigue abierto.
+- Menos cierres inesperados: Wintor ahora resiste más fallos de Windows y de otras aplicaciones, y se ha corregido un
+  error que podía producirse al salir.
 
 ## Product features
 

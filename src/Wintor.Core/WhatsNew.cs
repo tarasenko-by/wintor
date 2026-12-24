@@ -28,6 +28,8 @@ public static class WhatsNew
 {
     public static IReadOnlyList<Release> Releases { get; } =
     [
+        new(new Version(0, 4, 4), new DateOnly(2026, 12, 24),
+            ["WhatsNew_044_Icon", "WhatsNew_044_Stability"]),
         new(new Version(0, 4, 3), new DateOnly(2026, 12, 21),
             ["WhatsNew_043_Tray", "WhatsNew_043_OtherApps"]),
         new(new Version(0, 4, 2), new DateOnly(2026, 12, 7),

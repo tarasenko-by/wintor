@@ -49,10 +49,10 @@ Kod źródłowy, zgłoszenia i pomysły: https://github.com/tarasenko-by/wintor
 
 ## What's new in this version
 
-Wersja 0.4.3:
-- Wintor nie zamyka się już, gdy otwierasz plik torrent lub link magnet, kiedy działa w obszarze powiadomień.
-- Jeśli inna aplikacja przestanie odpowiadać, gdy przeciągasz plik do Wintor, wybierasz plik lub kopiujesz link,
-  Wintor pozostaje teraz otwarty.
+Wersja 0.4.4:
+- Wintor ma nową ikonę, błyskawicę nad tacką: w menu Start, na pasku zadań i w obszarze powiadomień.
+- Mniej nieoczekiwanych zamknięć: Wintor radzi sobie teraz z większą liczbą błędów systemu Windows i innych aplikacji, a
+  awaria, która mogła wystąpić przy zamykaniu, została naprawiona.
 
 ## Product features
 
