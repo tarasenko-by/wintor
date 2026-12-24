@@ -28,6 +28,8 @@ public static class Program
             return 0; // handed over to the running Wintor
         }
 
+        Services.Log.BeginSession(Services.Demo.IsOn ? "demo" : "main");
+
         // Comes on a background thread; App marshals it to the UI thread.
         mainInstance.Activated += (_, activation) => App.OnRedirected(activation);
 
@@ -49,6 +51,7 @@ public static class Program
                 new DispatcherQueueSynchronizationContext(DispatcherQueue.GetForCurrentThread()));
             _ = new App();
         });
+        Services.Log.EndSession();
         return 0;
     }
 

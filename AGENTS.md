@@ -20,6 +20,8 @@ that works but makes the app feel like a 2010 torrent client is not done.
 
 - MVVM with `CommunityToolkit.Mvvm`: `[ObservableProperty]` on partial properties, `[RelayCommand]`.
 - Dependency injection via `Microsoft.Extensions.DependencyInjection`, registered in `App.ConfigureServices`.
+- Never call `DispatcherQueue.TryEnqueue` or create a WinUI timer directly: use `UiThread.Post` and `UiTimer`. An
+  exception leaving a raw one ends the process without reaching any handler or the log, and a tick during shutdown crashes.
 - Dialogs and pickers live in page code-behind; state and logic live in view models.
 - The app is **single-instance** (`Program.cs`). Two instances would overwrite each other's
   torrent state — do not remove this. A second launch (a `.torrent` double-click, a `magnet:` link,

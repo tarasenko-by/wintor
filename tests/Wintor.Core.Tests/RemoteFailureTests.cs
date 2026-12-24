@@ -116,6 +116,110 @@ public class DiagnosticLogTests : IDisposable
     }
 }
 
+public class DiagnosticLogSessionTests : IDisposable
+{
+    private readonly string _directory = Path.Combine(Path.GetTempPath(), "WintorLogTests", Guid.NewGuid().ToString("N"));
+
+    public void Dispose()
+    {
+        if (Directory.Exists(_directory))
+        {
+            Directory.Delete(_directory, recursive: true);
+        }
+    }
+
+    [Fact]
+    public void Write_AddsVersionsLastActionAndInnerException()
+    {
+        var log = new DiagnosticLog(_directory, "Wintor 1.2.3.0, Windows 10.0.1");
+        log.SetLastAction("dialog: AddTorrentDialog");
+        log.Write("unhandled", "closing", new InvalidOperationException("outer", new COMException("inner", RemoteFailure.RpcCallFailed)));
+
+        string text = File.ReadAllText(log.FilePath);
+        Assert.Contains("Wintor 1.2.3.0, Windows 10.0.1; last action: dialog: AddTorrentDialog (", text);
+        Assert.Contains("System.InvalidOperationException: outer", text);
+        Assert.Contains("(0x800706BE): inner", text);
+    }
+
+    [Fact]
+    public void Write_CountsARepeatedErrorInsteadOfRepeatingIt()
+    {
+        var log = new DiagnosticLog(_directory);
+        for (int i = 0; i < 5; i++)
+        {
+            log.Write("refresh", "failed", new COMException("gone", RemoteFailure.RpcCallFailed));
+        }
+
+        log.Write("refresh", "failed", new COMException("other", RemoteFailure.RpcServerUnavailable));
+
+        string text = File.ReadAllText(log.FilePath);
+        Assert.Equal(2, text.Split("[refresh] failed").Length - 1);
+        Assert.Contains("came 4 more times", text);
+    }
+
+    [Fact]
+    public void BeginSession_ReportsARunThatNeverEnded_WithItsLastAction()
+    {
+        var crashed = new DiagnosticLog(_directory, "Wintor 1.0.0.0");
+        crashed.BeginSession("main");
+        crashed.SetLastAction("folder picker");
+
+        var next = new DiagnosticLog(_directory);
+        next.BeginSession("main");
+
+        string text = File.ReadAllText(next.FilePath);
+        Assert.Contains("[session] The previous run did not end normally", text);
+        Assert.Contains("Wintor 1.0.0.0; last action: folder picker", text);
+    }
+
+    [Fact]
+    public void BeginSession_SaysNothing_AfterANormalEndOrForAnotherInstance()
+    {
+        var first = new DiagnosticLog(_directory);
+        first.BeginSession("main");
+        first.EndSession();
+        first.SetLastAction("too late to count");
+        new DiagnosticLog(_directory).BeginSession("demo");
+        new DiagnosticLog(_directory).BeginSession("main");
+
+        Assert.False(File.Exists(first.FilePath));
+    }
+}
+
+public class CallbackGuardTests
+{
+    private readonly List<(string Area, Exception Exception)> _log = [];
+
+    private void Run(Action callback) => CallbackGuard.Run("test", callback, (area, _, ex) => _log.Add((area, ex)));
+
+    [Theory]
+    [InlineData(RemoteFailure.RpcServerUnavailable)]
+    [InlineData(RemoteFailure.RpcCallFailed)]
+    public void Run_LogsAndSwallows_AFailedCallIntoAnotherProcess(int hresult)
+    {
+        var gone = new COMException("gone", hresult);
+        Run(() => throw gone);
+        Assert.Equal(("test", gone), Assert.Single(_log));
+    }
+
+    [Fact]
+    public void Run_LogsAndThrowsOn_AnythingElse()
+    {
+        Assert.Throws<COMException>(() => Run(() => throw new COMException("wrong thread", unchecked((int)0x8001010E))));
+        Assert.Throws<InvalidOperationException>(() => Run(() => throw new InvalidOperationException()));
+        Assert.Equal(2, _log.Count);
+    }
+
+    [Fact]
+    public void Run_LogsNothing_WhenAllIsWell()
+    {
+        bool ran = false;
+        Run(() => ran = true);
+        Assert.True(ran);
+        Assert.Empty(_log);
+    }
+}
+
 public class LaunchArgumentsTests
 {
     [Theory]

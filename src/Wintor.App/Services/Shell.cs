@@ -37,6 +37,7 @@ public static class Shell
     // hanging fails the call with an RPC error. That reads as "nothing picked", logged, not as the end of Wintor.
     public static async Task<string?> PickFolderAsync()
     {
+        Log.Action("folder picker");
         try
         {
             var picker = new Microsoft.Windows.Storage.Pickers.FolderPicker(App.Window.AppWindow.Id)
@@ -54,6 +55,7 @@ public static class Shell
 
     public static async Task<IReadOnlyList<string>> PickTorrentFilesAsync()
     {
+        Log.Action("file picker");
         try
         {
             var picker = new Microsoft.Windows.Storage.Pickers.FileOpenPicker(App.Window.AppWindow.Id)

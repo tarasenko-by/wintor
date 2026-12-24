@@ -1,7 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Microsoft.UI.Dispatching;
 using Wintor.App.Services;
 using Wintor.Core;
 
@@ -82,7 +81,7 @@ public partial class TorrentDetailsViewModel : ObservableObject
 {
     private readonly ITorrentEngine _engine;
     private readonly SpeedHistory _speedHistory;
-    private readonly DispatcherQueueTimer _timer;
+    private readonly UiTimer _timer;
     private readonly Dictionary<int, FileItemViewModel> _files = [];
     private bool _refreshing;
 
@@ -90,9 +89,7 @@ public partial class TorrentDetailsViewModel : ObservableObject
     {
         _engine = engine;
         _speedHistory = speedHistory;
-        _timer = DispatcherQueue.GetForCurrentThread().CreateTimer();
-        _timer.Interval = TimeSpan.FromSeconds(1);
-        _timer.Tick += async (_, _) => await RefreshAsync();
+        _timer = new UiTimer("details", TimeSpan.FromSeconds(1), async () => await RefreshAsync());
     }
 
     public string? Id { get; private set; }
@@ -211,6 +208,11 @@ public partial class TorrentDetailsViewModel : ObservableObject
         try
         {
             TorrentDetails? details = await _engine.GetDetailsAsync(id);
+            if (UiThread.IsClosing)
+            {
+                return; // the pane may be gone by now
+            }
+
             if (details is null || id != Id)
             {
                 if (details is null)

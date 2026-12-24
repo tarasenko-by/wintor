@@ -68,7 +68,7 @@ public sealed partial class MainWindow : Window
         HighContrast.Initialize(AppWindow.Id);
         RootGrid.RequestedTheme = _settings.Theme;
         RootGrid.ActualThemeChanged += (_, _) => UpdateCaptionButtons();
-        HighContrast.Changed += (_, _) => DispatcherQueue.TryEnqueue(UpdateCaptionButtons);
+        HighContrast.Changed += (_, _) => UiThread.Post("appearance", UpdateCaptionButtons);
         UpdateCaptionButtons();
         Appearance.Attach(this, RootGrid, _settings);
 
@@ -114,8 +114,8 @@ public sealed partial class MainWindow : Window
         _settings.Save();
         if (step == WhatsNewStep.Show)
         {
-            DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low,
-                async () => await WhatsNewDialog.ShowAsync(RootGrid.XamlRoot));
+            UiThread.Post("whatsnew", async () => await WhatsNewDialog.ShowAsync(RootGrid.XamlRoot),
+                Microsoft.UI.Dispatching.DispatcherQueuePriority.Low);
         }
     }
 
@@ -176,6 +176,7 @@ public sealed partial class MainWindow : Window
     /// <summary>Brings the window back from the tray (or from behind other windows).</summary>
     public void ShowAndActivate()
     {
+        Log.Action("show window");
         AppWindow.Show();
         if (AppWindow.Presenter is OverlappedPresenter { State: OverlappedPresenterState.Minimized } presenter)
         {
@@ -219,6 +220,8 @@ public sealed partial class MainWindow : Window
     {
         try
         {
+            // The new process looks at the session mark as soon as it starts, before this one is quite gone.
+            Log.EndSession();
             // Give up the single-instance key first: otherwise the new process finds it still held, hands its
             // launch to this one (already closing) and exits, and nothing comes back.
             Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().UnregisterKey();
@@ -394,6 +397,7 @@ public sealed partial class MainWindow : Window
     /// <summary>Each page searches its own content: the box takes the page's placeholder and starts empty.</summary>
     private void ContentFrame_Navigated(object sender, NavigationEventArgs e)
     {
+        Log.Action("page: " + e.SourcePageType.Name);
         SearchHost.Visibility = e.Content is ISearchablePage ? Visibility.Visible : Visibility.Collapsed;
         if (e.Content is ISearchablePage page)
         {
@@ -599,7 +603,11 @@ public sealed partial class MainWindow : Window
         _tray.MenuItems.Add((null, null));
         _tray.MenuItems.Add((Strings.Get("Tray_Exit"), Exit));
         _tray.Activated += ShowAndActivate;
-        _tray.SessionEnding += Exit;
+        _tray.SessionEnding += () =>
+        {
+            Exit();
+            Log.Action("Windows ends the session or updates Wintor");
+        };
         _tray.SystemThemeChanged += UpdateTrayIcon;
         _torrents.PropertyChanged += (_, e) =>
         {
@@ -634,6 +642,7 @@ public sealed partial class MainWindow : Window
             args.Cancel = true;
             _settings.Save(); // the window's place (RememberPlacement)
             AppWindow.Hide();
+            Log.Action("hide to the notification area");
             // Once per launch: enough to explain why the window "closed" but the app did not, without nagging.
             if (!_trayHintShown)
             {
@@ -660,6 +669,9 @@ public sealed partial class MainWindow : Window
         }
 
         _shuttingDown = true;
+        Log.Action("quit");
+        // Before the engine goes, and long before the window: a tick that finds either gone ends Wintor with a crash.
+        UiThread.BeginClosing();
         _settings.Save(); // the window's place (RememberPlacement)
         AppWindow.Hide();
         try

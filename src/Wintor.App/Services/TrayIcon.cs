@@ -189,8 +189,9 @@ internal sealed partial class TrayIcon : IDisposable
         {
             return HandleMessage(hwnd, msg, wParam, lParam);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            Log.Write("tray", "A tray icon message failed", ex);
             return IntPtr.Zero;
         }
     }
@@ -268,6 +269,7 @@ internal sealed partial class TrayIcon : IDisposable
 
         if (command > 0 && command <= MenuItems.Count)
         {
+            Log.Action("tray menu command " + command);
             MenuItems[command - 1].Action?.Invoke();
         }
     }

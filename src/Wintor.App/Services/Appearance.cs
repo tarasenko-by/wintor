@@ -1,5 +1,4 @@
 using Microsoft.UI.Composition.SystemBackdrops;
-using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
@@ -39,19 +38,18 @@ public static class Appearance
         _root = root;
         _settings = settings;
 
-        DispatcherQueue queue = DispatcherQueue.GetForCurrentThread();
         try
         {
             _ui = new UISettings();
             // Comes on a background thread.
-            _ui.AdvancedEffectsEnabledChanged += (_, _) => queue.TryEnqueue(Apply);
+            _ui.AdvancedEffectsEnabledChanged += (_, _) => UiThread.Post("appearance", Apply);
         }
         catch (Exception)
         {
             // Without UISettings the solid palette stays.
         }
 
-        HighContrast.Changed += (_, _) => queue.TryEnqueue(Apply);
+        HighContrast.Changed += (_, _) => UiThread.Post("appearance", Apply);
         Apply();
     }
 

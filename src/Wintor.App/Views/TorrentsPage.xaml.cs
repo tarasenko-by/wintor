@@ -30,7 +30,7 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
         InitializeComponent();
         NavigationCacheMode = NavigationCacheMode.Required;
         _itemMenu.Opening += ItemMenu_Opening;
-        ViewModel.AddRequested += () => DispatcherQueue.TryEnqueue(() => _ = ShowPendingAddsAsync());
+        ViewModel.AddRequested += () => UiThread.Post("add", () => _ = ShowPendingAddsAsync());
         ViewModel.PropertyChanged += ViewModel_PropertyChanged;
 
         PaneRow.Height = new GridLength(Math.Max(_settings.DetailsPaneHeight, MinPaneHeight));
@@ -520,7 +520,7 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
         List<TorrentItemViewModel> moving = items.ToList();
         List<TorrentItemViewModel> selected = ViewModel.SelectedTorrents.ToList();
         ViewModel.Move(moving, step);
-        DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
+        UiThread.Post("move", () =>
         {
             foreach (TorrentItemViewModel item in selected.Where(i => ViewModel.Torrents.Contains(i) && !TorrentList.SelectedItems.Contains(i)))
             {
@@ -531,7 +531,7 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
             {
                 TorrentList.ScrollIntoView(moving[0]);
             }
-        });
+        }, Microsoft.UI.Dispatching.DispatcherQueuePriority.Low);
     }
 
     private async Task ConfirmRemoveAsync(IReadOnlyList<TorrentItemViewModel> items)

@@ -65,6 +65,7 @@ public static class Dialogs
                     await Task.Delay(OpenDialogPoll);
                 }
 
+                Log.Action("dialog: " + (Microsoft.UI.Xaml.Automation.AutomationProperties.GetAutomationId(dialog) is { Length: > 0 } id ? id : dialog.GetType().Name));
                 AdjustLayout(dialog);
                 return await dialog.ShowAsync();
             }
@@ -73,8 +74,9 @@ public static class Dialogs
                 gate?.Release();
             }
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            Log.Write("dialog", "A dialog was not shown", ex);
             return ContentDialogResult.None;
         }
     }
