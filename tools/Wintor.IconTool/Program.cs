@@ -11,6 +11,8 @@
 //       then regenerates the C# file.
 //   dotnet run --project tools/Wintor.IconTool -- generate
 //       Regenerates src/Wintor.App/Icons/HugeIcons.g.cs from Assets/Icons/*.svg.
+//   dotnet run --project tools/Wintor.IconTool -- logo [<out.png> <size>]
+//       Renders the app logo into every MSIX tile and .ico of src/Wintor.App/Assets, and optionally one extra PNG.
 
 using System.Globalization;
 using System.Text;
@@ -38,7 +40,7 @@ switch (args.FirstOrDefault())
         Logo();
         break;
     default:
-        Console.Error.WriteLine("Usage: import <package-dir> <icon-name>... | generate | preview <out.png> | logo");
+        Console.Error.WriteLine("Usage: import <package-dir> <icon-name>... | generate | preview <out.png> | logo [<out.png> <size>]");
         return 1;
 }
 
@@ -136,12 +138,14 @@ void Preview(string pngPath)
 
 // The app logo: a rounded tile with a green gradient and the down arrow of download-01 (without its tray) in white.
 // Renders every MSIX asset and AppIcon.ico, so the logo is changed here, not in an image editor.
+// The logo: a green tile with smoothed corners, a white bolt and a tray under it. The drawing is the designer's
+// 512x512 artwork measured into vectors; all coordinates below are on that grid.
 void Logo()
 {
+    const float Grid = 512;
     string assets = Path.Combine(root, "src", "Wintor.App", "Assets");
-    // A slightly heavier stroke than the 1.5 of the UI icons reads better on the tile.
-    using SKPath glyph = Glyph("download-01", 2, skip: 1);
-    using SKPath trayGlyph = FilledCircleGlyph("download-circle-01", 2);
+    using SKPath tileShape = Tile();
+    using SKPath boltShape = Bolt();
 
     (string File, int Width, int Height, float TileShare)[] targets =
     [
@@ -164,11 +168,19 @@ void Logo()
 
     WriteIco("AppIcon.ico", [16, 20, 24, 32, 40, 48, 64, 256], s => Render(s, s, 1f));
 
-    // The monochrome tray icon: a solid circle with the arrow cut out, in the taskbar's text color.
-    // "Light" is for a light taskbar (a dark arrow), "Dark" for a dark one. Sizes cover the tray from 100 to 300%.
+    // The monochrome tray icon: the bolt and the tray without the tile, in the taskbar's text color.
+    // "Light" is for a light taskbar (a dark drawing), "Dark" for a dark one. Sizes cover the tray from 100 to 300%.
     int[] traySizes = [16, 20, 24, 32, 40, 48];
     WriteIco("TrayIconLight.ico", traySizes, s => RenderGlyph(s, new SKColor(0, 0, 0, 0xE4)));
     WriteIco("TrayIconDark.ico", traySizes, s => RenderGlyph(s, SKColors.White));
+
+    // A single PNG of any size, to compare with the artwork or to upload where a store asks for one.
+    if (args.Length == 3)
+    {
+        int size = int.Parse(args[2], CultureInfo.InvariantCulture);
+        File.WriteAllBytes(args[1], Render(size, size, 1f));
+        Console.WriteLine($"logo -> {args[1]}");
+    }
 
     // ICO with PNG entries (supported since Windows Vista).
     void WriteIco(string file, int[] sizes, Func<int, byte[]> render)
@@ -200,99 +212,153 @@ void Logo()
         Console.WriteLine($"logo -> Assets/{file}");
     }
 
-    byte[] RenderGlyph(int size, SKColor color)
+    byte[] Render(int width, int height, float share) => Draw(width, height, canvas =>
     {
-        using var surface = SKSurface.Create(new SKImageInfo(size, size, SKColorType.Rgba8888, SKAlphaType.Premul));
-        surface.Canvas.Clear(SKColors.Transparent);
-        surface.Canvas.Scale(size / 24f);
-        using var paint = new SKPaint { IsAntialias = true, Color = color };
-        surface.Canvas.DrawPath(trayGlyph, paint);
-        using SKData png = surface.Snapshot().Encode(SKEncodedImageFormat.Png, 100);
-        return png.ToArray();
-    }
-
-    // `skip` drops the icon's first elements (download-01's tray, leaving the arrow).
-    SKPath Glyph(string name, float strokeWidth, int skip = 0)
-    {
-        XDocument svg = XDocument.Load(Path.Combine(iconsDir, name + ".svg"));
-        foreach (XElement e in svg.Root!.Elements().Take(skip).ToList())
-        {
-            e.Remove();
-        }
-
-        foreach (XElement e in svg.Root!.Descendants())
-        {
-            e.SetAttributeValue("stroke-width", strokeWidth.ToString(CultureInfo.InvariantCulture));
-        }
-
-        string outline = Outline(svg);
-        SKPath path = SKPath.ParseSvgPathData(outline[3..]);
-        path.FillType = outline.StartsWith("F0") ? SKPathFillType.EvenOdd : SKPathFillType.Winding;
-        return path;
-    }
-
-    // Hugeicons free has only line icons, so the solid version is made here: the circle of a
-    // "<name>" icon (its first element) becomes a disc out to the line's outer edge, and the
-    // rest of the drawing is cut out of it at `cutWidth` (wider than 1.5, so the cut stays
-    // open at 16 px).
-    SKPath FilledCircleGlyph(string name, float cutWidth)
-    {
-        XDocument svg = XDocument.Load(Path.Combine(iconsDir, name + ".svg"));
-        XElement circle = svg.Root!.Elements().First();
-        SKRect ring;
-        using (SKPath shape = ToPath(circle)!)
-        {
-            ring = shape.Bounds;
-        }
-
-        float outer = ring.Width / 2 + Number(circle, "stroke-width", 1.5f) / 2;
-        circle.Remove();
-        foreach (XElement e in svg.Root.Descendants())
-        {
-            e.SetAttributeValue("stroke-width", cutWidth.ToString(CultureInfo.InvariantCulture));
-        }
-
-        string outline = Outline(svg);
-        using SKPath cut = SKPath.ParseSvgPathData(outline[3..]);
-        using var disc = new SKPath();
-        disc.AddCircle(ring.MidX, ring.MidY, outer);
-        return disc.Op(cut, SKPathOp.Difference);
-    }
-
-    byte[] Render(int width, int height, float share)
-    {
-        using var surface = SKSurface.Create(new SKImageInfo(width, height, SKColorType.Rgba8888, SKAlphaType.Premul));
-        SKCanvas canvas = surface.Canvas;
-        canvas.Clear(SKColors.Transparent);
-
         float tile = MathF.Min(width, height) * share;
-        // Small sizes get a hair of margin so the tile does not touch the edge of the taskbar slot.
-        float margin = tile <= 32 ? 1 : tile * 0.04f;
-        var rect = SKRect.Create((width - tile) / 2 + margin, (height - tile) / 2 + margin, tile - 2 * margin, tile - 2 * margin);
-        float radius = rect.Width * 0.24f;
+        canvas.Translate((width - tile) / 2, (height - tile) / 2);
+        canvas.Scale(tile / Grid);
 
         using var tilePaint = new SKPaint
         {
             IsAntialias = true,
             Shader = SKShader.CreateLinearGradient(
-                new SKPoint(rect.Left, rect.Top),
-                new SKPoint(rect.Right, rect.Bottom),
-                [new SKColor(0x4A, 0xDE, 0x80), new SKColor(0x16, 0xA3, 0x4A)],
+                new SKPoint(0, 0),
+                new SKPoint(0, Grid),
+                [new SKColor(0x2E, 0xCC, 0x71), new SKColor(0x27, 0xAE, 0x60)],
                 SKShaderTileMode.Clamp),
         };
-        canvas.DrawRoundRect(rect, radius, radius, tilePaint);
+        canvas.DrawPath(tileShape, tilePaint);
 
-        // The arrow alone is tall and narrow: size it by its height and center it by its own bounds.
-        SKRect bounds = glyph.Bounds;
-        float scale = rect.Height * 0.56f / bounds.Height;
+        if (tile > 48)
+        {
+            DrawMotif(canvas, SKColors.White, boltScale: 1, boltCenter: new SKPoint(255, 220),
+                stroke: 24, tray: new SKRect(58, 329, 452, 453), trayRadius: 68);
+        }
+        else
+        {
+            // Below 50 px the tray's line gets thinner than 1.5 px and blurs, so it is fitted to the pixel grid: a whole
+            // number of pixels thick, the same whole-pixel distance from the tile's left, right and bottom edges.
+            // The smallest sizes also get a slightly bigger bolt and tighter tray corners, which would fade otherwise.
+            float px = Grid / tile;
+            float inset = MathF.Round(58 / px) * px;
+            float stroke = MathF.Max(1, MathF.Round(24 / px, MidpointRounding.AwayFromZero)) * px;
+            float top = MathF.Round(329 / px) * px;
+            DrawMotif(canvas, SKColors.White, boltScale: tile <= 24 ? 1.12f : 1, boltCenter: new SKPoint(256, 220),
+                stroke, tray: new SKRect(inset, top, Grid - inset, Grid - inset), trayRadius: tile <= 24 ? 2 * px : 68);
+        }
+
+    });
+
+    // Without the tile around it the motif grows to the whole icon, like the Windows icons next to it.
+    byte[] RenderGlyph(int size, SKColor color) => Draw(size, size, canvas =>
+    {
+        canvas.Scale(size / Grid);
+        float px = Grid / size;
+        // Fitted to whole pixels like the tray of the small logos.
+        float stroke = MathF.Max(1, MathF.Round(size / 14f)) * px;
+        float inset = MathF.Max(1, MathF.Round(size / 20f)) * px;
+        float top = MathF.Round(310 / px) * px;
+        DrawMotif(canvas, color, boltScale: 1.3f, boltCenter: new SKPoint(256, 205),
+            stroke, tray: new SKRect(inset, top, Grid - inset, Grid - inset), trayRadius: size <= 24 ? 2.5f * px : 88);
+    });
+
+    // `tray` is the outer edge of the tray's line.
+    void DrawMotif(SKCanvas canvas, SKColor color, float boltScale, SKPoint boltCenter, float stroke, SKRect tray, float trayRadius)
+    {
+        using var fill = new SKPaint { IsAntialias = true, Color = color };
         canvas.Save();
-        canvas.Translate(rect.MidX - bounds.MidX * scale, rect.MidY - bounds.MidY * scale);
-        canvas.Scale(scale);
-        using var glyphPaint = new SKPaint { IsAntialias = true, Color = SKColors.White };
-        canvas.DrawPath(glyph, glyphPaint);
+        canvas.Translate(boltCenter.X, boltCenter.Y);
+        canvas.Scale(boltScale);
+        canvas.DrawPath(boltShape, fill);
         canvas.Restore();
 
-        using SKData png = surface.Snapshot().Encode(SKEncodedImageFormat.Png, 100);
+        tray.Inflate(-stroke / 2, -stroke / 2);
+        float radius = trayRadius - stroke / 2;
+        using var line = new SKPath();
+        line.MoveTo(tray.Left, tray.Top);
+        line.ArcTo(tray.Left, tray.Bottom, tray.MidX, tray.Bottom, radius);
+        line.ArcTo(tray.Right, tray.Bottom, tray.Right, tray.Top, radius);
+        line.LineTo(tray.Right, tray.Top);
+        using var pen = new SKPaint
+        {
+            IsAntialias = true,
+            Color = color,
+            Style = SKPaintStyle.Stroke,
+            StrokeWidth = stroke,
+            StrokeCap = SKStrokeCap.Round,
+        };
+        canvas.DrawPath(line, pen);
+    }
+
+    // A square with Figma's "corner smoothing": radius 128 at 60%. Each corner is a short arc between two
+    // curves that ease into the straight edges; the numbers follow from the radius and the smoothing.
+    static SKPath Tile()
+    {
+        const float Radius = 128, Smoothing = 0.6f;
+        const float Corner = Radius * (1 + Smoothing);
+        float arc = MathF.Sin(Radians(90 * (1 - Smoothing) / 2)) * Radius * MathF.Sqrt(2);
+        float c = Radius * MathF.Tan(Radians(90 * Smoothing / 4)) * MathF.Cos(Radians(45 * Smoothing));
+        float d = c * MathF.Tan(Radians(45 * Smoothing));
+        float b = (Corner - arc - c - d) / 3;
+
+        var path = new SKPath();
+        path.MoveTo(Grid - Corner, 0);
+        for (int corner = 0; corner < 4; corner++)
+        {
+            path.RCubicTo(Turn(2 * b, 0), Turn(3 * b, 0), Turn(3 * b + c, d));
+            SKPoint end = Turn(arc, arc);
+            path.RArcTo(Radius, Radius, 0, SKPathArcSize.Small, SKPathDirection.Clockwise, end.X, end.Y);
+            path.RCubicTo(Turn(d, c), Turn(d, b + c), Turn(d, 3 * b + c));
+            SKPoint edge = Turn(0, Grid - 2 * Corner);
+            path.RLineTo(edge.X, edge.Y);
+
+            // The same corner for every side of the square, a quarter turn further each time.
+            SKPoint Turn(float x, float y) => corner switch
+            {
+                0 => new(x, y),
+                1 => new(-y, x),
+                2 => new(-x, -y),
+                _ => new(y, -x),
+            };
+        }
+
+        path.Close();
+        return path;
+
+        static float Radians(float degrees) => degrees * MathF.PI / 180;
+    }
+
+    // The bolt around its center: a six-point polygon, symmetric by a half turn, with every corner rounded.
+    static SKPath Bolt()
+    {
+        SKPoint[] half = [new(40.9f, -158.05f), new(13.7f, -27), new(95.7f, -27)];
+        SKPoint[] points = [.. half, .. half.Select(p => new SKPoint(-p.X, -p.Y))];
+        var path = new SKPath();
+        path.MoveTo((points[^1].X + points[0].X) / 2, (points[^1].Y + points[0].Y) / 2);
+        for (int i = 0; i < points.Length; i++)
+        {
+            path.ArcTo(points[i], points[(i + 1) % points.Length], 8);
+        }
+
+        path.Close();
+        return path;
+    }
+
+    // Draws at four times the size and averages down: Skia's own antialiasing is coarse on nearly horizontal
+    // edges, such as the sides of the tile easing into its corners.
+    static byte[] Draw(int width, int height, Action<SKCanvas> draw)
+    {
+        const int Oversample = 4;
+        using var large = SKSurface.Create(
+            new SKImageInfo(width * Oversample, height * Oversample, SKColorType.Rgba8888, SKAlphaType.Premul));
+        large.Canvas.Clear(SKColors.Transparent);
+        large.Canvas.Scale(Oversample);
+        draw(large.Canvas);
+
+        using var small = new SKBitmap(new SKImageInfo(width, height, SKColorType.Rgba8888, SKAlphaType.Premul));
+        using SKImage image = large.Snapshot();
+        image.ScalePixels(small.PeekPixels(), new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Nearest));
+        using SKData png = small.Encode(SKEncodedImageFormat.Png, 100);
         return png.ToArray();
     }
 }

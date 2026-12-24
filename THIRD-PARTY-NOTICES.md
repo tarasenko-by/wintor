@@ -10,7 +10,7 @@ third-party components, each under its own license.
 | CommunityToolkit.WinUI.Controls.SettingsControls | MIT | https://github.com/CommunityToolkit/Windows | Settings cards |
 | Microsoft.Extensions.DependencyInjection | MIT | https://github.com/dotnet/runtime | Dependency injection |
 | Windows App SDK | MIT | https://github.com/microsoft/WindowsAppSDK | WinUI 3 |
-| Hugeicons free icons (`@hugeicons/core-free-icons`) | MIT | https://hugeicons.com | Icons in `src/Wintor.App/Assets/Icons` and the logo |
+| Hugeicons free icons (`@hugeicons/core-free-icons`) | MIT | https://hugeicons.com | Icons in `src/Wintor.App/Assets/Icons` |
 | SkiaSharp | MIT | https://github.com/mono/SkiaSharp | `tools/Wintor.IconTool` only; not shipped in the app |
 
 ## Hugeicons
