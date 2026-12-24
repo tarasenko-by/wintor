@@ -373,4 +373,6 @@
   <data name="WhatsNew_042_Ask" xml:space="preserve"><value>Після кількох завершених завантажень Wintor може один раз запитати, чи не хочете ви оцінити його в Microsoft Store. Що б ви не відповіли, він більше не запитає.</value></data>
   <data name="WhatsNew_043_Tray" xml:space="preserve"><value>Wintor більше не закривається, коли ви відкриваєте торрент-файл або magnet-посилання, поки він працює в області сповіщень.</value></data>
   <data name="WhatsNew_043_OtherApps" xml:space="preserve"><value>Якщо інша програма перестає відповідати, поки ви перетягуєте файл у Wintor, вибираєте файл або копіюєте посилання, Wintor тепер залишається відкритим.</value></data>
+  <data name="WhatsNew_044_Icon" xml:space="preserve"><value>Wintor має нову іконку — блискавку над лотком: у меню «Пуск», на панелі завдань і в області сповіщень.</value></data>
+  <data name="WhatsNew_044_Stability" xml:space="preserve"><value>Менше неочікуваних закриттів: Wintor тепер витримує більше збоїв у Windows та інших програмах, а помилку, яка могла виникнути під час виходу, виправлено.</value></data>
 </root>

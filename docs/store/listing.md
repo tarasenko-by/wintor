@@ -65,10 +65,10 @@ Source code, issues and ideas: https://github.com/tarasenko-by/wintor
 
 ## What's new in this version (release notes)
 
-Version 0.4.3:
-- Wintor no longer closes when you open a torrent file or a magnet link while it runs in the notification area.
-- If another app stops responding while you drag a file onto Wintor, choose a file or copy a link, Wintor now stays
-  open.
+Version 0.4.4:
+- Wintor has a new icon, a lightning bolt over a tray: in the Start menu, on the taskbar and in the notification area.
+- Fewer unexpected closings: Wintor now survives more failures in Windows and other apps, and a crash that could happen
+  while quitting is fixed.
 
 ## Product features (up to 20, up to 200 characters each)
 

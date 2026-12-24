@@ -48,10 +48,10 @@ Kaynak kodu, hata bildirimleri ve fikirler: https://github.com/tarasenko-by/wint
 
 ## What's new in this version
 
-Sürüm 0.4.3:
-- Wintor bildirim alanında çalışırken bir torrent dosyası veya magnet bağlantısı açtığınızda artık kapanmıyor.
-- Wintor'a dosya sürüklerken, dosya seçerken veya bağlantı kopyalarken başka bir uygulama yanıt vermeyi keserse Wintor
-  artık açık kalıyor.
+Sürüm 0.4.4:
+- Wintor’un yeni bir simgesi var, bir tepsinin üzerinde şimşek: Başlat menüsünde, görev çubuğunda ve bildirim alanında.
+- Daha az beklenmedik kapanma: Wintor artık Windows’taki ve diğer uygulamalardaki daha fazla hataya dayanıyor; çıkış
+  sırasında oluşabilen bir çökme de düzeltildi.
 
 ## Product features
 

@@ -373,4 +373,6 @@
   <data name="WhatsNew_042_Ask" xml:space="preserve"><value>Depois de alguns downloads concluídos, o Wintor pode perguntar uma única vez se você quer avaliá-lo na Microsoft Store. Ele não pergunta de novo, seja qual for a resposta.</value></data>
   <data name="WhatsNew_043_Tray" xml:space="preserve"><value>O Wintor não fecha mais quando você abre um arquivo torrent ou um link magnet enquanto ele está na área de notificação.</value></data>
   <data name="WhatsNew_043_OtherApps" xml:space="preserve"><value>Se outro aplicativo parar de responder enquanto você arrasta um arquivo para o Wintor, escolhe um arquivo ou copia um link, o Wintor agora continua aberto.</value></data>
+  <data name="WhatsNew_044_Icon" xml:space="preserve"><value>O Wintor tem um novo ícone, um raio sobre uma bandeja: no menu Iniciar, na barra de tarefas e na área de notificação.</value></data>
+  <data name="WhatsNew_044_Stability" xml:space="preserve"><value>Menos fechamentos inesperados: o Wintor agora resiste a mais falhas do Windows e de outros aplicativos, e um erro que podia ocorrer ao sair foi corrigido.</value></data>
 </root>
