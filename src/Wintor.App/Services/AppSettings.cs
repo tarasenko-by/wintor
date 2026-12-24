@@ -15,7 +15,7 @@ public enum WindowBackdrop
     AcrylicThin,
 }
 
-/// <summary>The notification-area icon: the color logo (the default), or a monochrome arrow like the Windows icons.</summary>
+/// <summary>The notification-area icon: the color logo (the default), or a monochrome bolt and tray like the Windows icons.</summary>
 public enum TrayIconStyle
 {
     Color,
