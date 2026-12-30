@@ -93,6 +93,10 @@ public sealed class TrackersTests : IDisposable
         string id = await AddAsync(engine, [[tracker.Url]], isComplete: false);
         await WaitUntilAsync(() => tracker.Asked == 1);
 
+        // While MonoTorrent takes in the answer, it does not ask again.
+        await WaitUntilAsync(() => engine.GetDetailsAsync(id).Result!.Trackers.Single().Status == TrackerStatus.Working);
+        await Task.Delay(200);
+
         peer.Start();
         tracker.PeerPort = ((IPEndPoint)peer.LocalEndpoint).Port;
         await engine.ReannounceAsync(id);
@@ -151,13 +155,25 @@ public sealed class TrackersTests : IDisposable
         string id = await engine.AddMagnetAsync(
             $"magnet:?xt=urn:btih:{torrent.InfoHashes.V1!.ToHex()}&tr={Uri.EscapeDataString(own.Url)}", Path.Combine(_root, "files"), AddAs.Paused);
         await engine.AddTrackersAsync(id, [added.Url]);
+        var saved = new FileInfo(Path.Combine(_root, "data", "trackers.json"));
+        long before = saved.Length;
         own.PeerPort = _ports[seeder];
         await engine.StartAsync(id);
 
         await WaitUntilAsync(() => engine.GetSnapshots().Single().HasMetadata);
         string[] expected = isPrivate ? [own.Url] : [own.Url, added.Url];
         await WaitUntilAsync(() => TrackersOfAsync(engine, id).Result.SequenceEqual(expected));
-        Assert.Equal(!isPrivate, File.ReadAllText(Path.Combine(_root, "data", "trackers.json")).Contains(added.Url));
+        if (isPrivate)
+        {
+            // Saved a moment later. Reading the file meanwhile could get in the way of that; asking for its size does not.
+            await WaitUntilAsync(() =>
+            {
+                saved.Refresh();
+                return saved.Length < before;
+            });
+        }
+
+        Assert.Equal(!isPrivate, File.ReadAllText(saved.FullName).Contains(added.Url));
     }
 
     [Fact]
