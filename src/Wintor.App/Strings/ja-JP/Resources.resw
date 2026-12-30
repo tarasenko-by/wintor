@@ -517,4 +517,139 @@
   <data name="Menu_CheckFiles" xml:space="preserve"><value>ファイルをチェック</value></data>
   <data name="Menu_StopChecking" xml:space="preserve"><value>チェックを中止</value></data>
   <data name="Status_CheckWaiting" xml:space="preserve"><value>ファイルのチェック待ち</value></data>
+  <data name="NavFeedsItem.Content" xml:space="preserve"><value>フィード</value></data>
+  <data name="Search_Feeds" xml:space="preserve"><value>フィードを検索</value></data>
+  <data name="Notification_FromFeeds" xml:space="preserve"><value>フィードから追加: {0}</value></data>
+  <data name="FeedsTab.Text" xml:space="preserve"><value>フィード</value></data>
+  <data name="FeedsRulesTab.Text" xml:space="preserve"><value>自動ダウンロード</value></data>
+  <data name="FeedsCheckAll.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>すべてのフィードを今すぐ確認</value></data>
+  <data name="FeedsCheckAll.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>すべてのフィードを今すぐ確認</value></data>
+  <data name="FeedCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>今すぐ確認</value></data>
+  <data name="FeedCheck.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>今すぐ確認</value></data>
+  <data name="FeedMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>その他</value></data>
+  <data name="FeedMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>その他</value></data>
+  <data name="FeedItemDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>ダウンロード</value></data>
+  <data name="FeedsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>フィード</value></data>
+  <data name="FeedItems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>このフィードの項目</value></data>
+  <data name="FeedsRuleList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ルール</value></data>
+  <data name="FeedsNothingFound.Text" xml:space="preserve"><value>このフィードに検索条件に合うものはありません。</value></data>
+  <data name="FeedsEmptyTitle.Text" xml:space="preserve"><value>トレントを公開するサイトをフォロー</value></data>
+  <data name="FeedsEmptyHint.Text" xml:space="preserve"><value>多くのサイトには、RSS とも呼ばれる新着一覧「フィード」があります。サイトで「RSS」のリンクを探し、アドレスをコピーしてここに追加してください。新しい項目は自動的に表示され、選んだものを Wintor がダウンロードできます。</value></data>
+  <data name="FeedsEmptyAdd.Content" xml:space="preserve"><value>フィードを追加</value></data>
+  <data name="FeedProblemBar.Title" xml:space="preserve"><value>このフィードを確認できませんでした</value></data>
+  <data name="FeedWaitingBar.Title" xml:space="preserve"><value>ネットワークを待っています</value></data>
+  <data name="FeedsRuleOrder.Text" xml:space="preserve"><value>複数のルールに当てはまる場合は、一覧で上にあるものが使われます。</value></data>
+  <data name="FeedsRulesEmptyTitle.Text" xml:space="preserve"><value>新着を Wintor におまかせ</value></data>
+  <data name="FeedsRulesEmptyHint.Text" xml:space="preserve"><value>「ubuntu desktop」のように、探している言葉でルールを作成します。その言葉を含む項目がフィードに現れると、Wintor が自動的にダウンロードします。</value></data>
+  <data name="FeedNameBox.Header" xml:space="preserve"><value>名前</value></data>
+  <data name="FeedAddressBox.Header" xml:space="preserve"><value>フィードのアドレス</value></data>
+  <data name="FeedAddressHint.Text" xml:space="preserve"><value>サイトで「RSS」や「フィード」というリンクを探してください。アドレスに個人用キーが含まれる場合、表示されるのはここだけです。</value></data>
+  <data name="FeedIntervalBox.Header" xml:space="preserve"><value>新しい項目の確認</value></data>
+  <data name="FeedDialogChecking.Text" xml:space="preserve"><value>アドレスを確認しています…</value></data>
+  <data name="FeedDialog_AddTitle" xml:space="preserve"><value>フィードを追加</value></data>
+  <data name="FeedDialog_EditTitle" xml:space="preserve"><value>フィードを編集</value></data>
+  <data name="FeedDialog_Add" xml:space="preserve"><value>追加</value></data>
+  <data name="FeedDialog_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="FeedDialog_NotAnAddress" xml:space="preserve"><value>Web アドレスではありません。https:// または http:// で始まる必要があります。</value></data>
+  <data name="FeedInterval_Auto" xml:space="preserve"><value>自動</value></data>
+  <data name="FeedInterval_10" xml:space="preserve"><value>10 分ごと</value></data>
+  <data name="FeedInterval_30" xml:space="preserve"><value>30 分ごと</value></data>
+  <data name="FeedInterval_60" xml:space="preserve"><value>1 時間ごと</value></data>
+  <data name="FeedInterval_180" xml:space="preserve"><value>3 時間ごと</value></data>
+  <data name="FeedInterval_360" xml:space="preserve"><value>6 時間ごと</value></data>
+  <data name="FeedInterval_720" xml:space="preserve"><value>12 時間ごと</value></data>
+  <data name="FeedInterval_1440" xml:space="preserve"><value>1 日 1 回</value></data>
+  <data name="FeedRuleContains.Header" xml:space="preserve"><value>名前に含まれる言葉</value></data>
+  <data name="FeedRuleContains.PlaceholderText" xml:space="preserve"><value>例: ubuntu desktop</value></data>
+  <data name="FeedRuleExcludes.Header" xml:space="preserve"><value>含まれてはいけない言葉</value></data>
+  <data name="FeedRuleExcludes.PlaceholderText" xml:space="preserve"><value>例: beta</value></data>
+  <data name="FeedRulePatternError.Text" xml:space="preserve"><value>正規表現に誤りがあります。</value></data>
+  <data name="FeedRuleFeed.Header" xml:space="preserve"><value>検索する場所</value></data>
+  <data name="FeedRuleFeed.PlaceholderText" xml:space="preserve"><value>フィードを選択</value></data>
+  <data name="FeedRulePreview.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>現在ルールで見つかるもの</value></data>
+  <data name="FeedRuleDefaultFolder.Content" xml:space="preserve"><value>既定に戻す</value></data>
+  <data name="FeedRuleLabel.Header" xml:space="preserve"><value>ラベル</value></data>
+  <data name="FeedRuleLabel.PlaceholderText" xml:space="preserve"><value>ラベルなし</value></data>
+  <data name="FeedRulePaused.Content" xml:space="preserve"><value>一時停止で追加し、自分で開始する</value></data>
+  <data name="FeedRuleMore.Header" xml:space="preserve"><value>その他のオプション</value></data>
+  <data name="FeedRuleName.Header" xml:space="preserve"><value>ルールの名前</value></data>
+  <data name="FeedRuleMinSize.Header" xml:space="preserve"><value>最小 (GB)</value></data>
+  <data name="FeedRuleMaxSize.Header" xml:space="preserve"><value>最大 (GB)</value></data>
+  <data name="FeedRuleOncePerEpisode.Content" xml:space="preserve"><value>番組の各エピソードを 1 回だけ</value></data>
+  <data name="FeedRuleProper.Content" xml:space="preserve"><value>修正版 (PROPER、REPACK) でエピソードを置き換える</value></data>
+  <data name="FeedRuleRegex.Content" xml:space="preserve"><value>言葉を正規表現として扱う</value></data>
+  <data name="FeedRule_NewTitle" xml:space="preserve"><value>新着を自動的にダウンロード</value></data>
+  <data name="FeedRule_EditTitle" xml:space="preserve"><value>ルールを編集</value></data>
+  <data name="FeedRule_Create" xml:space="preserve"><value>作成</value></data>
+  <data name="FeedRule_ChooseFeed" xml:space="preserve"><value>フィードを選ぶと、ルールで見つかるものが表示されます。</value></data>
+  <data name="FeedRule_PreviewNoItems" xml:space="preserve"><value>ルールを試せる項目はまだありません。</value></data>
+  <data name="FeedRule_PreviewNone" xml:space="preserve"><value>今は当てはまるものがありません。新しい項目も確認されます。</value></data>
+  <data name="FeedRule_Preview" xml:space="preserve"><value>現在当てはまるもの: {0} / {1}</value></data>
+  <data name="FeedMatch_Matches" xml:space="preserve"><value>ダウンロード対象</value></data>
+  <data name="FeedMatch_MissingWord" xml:space="preserve"><value>言葉が違います</value></data>
+  <data name="FeedMatch_HasExcludedWord" xml:space="preserve"><value>除外する言葉あり</value></data>
+  <data name="FeedMatch_TooSmall" xml:space="preserve"><value>小さすぎます</value></data>
+  <data name="FeedMatch_TooLarge" xml:space="preserve"><value>大きすぎます</value></data>
+  <data name="FeedMatch_SizeUnknown" xml:space="preserve"><value>サイズ不明</value></data>
+  <data name="FeedMatch_NothingToDownload" xml:space="preserve"><value>トレントなし</value></data>
+  <data name="FeedMatch_InvalidPattern" xml:space="preserve"><value>式に誤り</value></data>
+  <data name="FeedMatch_PatternTooSlow" xml:space="preserve"><value>式が遅すぎます</value></data>
+  <data name="FeedMatch_AlreadyAdded" xml:space="preserve"><value>追加済み</value></data>
+  <data name="FeedMatch_EpisodeAlreadyAdded" xml:space="preserve"><value>エピソード追加済み</value></data>
+  <data name="FeedMatch_SameTorrent" xml:space="preserve"><value>同じトレント</value></data>
+  <data name="FeedMatch_TakenByAnotherRule" xml:space="preserve"><value>別のルールが対象</value></data>
+  <data name="FeedProblem_NetworkClosed" xml:space="preserve"><value>トレント用のネットワーク (VPN またはプロキシ) が接続されていません。復旧すると、フィードは自動的に再開します。</value></data>
+  <data name="FeedProblem_Unreachable" xml:space="preserve"><value>サイトが応答しません。アドレスとインターネット接続を確認してください。</value></data>
+  <data name="FeedProblem_InsecureConnection" xml:space="preserve"><value>安全に接続できません。サイトの証明書が無効です。</value></data>
+  <data name="FeedProblem_Timeout" xml:space="preserve"><value>サイトの応答に時間がかかりすぎています。</value></data>
+  <data name="FeedProblem_AccessDenied" xml:space="preserve"><value>サイトがアクセスを拒否しました。アドレスに新しい個人用キーが必要かもしれません。</value></data>
+  <data name="FeedProblem_NotFound" xml:space="preserve"><value>サイトのこのアドレスには何もありません。</value></data>
+  <data name="FeedProblem_TooManyRequests" xml:space="preserve"><value>サイトから、後でアクセスするよう求められました。</value></data>
+  <data name="FeedProblem_ServerError" xml:space="preserve"><value>現在、サイト側で問題が発生しています。</value></data>
+  <data name="FeedProblem_BadRedirect" xml:space="preserve"><value>サイトから、Wintor が開かないアドレスへ転送されました。</value></data>
+  <data name="FeedProblem_TooLarge" xml:space="preserve"><value>サイトから送られたデータが大きすぎます。</value></data>
+  <data name="FeedProblem_NotAFeed" xml:space="preserve"><value>このアドレスはフィードではなく、通常のページかもしれません。ページ内で「RSS」のリンクを探してください。</value></data>
+  <data name="FeedProblem_NotATorrent" xml:space="preserve"><value>リンク先はトレントではありません。</value></data>
+  <data name="FeedProblem_AddFailed" xml:space="preserve"><value>トレントを追加できませんでした。</value></data>
+  <data name="Feeds_NextTry" xml:space="preserve"><value>次の試行: {0}。</value></data>
+  <data name="Feeds_Checking" xml:space="preserve"><value>確認しています…</value></data>
+  <data name="Feeds_Waiting" xml:space="preserve"><value>ネットワーク待ち</value></data>
+  <data name="Feeds_NotChecked" xml:space="preserve"><value>確認できませんでした</value></data>
+  <data name="Feeds_CheckedAt" xml:space="preserve"><value>確認: {0}</value></data>
+  <data name="Feeds_NotYetChecked" xml:space="preserve"><value>未確認</value></data>
+  <data name="Feeds_NoItems" xml:space="preserve"><value>このフィードには現在何もありません。</value></data>
+  <data name="Feeds_NoTorrent" xml:space="preserve"><value>ダウンロードできるトレントなし</value></data>
+  <data name="Feeds_ItemAdded" xml:space="preserve"><value>追加済み</value></data>
+  <data name="Feeds_ItemWaiting" xml:space="preserve"><value>待機中</value></data>
+  <data name="Feeds_ItemFailed" xml:space="preserve"><value>未追加</value></data>
+  <data name="Feeds_DownloadOf" xml:space="preserve"><value>{0} をダウンロード</value></data>
+  <data name="Feeds_MoreOf" xml:space="preserve"><value>その他: {0}</value></data>
+  <data name="Feeds_Add" xml:space="preserve"><value>フィードを追加</value></data>
+  <data name="Feeds_NewRule" xml:space="preserve"><value>新しいルール</value></data>
+  <data name="Feeds_CheckNow" xml:space="preserve"><value>今すぐ確認</value></data>
+  <data name="Feeds_Edit" xml:space="preserve"><value>編集…</value></data>
+  <data name="Feeds_Remove" xml:space="preserve"><value>削除</value></data>
+  <data name="Feeds_RemoveTitle" xml:space="preserve"><value>フィードを削除しますか?</value></data>
+  <data name="Feeds_RemoveText" xml:space="preserve"><value>「{0}」は今後確認されません。すでに追加されたトレントは残ります。</value></data>
+  <data name="Feeds_RemoveRuleTitle" xml:space="preserve"><value>ルールを削除しますか?</value></data>
+  <data name="Feeds_RemoveRuleText" xml:space="preserve"><value>「{0}」は今後何もダウンロードしません。すでに追加されたトレントは残ります。</value></data>
+  <data name="Feeds_Download" xml:space="preserve"><value>ダウンロード</value></data>
+  <data name="Feeds_DownloadAgain" xml:space="preserve"><value>もう一度ダウンロード</value></data>
+  <data name="Feeds_Similar" xml:space="preserve"><value>似たものを自動的にダウンロード…</value></data>
+  <data name="Feeds_OpenPage" xml:space="preserve"><value>ブラウザーでページを開く</value></data>
+  <data name="Feeds_MoveUp" xml:space="preserve"><value>上へ移動</value></data>
+  <data name="Feeds_MoveDown" xml:space="preserve"><value>下へ移動</value></data>
+  <data name="Feeds_AllFeeds" xml:space="preserve"><value>すべてのフィード</value></data>
+  <data name="Feeds_RuleAnything" xml:space="preserve"><value>新着すべて</value></data>
+  <data name="Feeds_RuleNoFeed" xml:space="preserve"><value>フィードなし: 削除されました</value></data>
+  <data name="Feeds_RuleWithout" xml:space="preserve"><value>除外: {0}</value></data>
+  <data name="Feeds_RulePaused" xml:space="preserve"><value>一時停止で追加</value></data>
+  <data name="Feeds_SaveFailed" xml:space="preserve"><value>変更を保存できませんでした。ディスクの空き容量を確認してください。</value></data>
+  <data name="Feeds_LoadRestored" xml:space="preserve"><value>保存されたフィードが破損していたため、最後のコピーを使用しています。不足がないか確認してください。</value></data>
+  <data name="Feeds_LoadLost" xml:space="preserve"><value>保存されたフィードが破損し、復元できませんでした。もう一度追加してください。</value></data>
+  <data name="Feeds_LoadUnavailable" xml:space="preserve"><value>保存されたフィードを現在読み取れません。Wintor を再起動してもう一度お試しください。</value></data>
+  <data name="Feeds_AskTitle" xml:space="preserve"><value>すでにあるものもダウンロードしますか?</value></data>
+  <data name="Feeds_AskText" xml:space="preserve"><value>現在ルールに当てはまる項目: {0}。これらをダウンロードしますか? それとも、これから現れるものだけにしますか?</value></data>
+  <data name="Feeds_AskAll" xml:space="preserve"><value>ダウンロード ({0})</value></data>
+  <data name="Feeds_AskOnlyNew" xml:space="preserve"><value>新しいものだけ</value></data>
 </root>

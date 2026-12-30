@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="Wintor.App.Views.FeedsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:icons="using:Wintor.App.Icons"
+    xmlns:local="using:Wintor.App.Views"
+    xmlns:vm="using:Wintor.App.ViewModels"
+    Background="{ThemeResource ContentLayerBrush}">
+
+    <Grid
+        x:Name="Root"
+        Padding="24,12,24,16"
+        SizeChanged="Root_SizeChanged">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid
+            Margin="0,0,0,8"
+            ColumnSpacing="8"
+            Visibility="{x:Bind local:FeedsPage.VisibleIf(ViewModel.HasFeeds), Mode=OneWay}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <SelectorBar
+                x:Name="Tabs"
+                Margin="-12,0,0,0"
+                AutomationProperties.AutomationId="FeedsTabs"
+                SelectionChanged="Tabs_SelectionChanged">
+                <SelectorBarItem
+                    x:Name="FeedsTab"
+                    x:Uid="FeedsTab"
+                    AutomationProperties.AutomationId="FeedsTab"
+                    Icon="{icons:Huge Kind=Rss}"
+                    IsSelected="True" />
+                <SelectorBarItem
+                    x:Name="RulesTab"
+                    x:Uid="FeedsRulesTab"
+                    AutomationProperties.AutomationId="FeedsRulesTab"
+                    Icon="{icons:Huge Kind=MagicWand01}" />
+            </SelectorBar>
+            <Button
+                x:Name="CheckAllButton"
+                x:Uid="FeedsCheckAll"
+                Grid.Column="1"
+                Width="36"
+                Height="32"
+                Padding="0"
+                VerticalAlignment="Center"
+                AutomationProperties.AutomationId="FeedsCheckAll"
+                Click="CheckAll_Click"
+                Content="{icons:Huge Kind=Refresh01}" />
+            <Button
+                x:Name="AddButton"
+                Grid.Column="2"
+                Height="32"
+                VerticalAlignment="Center"
+                AutomationProperties.AutomationId="FeedsAdd"
+                Click="Add_Click"
+                Style="{StaticResource AccentButtonStyle}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <ContentPresenter VerticalAlignment="Center" Content="{icons:Huge Kind=AddSquare}" />
+                    <TextBlock x:Name="AddButtonText" />
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <InfoBar
+            x:Name="ProblemBar"
+            Grid.Row="1"
+            Margin="0,0,0,8"
+            AutomationProperties.AutomationId="FeedsProblem"
+            IsClosable="False"
+            IsOpen="{x:Bind local:FeedsPage.HasText(ViewModel.Problem), Mode=OneWay}"
+            Message="{x:Bind ViewModel.Problem, Mode=OneWay}"
+            Severity="Warning" />
+
+        <!--  No feeds yet: what they are, for someone who has never heard of RSS  -->
+        <ScrollViewer Grid.Row="2" Visibility="{x:Bind local:FeedsPage.VisibleIfEmpty(ViewModel.IsLoaded, ViewModel.HasFeeds), Mode=OneWay}">
+            <StackPanel
+                MaxWidth="420"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Spacing="12">
+                <ContentPresenter
+                    HorizontalAlignment="Center"
+                    Content="{icons:Huge Kind=Rss,
+                                          Size=40}"
+                    Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                <TextBlock
+                    x:Uid="FeedsEmptyTitle"
+                    HorizontalAlignment="Center"
+                    AutomationProperties.AutomationId="FeedsEmptyTitle"
+                    Style="{StaticResource SubtitleTextBlockStyle}"
+                    TextAlignment="Center"
+                    TextWrapping="Wrap" />
+                <TextBlock
+                    x:Uid="FeedsEmptyHint"
+                    HorizontalAlignment="Center"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    TextAlignment="Center"
+                    TextWrapping="Wrap" />
+                <Button
+                    x:Uid="FeedsEmptyAdd"
+                    HorizontalAlignment="Center"
+                    AutomationProperties.AutomationId="FeedsEmptyAdd"
+                    Click="Add_Click"
+                    Style="{StaticResource AccentButtonStyle}" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <!--  The feeds, and what the chosen one offers  -->
+        <Grid x:Name="FeedsPanel" Grid.Row="2">
+            <Grid
+                x:Name="FeedsView"
+                ColumnSpacing="12"
+                RowSpacing="12"
+                Visibility="{x:Bind local:FeedsPage.VisibleIf(ViewModel.HasFeeds), Mode=OneWay}">
+                <Grid.RowDefinitions>
+                    <RowDefinition x:Name="ListRow" Height="*" />
+                    <RowDefinition x:Name="ItemsRow" Height="0" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition x:Name="ListColumn" Width="260" />
+                    <ColumnDefinition x:Name="ItemsColumn" Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Padding="0,4" Style="{StaticResource CardStyle}">
+                    <ListView
+                        x:Name="FeedList"
+                        x:Uid="FeedsList"
+                        AutomationProperties.AutomationId="FeedsList"
+                        ContextRequested="FeedList_ContextRequested"
+                        ItemsSource="{x:Bind ViewModel.Feeds, Mode=OneTime}"
+                        SelectedItem="{x:Bind ViewModel.SelectedFeed, Mode=TwoWay}"
+                        SelectionChanged="FeedList_SelectionChanged"
+                    SelectionMode="Single">
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FeedRow">
+                                <StackPanel Padding="0,8" AutomationProperties.Name="{x:Bind FullText, Mode=OneWay}">
+                                    <TextBlock
+                                        Text="{x:Bind Name, Mode=OneWay}"
+                                        TextTrimming="CharacterEllipsis"
+                                        ToolTipService.ToolTip="{x:Bind Name, Mode=OneWay}" />
+                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                        <ContentPresenter
+                                            VerticalAlignment="Center"
+                                            AutomationProperties.AccessibilityView="Raw"
+                                            Content="{icons:Huge Kind=AlertCircle,
+                                                                  Size=12}"
+                                            Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                                            Visibility="{x:Bind HasProblem, Mode=OneWay}" />
+                                        <TextBlock
+                                            Style="{StaticResource SecondaryCaptionStyle}"
+                                            Text="{x:Bind StatusText, Mode=OneWay}"
+                                            TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Border>
+
+                <Border
+                    x:Name="ItemsCard"
+                    Grid.Column="1"
+                    Padding="0"
+                    Style="{StaticResource CardStyle}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <Grid Padding="16,8,8,8" ColumnSpacing="4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                VerticalAlignment="Center"
+                                AutomationProperties.AutomationId="FeedTitle"
+                                AutomationProperties.HeadingLevel="Level1"
+                                Style="{StaticResource BodyStrongTextBlockStyle}"
+                                Text="{x:Bind ViewModel.SelectedFeed.Name, Mode=OneWay, FallbackValue=''}"
+                                TextTrimming="CharacterEllipsis"
+                                TextWrapping="NoWrap" />
+                            <Button
+                                x:Uid="FeedCheck"
+                                Grid.Column="1"
+                                Width="36"
+                                Height="32"
+                                Padding="0"
+                                AutomationProperties.AutomationId="FeedCheck"
+                                Background="{ThemeResource ControlFillColorTransparentBrush}"
+                                BorderThickness="0"
+                                Click="Check_Click"
+                                Content="{icons:Huge Kind=Refresh01}" />
+                            <Button
+                                x:Name="FeedMoreButton"
+                                x:Uid="FeedMore"
+                                Grid.Column="2"
+                                Width="36"
+                                Height="32"
+                                Padding="0"
+                                AutomationProperties.AutomationId="FeedMore"
+                                Background="{ThemeResource ControlFillColorTransparentBrush}"
+                                BorderThickness="0"
+                                Click="FeedMore_Click"
+                                Content="{icons:Huge Kind=MoreHorizontal}" />
+                        </Grid>
+
+                        <StackPanel Grid.Row="1" Padding="16,0,16,8" Visibility="{x:Bind local:FeedsPage.VisibleIfText(ViewModel.SelectedFeed.ProblemText), Mode=OneWay, FallbackValue=Collapsed}">
+                            <InfoBar
+                                x:Uid="FeedProblemBar"
+                                AutomationProperties.AutomationId="FeedProblemBar"
+                                IsClosable="False"
+                                IsOpen="True"
+                                Message="{x:Bind ViewModel.SelectedFeed.ProblemText, Mode=OneWay, FallbackValue=''}"
+                                Severity="Error"
+                                Visibility="{x:Bind ViewModel.SelectedFeed.HasProblem, Mode=OneWay, FallbackValue=Collapsed}" />
+                            <InfoBar
+                                x:Uid="FeedWaitingBar"
+                                AutomationProperties.AutomationId="FeedWaitingBar"
+                                IsClosable="False"
+                                IsOpen="True"
+                                Message="{x:Bind ViewModel.SelectedFeed.ProblemText, Mode=OneWay, FallbackValue=''}"
+                                Severity="Informational"
+                                Visibility="{x:Bind ViewModel.SelectedFeed.IsWaitingForNetwork, Mode=OneWay, FallbackValue=Collapsed}" />
+                        </StackPanel>
+
+                        <ListView
+                            x:Name="ItemList"
+                            x:Uid="FeedItems"
+                            Grid.Row="2"
+                            AutomationProperties.AutomationId="FeedItems"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="0,1,0,0"
+                            ContextRequested="ItemList_ContextRequested"
+                            ItemsSource="{x:Bind ViewModel.Items, Mode=OneTime}"
+                            SelectionMode="None">
+                            <ListView.ItemContainerStyle>
+                                <Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                    <Setter Property="Padding" Value="16,0,8,0" />
+                                </Style>
+                            </ListView.ItemContainerStyle>
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:FeedItemRow">
+                                    <Grid
+                                        Padding="0,8"
+                                        AutomationProperties.Name="{x:Bind FullText, Mode=OneWay}"
+                                        ColumnSpacing="4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock
+                                                Text="{x:Bind Title, Mode=OneWay}"
+                                                TextTrimming="CharacterEllipsis"
+                                                ToolTipService.ToolTip="{x:Bind Title, Mode=OneWay}" />
+                                            <TextBlock
+                                                Style="{StaticResource SecondaryCaptionStyle}"
+                                                Text="{x:Bind Details, Mode=OneWay}"
+                                                TextTrimming="CharacterEllipsis"
+                                                ToolTipService.ToolTip="{x:Bind Details, Mode=OneWay}" />
+                                        </StackPanel>
+                                        <StackPanel
+                                            Grid.Column="1"
+                                            Margin="8,0,4,0"
+                                            VerticalAlignment="Center"
+                                            Orientation="Horizontal"
+                                            Spacing="4"
+                                            Visibility="{x:Bind HasState, Mode=OneWay}">
+                                            <ContentPresenter
+                                                VerticalAlignment="Center"
+                                                AutomationProperties.AccessibilityView="Raw"
+                                                Content="{x:Bind icons:HugeIcons.Create(StateIcon, 16), Mode=OneWay}"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                            <TextBlock Style="{StaticResource SecondaryCaptionStyle}" Text="{x:Bind StateText, Mode=OneWay}" />
+                                        </StackPanel>
+                                        <Button
+                                            x:Uid="FeedItemDownload"
+                                            Grid.Column="2"
+                                            Width="36"
+                                            Height="32"
+                                            Padding="0"
+                                            VerticalAlignment="Center"
+                                            AutomationProperties.AutomationId="FeedItemDownload"
+                                            AutomationProperties.Name="{x:Bind DownloadName, Mode=OneWay}"
+                                            Click="Download_Click"
+                                            Content="{icons:Huge Kind=Download01}"
+                                            Tag="{x:Bind}"
+                                            Visibility="{x:Bind OffersDownload, Mode=OneWay}" />
+                                        <Button
+                                            Grid.Column="3"
+                                            Width="32"
+                                            Height="32"
+                                            Padding="0"
+                                            VerticalAlignment="Center"
+                                            AutomationProperties.AutomationId="FeedItemMore"
+                                            AutomationProperties.Name="{x:Bind MoreName, Mode=OneWay}"
+                                            Background="{ThemeResource ControlFillColorTransparentBrush}"
+                                            BorderThickness="0"
+                                            Click="ItemMore_Click"
+                                            Content="{icons:Huge Kind=MoreHorizontal}"
+                                            Tag="{x:Bind}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                        <TextBlock
+                            Grid.Row="2"
+                            MaxWidth="360"
+                            Margin="16"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            AutomationProperties.AutomationId="FeedNoItems"
+                            AutomationProperties.LiveSetting="Polite"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Text="{x:Bind ViewModel.NoItemsText, Mode=OneWay}"
+                            TextAlignment="Center"
+                            TextWrapping="Wrap"
+                            Visibility="{x:Bind local:FeedsPage.VisibleIfText(ViewModel.NoItemsText), Mode=OneWay}" />
+                        <TextBlock
+                            x:Uid="FeedsNothingFound"
+                            Grid.Row="2"
+                            MaxWidth="360"
+                            Margin="16"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            AutomationProperties.AutomationId="FeedsNothingFound"
+                            AutomationProperties.LiveSetting="Polite"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            TextAlignment="Center"
+                            TextWrapping="Wrap"
+                            Visibility="{x:Bind ViewModel.IsNothingFound, Mode=OneWay}" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!--  What is downloaded by itself  -->
+        <Grid x:Name="RulesView" Grid.Row="2" Visibility="Collapsed">
+            <Border
+                VerticalAlignment="Top"
+                Padding="0"
+                Style="{StaticResource CardStyle}"
+                Visibility="{x:Bind local:FeedsPage.VisibleIf(ViewModel.HasRules), Mode=OneWay}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock
+                        x:Uid="FeedsRuleOrder"
+                        Padding="16,12,16,8"
+                        Style="{StaticResource SecondaryCaptionStyle}"
+                        TextWrapping="Wrap"
+                        Visibility="{x:Bind ViewModel.HasSeveralRules, Mode=OneWay}" />
+                    <ListView
+                        x:Name="RuleList"
+                        x:Uid="FeedsRuleList"
+                        Grid.Row="1"
+                        Padding="0,4"
+                        AutomationProperties.AutomationId="FeedsRuleList"
+                        ContextRequested="RuleList_ContextRequested"
+                        ItemsSource="{x:Bind ViewModel.Rules, Mode=OneTime}"
+                        SelectionMode="None">
+                        <ListView.ItemContainerStyle>
+                            <Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                <Setter Property="Padding" Value="16,0,8,0" />
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FeedRuleRow">
+                                <Grid
+                                    Padding="0,8"
+                                    AutomationProperties.Name="{x:Bind FullText, Mode=OneWay}"
+                                    ColumnSpacing="8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <TextBlock
+                                            Text="{x:Bind Name, Mode=OneWay}"
+                                            TextTrimming="CharacterEllipsis"
+                                            ToolTipService.ToolTip="{x:Bind Name, Mode=OneWay}" />
+                                        <TextBlock
+                                            Style="{StaticResource SecondaryCaptionStyle}"
+                                            Text="{x:Bind Summary, Mode=OneWay}"
+                                            TextTrimming="CharacterEllipsis"
+                                            ToolTipService.ToolTip="{x:Bind Summary, Mode=OneWay}" />
+                                    </StackPanel>
+                                    <ToggleSwitch
+                                        Grid.Column="1"
+                                        MinWidth="0"
+                                        VerticalAlignment="Center"
+                                        AutomationProperties.AutomationId="FeedRuleSwitch"
+                                        AutomationProperties.Name="{x:Bind Name, Mode=OneWay}"
+                                        IsOn="{x:Bind IsOn, Mode=TwoWay}"
+                                        OffContent=""
+                                        OnContent="" />
+                                    <Button
+                                        Grid.Column="2"
+                                        Width="32"
+                                        Height="32"
+                                        Padding="0"
+                                        VerticalAlignment="Center"
+                                        AutomationProperties.AutomationId="FeedRuleMore"
+                                        AutomationProperties.Name="{x:Bind MoreName, Mode=OneWay}"
+                                        Background="{ThemeResource ControlFillColorTransparentBrush}"
+                                        BorderThickness="0"
+                                        Click="RuleMore_Click"
+                                        Content="{icons:Huge Kind=MoreHorizontal}"
+                                        Tag="{x:Bind}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Grid>
+            </Border>
+
+            <ScrollViewer Visibility="{x:Bind local:FeedsPage.VisibleUnless(ViewModel.HasRules), Mode=OneWay}">
+                <StackPanel
+                    MaxWidth="420"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="12">
+                    <ContentPresenter
+                        HorizontalAlignment="Center"
+                        Content="{icons:Huge Kind=MagicWand01,
+                                              Size=40}"
+                        Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                    <TextBlock
+                        x:Uid="FeedsRulesEmptyTitle"
+                        HorizontalAlignment="Center"
+                        AutomationProperties.AutomationId="FeedsRulesEmptyTitle"
+                        Style="{StaticResource SubtitleTextBlockStyle}"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <TextBlock
+                        x:Uid="FeedsRulesEmptyHint"
+                        HorizontalAlignment="Center"
+                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Page>

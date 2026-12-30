@@ -5,6 +5,7 @@ using Windows.Storage;
 using Wintor.App.Services;
 using Wintor.App.ViewModels;
 using Wintor.Core;
+using Wintor.Core.Feeds;
 using Wintor.Engine.MonoTorrent;
 using Wintor.Engine.MonoTorrent.Network;
 
@@ -86,6 +87,7 @@ public partial class App : Application
         _ = Services.GetRequiredService<IpFilterService>().StartAsync();
         await Services.GetRequiredService<TorrentsViewModel>().InitializeAsync();
         Services.GetRequiredService<WatchFolderService>().Start();
+        await Services.GetRequiredService<FeedHost>().StartAsync();
     }
 
     /// <summary>
@@ -164,6 +166,8 @@ public partial class App : Application
         var history = new SpeedHistory();
         demo?.Prefill(history);
 
+        DemoFeeds? demoFeeds = demo is null ? null : new DemoFeeds();
+
         return new ServiceCollection()
             .AddSingleton(settings)
             .AddSingleton<ITorrentEngine>(_ => demo ?? (ITorrentEngine)new MonoTorrentEngine(settings.ToEngineOptions())
@@ -182,6 +186,16 @@ public partial class App : Application
             .AddSingleton<SpeedLimitsService>()
             .AddSingleton<KeepAwakeService>()
             .AddSingleton<WatchFolderService>()
+            .AddSingleton<INetworkHttp>(s => demoFeeds ?? (INetworkHttp)new EngineHttp((MonoTorrentEngine)s.GetRequiredService<ITorrentEngine>()))
+            .AddSingleton<FeedTarget>()
+            .AddSingleton<IFeedTarget>(s => demoFeeds ?? (IFeedTarget)s.GetRequiredService<FeedTarget>())
+            .AddSingleton(s => new FeedService(
+                new FeedStore(Path.Combine(settings.DataDirectory, "feeds")),
+                new FeedDownloader(s.GetRequiredService<INetworkHttp>().GetClient),
+                s.GetRequiredService<IFeedTarget>(),
+                log: message => Log.Write("feeds", message)))
+            .AddSingleton<FeedHost>()
+            .AddSingleton<FeedsViewModel>()
             .AddTransient<TorrentDetailsViewModel>()
             .AddTransient<SettingsViewModel>()
             .BuildServiceProvider();

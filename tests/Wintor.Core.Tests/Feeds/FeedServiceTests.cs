@@ -280,6 +280,72 @@ public sealed class FeedServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task Matches_AreDownloadedOnlyWhenAsked_EachEpisodeAndTorrentOnce_AndNotAgain()
+    {
+        const string otherUrl = "https://other.example.org/rss";
+        FeedSubscription feed = await SubscribeAsync(
+            Sample.Item("Pioneer.One.S01E02.720p"), Sample.Item("Pioneer.One.S01E01.PROPER.720p"),
+            Sample.Item("Pioneer.One.S01E01.720p"), Sample.Item("Ubuntu"));
+        _web.Set(otherUrl, Sample.Rss(Sample.Item("Pioneer.One.S01E02.720p"), Sample.Item("Sintel")));
+        _service.Subscribe(new Uri(otherUrl));
+        await _service.CheckDueAsync();
+
+        var shows = new FeedRule { AllFeeds = true, Contains = "pioneer one", Label = "Shows" };
+        _service.SaveRule(shows);
+        Assert.Equal(
+            [
+                FeedMatch.SameTorrent, FeedMatch.Matches, FeedMatch.EpisodeAlreadyAdded, FeedMatch.MissingWord,
+                FeedMatch.Matches, FeedMatch.MissingWord,
+            ], _service.Preview(shows).Select(e => e.Match));
+        await NextCheckAsync();
+        Assert.Empty(_app.Added);
+
+        int finished = 0;
+        _service.AddingFinished += () => finished++;
+        await _service.DownloadMatchesAsync(shows.Id);
+        Assert.Equal(1, finished);
+        Assert.Equal(["Pioneer.One.S01E01.PROPER.720p", "Pioneer.One.S01E02.720p"], _app.Titles.Order());
+        Assert.All(_app.Added, t => Assert.Equal(("Shows", false), (t.Label, t.IsByHand)));
+
+        _app.Present.Clear(); // removed by the user
+        await _service.DownloadMatchesAsync(shows.Id);
+        await _service.DownloadMatchesAsync("no such rule");
+        Assert.Equal(2, _app.Added.Count);
+        Assert.DoesNotContain(_service.Preview(shows), e => e.Match == FeedMatch.Matches);
+        Assert.Equal(FeedItemState.Added, _service.GetItems(feed.Id)[0].State);
+    }
+
+    [Fact]
+    public async Task SilentFeed_DoesNotHoldUpTheOthers()
+    {
+        const string silentUrl = "https://silent.example.org/rss";
+        FeedSubscription good = await SubscribeAsync(Sample.Item("Old"));
+        _web.SetAsync(silentUrl, async (_, token) =>
+        {
+            await Task.Delay(Timeout.Infinite, token);
+            return FakeWeb.Ok([]);
+        });
+        FeedSubscription silent = _service.Subscribe(new Uri(silentUrl));
+        Publish(Sample.Item("New"), Sample.Item("Old"));
+        _time.Advance(TimeSpan.FromHours(1));
+        Task all = _service.CheckDueAsync();
+        while (_service.GetItems(good.Id).Count < 2 || _service.GetStatus(silent.Id) is not { IsChecking: true } || _web.Count(silentUrl) == 0)
+        {
+            await Task.Delay(5);
+        }
+
+        await _service.CheckNowAsync(good.Id);
+        await _service.DownloadAsync(good.Id, _service.GetItems(good.Id)[0].Item);
+        Assert.Equal(["New"], _app.Titles);
+        Assert.True(_app.Added[0].IsByHand);
+
+        _time.Advance(FeedDownloader.Timeout);
+        await all;
+        Assert.Equal(FeedFailure.Timeout, _service.GetStatus(silent.Id)!.Failure);
+        Assert.Equal(FeedFailure.None, _service.GetStatus(good.Id)!.Failure);
+    }
+
+    [Fact]
     public async Task Preview_ShowsWhatARuleTakes_AndWhyNot()
     {
         FeedSubscription feed = await SubscribeAsync(Sample.Item("Sintel 1080p"), Sample.Item("Sintel 720p"), Sample.Item("Ubuntu"));
@@ -518,6 +584,31 @@ public sealed class FeedServiceTests : IDisposable
         await UntilAsync(() => _web.Count(Other) == 1);
 
         await stop.CancelAsync();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => run);
+    }
+
+    [Fact]
+    public async Task Run_StopsOnlyWhenItsChecksAreOver()
+    {
+        await SubscribeAsync();
+        var asked = new SemaphoreSlim(0);
+        var answer = new TaskCompletionSource<HttpResponseMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _web.SetAsync(Url, (_, _) =>
+        {
+            asked.Release();
+            return answer.Task;
+        });
+        using var stop = new CancellationTokenSource();
+        Task run = _service.RunAsync(stop.Token);
+        await UntilAsync(() => _time.TimerCount > 0);
+        _time.Advance(TimeSpan.FromDays(1));
+        await asked.WaitAsync();
+
+        await stop.CancelAsync();
+        await Task.Delay(100);
+        Assert.False(run.IsCompleted);
+
+        answer.SetResult(new HttpResponseMessage());
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => run);
     }
 

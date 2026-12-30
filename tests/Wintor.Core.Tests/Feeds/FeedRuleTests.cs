@@ -113,4 +113,17 @@ public class EpisodeInfoTests
     [InlineData("SOS01E02x")]
     [InlineData("")]
     public void Parse_NotAnEpisode(string title) => Assert.Null(EpisodeInfo.Parse(title));
+
+    [Theory]
+    [InlineData("Ubuntu-24.04-desktop-amd64.iso", "ubuntu")]
+    [InlineData("Big Buck Bunny 1080p", "big buck bunny")]
+    [InlineData("Pioneer.One.S01E02.720p", "pioneer one")]
+    [InlineData("2026 yearbook", "2026")]
+    [InlineData("", "")]
+    public void Suggestion_IsTheNameWithoutTheVersion(string title, string expected)
+    {
+        Assert.Equal(expected, FeedRuleSuggestion.GetWords(title));
+        Assert.Equal(FeedMatch.Matches, new FeedRuleMatcher(new FeedRule { Contains = expected })
+            .Match(new FeedItem { Title = title, Keys = ["1"], MagnetLink = "magnet:?" }));
+    }
 }
