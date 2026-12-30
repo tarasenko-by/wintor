@@ -15,6 +15,13 @@ public enum WindowBackdrop
     AcrylicThin,
 }
 
+/// <summary>How tightly the torrents page is laid out. Text keeps its size.</summary>
+public enum Density
+{
+    Normal,
+    Compact,
+}
+
 /// <summary>The notification-area icon: the color logo (the default), or a monochrome bolt and tray like the Windows icons.</summary>
 public enum TrayIconStyle
 {
@@ -44,6 +51,8 @@ public sealed class AppSettings
     public ElementTheme Theme { get; set; } = ElementTheme.Default;
 
     public WindowBackdrop Backdrop { get; set; } = WindowBackdrop.None;
+
+    public Density Density { get; set; } = Density.Normal;
 
     /// <summary>KiB/s; 0 means unlimited.</summary>
     public int MaxDownloadKiB { get; set; }

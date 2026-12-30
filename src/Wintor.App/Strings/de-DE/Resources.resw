@@ -151,6 +151,11 @@
   <data name="BackdropCard.Description" xml:space="preserve"><value>Einfarbig oder Mica bzw. Acrylic von Windows hinter der Titelleiste und dem Seitenbereich. Transparenz erfordert aktivierte Transparenzeffekte in Windows.</value></data>
   <data name="BackdropBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Fensterhintergrund</value></data>
   <data name="BackdropSolid.Content" xml:space="preserve"><value>Einfarbig</value></data>
+  <data name="DensityCard.Header" xml:space="preserve"><value>Dichte</value></data>
+  <data name="DensityCard.Description" xml:space="preserve"><value>Kompakt verkleinert die Tabellenzeilen, die Befehlsleiste und die Ränder der Torrentliste. Die Schriftgröße bleibt gleich.</value></data>
+  <data name="DensityBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Dichte</value></data>
+  <data name="DensityNormal.Content" xml:space="preserve"><value>Normal</value></data>
+  <data name="DensityCompact.Content" xml:space="preserve"><value>Kompakt</value></data>
   <data name="NotifyCard.Header" xml:space="preserve"><value>Benachrichtigen, wenn ein Download abgeschlossen ist</value></data>
   <data name="NotifyCard.Description" xml:space="preserve"><value>Eine Windows-Benachrichtigung mit einer Schaltfläche zum Öffnen des Ordners.</value></data>
   <data name="NotifySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Benachrichtigen, wenn ein Download abgeschlossen ist</value></data>

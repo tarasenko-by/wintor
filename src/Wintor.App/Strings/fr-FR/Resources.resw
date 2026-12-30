@@ -151,6 +151,11 @@
   <data name="BackdropCard.Description" xml:space="preserve"><value>Couleur unie, ou Mica ou Acrylic de Windows derrière la barre de titre et le volet latéral. La transparence nécessite l’activation des effets de transparence dans Windows.</value></data>
   <data name="BackdropBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Arrière-plan de la fenêtre</value></data>
   <data name="BackdropSolid.Content" xml:space="preserve"><value>Uni</value></data>
+  <data name="DensityCard.Header" xml:space="preserve"><value>Densité</value></data>
+  <data name="DensityCard.Description" xml:space="preserve"><value>Le mode compact réduit les lignes du tableau, la barre de commandes et les marges de la liste des torrents. La taille du texte ne change pas.</value></data>
+  <data name="DensityBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Densité</value></data>
+  <data name="DensityNormal.Content" xml:space="preserve"><value>Normale</value></data>
+  <data name="DensityCompact.Content" xml:space="preserve"><value>Compacte</value></data>
   <data name="NotifyCard.Header" xml:space="preserve"><value>Notifier à la fin d’un téléchargement</value></data>
   <data name="NotifyCard.Description" xml:space="preserve"><value>Une notification Windows avec un bouton pour ouvrir le dossier.</value></data>
   <data name="NotifySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Notifier à la fin d’un téléchargement</value></data>

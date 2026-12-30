@@ -277,10 +277,10 @@ try {
         if ($Demo) {
             # The demo's second torrent (Sintel) has several files; its first one is a single download.
             Test-UI 'A file priority chosen in the Files tab sticks' {
-                Invoke-Ui @('invoke', (Get-Slugs 'TorrentList' 'ListItem')[1]) -Window $hwnd | Out-Null
+                Invoke-Ui @('invoke', @(Get-Slugs 'TorrentList' 'ListItem')[1]) -Window $hwnd | Out-Null
                 Invoke-Ui @('invoke', 'TabFiles') -Window $hwnd | Out-Null
                 Start-Sleep -Milliseconds 1200
-                $box = (Get-Slugs 'FilesList' 'ComboBox' 4)[0]
+                $box = @(Get-Slugs 'FilesList' 'ComboBox' 4)[0]
                 $list = Open-Popup @('invoke', $box, '--action', 'expand')
                 Invoke-Ui @('invoke', 'High priority') -Window $list | Out-Null
                 Start-Sleep -Milliseconds 1500
@@ -288,13 +288,41 @@ try {
                 if ("$now" -notmatch 'High') { throw "The priority reads '$now'." }
                 Invoke-Ui @('invoke', 'TabGeneral') -Window $hwnd | Out-Null
             } -Attempts 3
+            Test-UI 'Compact density makes the command bar and the rows lower, and Normal brings them back' {
+                function Set-Density([string]$Name) {
+                    Invoke-Ui @('invoke', 'SettingsItem') -Window $hwnd | Out-Null
+                    Invoke-Ui @('wait-for', 'DensityCard', '-t', '3000') -Window $hwnd | Out-Null
+                    $box = @(Get-Slugs 'DensityCard' 'ComboBox' 3)[0]
+                    $list = Open-Popup @('invoke', $box, '--action', 'expand')
+                    Invoke-Ui @('invoke', $Name) -Window $list | Out-Null
+                    Invoke-Ui @('invoke', 'NavTorrents') -Window $hwnd | Out-Null
+                    Start-Sleep -Milliseconds 1000
+                }
+                function Get-Heights {
+                    $page = "$(Invoke-Ui @('inspect', 'OpenFileButton', '--depth', '0') -Window $hwnd)"
+                    $rows = "$(Invoke-Ui @('inspect', 'TorrentList', '--depth', '1') -Window $hwnd)"
+                    $row = [regex]::Match($rows, 'ListItem .*?\(-?\d+,-?\d+ \d+x(\d+)\)').Groups[1].Value
+                    $button = [regex]::Match($page, '\(-?\d+,-?\d+ \d+x(\d+)\)').Groups[1].Value
+                    if (-not $row -or -not $button) { throw "No sizes in: $page" }
+                    [int]$button, [int]$row
+                }
+                Set-Density 'Normal'
+                $normal = Get-Heights
+                Set-Density 'Compact'
+                Save-Screenshot "09-compact-$([guid]::NewGuid().ToString('N').Substring(0, 4)).png"
+                $compact = Get-Heights
+                Set-Density 'Normal'
+                $back = Get-Heights
+                if ($compact[0] -ge $normal[0] -or $compact[1] -ge $normal[1]) { throw "Normal $normal, compact $compact." }
+                if ("$back" -ne "$normal") { throw "Normal $normal, after going back $back." }
+            } -Attempts 3
             Test-UI 'Changing the order without a download limit offers one, once' {
                 Invoke-Ui @('invoke', 'SettingsItem') -Window $hwnd | Out-Null
                 Invoke-Ui @('wait-for', 'QueueBox', '-t', '3000') -Window $hwnd | Out-Null
                 Invoke-Ui @('set-value', 'QueueBox', '0') -Window $hwnd | Out-Null
                 Invoke-Ui @('invoke', 'NavTorrents') -Window $hwnd | Out-Null
                 Start-Sleep -Milliseconds 1200
-                $before = (Get-Slugs 'TorrentList' 'ListItem')[2]
+                $before = @(Get-Slugs 'TorrentList' 'ListItem')[2]
                 Invoke-Ui @('invoke', $before) -Window $hwnd | Out-Null
                 Invoke-Ui @('invoke', 'MoveUpButton') -Window $hwnd | Out-Null
                 Invoke-Ui @('wait-for', 'ActionButton', '-t', '3000') -Window $hwnd | Out-Null

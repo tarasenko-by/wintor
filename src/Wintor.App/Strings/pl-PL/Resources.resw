@@ -151,6 +151,11 @@
   <data name="BackdropCard.Description" xml:space="preserve"><value>Jednolite kolory albo Mica lub Acrylic z Windows za paskiem tytułu i panelem bocznym. Przezroczystość wymaga włączonych efektów przezroczystości w Windows.</value></data>
   <data name="BackdropBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tło okna</value></data>
   <data name="BackdropSolid.Content" xml:space="preserve"><value>Jednolite</value></data>
+  <data name="DensityCard.Header" xml:space="preserve"><value>Gęstość</value></data>
+  <data name="DensityCard.Description" xml:space="preserve"><value>Widok kompaktowy zmniejsza wiersze tabeli, pasek poleceń i marginesy listy torrentów. Rozmiar tekstu się nie zmienia.</value></data>
+  <data name="DensityBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Gęstość</value></data>
+  <data name="DensityNormal.Content" xml:space="preserve"><value>Normalna</value></data>
+  <data name="DensityCompact.Content" xml:space="preserve"><value>Kompaktowa</value></data>
   <data name="NotifyCard.Header" xml:space="preserve"><value>Powiadamiaj o zakończeniu pobierania</value></data>
   <data name="NotifyCard.Description" xml:space="preserve"><value>Powiadomienie systemu Windows z przyciskiem otwierającym folder.</value></data>
   <data name="NotifySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Powiadamiaj o zakończeniu pobierania</value></data>

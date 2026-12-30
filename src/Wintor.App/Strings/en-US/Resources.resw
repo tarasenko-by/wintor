@@ -151,6 +151,11 @@
   <data name="BackdropCard.Description" xml:space="preserve"><value>Solid colors, or Mica or Acrylic from Windows behind the title bar and the side pane. Transparency needs Windows transparency effects to be on.</value></data>
   <data name="BackdropBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Window background</value></data>
   <data name="BackdropSolid.Content" xml:space="preserve"><value>Solid</value></data>
+  <data name="DensityCard.Header" xml:space="preserve"><value>Density</value></data>
+  <data name="DensityCard.Description" xml:space="preserve"><value>Compact makes the table rows, the command bar and the margins of the torrent list smaller. Text keeps its size.</value></data>
+  <data name="DensityBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Density</value></data>
+  <data name="DensityNormal.Content" xml:space="preserve"><value>Normal</value></data>
+  <data name="DensityCompact.Content" xml:space="preserve"><value>Compact</value></data>
   <data name="NotifyCard.Header" xml:space="preserve"><value>Notify when a download finishes</value></data>
   <data name="NotifyCard.Description" xml:space="preserve"><value>A Windows notification with a button that opens the folder.</value></data>
   <data name="NotifySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Notify when a download finishes</value></data>

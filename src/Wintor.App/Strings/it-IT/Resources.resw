@@ -151,6 +151,11 @@
   <data name="BackdropCard.Description" xml:space="preserve"><value>Colori a tinta unita, oppure Mica o Acrylic di Windows dietro la barra del titolo e il riquadro laterale. La trasparenza richiede che gli effetti di trasparenza di Windows siano attivi.</value></data>
   <data name="BackdropBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sfondo della finestra</value></data>
   <data name="BackdropSolid.Content" xml:space="preserve"><value>Tinta unita</value></data>
+  <data name="DensityCard.Header" xml:space="preserve"><value>Densità</value></data>
+  <data name="DensityCard.Description" xml:space="preserve"><value>La vista compatta riduce le righe della tabella, la barra dei comandi e i margini dell’elenco dei torrent. La dimensione del testo non cambia.</value></data>
+  <data name="DensityBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Densità</value></data>
+  <data name="DensityNormal.Content" xml:space="preserve"><value>Normale</value></data>
+  <data name="DensityCompact.Content" xml:space="preserve"><value>Compatta</value></data>
   <data name="NotifyCard.Header" xml:space="preserve"><value>Notifica al termine di un download</value></data>
   <data name="NotifyCard.Description" xml:space="preserve"><value>Una notifica di Windows con un pulsante che apre la cartella.</value></data>
   <data name="NotifySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Notifica al termine di un download</value></data>

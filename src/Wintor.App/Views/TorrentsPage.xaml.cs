@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage;
@@ -19,9 +20,13 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
 {
     private const double DefaultPaneHeight = 300;
     private const double MinPaneHeight = 140;
+    private const double NormalButtonWidth = 68;
+    private const double CompactButtonWidth = 48;
 
     private readonly AppSettings _settings = App.Services.GetRequiredService<AppSettings>();
     private readonly MenuFlyout _itemMenu = new();
+    private Density? _density;
+    private Density? _commandBarDensity;
     private bool _showingDialog;
     private bool _draggingRows;
     private double _paneHeightAtDragStart;
@@ -31,6 +36,8 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
         InitializeComponent();
         NavigationCacheMode = NavigationCacheMode.Required;
         _itemMenu.Opening += ItemMenu_Opening;
+        Commands.Loaded += (_, _) => ReloadCommandBar();
+
         // Also when the table, which takes drops of its own rows, marks them handled: a .torrent dropped on it is an add.
         AddHandler(DragOverEvent, new DragEventHandler(Page_DragOver), handledEventsToo: true);
         AddHandler(DropEvent, new DragEventHandler(Page_Drop), handledEventsToo: true);
@@ -58,6 +65,7 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
                 SizeTable(TableScroller.ActualWidth);
             }
         };
+        ApplyDensity();
         ColumnsButton.Flyout = CreateColumnsMenu();
         HeaderGrid.ContextFlyout = CreateColumnsMenu();
         UpdateHeaders();
@@ -95,6 +103,7 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
+        ApplyDensity();
         await ViewModel.InitializeAsync();
         await ShowPendingAddsAsync();
     }
@@ -113,6 +122,72 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
         {
             UpdateHeaders();
         }
+    }
+
+    // --- Density ---
+
+    /// <summary>
+    /// Lays the page out for the density chosen in Settings: page margins, command bar and table rows. Text, the columns
+    /// and the details pane stay as they are.
+    /// </summary>
+    private void ApplyDensity()
+    {
+        if (_density == _settings.Density)
+        {
+            return;
+        }
+
+        _density = _settings.Density;
+        bool compact = _density == Density.Compact;
+        LayoutRoot.Padding = compact ? new Thickness(12, 4, 12, 12) : new Thickness(24, 12, 24, 16);
+        CommandArea.Margin = compact ? new Thickness(-2, 0, 0, 2) : new Thickness(-2, 0, 0, 4);
+        TorrentList.ItemContainerStyle = (Style)Resources[compact ? "CompactRowStyle" : "NormalRowStyle"];
+
+        // The buttons' template reads their height from resources: 10 + 20 + 10 px instead of 14 + 20 + 14.
+        Commands.Resources["AppBarThemeCompactHeight"] = compact ? 40.0 : 48.0;
+        Commands.Resources["AppBarButtonContentViewboxCollapsedMargin"] = compact ? new Thickness(0, 10, 0, 10) : new Thickness(0, 14, 0, 14);
+        Commands.MaxHeight = compact ? 40 : double.PositiveInfinity; // it stays 48 on its own, whatever its buttons are
+        Commands.Resources["CommandButtonWidth"] = compact ? CompactButtonWidth : NormalButtonWidth;
+        ReloadCommandBar();
+    }
+
+    /// <summary>
+    /// A template that is already on screen looks its resources up again only when the theme changes: flip it there and
+    /// back. The "…" button takes its width from the application's resources, so it is set by hand.
+    /// </summary>
+    private void ReloadCommandBar()
+    {
+        if (!Commands.IsLoaded)
+        {
+            return; // Loaded comes back here
+        }
+
+        // The first time the template has just been made, with the right numbers.
+        if (_commandBarDensity is not null && _commandBarDensity != _density)
+        {
+            Commands.RequestedTheme = Commands.ActualTheme == ElementTheme.Dark ? ElementTheme.Light : ElementTheme.Dark;
+            Commands.RequestedTheme = ElementTheme.Default;
+        }
+
+        _commandBarDensity = _density;
+        if (FindMoreButton(Commands) is { } more)
+        {
+            more.Width = _density == Density.Compact ? CompactButtonWidth : NormalButtonWidth;
+        }
+    }
+
+    private static Button? FindMoreButton(DependencyObject parent)
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            DependencyObject child = VisualTreeHelper.GetChild(parent, i);
+            if ((child as Button is { Name: "MoreButton" } found ? found : FindMoreButton(child)) is { } more)
+            {
+                return more;
+            }
+        }
+
+        return null;
     }
 
     // --- Table layout ---

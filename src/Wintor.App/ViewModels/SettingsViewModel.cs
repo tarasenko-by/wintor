@@ -28,6 +28,7 @@ public partial class SettingsViewModel : ObservableObject
         DownloadDirectory = settings.DownloadDirectory;
         ThemeIndex = settings.Theme switch { ElementTheme.Light => 1, ElementTheme.Dark => 2, _ => 0 };
         BackdropIndex = (int)settings.Backdrop;
+        DensityIndex = (int)settings.Density;
         MaxDownloadKiB = settings.MaxDownloadKiB;
         MaxUploadKiB = settings.MaxUploadKiB;
         MaxActiveDownloads = settings.MaxActiveDownloads ?? 0;
@@ -62,6 +63,10 @@ public partial class SettingsViewModel : ObservableObject
     /// <summary>Index of <see cref="WindowBackdrop"/>.</summary>
     [ObservableProperty]
     public partial int BackdropIndex { get; set; }
+
+    /// <summary>Index of <see cref="Density"/>.</summary>
+    [ObservableProperty]
+    public partial int DensityIndex { get; set; }
 
     [ObservableProperty]
     public partial double MaxDownloadKiB { get; set; }
@@ -185,6 +190,10 @@ public partial class SettingsViewModel : ObservableObject
             Appearance.Apply();
         }
     }
+
+    // The torrents page applies it when the user goes back to it.
+    partial void OnDensityIndexChanged(int value) =>
+        Save(s => s.Density = (Density)Math.Clamp(value, 0, (int)Density.Compact));
 
     partial void OnMaxDownloadKiBChanged(double value) => SaveEngine(s => s.MaxDownloadKiB = Whole(value));
 

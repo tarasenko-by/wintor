@@ -5,6 +5,9 @@ while testing; tick them off after a look by hand. Newest on top.
 
 ## Open
 
+- [ ] **Compact density** — Settings → Appearance → Density → Compact, back to the torrents: rows, command bar and
+      margins shrink at once, nothing flickers between light and dark, scrolling and the selection stay. Narrow window:
+      commands in "…" have icon and label. Restart: still compact. High contrast and 200 % scaling look right.
 - [ ] **Store rating question** — only in the build installed from the Microsoft Store (a `winapp run` / sideloaded
       package and `wintor --demo` never ask). With Wintor first launched at least 3 days ago, let the 3rd torrent
       finish while the window is open and active: the system "Rate and review" dialog opens over Wintor, once. Close it
