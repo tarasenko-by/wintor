@@ -39,6 +39,7 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
 
     // Every socket and DNS query of the engine goes through it.
     private EngineNetwork? _network;
+    private LimitedTraffic? _limitedTraffic;
 
     // There is no network torrents may use: they all stay stopped, whatever is wanted of them, and what is wanted stays
     // as it is. Until InitializeAsync has read what is wanted (_loaded), a network that comes back only lifts this.
@@ -168,6 +169,7 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
 
         cancellationToken.ThrowIfCancellationRequested();
         _engine = engine;
+        _limitedTraffic = new LimitedTraffic(Log);
         _pausedIds = await LoadIdsAsync(PausedPath);
         _queuedIds = await LoadIdsAsync(QueuedPath);
         _savedPausedIds = [.. _pausedIds];
@@ -1095,6 +1097,7 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         {
             _engine.Dispose();
             _engine = null;
+            await _limitedTraffic!.DisposeAsync();
 
             // Last: until here it carried the goodbyes to the trackers. Those still waiting for an answer end now.
             await _network!.DisposeAsync();
