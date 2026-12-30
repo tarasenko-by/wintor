@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 using System.Net.Sockets;
 using Wintor.Core;
 
@@ -94,7 +94,7 @@ public sealed class MonoTorrentEngineTests : IDisposable
         string id;
         await using (var engine = await CreateEngineAsync(port))
         {
-            id = await engine.AddMagnetAsync(Magnet, DownloadDir, queued: true);
+            id = await engine.AddMagnetAsync(Magnet, DownloadDir, AddAs.Queued);
             Assert.Equal(TorrentStatus.Queued, Assert.Single(engine.GetSnapshots()).Status);
         }
 
@@ -109,11 +109,120 @@ public sealed class MonoTorrentEngineTests : IDisposable
     public async Task PauseOfAQueuedTorrent_TakesItOutOfTheQueue()
     {
         await using var engine = await CreateEngineAsync();
-        string id = await engine.AddMagnetAsync(Magnet, DownloadDir, queued: true);
+        string id = await engine.AddMagnetAsync(Magnet, DownloadDir, AddAs.Queued);
 
         await engine.PauseAsync(id);
 
         Assert.Equal(TorrentStatus.Paused, Assert.Single(engine.GetSnapshots()).Status);
+    }
+
+    [Fact]
+    public async Task ResumeFileInUseWhileStarting_TorrentStillGetsGoing()
+    {
+        // As when the state is saved at the very moment a torrent has checked its files.
+        string torrentPath = await CreateTorrentFileAsync();
+        string id = (await global::MonoTorrent.Torrent.LoadAsync(torrentPath)).InfoHashes.V1OrV2.ToHex();
+        string resumeFolder = Path.Combine(_root, "data", "cache", "fastresume");
+        Directory.CreateDirectory(resumeFolder);
+        await using var engine = await CreateEngineAsync();
+        Task adding;
+        using (new FileStream(Path.Combine(resumeFolder, id + ".fresume"), FileMode.Create, FileAccess.ReadWrite, FileShare.None))
+        {
+            adding = engine.AddTorrentFileAsync(torrentPath, Path.Combine(_root, "source"));
+            await WaitUntilAsync(() => engine.GetSnapshots() is [{ Status: TorrentStatus.Checking, Progress: 1 }]);
+            await Task.Delay(200);
+            Assert.Equal(TorrentStatus.Checking, engine.GetSnapshots().Single().Status);
+        }
+
+        await adding;
+        await WaitUntilAsync(() => engine.GetSnapshots().Single().Status == TorrentStatus.Seeding);
+    }
+
+    [Theory]
+    [InlineData(AddAs.Paused, TorrentStatus.Paused)]
+    [InlineData(AddAs.Queued, TorrentStatus.Queued)]
+    public async Task AddedFromBytesAsWaiting_NeverConnects_AndStillWaitsAfterARestart(AddAs addAs, TorrentStatus status)
+    {
+        using var tracker = new TcpListener(IPAddress.Loopback, 0);
+        tracker.Start();
+        byte[] torrent = await File.ReadAllBytesAsync(await CreateTorrentFileAsync($"http://127.0.0.1:{((IPEndPoint)tracker.LocalEndpoint).Port}/announce"));
+        string id;
+        await using (var engine = await CreateEngineAsync())
+        {
+            id = await engine.AddTorrentFileAsync(torrent, DownloadDir, new Dictionary<int, FilePriority> { [1] = FilePriority.Skip }, addAs);
+
+            Assert.True(engine.HasTorrent(id));
+            Assert.Equal(status, engine.GetSnapshots().Single().Status);
+            Assert.Equal(FilePriority.Skip, (await engine.GetDetailsAsync(id))!.Files[1].Priority);
+            Assert.Empty(Directory.GetFiles(Path.Combine(_root, "data"), "*.torrent"));
+            Assert.Empty(Directory.GetFileSystemEntries(DownloadDir));
+        }
+
+        await using var restarted = await CreateEngineAsync();
+        await Task.Delay(500);
+        Assert.Equal(status, restarted.GetSnapshots().Single().Status);
+        Assert.False(tracker.Pending(), "It asked its tracker.");
+
+        await restarted.StartAsync(id);
+        await WaitUntilAsync(tracker.Pending);
+    }
+
+    [Fact]
+    public async Task AddingATorrentThatIsThere_ChangesNothing()
+    {
+        await using var engine = await CreateEngineAsync();
+        string path = await CreateTorrentFileAsync();
+        string id = await engine.AddTorrentFileAsync(path, DownloadDir, null, AddAs.Paused);
+
+        // Also twice at once, as from a feed and from the user.
+        byte[] torrent = await File.ReadAllBytesAsync(path);
+        string other = Path.Combine(_root, "other");
+        string[] ids = await Task.WhenAll(
+            engine.AddTorrentFileAsync(torrent, other), engine.AddTorrentFileAsync(path, other), engine.AddTorrentFileAsync(torrent, other, null, AddAs.Queued));
+
+        Assert.All(ids, i => Assert.Equal(id, i));
+        TorrentSnapshot snapshot = engine.GetSnapshots().Single();
+        Assert.Equal(TorrentStatus.Paused, snapshot.Status);
+        Assert.Equal(DownloadDir, snapshot.SavePath);
+        Assert.False(Directory.Exists(other));
+    }
+
+    [Fact]
+    public async Task AddingTheSameTorrentTwiceAtOnce_AddsOne()
+    {
+        await using var engine = await CreateEngineAsync();
+        string path = await CreateTorrentFileAsync();
+
+        string[] ids = await Task.WhenAll(Enumerable.Range(0, 5).Select(_ => engine.AddTorrentFileAsync(path, DownloadDir, null, AddAs.Paused)));
+
+        Assert.Single(ids.Distinct());
+        Assert.Single(engine.GetSnapshots());
+    }
+
+    [Fact]
+    public async Task RemovedAndAddedAgainAsPaused_IsPaused()
+    {
+        await using var engine = await CreateEngineAsync();
+        string path = await CreateTorrentFileAsync();
+        string id = await engine.AddTorrentFileAsync(path, DownloadDir);
+
+        Task removing = engine.RemoveAsync(id, deleteFiles: false);
+        Assert.False(engine.HasTorrent(id));
+        await engine.AddTorrentFileAsync(path, DownloadDir, null, AddAs.Paused);
+        await removing;
+
+        Assert.Equal(TorrentStatus.Paused, engine.GetSnapshots().Single().Status);
+    }
+
+    [Fact]
+    public async Task BytesThatAreNoTorrent_AddNothing()
+    {
+        await using var engine = await CreateEngineAsync();
+
+        await Assert.ThrowsAnyAsync<Exception>(() => engine.AddTorrentFileAsync("<html>Log in</html>"u8.ToArray(), DownloadDir));
+
+        Assert.Empty(engine.GetSnapshots());
+        Assert.Empty(Directory.GetFiles(Path.Combine(_root, "data"), "*.torrent"));
     }
 
     [Fact]
@@ -464,7 +573,7 @@ public sealed class MonoTorrentEngineTests : IDisposable
     }
 
     /// <summary>A two-file torrent made from our own temporary files, so no network or third-party content is needed.</summary>
-    private async Task<string> CreateTorrentFileAsync()
+    private async Task<string> CreateTorrentFileAsync(string? tracker = null)
     {
         string source = Path.Combine(_root, "source", "payload");
         Directory.CreateDirectory(source);
@@ -472,6 +581,11 @@ public sealed class MonoTorrentEngineTests : IDisposable
         await File.WriteAllTextAsync(Path.Combine(source, "b.txt"), new string('b', 70_000));
 
         var creator = new global::MonoTorrent.TorrentCreator();
+        if (tracker is not null)
+        {
+            creator.Announces.Add([tracker]);
+        }
+
         var torrent = await creator.CreateAsync(new global::MonoTorrent.TorrentFileSource(source));
         string path = Path.Combine(_root, "payload.torrent");
         await File.WriteAllBytesAsync(path, torrent.Encode());

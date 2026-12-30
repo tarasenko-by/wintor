@@ -131,7 +131,7 @@ public sealed class DemoEngine : ITorrentEngine
 
     public Task ApplyOptionsAsync(EngineOptions options) => Task.CompletedTask;
 
-    public Task<string> AddMagnetAsync(string magnetLink, string saveDirectory, bool queued = false) =>
+    public Task<string> AddMagnetAsync(string magnetLink, string saveDirectory, AddAs addAs = AddAs.Started) =>
         throw new InvalidOperationException("The demo does not add torrents.");
 
     /// <summary>Whatever file is picked, the add dialog shows this one; adding it fails like any other.</summary>
@@ -144,8 +144,13 @@ public sealed class DemoEngine : ITorrentEngine
             sintel.Files.Select((f, i) => new TorrentMetadataFile(i, f.Path, (long)(sintel.Size * f.Share))).ToList()));
     }
 
-    public Task<string> AddTorrentFileAsync(string torrentFilePath, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities = null, bool queued = false) =>
+    public Task<string> AddTorrentFileAsync(string torrentFilePath, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities = null, AddAs addAs = AddAs.Started) =>
         throw new InvalidOperationException("The demo does not add torrents.");
+
+    public Task<string> AddTorrentFileAsync(ReadOnlyMemory<byte> torrentFile, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities = null, AddAs addAs = AddAs.Started) =>
+        throw new InvalidOperationException("The demo does not add torrents.");
+
+    public bool HasTorrent(string id) => _items.Any(i => i.Id == id);
 
     // A magnet link whose files are not known yet goes back to getting them.
     public Task StartAsync(IReadOnlyCollection<string> ids) =>

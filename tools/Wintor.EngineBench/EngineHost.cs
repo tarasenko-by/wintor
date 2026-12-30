@@ -68,7 +68,7 @@ internal static class EngineHost
     private static async Task<HostReply> AddAsync(ITorrentEngine engine, ClientEngine inside, EngineLimits limits, HostRequest request)
     {
         // Held back first: the limit per torrent has to be in place before it connects to anyone.
-        string id = await engine.AddTorrentFileAsync(request.Torrent!, request.Save!, queued: true);
+        string id = await engine.AddTorrentFileAsync(request.Torrent!, request.Save!, addAs: AddAs.Queued);
         TorrentManager manager = inside.Torrents.Single(t => t.InfoHashes.V1OrV2.ToHex() == id);
         await manager.UpdateSettingsAsync(limits.Apply(manager.Settings));
         await engine.StartAsync(id);
