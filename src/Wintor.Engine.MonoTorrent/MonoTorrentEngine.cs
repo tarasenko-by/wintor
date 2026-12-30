@@ -67,6 +67,9 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
     // Torrents started this session: their piece map is loaded and tells whether they have data.
     private readonly HashSet<string> _startedIds = [];
 
+    // Since when a torrent looks as if its start had broken off (see IsStuck).
+    private readonly Dictionary<string, long> _stuckSince = [];
+
     // MonoTorrent does not save which pieces a torrent asks for first, so the adapter does.
     private Dictionary<string, DownloadOrder> _orders = [];
 
@@ -927,11 +930,19 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
             removing = [.. _removingIds];
         }
 
-        var snapshots = Managers().Where(m => !removing.Contains(IdOf(m))).Select(ToSnapshot).ToList();
+        List<TorrentManager> managers = Managers().Where(m => !removing.Contains(IdOf(m))).ToList();
+        var snapshots = managers.Select(ToSnapshot).ToList();
         foreach (string id in _rates.Keys.Except(snapshots.Select(s => s.Id)).ToList())
         {
             _rates.Remove(id);
             _mediaFiles.Remove(id);
+            _stuckSince.Remove(id);
+        }
+
+        foreach (TorrentManager manager in managers.Where(IsStuck))
+        {
+            _stuckSince.Remove(IdOf(manager));
+            _ = StartAgainAsync(IdOf(manager));
         }
 
         // Asked for once a second anyway, so this is where closed players are noticed.
@@ -941,6 +952,51 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         }
 
         return snapshots;
+    }
+
+    /// <summary>
+    /// MonoTorrent writes what a torrent has when it starts, nobody hears if that fails, and the torrent then stays at
+    /// "checking, 100 %" for good. It fails when <see cref="SaveStateAsync"/> writes the same file at that moment (or a
+    /// virus scanner reads it). The files are checked by then, so what is left takes moments.
+    /// </summary>
+    private bool IsStuck(TorrentManager manager)
+    {
+        string id = IdOf(manager);
+        if (manager is not { HashChecked: true, State: TorrentState.Hashing or TorrentState.Starting })
+        {
+            _stuckSince.Remove(id);
+            return false;
+        }
+
+        // Starting looks for the files first, and their disk may have to wake up.
+        TimeSpan patience = TimeSpan.FromSeconds(manager.State == TorrentState.Hashing ? 1 : 15);
+        long now = Environment.TickCount64;
+        return !_stuckSince.TryAdd(id, now) && now - _stuckSince[id] >= patience.TotalMilliseconds;
+    }
+
+    private async Task StartAgainAsync(string id)
+    {
+        try
+        {
+            await ForEachAsync(
+                [id],
+                _ => { },
+                async (_, manager) =>
+                {
+                    if (manager is { HashChecked: true, State: TorrentState.Hashing or TorrentState.Starting })
+                    {
+                        await StopNowAsync(manager);
+                    }
+
+                    // Its files are checked, so it does not start over.
+                    await SettleAsync(id, manager);
+                },
+                () => Task.CompletedTask);
+        }
+        catch (Exception e)
+        {
+            Log?.Invoke("A torrent whose start broke off could not start again.", e);
+        }
     }
 
     public async Task SaveStateAsync()

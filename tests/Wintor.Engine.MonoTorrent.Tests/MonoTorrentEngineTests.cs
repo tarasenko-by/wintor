@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 using System.Net.Sockets;
 using Wintor.Core;
 
@@ -114,6 +114,28 @@ public sealed class MonoTorrentEngineTests : IDisposable
         await engine.PauseAsync(id);
 
         Assert.Equal(TorrentStatus.Paused, Assert.Single(engine.GetSnapshots()).Status);
+    }
+
+    [Fact]
+    public async Task ResumeFileInUseWhileStarting_TorrentStillGetsGoing()
+    {
+        // As when the state is saved at the very moment a torrent has checked its files.
+        string torrentPath = await CreateTorrentFileAsync();
+        string id = (await global::MonoTorrent.Torrent.LoadAsync(torrentPath)).InfoHashes.V1OrV2.ToHex();
+        string resumeFolder = Path.Combine(_root, "data", "cache", "fastresume");
+        Directory.CreateDirectory(resumeFolder);
+        await using var engine = await CreateEngineAsync();
+        Task adding;
+        using (new FileStream(Path.Combine(resumeFolder, id + ".fresume"), FileMode.Create, FileAccess.ReadWrite, FileShare.None))
+        {
+            adding = engine.AddTorrentFileAsync(torrentPath, Path.Combine(_root, "source"));
+            await WaitUntilAsync(() => engine.GetSnapshots() is [{ Status: TorrentStatus.Checking, Progress: 1 }]);
+            await Task.Delay(200);
+            Assert.Equal(TorrentStatus.Checking, engine.GetSnapshots().Single().Status);
+        }
+
+        await adding;
+        await WaitUntilAsync(() => engine.GetSnapshots().Single().Status == TorrentStatus.Seeding);
     }
 
     [Fact]
