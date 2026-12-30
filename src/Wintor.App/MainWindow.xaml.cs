@@ -271,6 +271,9 @@ public sealed partial class MainWindow : Window
             case { } tag when tag.StartsWith("label:", StringComparison.Ordinal):
                 _torrents.ShowLabel(tag["label:".Length..]);
                 break;
+            case "page:feeds":
+                Navigate(typeof(FeedsPage));
+                return;
             default:
                 return;
         }
@@ -745,6 +748,7 @@ public sealed partial class MainWindow : Window
         try
         {
             await App.Services.GetRequiredService<WatchFolderService>().StopAsync();
+            await App.Services.GetRequiredService<FeedHost>().StopAsync();
             await App.Services.GetRequiredService<ITorrentEngine>().DisposeAsync();
         }
         finally

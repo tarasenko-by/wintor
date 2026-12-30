@@ -514,4 +514,139 @@
   <data name="CreateDialog_Done" xml:space="preserve"><value>Torrent erstellt</value></data>
   <data name="CreateDialog_Seeding" xml:space="preserve"><value>Wintor prüft die Dateien und teilt sie dann. Lassen Sie sie, wo sie sind.</value></data>
   <data name="CreateDialog_SeedFailed" xml:space="preserve"><value>Das Seeding wurde nicht gestartet: {0}</value></data>
+  <data name="NavFeedsItem.Content" xml:space="preserve"><value>Feeds</value></data>
+  <data name="Search_Feeds" xml:space="preserve"><value>Feeds durchsuchen</value></data>
+  <data name="Notification_FromFeeds" xml:space="preserve"><value>Aus deinen Feeds hinzugefügt: {0}</value></data>
+  <data name="FeedsTab.Text" xml:space="preserve"><value>Feeds</value></data>
+  <data name="FeedsRulesTab.Text" xml:space="preserve"><value>Automatische Downloads</value></data>
+  <data name="FeedsCheckAll.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Alle Feeds jetzt prüfen</value></data>
+  <data name="FeedsCheckAll.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Alle Feeds jetzt prüfen</value></data>
+  <data name="FeedCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Jetzt prüfen</value></data>
+  <data name="FeedCheck.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Jetzt prüfen</value></data>
+  <data name="FeedMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Mehr</value></data>
+  <data name="FeedMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Mehr</value></data>
+  <data name="FeedItemDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Herunterladen</value></data>
+  <data name="FeedsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Feeds</value></data>
+  <data name="FeedItems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Einträge dieses Feeds</value></data>
+  <data name="FeedsRuleList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Regeln</value></data>
+  <data name="FeedsNothingFound.Text" xml:space="preserve"><value>In diesem Feed passt nichts zu deiner Suche.</value></data>
+  <data name="FeedsEmptyTitle.Text" xml:space="preserve"><value>Folge Websites, die Torrents veröffentlichen</value></data>
+  <data name="FeedsEmptyHint.Text" xml:space="preserve"><value>Viele Websites haben einen Feed: eine Liste der Neuheiten, auch RSS genannt. Suche auf der Website den Link „RSS“, kopiere seine Adresse und füge sie hier hinzu. Neues erscheint dann von selbst, und Wintor kann herunterladen, was du auswählst.</value></data>
+  <data name="FeedsEmptyAdd.Content" xml:space="preserve"><value>Feed hinzufügen</value></data>
+  <data name="FeedProblemBar.Title" xml:space="preserve"><value>Dieser Feed konnte nicht geprüft werden</value></data>
+  <data name="FeedWaitingBar.Title" xml:space="preserve"><value>Warten auf das Netzwerk</value></data>
+  <data name="FeedsRuleOrder.Text" xml:space="preserve"><value>Passen mehrere Regeln, entscheidet die erste in dieser Liste.</value></data>
+  <data name="FeedsRulesEmptyTitle.Text" xml:space="preserve"><value>Lass Wintor Neues herunterladen</value></data>
+  <data name="FeedsRulesEmptyHint.Text" xml:space="preserve"><value>Lege eine Regel mit den gesuchten Wörtern an, zum Beispiel „ubuntu desktop“. Erscheint in einem Feed ein Eintrag mit diesen Wörtern, lädt Wintor ihn von selbst herunter.</value></data>
+  <data name="FeedNameBox.Header" xml:space="preserve"><value>Name</value></data>
+  <data name="FeedAddressBox.Header" xml:space="preserve"><value>Adresse des Feeds</value></data>
+  <data name="FeedAddressHint.Text" xml:space="preserve"><value>Suche auf der Website nach einem Link namens „RSS“ oder „Feed“. Enthält die Adresse deinen persönlichen Schlüssel, zeigt Wintor sie nur hier.</value></data>
+  <data name="FeedIntervalBox.Header" xml:space="preserve"><value>Nach Neuem suchen</value></data>
+  <data name="FeedDialogChecking.Text" xml:space="preserve"><value>Adresse wird geprüft…</value></data>
+  <data name="FeedDialog_AddTitle" xml:space="preserve"><value>Feed hinzufügen</value></data>
+  <data name="FeedDialog_EditTitle" xml:space="preserve"><value>Feed bearbeiten</value></data>
+  <data name="FeedDialog_Add" xml:space="preserve"><value>Hinzufügen</value></data>
+  <data name="FeedDialog_Save" xml:space="preserve"><value>Speichern</value></data>
+  <data name="FeedDialog_NotAnAddress" xml:space="preserve"><value>Das ist keine Webadresse. Sie sollte mit https:// oder http:// beginnen.</value></data>
+  <data name="FeedInterval_Auto" xml:space="preserve"><value>Automatisch</value></data>
+  <data name="FeedInterval_10" xml:space="preserve"><value>Alle 10 Minuten</value></data>
+  <data name="FeedInterval_30" xml:space="preserve"><value>Alle 30 Minuten</value></data>
+  <data name="FeedInterval_60" xml:space="preserve"><value>Jede Stunde</value></data>
+  <data name="FeedInterval_180" xml:space="preserve"><value>Alle 3 Stunden</value></data>
+  <data name="FeedInterval_360" xml:space="preserve"><value>Alle 6 Stunden</value></data>
+  <data name="FeedInterval_720" xml:space="preserve"><value>Alle 12 Stunden</value></data>
+  <data name="FeedInterval_1440" xml:space="preserve"><value>Einmal am Tag</value></data>
+  <data name="FeedRuleContains.Header" xml:space="preserve"><value>Wörter, die der Name enthalten muss</value></data>
+  <data name="FeedRuleContains.PlaceholderText" xml:space="preserve"><value>Zum Beispiel: ubuntu desktop</value></data>
+  <data name="FeedRuleExcludes.Header" xml:space="preserve"><value>Wörter, die er nicht enthalten darf</value></data>
+  <data name="FeedRuleExcludes.PlaceholderText" xml:space="preserve"><value>Zum Beispiel: beta</value></data>
+  <data name="FeedRulePatternError.Text" xml:space="preserve"><value>Der reguläre Ausdruck enthält einen Fehler.</value></data>
+  <data name="FeedRuleFeed.Header" xml:space="preserve"><value>Suchen in</value></data>
+  <data name="FeedRuleFeed.PlaceholderText" xml:space="preserve"><value>Feed auswählen</value></data>
+  <data name="FeedRulePreview.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Was die Regel jetzt findet</value></data>
+  <data name="FeedRuleDefaultFolder.Content" xml:space="preserve"><value>Standard verwenden</value></data>
+  <data name="FeedRuleLabel.Header" xml:space="preserve"><value>Label</value></data>
+  <data name="FeedRuleLabel.PlaceholderText" xml:space="preserve"><value>Kein Label</value></data>
+  <data name="FeedRulePaused.Content" xml:space="preserve"><value>Pausiert hinzufügen, ich starte sie selbst</value></data>
+  <data name="FeedRuleMore.Header" xml:space="preserve"><value>Weitere Optionen</value></data>
+  <data name="FeedRuleName.Header" xml:space="preserve"><value>Name der Regel</value></data>
+  <data name="FeedRuleMinSize.Header" xml:space="preserve"><value>Mindestens, GB</value></data>
+  <data name="FeedRuleMaxSize.Header" xml:space="preserve"><value>Höchstens, GB</value></data>
+  <data name="FeedRuleOncePerEpisode.Content" xml:space="preserve"><value>Jede Folge einer Serie nur einmal</value></data>
+  <data name="FeedRuleProper.Content" xml:space="preserve"><value>Folge durch korrigierte Fassung ersetzen (PROPER, REPACK)</value></data>
+  <data name="FeedRuleRegex.Content" xml:space="preserve"><value>Die Wörter sind reguläre Ausdrücke</value></data>
+  <data name="FeedRule_NewTitle" xml:space="preserve"><value>Neues automatisch herunterladen</value></data>
+  <data name="FeedRule_EditTitle" xml:space="preserve"><value>Regel bearbeiten</value></data>
+  <data name="FeedRule_Create" xml:space="preserve"><value>Erstellen</value></data>
+  <data name="FeedRule_ChooseFeed" xml:space="preserve"><value>Wähle einen Feed, um zu sehen, was die Regel findet.</value></data>
+  <data name="FeedRule_PreviewNoItems" xml:space="preserve"><value>Es gibt noch keine Einträge, um die Regel auszuprobieren.</value></data>
+  <data name="FeedRule_PreviewNone" xml:space="preserve"><value>Derzeit passt nichts. Neue Einträge werden ebenfalls geprüft.</value></data>
+  <data name="FeedRule_Preview" xml:space="preserve"><value>Passt jetzt: {0} von {1}</value></data>
+  <data name="FeedMatch_Matches" xml:space="preserve"><value>wird heruntergeladen</value></data>
+  <data name="FeedMatch_MissingWord" xml:space="preserve"><value>Andere Wörter</value></data>
+  <data name="FeedMatch_HasExcludedWord" xml:space="preserve"><value>Ausgeschlossenes Wort</value></data>
+  <data name="FeedMatch_TooSmall" xml:space="preserve"><value>Zu klein</value></data>
+  <data name="FeedMatch_TooLarge" xml:space="preserve"><value>Zu groß</value></data>
+  <data name="FeedMatch_SizeUnknown" xml:space="preserve"><value>Größe unbekannt</value></data>
+  <data name="FeedMatch_NothingToDownload" xml:space="preserve"><value>Kein Torrent</value></data>
+  <data name="FeedMatch_InvalidPattern" xml:space="preserve"><value>Fehler im Ausdruck</value></data>
+  <data name="FeedMatch_PatternTooSlow" xml:space="preserve"><value>Ausdruck ist zu langsam</value></data>
+  <data name="FeedMatch_AlreadyAdded" xml:space="preserve"><value>Bereits hinzugefügt</value></data>
+  <data name="FeedMatch_EpisodeAlreadyAdded" xml:space="preserve"><value>Folge bereits vorhanden</value></data>
+  <data name="FeedMatch_SameTorrent" xml:space="preserve"><value>Gleicher Torrent</value></data>
+  <data name="FeedMatch_TakenByAnotherRule" xml:space="preserve"><value>Eine andere Regel greift</value></data>
+  <data name="FeedProblem_NetworkClosed" xml:space="preserve"><value>Das für Torrents gewählte Netzwerk (VPN oder Proxy) ist nicht verbunden. Sobald es zurück ist, geht es von selbst weiter.</value></data>
+  <data name="FeedProblem_Unreachable" xml:space="preserve"><value>Die Website antwortet nicht. Prüfe die Adresse und deine Internetverbindung.</value></data>
+  <data name="FeedProblem_InsecureConnection" xml:space="preserve"><value>Eine sichere Verbindung ist nicht möglich: Das Zertifikat der Website ist ungültig.</value></data>
+  <data name="FeedProblem_Timeout" xml:space="preserve"><value>Die Website braucht zu lange, um zu antworten.</value></data>
+  <data name="FeedProblem_AccessDenied" xml:space="preserve"><value>Die Website verweigert den Zugriff. Vielleicht braucht die Adresse einen neuen persönlichen Schlüssel.</value></data>
+  <data name="FeedProblem_NotFound" xml:space="preserve"><value>Unter dieser Adresse gibt es auf der Website nichts.</value></data>
+  <data name="FeedProblem_TooManyRequests" xml:space="preserve"><value>Die Website bittet Wintor, später wiederzukommen.</value></data>
+  <data name="FeedProblem_ServerError" xml:space="preserve"><value>Die Website hat gerade selbst ein Problem.</value></data>
+  <data name="FeedProblem_BadRedirect" xml:space="preserve"><value>Die Website leitet zu einer Adresse weiter, die Wintor nicht öffnet.</value></data>
+  <data name="FeedProblem_TooLarge" xml:space="preserve"><value>Die Website hat mehr gesendet, als Wintor annimmt.</value></data>
+  <data name="FeedProblem_NotAFeed" xml:space="preserve"><value>Unter dieser Adresse ist kein Feed, vielleicht eine normale Seite. Suche dort nach einem Link „RSS“.</value></data>
+  <data name="FeedProblem_NotATorrent" xml:space="preserve"><value>Der Link führt nicht zu einem Torrent.</value></data>
+  <data name="FeedProblem_AddFailed" xml:space="preserve"><value>Der Torrent konnte nicht hinzugefügt werden.</value></data>
+  <data name="Feeds_NextTry" xml:space="preserve"><value>Nächster Versuch: {0}.</value></data>
+  <data name="Feeds_Checking" xml:space="preserve"><value>Wird geprüft…</value></data>
+  <data name="Feeds_Waiting" xml:space="preserve"><value>Wartet auf das Netzwerk</value></data>
+  <data name="Feeds_NotChecked" xml:space="preserve"><value>Prüfung fehlgeschlagen</value></data>
+  <data name="Feeds_CheckedAt" xml:space="preserve"><value>Geprüft: {0}</value></data>
+  <data name="Feeds_NotYetChecked" xml:space="preserve"><value>Noch nicht geprüft</value></data>
+  <data name="Feeds_NoItems" xml:space="preserve"><value>In diesem Feed ist gerade nichts.</value></data>
+  <data name="Feeds_NoTorrent" xml:space="preserve"><value>Kein Torrent zum Herunterladen</value></data>
+  <data name="Feeds_ItemAdded" xml:space="preserve"><value>Hinzugefügt</value></data>
+  <data name="Feeds_ItemWaiting" xml:space="preserve"><value>Wartet</value></data>
+  <data name="Feeds_ItemFailed" xml:space="preserve"><value>Nicht hinzugefügt</value></data>
+  <data name="Feeds_DownloadOf" xml:space="preserve"><value>{0} herunterladen</value></data>
+  <data name="Feeds_MoreOf" xml:space="preserve"><value>Mehr: {0}</value></data>
+  <data name="Feeds_Add" xml:space="preserve"><value>Feed hinzufügen</value></data>
+  <data name="Feeds_NewRule" xml:space="preserve"><value>Neue Regel</value></data>
+  <data name="Feeds_CheckNow" xml:space="preserve"><value>Jetzt prüfen</value></data>
+  <data name="Feeds_Edit" xml:space="preserve"><value>Bearbeiten…</value></data>
+  <data name="Feeds_Remove" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="Feeds_RemoveTitle" xml:space="preserve"><value>Feed entfernen?</value></data>
+  <data name="Feeds_RemoveText" xml:space="preserve"><value>„{0}“ wird nicht mehr geprüft. Bereits daraus hinzugefügte Torrents bleiben.</value></data>
+  <data name="Feeds_RemoveRuleTitle" xml:space="preserve"><value>Regel entfernen?</value></data>
+  <data name="Feeds_RemoveRuleText" xml:space="preserve"><value>„{0}“ lädt nichts mehr herunter. Bereits hinzugefügte Torrents bleiben.</value></data>
+  <data name="Feeds_Download" xml:space="preserve"><value>Herunterladen</value></data>
+  <data name="Feeds_DownloadAgain" xml:space="preserve"><value>Erneut herunterladen</value></data>
+  <data name="Feeds_Similar" xml:space="preserve"><value>Ähnliches automatisch herunterladen…</value></data>
+  <data name="Feeds_OpenPage" xml:space="preserve"><value>Seite im Browser öffnen</value></data>
+  <data name="Feeds_MoveUp" xml:space="preserve"><value>Nach oben</value></data>
+  <data name="Feeds_MoveDown" xml:space="preserve"><value>Nach unten</value></data>
+  <data name="Feeds_AllFeeds" xml:space="preserve"><value>Alle Feeds</value></data>
+  <data name="Feeds_RuleAnything" xml:space="preserve"><value>Alles Neue</value></data>
+  <data name="Feeds_RuleNoFeed" xml:space="preserve"><value>Kein Feed: Er wurde entfernt</value></data>
+  <data name="Feeds_RuleWithout" xml:space="preserve"><value>ohne: {0}</value></data>
+  <data name="Feeds_RulePaused" xml:space="preserve"><value>pausiert hinzugefügt</value></data>
+  <data name="Feeds_SaveFailed" xml:space="preserve"><value>Die Änderung konnte nicht gespeichert werden. Prüfe, ob auf dem Datenträger Platz ist.</value></data>
+  <data name="Feeds_LoadRestored" xml:space="preserve"><value>Die gespeicherten Feeds waren beschädigt, Wintor nutzt die letzte Kopie. Prüfe, ob etwas fehlt.</value></data>
+  <data name="Feeds_LoadLost" xml:space="preserve"><value>Die gespeicherten Feeds waren beschädigt und konnten nicht wiederhergestellt werden. Bitte füge sie erneut hinzu.</value></data>
+  <data name="Feeds_LoadUnavailable" xml:space="preserve"><value>Die gespeicherten Feeds können gerade nicht gelesen werden. Starte Wintor neu, um es erneut zu versuchen.</value></data>
+  <data name="Feeds_AskTitle" xml:space="preserve"><value>Auch das herunterladen, was schon da ist?</value></data>
+  <data name="Feeds_AskText" xml:space="preserve"><value>Einträge, die jetzt zur Regel passen: {0}. Diese herunterladen oder nur die, die später dazukommen?</value></data>
+  <data name="Feeds_AskAll" xml:space="preserve"><value>Herunterladen ({0})</value></data>
+  <data name="Feeds_AskOnlyNew" xml:space="preserve"><value>Nur neue</value></data>
 </root>

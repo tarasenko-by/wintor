@@ -135,6 +135,12 @@
                             Text="{x:Bind Torrents.PausedCount, Mode=OneWay}" />
                     </Grid>
                 </NavigationViewItem>
+                <NavigationViewItem
+                    x:Name="NavFeeds"
+                    x:Uid="NavFeedsItem"
+                    AutomationProperties.AutomationId="NavFeeds"
+                    Icon="{icons:Huge Kind=Rss}"
+                    Tag="page:feeds" />
                 <NavigationViewItemHeader x:Name="LabelsHeader" x:Uid="NavLabelsHeader" />
                 <!--  Label items follow, added from Torrents.Labels (SyncLabelItems).  -->
             </NavigationView.MenuItems>

@@ -514,4 +514,139 @@
   <data name="CreateDialog_Done" xml:space="preserve"><value>种子已创建</value></data>
   <data name="CreateDialog_Seeding" xml:space="preserve"><value>Wintor 会先校验文件，然后开始做种。请不要移动文件。</value></data>
   <data name="CreateDialog_SeedFailed" xml:space="preserve"><value>做种未开始：{0}</value></data>
+  <data name="NavFeedsItem.Content" xml:space="preserve"><value>订阅源</value></data>
+  <data name="Search_Feeds" xml:space="preserve"><value>搜索订阅源</value></data>
+  <data name="Notification_FromFeeds" xml:space="preserve"><value>从订阅源添加：{0}</value></data>
+  <data name="FeedsTab.Text" xml:space="preserve"><value>订阅源</value></data>
+  <data name="FeedsRulesTab.Text" xml:space="preserve"><value>自动下载</value></data>
+  <data name="FeedsCheckAll.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>立即检查所有订阅源</value></data>
+  <data name="FeedsCheckAll.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>立即检查所有订阅源</value></data>
+  <data name="FeedCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>立即检查</value></data>
+  <data name="FeedCheck.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>立即检查</value></data>
+  <data name="FeedMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>更多</value></data>
+  <data name="FeedMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>更多</value></data>
+  <data name="FeedItemDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>下载</value></data>
+  <data name="FeedsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>订阅源</value></data>
+  <data name="FeedItems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>此订阅源中的条目</value></data>
+  <data name="FeedsRuleList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>规则</value></data>
+  <data name="FeedsNothingFound.Text" xml:space="preserve"><value>此订阅源中没有与搜索匹配的内容。</value></data>
+  <data name="FeedsEmptyTitle.Text" xml:space="preserve"><value>关注发布种子的网站</value></data>
+  <data name="FeedsEmptyHint.Text" xml:space="preserve"><value>许多网站都有订阅源，也叫 RSS，即新内容列表。在网站上找到“RSS”链接，复制其地址并添加到这里。新条目会自动出现，Wintor 还可以下载你选择的内容。</value></data>
+  <data name="FeedsEmptyAdd.Content" xml:space="preserve"><value>添加订阅源</value></data>
+  <data name="FeedProblemBar.Title" xml:space="preserve"><value>无法检查此订阅源</value></data>
+  <data name="FeedWaitingBar.Title" xml:space="preserve"><value>正在等待网络</value></data>
+  <data name="FeedsRuleOrder.Text" xml:space="preserve"><value>如果有多条规则符合，以列表中靠前的为准。</value></data>
+  <data name="FeedsRulesEmptyTitle.Text" xml:space="preserve"><value>让 Wintor 下载新内容</value></data>
+  <data name="FeedsRulesEmptyHint.Text" xml:space="preserve"><value>用你要找的词创建规则，例如“ubuntu desktop”。订阅源中出现包含这些词的条目时，Wintor 会自动下载。</value></data>
+  <data name="FeedNameBox.Header" xml:space="preserve"><value>名称</value></data>
+  <data name="FeedAddressBox.Header" xml:space="preserve"><value>订阅源地址</value></data>
+  <data name="FeedAddressHint.Text" xml:space="preserve"><value>在网站上查找名为“RSS”或“Feed”的链接。如果地址含有你的个人密钥，Wintor 只会在这里显示它。</value></data>
+  <data name="FeedIntervalBox.Header" xml:space="preserve"><value>检查新条目</value></data>
+  <data name="FeedDialogChecking.Text" xml:space="preserve"><value>正在检查地址…</value></data>
+  <data name="FeedDialog_AddTitle" xml:space="preserve"><value>添加订阅源</value></data>
+  <data name="FeedDialog_EditTitle" xml:space="preserve"><value>编辑订阅源</value></data>
+  <data name="FeedDialog_Add" xml:space="preserve"><value>添加</value></data>
+  <data name="FeedDialog_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="FeedDialog_NotAnAddress" xml:space="preserve"><value>这不是网址。网址应以 https:// 或 http:// 开头。</value></data>
+  <data name="FeedInterval_Auto" xml:space="preserve"><value>自动</value></data>
+  <data name="FeedInterval_10" xml:space="preserve"><value>每 10 分钟</value></data>
+  <data name="FeedInterval_30" xml:space="preserve"><value>每 30 分钟</value></data>
+  <data name="FeedInterval_60" xml:space="preserve"><value>每小时</value></data>
+  <data name="FeedInterval_180" xml:space="preserve"><value>每 3 小时</value></data>
+  <data name="FeedInterval_360" xml:space="preserve"><value>每 6 小时</value></data>
+  <data name="FeedInterval_720" xml:space="preserve"><value>每 12 小时</value></data>
+  <data name="FeedInterval_1440" xml:space="preserve"><value>每天一次</value></data>
+  <data name="FeedRuleContains.Header" xml:space="preserve"><value>名称必须包含的词</value></data>
+  <data name="FeedRuleContains.PlaceholderText" xml:space="preserve"><value>例如：ubuntu desktop</value></data>
+  <data name="FeedRuleExcludes.Header" xml:space="preserve"><value>不得包含的词</value></data>
+  <data name="FeedRuleExcludes.PlaceholderText" xml:space="preserve"><value>例如：beta</value></data>
+  <data name="FeedRulePatternError.Text" xml:space="preserve"><value>正则表达式有错误。</value></data>
+  <data name="FeedRuleFeed.Header" xml:space="preserve"><value>查找范围</value></data>
+  <data name="FeedRuleFeed.PlaceholderText" xml:space="preserve"><value>选择订阅源</value></data>
+  <data name="FeedRulePreview.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>规则现在找到的内容</value></data>
+  <data name="FeedRuleDefaultFolder.Content" xml:space="preserve"><value>使用默认</value></data>
+  <data name="FeedRuleLabel.Header" xml:space="preserve"><value>标签</value></data>
+  <data name="FeedRuleLabel.PlaceholderText" xml:space="preserve"><value>无标签</value></data>
+  <data name="FeedRulePaused.Content" xml:space="preserve"><value>以暂停状态添加，由我自行开始</value></data>
+  <data name="FeedRuleMore.Header" xml:space="preserve"><value>更多选项</value></data>
+  <data name="FeedRuleName.Header" xml:space="preserve"><value>规则名称</value></data>
+  <data name="FeedRuleMinSize.Header" xml:space="preserve"><value>至少（GB）</value></data>
+  <data name="FeedRuleMaxSize.Header" xml:space="preserve"><value>至多（GB）</value></data>
+  <data name="FeedRuleOncePerEpisode.Content" xml:space="preserve"><value>剧集的每一集只下载一次</value></data>
+  <data name="FeedRuleProper.Content" xml:space="preserve"><value>用修正版（PROPER、REPACK）替换剧集</value></data>
+  <data name="FeedRuleRegex.Content" xml:space="preserve"><value>将这些词作为正则表达式</value></data>
+  <data name="FeedRule_NewTitle" xml:space="preserve"><value>自动下载新内容</value></data>
+  <data name="FeedRule_EditTitle" xml:space="preserve"><value>编辑规则</value></data>
+  <data name="FeedRule_Create" xml:space="preserve"><value>创建</value></data>
+  <data name="FeedRule_ChooseFeed" xml:space="preserve"><value>选择订阅源以查看规则找到的内容。</value></data>
+  <data name="FeedRule_PreviewNoItems" xml:space="preserve"><value>还没有可用来测试规则的条目。</value></data>
+  <data name="FeedRule_PreviewNone" xml:space="preserve"><value>目前没有符合的内容。新条目也会被检查。</value></data>
+  <data name="FeedRule_Preview" xml:space="preserve"><value>目前符合：{0} / {1}</value></data>
+  <data name="FeedMatch_Matches" xml:space="preserve"><value>将下载</value></data>
+  <data name="FeedMatch_MissingWord" xml:space="preserve"><value>词不符</value></data>
+  <data name="FeedMatch_HasExcludedWord" xml:space="preserve"><value>含排除词</value></data>
+  <data name="FeedMatch_TooSmall" xml:space="preserve"><value>太小</value></data>
+  <data name="FeedMatch_TooLarge" xml:space="preserve"><value>太大</value></data>
+  <data name="FeedMatch_SizeUnknown" xml:space="preserve"><value>大小未知</value></data>
+  <data name="FeedMatch_NothingToDownload" xml:space="preserve"><value>无种子</value></data>
+  <data name="FeedMatch_InvalidPattern" xml:space="preserve"><value>表达式有误</value></data>
+  <data name="FeedMatch_PatternTooSlow" xml:space="preserve"><value>表达式太慢</value></data>
+  <data name="FeedMatch_AlreadyAdded" xml:space="preserve"><value>已添加</value></data>
+  <data name="FeedMatch_EpisodeAlreadyAdded" xml:space="preserve"><value>该集已添加</value></data>
+  <data name="FeedMatch_SameTorrent" xml:space="preserve"><value>相同的种子</value></data>
+  <data name="FeedMatch_TakenByAnotherRule" xml:space="preserve"><value>由另一规则处理</value></data>
+  <data name="FeedProblem_NetworkClosed" xml:space="preserve"><value>为种子选择的网络（VPN 或代理）未连接。恢复后订阅源会自动继续。</value></data>
+  <data name="FeedProblem_Unreachable" xml:space="preserve"><value>网站没有响应。请检查地址和网络连接。</value></data>
+  <data name="FeedProblem_InsecureConnection" xml:space="preserve"><value>无法建立安全连接：网站的证书无效。</value></data>
+  <data name="FeedProblem_Timeout" xml:space="preserve"><value>网站响应时间过长。</value></data>
+  <data name="FeedProblem_AccessDenied" xml:space="preserve"><value>网站拒绝访问。地址可能需要新的个人密钥。</value></data>
+  <data name="FeedProblem_NotFound" xml:space="preserve"><value>网站的此地址没有任何内容。</value></data>
+  <data name="FeedProblem_TooManyRequests" xml:space="preserve"><value>网站要求 Wintor 稍后再来。</value></data>
+  <data name="FeedProblem_ServerError" xml:space="preserve"><value>网站目前自身出现问题。</value></data>
+  <data name="FeedProblem_BadRedirect" xml:space="preserve"><value>网站跳转到了 Wintor 不会打开的地址。</value></data>
+  <data name="FeedProblem_TooLarge" xml:space="preserve"><value>网站发送的数据超出 Wintor 接受的大小。</value></data>
+  <data name="FeedProblem_NotAFeed" xml:space="preserve"><value>此地址不是订阅源，可能是普通网页。请在页面上查找“RSS”链接。</value></data>
+  <data name="FeedProblem_NotATorrent" xml:space="preserve"><value>链接指向的不是种子。</value></data>
+  <data name="FeedProblem_AddFailed" xml:space="preserve"><value>无法添加种子。</value></data>
+  <data name="Feeds_NextTry" xml:space="preserve"><value>下次尝试：{0}。</value></data>
+  <data name="Feeds_Checking" xml:space="preserve"><value>正在检查…</value></data>
+  <data name="Feeds_Waiting" xml:space="preserve"><value>等待网络</value></data>
+  <data name="Feeds_NotChecked" xml:space="preserve"><value>无法检查</value></data>
+  <data name="Feeds_CheckedAt" xml:space="preserve"><value>已检查：{0}</value></data>
+  <data name="Feeds_NotYetChecked" xml:space="preserve"><value>尚未检查</value></data>
+  <data name="Feeds_NoItems" xml:space="preserve"><value>此订阅源目前没有内容。</value></data>
+  <data name="Feeds_NoTorrent" xml:space="preserve"><value>没有可下载的种子</value></data>
+  <data name="Feeds_ItemAdded" xml:space="preserve"><value>已添加</value></data>
+  <data name="Feeds_ItemWaiting" xml:space="preserve"><value>等待中</value></data>
+  <data name="Feeds_ItemFailed" xml:space="preserve"><value>未添加</value></data>
+  <data name="Feeds_DownloadOf" xml:space="preserve"><value>下载 {0}</value></data>
+  <data name="Feeds_MoreOf" xml:space="preserve"><value>更多：{0}</value></data>
+  <data name="Feeds_Add" xml:space="preserve"><value>添加订阅源</value></data>
+  <data name="Feeds_NewRule" xml:space="preserve"><value>新建规则</value></data>
+  <data name="Feeds_CheckNow" xml:space="preserve"><value>立即检查</value></data>
+  <data name="Feeds_Edit" xml:space="preserve"><value>编辑…</value></data>
+  <data name="Feeds_Remove" xml:space="preserve"><value>移除</value></data>
+  <data name="Feeds_RemoveTitle" xml:space="preserve"><value>移除订阅源？</value></data>
+  <data name="Feeds_RemoveText" xml:space="preserve"><value>将不再检查“{0}”。已从中添加的种子会保留。</value></data>
+  <data name="Feeds_RemoveRuleTitle" xml:space="preserve"><value>移除规则？</value></data>
+  <data name="Feeds_RemoveRuleText" xml:space="preserve"><value>“{0}”将不再下载任何内容。已添加的种子会保留。</value></data>
+  <data name="Feeds_Download" xml:space="preserve"><value>下载</value></data>
+  <data name="Feeds_DownloadAgain" xml:space="preserve"><value>重新下载</value></data>
+  <data name="Feeds_Similar" xml:space="preserve"><value>自动下载类似内容…</value></data>
+  <data name="Feeds_OpenPage" xml:space="preserve"><value>在浏览器中打开页面</value></data>
+  <data name="Feeds_MoveUp" xml:space="preserve"><value>上移</value></data>
+  <data name="Feeds_MoveDown" xml:space="preserve"><value>下移</value></data>
+  <data name="Feeds_AllFeeds" xml:space="preserve"><value>所有订阅源</value></data>
+  <data name="Feeds_RuleAnything" xml:space="preserve"><value>所有新内容</value></data>
+  <data name="Feeds_RuleNoFeed" xml:space="preserve"><value>无订阅源：已移除</value></data>
+  <data name="Feeds_RuleWithout" xml:space="preserve"><value>不含：{0}</value></data>
+  <data name="Feeds_RulePaused" xml:space="preserve"><value>以暂停状态添加</value></data>
+  <data name="Feeds_SaveFailed" xml:space="preserve"><value>无法保存更改。请检查磁盘是否有可用空间。</value></data>
+  <data name="Feeds_LoadRestored" xml:space="preserve"><value>已保存的订阅源已损坏，Wintor 使用其最后的副本。请检查是否有遗漏。</value></data>
+  <data name="Feeds_LoadLost" xml:space="preserve"><value>已保存的订阅源已损坏且无法恢复。请重新添加。</value></data>
+  <data name="Feeds_LoadUnavailable" xml:space="preserve"><value>目前无法读取已保存的订阅源。请重启 Wintor 重试。</value></data>
+  <data name="Feeds_AskTitle" xml:space="preserve"><value>是否也下载已有的内容？</value></data>
+  <data name="Feeds_AskText" xml:space="preserve"><value>目前符合规则的条目：{0}。下载它们，还是只下载之后出现的？</value></data>
+  <data name="Feeds_AskAll" xml:space="preserve"><value>下载 ({0})</value></data>
+  <data name="Feeds_AskOnlyNew" xml:space="preserve"><value>仅下载新的</value></data>
 </root>
