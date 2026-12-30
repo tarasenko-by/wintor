@@ -6,6 +6,7 @@
     xmlns:icons="using:Wintor.App.Icons"
     xmlns:local="using:Wintor.App.Views"
     xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
+    xmlns:vm="using:Wintor.App.ViewModels"
     Background="{ThemeResource ContentLayerBrush}">
 
     <ScrollViewer>
@@ -157,6 +158,93 @@
                     SpinButtonPlacementMode="Compact"
                     Value="{x:Bind ViewModel.MaxUploadKiB, Mode=TwoWay}" />
             </toolkit:SettingsCard>
+
+            <toolkit:SettingsExpander
+                x:Uid="AltLimitsCard"
+                AutomationProperties.AutomationId="AltLimitsCard"
+                Description="{x:Bind ViewModel.AlternativeLimitsText, Mode=OneWay}"
+                HeaderIcon="{icons:Huge Kind=Turtle, Size=20}">
+                <toolkit:SettingsExpander.Items>
+                    <toolkit:SettingsCard x:Uid="AltDownloadCard" Padding="58,8,16,8">
+                        <NumberBox
+                            x:Uid="AltDownloadBox"
+                            MinWidth="200"
+                            AutomationProperties.AutomationId="AltDownloadBox"
+                            LargeChange="1024"
+                            Minimum="0"
+                            SmallChange="128"
+                            SpinButtonPlacementMode="Compact"
+                            Value="{x:Bind ViewModel.AlternativeDownloadKiB, Mode=TwoWay}" />
+                    </toolkit:SettingsCard>
+                    <toolkit:SettingsCard x:Uid="AltUploadCard" Padding="58,8,16,8">
+                        <NumberBox
+                            x:Uid="AltUploadBox"
+                            MinWidth="200"
+                            AutomationProperties.AutomationId="AltUploadBox"
+                            LargeChange="1024"
+                            Minimum="0"
+                            SmallChange="128"
+                            SpinButtonPlacementMode="Compact"
+                            Value="{x:Bind ViewModel.AlternativeUploadKiB, Mode=TwoWay}" />
+                    </toolkit:SettingsCard>
+                    <toolkit:SettingsCard
+                        x:Uid="ScheduleCard"
+                        Padding="58,8,16,8"
+                        AutomationProperties.AutomationId="ScheduleCard"
+                        Description="{x:Bind ViewModel.ScheduleText, Mode=OneWay}">
+                        <ToggleSwitch
+                            x:Uid="ScheduleSwitch"
+                            AutomationProperties.AutomationId="ScheduleSwitch"
+                            IsOn="{x:Bind ViewModel.ScheduleIsOn, Mode=TwoWay}" />
+                    </toolkit:SettingsCard>
+                    <!--  The hours and days only matter with the schedule on.  -->
+                    <toolkit:SettingsCard
+                        x:Uid="ScheduleFromCard"
+                        Padding="58,8,16,8"
+                        Visibility="{x:Bind ViewModel.ScheduleIsOn, Mode=OneWay}">
+                        <TimePicker
+                            x:Uid="ScheduleFromPicker"
+                            AutomationProperties.AutomationId="ScheduleFromPicker"
+                            Time="{x:Bind ViewModel.ScheduleFrom, Mode=TwoWay}" />
+                    </toolkit:SettingsCard>
+                    <toolkit:SettingsCard
+                        x:Uid="ScheduleToCard"
+                        Padding="58,8,16,8"
+                        Description="{x:Bind ViewModel.ScheduleToText, Mode=OneWay}"
+                        Visibility="{x:Bind ViewModel.ScheduleIsOn, Mode=OneWay}">
+                        <TimePicker
+                            x:Uid="ScheduleToPicker"
+                            AutomationProperties.AutomationId="ScheduleToPicker"
+                            Time="{x:Bind ViewModel.ScheduleTo, Mode=TwoWay}" />
+                    </toolkit:SettingsCard>
+                    <toolkit:SettingsCard
+                        x:Uid="ScheduleDaysCard"
+                        Padding="58,8,16,8"
+                        Description="{x:Bind ViewModel.ScheduleDaysText, Mode=OneWay}"
+                        Visibility="{x:Bind ViewModel.ScheduleIsOn, Mode=OneWay}">
+                        <ItemsControl IsTabStop="False" ItemsSource="{x:Bind ViewModel.ScheduleDays, Mode=OneTime}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" Spacing="4" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ScheduleDay">
+                                    <ToggleButton
+                                        Width="32"
+                                        Height="32"
+                                        Padding="0"
+                                        AutomationProperties.AutomationId="{x:Bind AutomationId, Mode=OneTime}"
+                                        AutomationProperties.Name="{x:Bind Name, Mode=OneTime}"
+                                        Content="{x:Bind ShortName, Mode=OneTime}"
+                                        IsChecked="{x:Bind IsOn, Mode=TwoWay}"
+                                        ToolTipService.ToolTip="{x:Bind Name, Mode=OneTime}" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </toolkit:SettingsCard>
+                </toolkit:SettingsExpander.Items>
+            </toolkit:SettingsExpander>
 
             <!--  Connection  -->
             <TextBlock x:Uid="SettingsConnectionHeader" Style="{StaticResource SectionHeaderStyle}" />

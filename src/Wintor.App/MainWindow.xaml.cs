@@ -32,6 +32,7 @@ public sealed partial class MainWindow : Window
     private readonly TorrentsViewModel _torrents = App.Services.GetRequiredService<TorrentsViewModel>();
     private readonly NotificationService _notifications = App.Services.GetRequiredService<NotificationService>();
     private readonly WhenDoneService _whenDone = App.Services.GetRequiredService<WhenDoneService>();
+    private readonly SpeedLimitsService _speedLimits = App.Services.GetRequiredService<SpeedLimitsService>();
     private readonly StoreReview _storeReview = App.Services.GetRequiredService<StoreReview>();
     private TrayIcon? _tray;
     private bool _exiting;
@@ -79,7 +80,9 @@ public sealed partial class MainWindow : Window
         _torrents.Completed += OnTorrentCompleted;
         _whenDone.RuleChanged += UpdateActionsItem;
         _whenDone.Triggered += OnWhenDone;
+        _speedLimits.Changed += UpdateActionsItem;
         SetupTray();
+        UpdateActionsItem();
 
         SyncLabelItems();
         _torrents.Labels.CollectionChanged += (_, _) => SyncLabelItems();
@@ -289,7 +292,7 @@ public sealed partial class MainWindow : Window
 
     /// <summary>
     /// The side pane's Actions: "When done" (as µTorrent's "Shut down Windows": Off, then each action after the
-    /// downloads, or after the downloads and seeding), then the tray's Resume all / Pause all.
+    /// downloads, or after the downloads and seeding), the alternative speed limits, then the tray's Resume all / Pause all.
     /// </summary>
     private MenuFlyout ActionsMenu()
     {
@@ -310,6 +313,11 @@ public sealed partial class MainWindow : Window
             whenDone.Items.Add(WhenDoneItem(new WhenDoneRule(action, WhenDoneCondition.AllFinished)));
         }
 
+        // The text says what choosing it does: a tick would put a gutter in front of every other item.
+        var limits = new MenuFlyoutItem { Text = _speedLimits.ToggleText, Icon = Icons.HugeIcons.Create(Icons.HugeIconKind.Turtle) };
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(limits, "ActionsAlternativeLimits");
+        limits.Click += (_, _) => _speedLimits.Toggle();
+
         var resume = new MenuFlyoutItem { Text = Strings.Get("Tray_ResumeAll"), Icon = Icons.HugeIcons.Create(Icons.HugeIconKind.Play) };
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(resume, "ActionsResumeAll");
         resume.Click += (_, _) => _ = _torrents.ResumeAllAsync();
@@ -319,6 +327,7 @@ public sealed partial class MainWindow : Window
 
         var menu = new MenuFlyout();
         menu.Items.Add(whenDone);
+        menu.Items.Add(limits);
         menu.Items.Add(new MenuFlyoutSeparator());
         menu.Items.Add(resume);
         menu.Items.Add(pause);
@@ -344,13 +353,17 @@ public sealed partial class MainWindow : Window
 
     private static string WhenDoneText(WhenDoneRule rule) => Strings.Get(WhenDoneKey(rule));
 
-    /// <summary>While a "When done" action waits, Actions wears a dot and says which one in its tooltip.</summary>
+    /// <summary>
+    /// While a "When done" action waits or the alternative speed limits are on (why is it slow?), Actions wears a dot and
+    /// says so in its tooltip.
+    /// </summary>
     private void UpdateActionsItem()
     {
         WhenDoneRule rule = _whenDone.Rule;
-        NavActions.InfoBadge = rule.IsOff ? null : new InfoBadge();
-        ToolTipService.SetToolTip(NavActions, rule.IsOff ? null : WhenDoneText(rule));
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(NavActions, rule.IsOff ? "" : WhenDoneText(rule));
+        string text = string.Join(Environment.NewLine, new[] { rule.IsOff ? null : WhenDoneText(rule), _speedLimits.StatusText }.OfType<string>());
+        NavActions.InfoBadge = text.Length == 0 ? null : NavActions.InfoBadge ?? new InfoBadge();
+        ToolTipService.SetToolTip(NavActions, text.Length == 0 ? null : text);
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetHelpText(NavActions, text);
     }
 
     /// <summary>The torrents are done: a minute's countdown in the window (brought back from the tray), then the action.</summary>
@@ -600,6 +613,9 @@ public sealed partial class MainWindow : Window
         _tray.MenuItems.Add((Strings.Get("Tray_Open"), ShowAndActivate));
         _tray.MenuItems.Add((Strings.Get("Tray_ResumeAll"), () => _ = _torrents.ResumeAllAsync()));
         _tray.MenuItems.Add((Strings.Get("Tray_PauseAll"), () => _ = _torrents.PauseAllAsync()));
+        int limits = _tray.MenuItems.Count;
+        _tray.MenuItems.Add((_speedLimits.ToggleText, _speedLimits.Toggle));
+        _speedLimits.Changed += () => _tray.MenuItems[limits] = (_speedLimits.ToggleText, _speedLimits.Toggle);
         _tray.MenuItems.Add((null, null));
         _tray.MenuItems.Add((Strings.Get("Tray_Exit"), Exit));
         _tray.Activated += ShowAndActivate;

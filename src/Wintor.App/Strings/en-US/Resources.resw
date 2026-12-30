@@ -391,4 +391,30 @@
   <data name="WhatsNew_043_OtherApps" xml:space="preserve"><value>If another app stops responding while you drag a file onto Wintor, choose a file or copy a link, Wintor now stays open.</value></data>
   <data name="WhatsNew_044_Icon" xml:space="preserve"><value>Wintor has a new icon, a lightning bolt over a tray: in the Start menu, on the taskbar and in the notification area.</value></data>
   <data name="WhatsNew_044_Stability" xml:space="preserve"><value>Fewer unexpected closings: Wintor now survives more failures in Windows and other apps, and a crash that could happen while quitting is fixed.</value></data>
+  <data name="AltLimitsCard.Header" xml:space="preserve"><value>Alternative speed limits</value></data>
+  <data name="AltLimits_Description" xml:space="preserve"><value>A second pair of limits. Turn it on from Actions or the notification area icon, or on a schedule.</value></data>
+  <data name="AltLimits_On" xml:space="preserve"><value>Alternative speed limits are on</value></data>
+  <data name="AltLimits_OnUntil" xml:space="preserve"><value>Alternative speed limits are on until {0}</value></data>
+  <data name="AltDownloadCard.Header" xml:space="preserve"><value>Download limit</value></data>
+  <data name="AltDownloadCard.Description" xml:space="preserve"><value>KB/s; 0 means no limit.</value></data>
+  <data name="AltDownloadBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Alternative download limit, KB/s</value></data>
+  <data name="AltUploadCard.Header" xml:space="preserve"><value>Upload limit</value></data>
+  <data name="AltUploadCard.Description" xml:space="preserve"><value>KB/s; 0 means no limit.</value></data>
+  <data name="AltUploadBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Alternative upload limit, KB/s</value></data>
+  <data name="ScheduleCard.Header" xml:space="preserve"><value>On a schedule</value></data>
+  <data name="ScheduleSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Turn on alternative speed limits on a schedule</value></data>
+  <data name="Schedule_Description" xml:space="preserve"><value>At the hours and on the days you choose.</value></data>
+  <data name="Schedule_TurnsOn" xml:space="preserve"><value>Turns on: {0}</value></data>
+  <data name="Schedule_TurnsOff" xml:space="preserve"><value>Turns off: {0}</value></data>
+  <data name="Schedule_Always" xml:space="preserve"><value>Always on: every day, around the clock.</value></data>
+  <data name="Schedule_NoDays" xml:space="preserve"><value>Choose at least one day.</value></data>
+  <data name="ScheduleFromCard.Header" xml:space="preserve"><value>From</value></data>
+  <data name="ScheduleFromPicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Turn alternative limits on at</value></data>
+  <data name="ScheduleToCard.Header" xml:space="preserve"><value>Until</value></data>
+  <data name="ScheduleToPicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Turn alternative limits off at</value></data>
+  <data name="Schedule_NextDay" xml:space="preserve"><value>The next day</value></data>
+  <data name="ScheduleDaysCard.Header" xml:space="preserve"><value>Days</value></data>
+  <data name="Schedule_DaysStart" xml:space="preserve"><value>The days on which the time starts.</value></data>
+  <data name="Actions_AltLimitsTurnOn" xml:space="preserve"><value>Turn on alternative speed limits</value></data>
+  <data name="Actions_AltLimitsTurnOff" xml:space="preserve"><value>Turn off alternative speed limits</value></data>
 </root>

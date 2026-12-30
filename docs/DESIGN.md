@@ -41,6 +41,15 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
   are not waited for. When the time comes, the window comes back and a dialog counts down 60 s ("Windows will shut
   down in 60 s"), Cancel focused, "Shut down now" as the primary button; when the time runs out it goes ahead, as
   the PC may be unattended. Quit, Restart and Shut down first stop the torrents as `wintor --quit` does.
+  Below it, **"Turn on / off alternative speed limits"** (turtle icon; also in the notification area icon's menu) switches
+  to the second pair of limits from Settings → Speed. The text says what choosing it does, as menus here have no ticks.
+  While they are on, Actions wears the same dot and its tooltip says until when. The rules (`Core/SpeedSchedule`):
+  - The schedule is off by default. Its hours are wall-clock time where the PC is; "Until" at or before "From" means the
+    next day, and the chosen days are those on which the period starts.
+  - By hand without a schedule: stays until switched back, also after a restart.
+  - By hand with a schedule: holds until the schedule itself next turns the limits on or off. Turned off during the
+    period, they come back with the next period; turned on early, they run into the period and end with it.
+  - Changing the schedule drops the choice made by hand.
 - **Torrent list = table + details pane, no drill-in** (as in µTorrent / BitTorrent, Windows 11 look):
   - The table sits in a card. Column headers are quiet buttons: click sorts, again flips, the active one shows an
     arrow. Numbers are right-aligned, text left-aligned, one line per row (40 px, 32 in the compact density), names trimmed with a tooltip.

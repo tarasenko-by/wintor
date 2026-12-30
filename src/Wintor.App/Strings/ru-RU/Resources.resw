@@ -391,4 +391,30 @@
   <data name="WhatsNew_043_OtherApps" xml:space="preserve"><value>Если другое приложение перестаёт отвечать, пока вы перетаскиваете файл в Wintor, выбираете файл или копируете ссылку, Wintor теперь остаётся открытым.</value></data>
   <data name="WhatsNew_044_Icon" xml:space="preserve"><value>У Wintor новая иконка — молния над лотком: в меню «Пуск», на панели задач и в области уведомлений.</value></data>
   <data name="WhatsNew_044_Stability" xml:space="preserve"><value>Меньше неожиданных закрытий: Wintor теперь выдерживает больше сбоев в Windows и других приложениях, а ошибка, которая могла возникнуть при выходе, исправлена.</value></data>
+  <data name="AltLimitsCard.Header" xml:space="preserve"><value>Альтернативные ограничения скорости</value></data>
+  <data name="AltLimits_Description" xml:space="preserve"><value>Вторая пара ограничений. Включается в «Действиях», в меню значка в области уведомлений или по расписанию.</value></data>
+  <data name="AltLimits_On" xml:space="preserve"><value>Действуют альтернативные ограничения скорости</value></data>
+  <data name="AltLimits_OnUntil" xml:space="preserve"><value>Альтернативные ограничения скорости действуют до {0}</value></data>
+  <data name="AltDownloadCard.Header" xml:space="preserve"><value>Ограничение загрузки</value></data>
+  <data name="AltDownloadCard.Description" xml:space="preserve"><value>КБ/с; 0 — без ограничения.</value></data>
+  <data name="AltDownloadBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Альтернативное ограничение загрузки, КБ/с</value></data>
+  <data name="AltUploadCard.Header" xml:space="preserve"><value>Ограничение отдачи</value></data>
+  <data name="AltUploadCard.Description" xml:space="preserve"><value>КБ/с; 0 — без ограничения.</value></data>
+  <data name="AltUploadBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Альтернативное ограничение отдачи, КБ/с</value></data>
+  <data name="ScheduleCard.Header" xml:space="preserve"><value>По расписанию</value></data>
+  <data name="ScheduleSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Включать альтернативные ограничения скорости по расписанию</value></data>
+  <data name="Schedule_Description" xml:space="preserve"><value>В выбранные часы и дни недели.</value></data>
+  <data name="Schedule_TurnsOn" xml:space="preserve"><value>Включение: {0}</value></data>
+  <data name="Schedule_TurnsOff" xml:space="preserve"><value>Выключение: {0}</value></data>
+  <data name="Schedule_Always" xml:space="preserve"><value>Действуют всегда: каждый день, круглосуточно.</value></data>
+  <data name="Schedule_NoDays" xml:space="preserve"><value>Выберите хотя бы один день.</value></data>
+  <data name="ScheduleFromCard.Header" xml:space="preserve"><value>С</value></data>
+  <data name="ScheduleFromPicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Время включения альтернативных ограничений</value></data>
+  <data name="ScheduleToCard.Header" xml:space="preserve"><value>До</value></data>
+  <data name="ScheduleToPicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Время выключения альтернативных ограничений</value></data>
+  <data name="Schedule_NextDay" xml:space="preserve"><value>На следующий день</value></data>
+  <data name="ScheduleDaysCard.Header" xml:space="preserve"><value>Дни</value></data>
+  <data name="Schedule_DaysStart" xml:space="preserve"><value>Дни, в которые начинается это время.</value></data>
+  <data name="Actions_AltLimitsTurnOn" xml:space="preserve"><value>Включить альтернативные ограничения скорости</value></data>
+  <data name="Actions_AltLimitsTurnOff" xml:space="preserve"><value>Выключить альтернативные ограничения скорости</value></data>
 </root>

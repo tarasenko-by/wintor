@@ -18,19 +18,31 @@ public partial class SettingsViewModel : ObservableObject
 
     private readonly AppSettings _settings;
     private readonly ITorrentEngine _engine;
+    private readonly SpeedLimitsService _speedLimits;
     private readonly int _startLanguageIndex;
     private bool _loading = true;
 
-    public SettingsViewModel(AppSettings settings, ITorrentEngine engine)
+    public SettingsViewModel(AppSettings settings, ITorrentEngine engine, SpeedLimitsService speedLimits)
     {
         _settings = settings;
         _engine = engine;
+        _speedLimits = speedLimits;
         DownloadDirectory = settings.DownloadDirectory;
         ThemeIndex = settings.Theme switch { ElementTheme.Light => 1, ElementTheme.Dark => 2, _ => 0 };
         BackdropIndex = (int)settings.Backdrop;
         DensityIndex = (int)settings.Density;
         MaxDownloadKiB = settings.MaxDownloadKiB;
         MaxUploadKiB = settings.MaxUploadKiB;
+        AlternativeDownloadKiB = settings.AlternativeDownloadKiB;
+        AlternativeUploadKiB = settings.AlternativeUploadKiB;
+        ScheduleIsOn = settings.SpeedSchedule.IsOn;
+        ScheduleFrom = settings.SpeedSchedule.From.ToTimeSpan();
+        ScheduleTo = settings.SpeedSchedule.To.ToTimeSpan();
+        ScheduleDays = Enumerable.Range(0, 7)
+            .Select(i => (System.DayOfWeek)(((int)CultureInfo.CurrentCulture.DateTimeFormat.FirstDayOfWeek + i) % 7))
+            .Select(d => new ScheduleDay(d, settings.SpeedSchedule.Days.HasFlag(SpeedSchedule.ToFlag(d)), SaveSchedule))
+            .ToList();
+        UpdateLimitsText();
         MaxActiveDownloads = settings.MaxActiveDownloads ?? 0;
         ListenPort = settings.ListenPort;
         CloseToTray = settings.CloseToTray;
@@ -73,6 +85,40 @@ public partial class SettingsViewModel : ObservableObject
 
     [ObservableProperty]
     public partial double MaxUploadKiB { get; set; }
+
+    [ObservableProperty]
+    public partial double AlternativeDownloadKiB { get; set; }
+
+    [ObservableProperty]
+    public partial double AlternativeUploadKiB { get; set; }
+
+    /// <summary>Whether the alternative limits are on now and until when, or what they are for.</summary>
+    [ObservableProperty]
+    public partial string AlternativeLimitsText { get; set; } = "";
+
+    [ObservableProperty]
+    public partial bool ScheduleIsOn { get; set; }
+
+    [ObservableProperty]
+    public partial TimeSpan ScheduleFrom { get; set; }
+
+    [ObservableProperty]
+    public partial TimeSpan ScheduleTo { get; set; }
+
+    /// <summary>The week, from the day it starts on in the user's region.</summary>
+    public IReadOnlyList<ScheduleDay> ScheduleDays { get; }
+
+    /// <summary>What the schedule does next, or what is missing.</summary>
+    [ObservableProperty]
+    public partial string ScheduleText { get; set; } = "";
+
+    /// <summary>"The next day" under the end time when it is past midnight.</summary>
+    [ObservableProperty]
+    public partial string? ScheduleToText { get; set; }
+
+    /// <summary>Past midnight it matters which of the two days is meant.</summary>
+    [ObservableProperty]
+    public partial string? ScheduleDaysText { get; set; }
 
     /// <summary>Downloads at a time; 0 means no limit (no queue).</summary>
     [ObservableProperty]
@@ -198,6 +244,49 @@ public partial class SettingsViewModel : ObservableObject
     partial void OnMaxDownloadKiBChanged(double value) => SaveEngine(s => s.MaxDownloadKiB = Whole(value));
 
     partial void OnMaxUploadKiBChanged(double value) => SaveEngine(s => s.MaxUploadKiB = Whole(value));
+
+    partial void OnAlternativeDownloadKiBChanged(double value) => SaveEngine(s => s.AlternativeDownloadKiB = Whole(value));
+
+    partial void OnAlternativeUploadKiBChanged(double value) => SaveEngine(s => s.AlternativeUploadKiB = Whole(value));
+
+    partial void OnScheduleIsOnChanged(bool value) => SaveSchedule();
+
+    partial void OnScheduleFromChanged(TimeSpan value) => SaveSchedule();
+
+    partial void OnScheduleToChanged(TimeSpan value) => SaveSchedule();
+
+    private void SaveSchedule()
+    {
+        if (_loading)
+        {
+            return;
+        }
+
+        Weekdays days = ScheduleDays.Where(d => d.IsOn).Aggregate(Weekdays.None, (all, d) => all | SpeedSchedule.ToFlag(d.Day));
+        _speedLimits.SetSchedule(new SpeedSchedule(ScheduleIsOn, TimeOnly.FromTimeSpan(ScheduleFrom), TimeOnly.FromTimeSpan(ScheduleTo), days));
+        UpdateLimitsText();
+    }
+
+    /// <summary>The page is on screen: its texts follow the schedule and the switch in Actions.</summary>
+    public void Attach()
+    {
+        _speedLimits.Changed += UpdateLimitsText;
+        UpdateLimitsText();
+    }
+
+    public void Detach() => _speedLimits.Changed -= UpdateLimitsText;
+
+    private void UpdateLimitsText()
+    {
+        SpeedSchedule schedule = _settings.SpeedSchedule;
+        AlternativeLimitsText = _speedLimits.StatusText ?? Strings.Get("AltLimits_Description");
+        ScheduleText = !schedule.IsOn ? Strings.Get("Schedule_Description")
+            : schedule.Days == Weekdays.None ? Strings.Get("Schedule_NoDays")
+            : _speedLimits.NextChange is not { } next ? Strings.Get("Schedule_Always")
+            : Strings.Format(_speedLimits.IsAlternative ? "Schedule_TurnsOff" : "Schedule_TurnsOn", SpeedLimitsService.Describe(next));
+        ScheduleToText = schedule.EndsNextDay ? Strings.Get("Schedule_NextDay") : null;
+        ScheduleDaysText = schedule.EndsNextDay ? Strings.Get("Schedule_DaysStart") : null;
+    }
 
     // The torrent list applies it on its next refresh, within a second (Core/DownloadQueue).
     partial void OnMaxActiveDownloadsChanged(double value) =>
