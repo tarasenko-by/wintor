@@ -62,6 +62,7 @@
   <data name="Size_Progress" xml:space="preserve"><value>{0} / {1} · %{2}</value></data>
   <data name="Peers" xml:space="preserve"><value>Seed {0} · Eş {1}</value></data>
   <data name="Error_EngineStart" xml:space="preserve"><value>Torrent altyapısı başlatılamadı: {0}</value></data>
+  <data name="Error_MoreTorrents" xml:space="preserve"><value>Hata veren diğer torrentler: {0}</value></data>
   <data name="MagnetDialog_Title" xml:space="preserve"><value>Magnet bağlantısı ekle</value></data>
   <data name="MagnetDialog_Header" xml:space="preserve"><value>Magnet bağlantısı</value></data>
   <data name="MagnetDialog_Add" xml:space="preserve"><value>Ekle</value></data>
@@ -151,6 +152,11 @@
   <data name="BackdropCard.Description" xml:space="preserve"><value>Düz renkler veya başlık çubuğunun ve yan bölmenin arkasında Windows’tan Mica ya da Acrylic. Saydamlık için Windows saydamlık efektlerinin açık olması gerekir.</value></data>
   <data name="BackdropBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pencere arka planı</value></data>
   <data name="BackdropSolid.Content" xml:space="preserve"><value>Düz</value></data>
+  <data name="DensityCard.Header" xml:space="preserve"><value>Yoğunluk</value></data>
+  <data name="DensityCard.Description" xml:space="preserve"><value>Sıkışık görünüm tablo satırlarını, komut çubuğunu ve torrent listesinin kenar boşluklarını küçültür. Yazı boyutu değişmez.</value></data>
+  <data name="DensityBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yoğunluk</value></data>
+  <data name="DensityNormal.Content" xml:space="preserve"><value>Normal</value></data>
+  <data name="DensityCompact.Content" xml:space="preserve"><value>Sıkışık</value></data>
   <data name="NotifyCard.Header" xml:space="preserve"><value>İndirme bittiğinde bildir</value></data>
   <data name="NotifyCard.Description" xml:space="preserve"><value>Klasörü açan bir düğmeyle Windows bildirimi.</value></data>
   <data name="NotifySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>İndirme bittiğinde bildir</value></data>
@@ -224,6 +230,16 @@
   <data name="Menu_NewLabel" xml:space="preserve"><value>Yeni etiket…</value></data>
   <data name="Menu_NoLabel" xml:space="preserve"><value>Etiketi kaldır</value></data>
   <data name="Menu_Order" xml:space="preserve"><value>Sıra</value></data>
+  <data name="Menu_DownloadFirst" xml:space="preserve"><value>Önce indir</value></data>
+  <data name="AddDialogPriorityLow.Content" xml:space="preserve"><value>Düşük</value></data>
+  <data name="AddDialogPriorityHigh.Content" xml:space="preserve"><value>Yüksek</value></data>
+  <data name="AddDialog_PriorityOf" xml:space="preserve"><value>Öncelik: {0}</value></data>
+  <data name="DragTip_Title" xml:space="preserve"><value>Sürükleme {0} sırasında çalışır</value></data>
+  <data name="DragTip_Text" xml:space="preserve"><value>Tablo şu anda başka bir sütuna göre sıralı. Torrentleri kendi sıranıza koymak için {0} sütununa göre sıralayın.</value></data>
+  <data name="LimitTip_Title" xml:space="preserve"><value>Sıranın henüz bir etkisi yok</value></data>
+  <data name="LimitTip_Text" xml:space="preserve"><value>Tüm torrentler aynı anda iniyor. Bir sınırla ilk sıradakiler iner, diğerleri sırasını bekler. Bunu Ayarlar’dan değiştirebilirsiniz.</value></data>
+  <data name="LimitTip_Action" xml:space="preserve"><value>{0} ile sınırla</value></data>
+  <data name="LimitTip_Close" xml:space="preserve"><value>Şimdi değil</value></data>
   <data name="Menu_MoveTop" xml:space="preserve"><value>En üste taşı</value></data>
   <data name="Menu_MoveUp" xml:space="preserve"><value>Yukarı taşı</value></data>
   <data name="Menu_MoveDown" xml:space="preserve"><value>Aşağı taşı</value></data>

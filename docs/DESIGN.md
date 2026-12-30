@@ -43,9 +43,14 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
   the PC may be unattended. Quit, Restart and Shut down first stop the torrents as `wintor --quit` does.
 - **Torrent list = table + details pane, no drill-in** (as in µTorrent / BitTorrent, Windows 11 look):
   - The table sits in a card. Column headers are quiet buttons: click sorts, again flips, the active one shows an
-    arrow. Numbers are right-aligned, text left-aligned, one line per row (40 px), names trimmed with a tooltip.
-  - Columns: №, Name (+ label pill), Size, Progress, Status, Down, Up, Time left, Seeds, Peers. By default the
-    first seven show. Right-click the header (or its ⚙ button) to pick columns; **Name, Progress and Status are
+    arrow. Numbers are right-aligned, text left-aligned, one line per row (40 px, 32 in the compact density), names trimmed with a tooltip.
+  - **Density** (Settings → Appearance; `TorrentsPage.ApplyDensity`), Normal by default. Compact is for mouse and
+    keyboard and only takes away empty space on the torrents page: table rows 32 px instead of 40, command bar 40 px
+    with 48 px wide buttons instead of 48 and 68, page margins 12 instead of 24. Text and icon sizes, the columns, the
+    side pane, the details pane and dialogs are the same in both, and nothing clickable gets smaller than 24 px.
+  - Columns: №, Name (+ label pill), Size, Progress, Status, Down, Up, Time left, Seeds, Peers. Up, Seeds and
+    Peers are off by default: with Up on, the name no longer fits a typical torrent at the default window size. An
+    update may turn a column on once (`Core/ColumnDefaults`), never again after the user hides it. Right-click the header (or its ⚙ button) to pick columns; **Name, Progress and Status are
     locked on**. Dividers between headers are always drawn (stronger on hover). Dragging one trades width between
     the two columns next to it only, so it follows the pointer and nothing else moves; each column stops at its
     minimum (the name at 200 px). No divider after the last column. Double-click resets. Turning a column on gives
@@ -56,9 +61,20 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
   - Progress color says the state: **blue** downloading, **green** finished and seeding, **grey** paused / stopped /
     queued (red on error). Piece bars use `PieceBarBrush` (green).
     Use the `Torrent*Brush` palette keys, never ad-hoc colors.
+  - Status is an icon and text (`Core/StatusGroup`), both in secondary text color; only an error is red
+    (`SystemFillColorCriticalBrush`). The icons for downloading, done and paused are those of the side pane's views.
+    The icon is hidden from screen readers: the row's name already says the status. In a narrow column the text is
+    trimmed (full text in the tooltip) and the icon stays.
   - Click selects (Ctrl/Shift for several, Ctrl+A, Esc clears); the selected torrent shows in the pane below.
-    Right-click menu acts on the whole selection when the row is part of it. № order: Alt+↑/↓, the "Order" menu, or the command bar
-    (Move up / Move down, and Move to top / bottom under "…").
+    Right-click menu acts on the whole selection when the row is part of it. № order: dragging rows, Alt+↑/↓, the
+    "Order" menu, or the command bar (Move up / Move down, and Move to top / bottom under "…"). "Download first" in the
+    row menu is the one-click way: it puts unfinished torrents on top, and is greyed when they already are.
+  - Rows can be dragged only while the table is sorted by № (either way, in any view or search: a row lands next to its
+    new visible neighbour, `Core/QueueOrder`). Sorted by anything else, they would jump right back, so the drag does not
+    start and a `TeachingTip` offers "Sort by №". Files and links dropped on the table are still added.
+  - Order is the only priority a torrent has; there is no high/low scale next to it. Without a download limit it does
+    nothing, so the first change of the order then offers one in a `TeachingTip` (the usual 3, or fewer with few
+    downloads, so that something waits). It is shown once.
     "Speed limit…" sets per-torrent download/upload limits in KB/s (0 = none); the global limit from Settings still
     applies. The Transfer section shows them.
   - **Download queue** (`Core/DownloadQueue`): at most N torrents download at a time (Settings → Downloads →
@@ -74,6 +90,9 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
     of the Files tab have a Play button. A finished file opens in its default app; one still downloading streams to
     a player that takes links (the default one if it does, else VLC, mpv, MPC or PotPlayer), or a dialog offers the
     link.
+  - **File priorities** (Don't download, Low, Normal, High; Normal unless the user says otherwise): a box on every row of
+    the Files tab and the row menu, both for the whole selection when the row is part of it. In the add dialog the
+    tick is "download or not" and a quiet box next to the size has the other three.
   - Problems are said in plain words with the way out, not as exception text: "Files not found — resume to
     download them again", "Not enough disk space — free some and resume" (`TorrentProblem`). Resume fixes each
     of them. No network shows one warning `InfoBar` above the table instead of every row looking stuck.

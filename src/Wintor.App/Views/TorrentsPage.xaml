@@ -8,9 +8,7 @@
     xmlns:local="using:Wintor.App.Views"
     xmlns:vm="using:Wintor.App.ViewModels"
     AllowDrop="True"
-    Background="{ThemeResource ContentLayerBrush}"
-    DragOver="Page_DragOver"
-    Drop="Page_Drop">
+    Background="{ThemeResource ContentLayerBrush}">
 
     <Page.Resources>
         <!--  Column header: the whole cell is a quiet button that sorts by the column.  -->
@@ -26,6 +24,15 @@
         </Style>
         <Style x:Key="ColumnHeaderButtonRightStyle" BasedOn="{StaticResource ColumnHeaderButtonStyle}" TargetType="Button">
             <Setter Property="HorizontalContentAlignment" Value="Right" />
+        </Style>
+        <!--  Table rows, one style per density (TorrentsPage.ApplyDensity).  -->
+        <Style x:Key="NormalRowStyle" BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+            <Setter Property="MinHeight" Value="40" />
+            <Setter Property="Padding" Value="12,0" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        </Style>
+        <Style x:Key="CompactRowStyle" BasedOn="{StaticResource NormalRowStyle}" TargetType="ListViewItem">
+            <Setter Property="MinHeight" Value="32" />
         </Style>
         <!--  The grids have no column spacing (a hidden column would still keep its gap): each cell pads itself.  -->
         <Style x:Key="CellStyle" BasedOn="{StaticResource BodyTextBlockStyle}" TargetType="TextBlock">
@@ -54,9 +61,10 @@
 
         <!--  Commands, left-aligned; the view's name is the selected item in the side pane.  -->
         <!--  Each button's hover highlight is inset 2 px; -2 puts the first one on the table's left edge.  -->
-        <Grid Margin="-2,0,0,4">
+        <Grid x:Name="CommandArea" Margin="-2,0,0,4">
             <!--  Takes the whole width so commands move into the "…" overflow on narrow windows.  -->
             <CommandBar
+                x:Name="Commands"
                 x:Uid="TorrentCommands"
                 Padding="0"
                 HorizontalAlignment="Left"
@@ -66,7 +74,8 @@
                 IsDynamicOverflowEnabled="True">
                 <!--
                     20 px icons in the bar (the "…" menu keeps its 16 px; the template fixes that size), centered in
-                    the 48 px button: 14 + 20 + 14. The "…" button's width is set in App.xaml.
+                    the 48 px button: 14 + 20 + 14. The "…" button's width is set in App.xaml. The compact density has
+                    its own numbers: TorrentsPage.ApplyDensity.
                     While the "…" menu is open the bar keeps its look: no acrylic fill and no outline around the buttons.
                 -->
                 <CommandBar.Resources>
@@ -74,6 +83,14 @@
                     <Thickness x:Key="AppBarButtonContentViewboxCollapsedMargin">0,14,0,14</Thickness>
                     <StaticResource x:Key="CommandBarBackgroundOpen" ResourceKey="ControlFillColorTransparentBrush" />
                     <Thickness x:Key="CommandBarBorderThicknessOpen">0</Thickness>
+                    <!--
+                        Not a Width on the buttons: the command bar gives those it moves into the "…" menu a style with
+                        no width, which a width of their own would override and cut their labels.
+                    -->
+                    <x:Double x:Key="CommandButtonWidth">68</x:Double>
+                    <Style BasedOn="{StaticResource DefaultAppBarButtonStyle}" TargetType="AppBarButton">
+                        <Setter Property="Width" Value="{ThemeResource CommandButtonWidth}" />
+                    </Style>
                 </CommandBar.Resources>
                 <AppBarButton
                     x:Uid="OpenFileButton"
@@ -308,10 +325,17 @@
                         x:Uid="TorrentList"
                         Grid.Row="1"
                         Padding="0,2,0,2"
+                        AllowDrop="True"
                         AutomationProperties.AutomationId="TorrentList"
+                        CanDragItems="True"
+                        CanReorderItems="True"
                         ContainerContentChanging="TorrentList_ContainerContentChanging"
+                        DragItemsCompleted="TorrentList_DragItemsCompleted"
+                        DragItemsStarting="TorrentList_DragItemsStarting"
+                        ItemContainerStyle="{StaticResource NormalRowStyle}"
                         ItemsSource="{x:Bind ViewModel.Torrents, Mode=OneTime}"
                         KeyDown="TorrentList_KeyDown"
+                        PreviewKeyDown="TorrentList_PreviewKeyDown"
                         SelectionChanged="TorrentList_SelectionChanged"
                         SelectionMode="Extended"
                         Visibility="{x:Bind ViewModel.HasVisibleTorrents, Mode=OneWay}">
@@ -321,13 +345,6 @@
                                 <RepositionThemeTransition />
                             </TransitionCollection>
                         </ListView.ItemContainerTransitions>
-                        <ListView.ItemContainerStyle>
-                            <Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
-                                <Setter Property="MinHeight" Value="40" />
-                                <Setter Property="Padding" Value="12,0" />
-                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                            </Style>
-                        </ListView.ItemContainerStyle>
                         <ListView.ItemTemplate>
                             <DataTemplate x:DataType="vm:TorrentItemViewModel">
                                 <Grid AutomationProperties.Name="{x:Bind AccessibleName, Mode=OneWay}" ColumnSpacing="0">
@@ -416,12 +433,55 @@
                                             Text="{x:Bind ProgressText, Mode=OneWay}" />
                                     </Grid>
 
-                                    <TextBlock
+                                    <!--
+                                        Status: icon + text; only an error has a color. The icon repeats the text next to it, so
+                                        screen readers skip it. The error cell exists only while there is an error.
+                                    -->
+                                    <Grid
                                         Grid.Column="4"
-                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
-                                        Style="{StaticResource CellStyle}"
-                                        Text="{x:Bind StatusText, Mode=OneWay}"
-                                        ToolTipService.ToolTip="{x:Bind StatusText, Mode=OneWay}" />
+                                        Margin="6,0"
+                                        ColumnSpacing="6"
+                                        ToolTipService.ToolTip="{x:Bind StatusText, Mode=OneWay}"
+                                        Visibility="{x:Bind local:TorrentsPage.VisibleUnless(IsError), Mode=OneWay}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <ContentPresenter
+                                            VerticalAlignment="Center"
+                                            AutomationProperties.AccessibilityView="Raw"
+                                            Content="{x:Bind icons:HugeIcons.Create(StatusIcon, 16), Mode=OneWay}"
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            Margin="0"
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            Style="{StaticResource CellStyle}"
+                                            Text="{x:Bind StatusText, Mode=OneWay}" />
+                                    </Grid>
+                                    <Grid
+                                        x:Name="ErrorStatus"
+                                        x:Load="{x:Bind IsError, Mode=OneWay}"
+                                        Grid.Column="4"
+                                        Margin="6,0"
+                                        ColumnSpacing="6"
+                                        ToolTipService.ToolTip="{x:Bind StatusText, Mode=OneWay}">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <ContentPresenter
+                                            VerticalAlignment="Center"
+                                            AutomationProperties.AccessibilityView="Raw"
+                                            Content="{x:Bind icons:HugeIcons.Create(StatusIcon, 16), Mode=OneWay}"
+                                            Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            Margin="0"
+                                            Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                                            Style="{StaticResource CellStyle}"
+                                            Text="{x:Bind StatusText, Mode=OneWay}" />
+                                    </Grid>
                                     <TextBlock
                                         Grid.Column="5"
                                         Style="{StaticResource NumberCellStyle}"
@@ -456,5 +516,19 @@
             AutomationProperties.AutomationId="PaneSplitter" />
 
         <local:TorrentDetailsPane x:Name="DetailsPane" Grid.Row="4" />
+
+        <!--  Dragging a row while the table is sorted by another column. Texts name the № column: set in code.  -->
+        <TeachingTip
+            x:Name="DragTip"
+            ActionButtonClick="DragTip_ActionButtonClick"
+            AutomationProperties.AutomationId="DragTip"
+            IsLightDismissEnabled="True" />
+
+        <!--  The order was changed while there is no download limit, so it does nothing. Shown once.  -->
+        <TeachingTip
+            x:Name="LimitTip"
+            ActionButtonClick="LimitTip_ActionButtonClick"
+            AutomationProperties.AutomationId="LimitTip"
+            PreferredPlacement="Bottom" />
     </Grid>
 </Page>

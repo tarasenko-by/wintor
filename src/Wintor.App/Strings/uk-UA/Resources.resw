@@ -62,6 +62,7 @@
   <data name="Size_Progress" xml:space="preserve"><value>{0} з {1} · {2}%</value></data>
   <data name="Peers" xml:space="preserve"><value>Сіди {0} · Піри {1}</value></data>
   <data name="Error_EngineStart" xml:space="preserve"><value>Не вдалося запустити торент-рушій: {0}</value></data>
+  <data name="Error_MoreTorrents" xml:space="preserve"><value>Ще торентів із помилками: {0}</value></data>
   <data name="MagnetDialog_Title" xml:space="preserve"><value>Додати magnet-посилання</value></data>
   <data name="MagnetDialog_Header" xml:space="preserve"><value>Magnet-посилання</value></data>
   <data name="MagnetDialog_Add" xml:space="preserve"><value>Додати</value></data>
@@ -151,6 +152,11 @@
   <data name="BackdropCard.Description" xml:space="preserve"><value>Суцільний колір або Mica чи Acrylic з Windows за заголовком і бічною панеллю. Прозорість працює, якщо у Windows увімкнено ефекти прозорості.</value></data>
   <data name="BackdropBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Тло вікна</value></data>
   <data name="BackdropSolid.Content" xml:space="preserve"><value>Суцільне</value></data>
+  <data name="DensityCard.Header" xml:space="preserve"><value>Щільність</value></data>
+  <data name="DensityCard.Description" xml:space="preserve"><value>У компактному вигляді рядки таблиці, панель команд і поля списку торентів менші. Розмір тексту не змінюється.</value></data>
+  <data name="DensityBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Щільність</value></data>
+  <data name="DensityNormal.Content" xml:space="preserve"><value>Звичайна</value></data>
+  <data name="DensityCompact.Content" xml:space="preserve"><value>Компактна</value></data>
   <data name="NotifyCard.Header" xml:space="preserve"><value>Сповіщати про завершення завантаження</value></data>
   <data name="NotifyCard.Description" xml:space="preserve"><value>Сповіщення Windows із кнопкою «Відкрити папку».</value></data>
   <data name="NotifySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Сповіщати про завершення завантаження</value></data>
@@ -224,6 +230,16 @@
   <data name="Menu_NewLabel" xml:space="preserve"><value>Нова мітка…</value></data>
   <data name="Menu_NoLabel" xml:space="preserve"><value>Прибрати мітку</value></data>
   <data name="Menu_Order" xml:space="preserve"><value>Порядок</value></data>
+  <data name="Menu_DownloadFirst" xml:space="preserve"><value>Завантажити першим</value></data>
+  <data name="AddDialogPriorityLow.Content" xml:space="preserve"><value>Низький</value></data>
+  <data name="AddDialogPriorityHigh.Content" xml:space="preserve"><value>Високий</value></data>
+  <data name="AddDialog_PriorityOf" xml:space="preserve"><value>Пріоритет: {0}</value></data>
+  <data name="DragTip_Title" xml:space="preserve"><value>Перетягувати можна в порядку {0}</value></data>
+  <data name="DragTip_Text" xml:space="preserve"><value>Зараз таблицю відсортовано за іншим стовпцем. Відсортуйте її за {0}, щоб розставити торенти по-своєму.</value></data>
+  <data name="LimitTip_Title" xml:space="preserve"><value>Порядок поки ні на що не впливає</value></data>
+  <data name="LimitTip_Text" xml:space="preserve"><value>Усі торенти завантажуються одночасно. З обмеженням завантажуються перші, а решта чекають своєї черги. Змінити його можна в параметрах.</value></data>
+  <data name="LimitTip_Action" xml:space="preserve"><value>Обмежити до {0}</value></data>
+  <data name="LimitTip_Close" xml:space="preserve"><value>Не зараз</value></data>
   <data name="Menu_MoveTop" xml:space="preserve"><value>На початок</value></data>
   <data name="Menu_MoveUp" xml:space="preserve"><value>Вище</value></data>
   <data name="Menu_MoveDown" xml:space="preserve"><value>Нижче</value></data>

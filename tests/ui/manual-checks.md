@@ -5,6 +5,9 @@ while testing; tick them off after a look by hand. Newest on top.
 
 ## Open
 
+- [ ] **Compact density** — Settings → Appearance → Density → Compact, back to the torrents: rows, command bar and
+      margins shrink at once, nothing flickers between light and dark, scrolling and the selection stay. Narrow window:
+      commands in "…" have icon and label. Restart: still compact. High contrast and 200 % scaling look right.
 - [ ] **Store rating question** — only in the build installed from the Microsoft Store (a `winapp run` / sideloaded
       package and `wintor --demo` never ask). With Wintor first launched at least 3 days ago, let the 3rd torrent
       finish while the window is open and active: the system "Rate and review" dialog opens over Wintor, once. Close it
@@ -19,6 +22,9 @@ while testing; tick them off after a look by hand. Newest on top.
       Hovering the "Availability" label explains it. Light and dark theme, narrow and wide window.
 - [ ] **Resume after pause** — pause a torrent in the middle of a download and resume it: it reconnects within a
       few seconds and finishes, never sitting at 99 % with seeds connected and 0 B/s.
+- [ ] **Many at once** — select all of 20+ torrents (some with a dead tracker) and press Pause, then Resume: every
+      row changes right after the click, none waits for another. Pause, Resume and Pause again quickly: all end up
+      paused. The same with "Resume all" / "Pause all" in the tray menu, and Remove with several selected.
 
 - [ ] **Download queue** — Settings → Downloads → "Downloads at a time" = 2, then add four small legal torrents (or
       resume four paused ones with Actions → Resume all): two download, two read "Queued" with a grey bar and show
@@ -40,11 +46,27 @@ while testing; tick them off after a look by hand. Newest on top.
 - [ ] **Column widths** — hover a header's right edge: the resize cursor and a thin line appear; dragging changes
       the width (the name column gives way), double-click resets; widths are back after a restart.
 - [ ] **Columns menu** — right-click the header and the ⚙ button at its end both open it; Name, Progress and Status
-      are ticked and greyed; "Reset columns" brings back №, Name, Size, Progress, Status, Down, Up.
+      are ticked and greyed; "Reset columns" brings back №, Name, Size, Progress, Status, Down, Time left.
 
 - [ ] **Table** — hover highlights a row; click selects and fills the pane below; Ctrl/Shift-click selects several;
       column headers sort (arrow shows the direction, click again flips); narrow the window — Seeds/Peers, Time left,
       Up, Status, Size, № disappear in that order and come back.
+- [ ] **Drag rows (№ order)** — sorted by №, drag a row up and down with the mouse: a gap opens where it lands, it stays
+      there after the drop and after a restart, and the numbers follow; hold it for a few seconds before dropping (the
+      table refreshes every second meanwhile). Also: several selected rows, a row dropped where it was, Esc during the
+      drag, № sorted backwards, the Downloading view, and a drag near the edge of a long list (it scrolls). Sorted by Name:
+      the row does not move and a tip offers "Sort by №". With touch: press, hold and drag.
+- [ ] **Drop from Explorer on the rows** — drop a `.torrent` file and a magnet text right on the table's rows, on its
+      header and on the details pane: the "Drop" caption appears and the add dialog opens in all three places, also after
+      a row was dragged.
+- [ ] **Order without a limit** — Settings → "Downloads at a time" = 0, `"OrderHintShown": false` in settings.json, two or
+      more torrents downloading: moving one shows "The order has no effect yet" once; "Limit to N" sets the limit and the
+      last ones read "Queued"; "Not now" closes it for good. "Download first" is greyed on the first download.
+- [ ] **File priorities** — Files tab: Ctrl/Shift-click several files, then right-click → a priority, or the box of a
+      selected row: all of them change; the box of a row outside the selection changes only that row. Add dialog:
+      unticking a file greys its box; the chosen priorities show in the Files tab after adding.
+- [ ] **Status icons** — each status has its icon in the text's grey; an error row (delete a finished torrent's
+      folder, restart) has a red icon and text; dragging the Status column to its minimum keeps the icon and trims the text.
 - [ ] **Progress colors** — downloading green, seeding blue, paused / stopped grey, error red.
 - [ ] **Details pane** — drag the splitter (the line lights up), double-click resets; the height is remembered.
       General: "Downloaded" fills while downloading, "Availability" shows parts peers have; Speed graph moves.

@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage;
@@ -19,10 +20,15 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
 {
     private const double DefaultPaneHeight = 300;
     private const double MinPaneHeight = 140;
+    private const double NormalButtonWidth = 68;
+    private const double CompactButtonWidth = 48;
 
     private readonly AppSettings _settings = App.Services.GetRequiredService<AppSettings>();
     private readonly MenuFlyout _itemMenu = new();
+    private Density? _density;
+    private Density? _commandBarDensity;
     private bool _showingDialog;
+    private bool _draggingRows;
     private double _paneHeightAtDragStart;
 
     public TorrentsPage()
@@ -30,6 +36,11 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
         InitializeComponent();
         NavigationCacheMode = NavigationCacheMode.Required;
         _itemMenu.Opening += ItemMenu_Opening;
+        Commands.Loaded += (_, _) => ReloadCommandBar();
+
+        // Also when the table, which takes drops of its own rows, marks them handled: a .torrent dropped on it is an add.
+        AddHandler(DragOverEvent, new DragEventHandler(Page_DragOver), handledEventsToo: true);
+        AddHandler(DropEvent, new DragEventHandler(Page_Drop), handledEventsToo: true);
         ViewModel.AddRequested += () => UiThread.Post("add", () => _ = ShowPendingAddsAsync());
         ViewModel.PropertyChanged += ViewModel_PropertyChanged;
 
@@ -54,6 +65,7 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
                 SizeTable(TableScroller.ActualWidth);
             }
         };
+        ApplyDensity();
         ColumnsButton.Flyout = CreateColumnsMenu();
         HeaderGrid.ContextFlyout = CreateColumnsMenu();
         UpdateHeaders();
@@ -82,6 +94,8 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
 
     public static bool HasText(string? text) => !string.IsNullOrEmpty(text);
 
+    public static Visibility VisibleUnless(bool hidden) => hidden ? Visibility.Collapsed : Visibility.Visible;
+
     public string SearchPlaceholder => Strings.Get("Search_Torrents");
 
     public void ApplySearch(string text) => ViewModel.Search = text.Trim();
@@ -89,8 +103,17 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
+        ApplyDensity();
         await ViewModel.InitializeAsync();
         await ShowPendingAddsAsync();
+    }
+
+    protected override void OnNavigatedFrom(NavigationEventArgs e)
+    {
+        base.OnNavigatedFrom(e);
+        DragTip.IsOpen = false;
+        LimitTip.IsOpen = false;
+        FinishDrag([]);
     }
 
     private void ViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -99,6 +122,72 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
         {
             UpdateHeaders();
         }
+    }
+
+    // --- Density ---
+
+    /// <summary>
+    /// Lays the page out for the density chosen in Settings: page margins, command bar and table rows. Text, the columns
+    /// and the details pane stay as they are.
+    /// </summary>
+    private void ApplyDensity()
+    {
+        if (_density == _settings.Density)
+        {
+            return;
+        }
+
+        _density = _settings.Density;
+        bool compact = _density == Density.Compact;
+        LayoutRoot.Padding = compact ? new Thickness(12, 4, 12, 12) : new Thickness(24, 12, 24, 16);
+        CommandArea.Margin = compact ? new Thickness(-2, 0, 0, 2) : new Thickness(-2, 0, 0, 4);
+        TorrentList.ItemContainerStyle = (Style)Resources[compact ? "CompactRowStyle" : "NormalRowStyle"];
+
+        // The buttons' template reads their height from resources: 10 + 20 + 10 px instead of 14 + 20 + 14.
+        Commands.Resources["AppBarThemeCompactHeight"] = compact ? 40.0 : 48.0;
+        Commands.Resources["AppBarButtonContentViewboxCollapsedMargin"] = compact ? new Thickness(0, 10, 0, 10) : new Thickness(0, 14, 0, 14);
+        Commands.MaxHeight = compact ? 40 : double.PositiveInfinity; // it stays 48 on its own, whatever its buttons are
+        Commands.Resources["CommandButtonWidth"] = compact ? CompactButtonWidth : NormalButtonWidth;
+        ReloadCommandBar();
+    }
+
+    /// <summary>
+    /// A template that is already on screen looks its resources up again only when the theme changes: flip it there and
+    /// back. The "…" button takes its width from the application's resources, so it is set by hand.
+    /// </summary>
+    private void ReloadCommandBar()
+    {
+        if (!Commands.IsLoaded)
+        {
+            return; // Loaded comes back here
+        }
+
+        // The first time the template has just been made, with the right numbers.
+        if (_commandBarDensity is not null && _commandBarDensity != _density)
+        {
+            Commands.RequestedTheme = Commands.ActualTheme == ElementTheme.Dark ? ElementTheme.Light : ElementTheme.Dark;
+            Commands.RequestedTheme = ElementTheme.Default;
+        }
+
+        _commandBarDensity = _density;
+        if (FindMoreButton(Commands) is { } more)
+        {
+            more.Width = _density == Density.Compact ? CompactButtonWidth : NormalButtonWidth;
+        }
+    }
+
+    private static Button? FindMoreButton(DependencyObject parent)
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            DependencyObject child = VisualTreeHelper.GetChild(parent, i);
+            if ((child as Button is { Name: "MoreButton" } found ? found : FindMoreButton(child)) is { } more)
+            {
+                return more;
+            }
+        }
+
+        return null;
     }
 
     // --- Table layout ---
@@ -369,7 +458,7 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
             AddTorrentDialog dialog = Dialogs.Prepare(AddTorrentDialog.ForTorrentFile(ViewModel.DownloadDirectory, metadata), XamlRoot);
             if (await dialog.ShowQueuedAsync() == ContentDialogResult.Primary)
             {
-                await ViewModel.AddTorrentFileAsync(path, dialog.Folder, dialog.SkippedFiles);
+                await ViewModel.AddTorrentFileAsync(path, dialog.Folder, dialog.Priorities);
             }
         }
         finally
@@ -403,6 +492,11 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
     // RPC_S_SERVER_UNAVAILABLE. The drop is then ignored (and logged), never the end of Wintor.
     private void Page_DragOver(object sender, DragEventArgs e)
     {
+        if (_draggingRows)
+        {
+            return; // the table's own rows: the table handles them
+        }
+
         try
         {
             if (e.DataView.Contains(StandardDataFormats.StorageItems) || e.DataView.Contains(StandardDataFormats.Text))
@@ -419,6 +513,11 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
 
     private async void Page_Drop(object sender, DragEventArgs e)
     {
+        if (_draggingRows)
+        {
+            return;
+        }
+
         List<string> files = [];
         string? magnet = null;
         try
@@ -462,7 +561,8 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
     private void TorrentList_ContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args) =>
         args.ItemContainer.ContextFlyout ??= _itemMenu;
 
-    private void TorrentList_KeyDown(object sender, KeyRoutedEventArgs e)
+    // Before the list sees it: Alt+Shift+↑/↓ is its own reordering, which would bypass the № order.
+    private void TorrentList_PreviewKeyDown(object sender, KeyRoutedEventArgs e)
     {
         bool alt = Microsoft.UI.Input.InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Menu)
             .HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
@@ -471,7 +571,11 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
             Move(ViewModel.SelectedTorrents, e.Key == VirtualKey.Up ? -1 : 1);
             e.Handled = true;
         }
-        else if (e.Key == VirtualKey.Escape && TorrentList.SelectedItems.Count > 0)
+    }
+
+    private void TorrentList_KeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.Key == VirtualKey.Escape && TorrentList.SelectedItems.Count > 0)
         {
             TorrentList.SelectedItems.Clear();
             e.Handled = true;
@@ -520,6 +624,11 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
         List<TorrentItemViewModel> moving = items.ToList();
         List<TorrentItemViewModel> selected = ViewModel.SelectedTorrents.ToList();
         ViewModel.Move(moving, step);
+        RestoreAfterMove(moving, selected);
+        OfferLimit();
+    }
+
+    private void RestoreAfterMove(IReadOnlyList<TorrentItemViewModel> moving, IReadOnlyList<TorrentItemViewModel> selected) =>
         UiThread.Post("move", () =>
         {
             foreach (TorrentItemViewModel item in selected.Where(i => ViewModel.Torrents.Contains(i) && !TorrentList.SelectedItems.Contains(i)))
@@ -532,6 +641,84 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
                 TorrentList.ScrollIntoView(moving[0]);
             }
         }, Microsoft.UI.Dispatching.DispatcherQueuePriority.Low);
+
+    // --- Dragging rows into the № order ---
+
+    /// <summary>
+    /// Rows can be dragged only while the table shows the № order: in any other sort they would jump right back. There
+    /// a tip says so and offers the sort, instead of a drag that silently does nothing.
+    /// </summary>
+    private void TorrentList_DragItemsStarting(object sender, DragItemsStartingEventArgs e)
+    {
+        if (ViewModel.Sort != TorrentSort.Queue)
+        {
+            e.Cancel = true;
+            UiThread.Post("drag tip", ShowDragTip);
+            return;
+        }
+
+        e.Data.RequestedOperation = DataPackageOperation.Move;
+        _draggingRows = true;
+        ViewModel.BeginDrag();
+    }
+
+    private void TorrentList_DragItemsCompleted(ListViewBase sender, DragItemsCompletedEventArgs args) =>
+        FinishDrag(args.Items.OfType<TorrentItemViewModel>().ToList());
+
+    private void FinishDrag(IReadOnlyList<TorrentItemViewModel> dragged)
+    {
+        if (!_draggingRows)
+        {
+            return;
+        }
+
+        _draggingRows = false;
+        List<TorrentItemViewModel> selected = ViewModel.SelectedTorrents.ToList();
+        if (ViewModel.EndDrag(dragged))
+        {
+            RestoreAfterMove(dragged, selected);
+            OfferLimit();
+        }
+    }
+
+    private void ShowDragTip()
+    {
+        string column = Strings.Get("Column_Queue");
+        DragTip.Title = Strings.Format("DragTip_Title", column);
+        DragTip.Subtitle = Strings.Format("DragTip_Text", column);
+        DragTip.ActionButtonContent = Strings.Format("Column_SortBy", column);
+        // Points at the header that sorts by it, when that column is shown.
+        DragTip.Target = TableColumns.Current.IsShownNow("Queue") ? _headerButtons[TorrentSort.Queue] : null;
+        DragTip.IsOpen = true;
+    }
+
+    private void DragTip_ActionButtonClick(TeachingTip sender, object args)
+    {
+        sender.IsOpen = false;
+        ViewModel.Sort = TorrentSort.Queue;
+        ViewModel.SortDescending = false;
+    }
+
+    /// <summary>Right where the order was changed: without a download limit it does nothing (once, see TakeLimitOffer).</summary>
+    private void OfferLimit()
+    {
+        if (ViewModel.TakeLimitOffer() is not { } limit)
+        {
+            return;
+        }
+
+        LimitTip.Title = Strings.Get("LimitTip_Title");
+        LimitTip.Subtitle = Strings.Get("LimitTip_Text");
+        LimitTip.ActionButtonContent = Strings.Format("LimitTip_Action", limit);
+        LimitTip.CloseButtonContent = Strings.Get("LimitTip_Close");
+        LimitTip.Tag = limit;
+        LimitTip.IsOpen = true;
+    }
+
+    private void LimitTip_ActionButtonClick(TeachingTip sender, object args)
+    {
+        sender.IsOpen = false;
+        ViewModel.SetDownloadLimit((int)sender.Tag);
     }
 
     private async Task ConfirmRemoveAsync(IReadOnlyList<TorrentItemViewModel> items)
@@ -713,6 +900,14 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
         else
         {
             _itemMenu.Items.Add(Entry("Menu_Resume", HugeIconKind.Play, () => _ = ViewModel.ResumeAsync(targets)));
+        }
+
+        IReadOnlyList<TorrentItemViewModel> unfinished = TorrentsViewModel.Unfinished(targets);
+        if (unfinished.Count > 0)
+        {
+            MenuFlyoutItem first = Entry("Menu_DownloadFirst", HugeIconKind.ArrowUpToLine, () => Move(unfinished, int.MinValue));
+            first.IsEnabled = ViewModel.CanDownloadFirst(unfinished);
+            _itemMenu.Items.Add(first);
         }
 
         if (targets.Count == 1 && item.MediaFileIndex is int media)

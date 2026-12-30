@@ -60,6 +60,19 @@
                 </ComboBox>
             </toolkit:SettingsCard>
             <toolkit:SettingsCard
+                x:Uid="DensityCard"
+                AutomationProperties.AutomationId="DensityCard"
+                HeaderIcon="{icons:Huge Kind=FoldVertical, Size=20}">
+                <ComboBox
+                    x:Uid="DensityBox"
+                    MinWidth="200"
+                    AutomationProperties.AutomationId="DensityBox"
+                    SelectedIndex="{x:Bind ViewModel.DensityIndex, Mode=TwoWay}">
+                    <ComboBoxItem x:Uid="DensityNormal" />
+                    <ComboBoxItem x:Uid="DensityCompact" />
+                </ComboBox>
+            </toolkit:SettingsCard>
+            <toolkit:SettingsCard
                 x:Uid="LanguageCard"
                 AutomationProperties.AutomationId="LanguageCard"
                 HeaderIcon="{icons:Huge Kind=Translate, Size=20}">

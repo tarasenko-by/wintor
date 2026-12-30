@@ -52,7 +52,7 @@ public partial class FileItemViewModel(TorrentDetailsViewModel owner, int index)
     {
         if (!_updating && value >= 0)
         {
-            _ = owner.SetPriorityAsync(Index, (FilePriority)value);
+            _ = owner.SetPriorityAsync(owner.TargetsOf(this), (FilePriority)value);
         }
     }
 }
@@ -181,8 +181,22 @@ public partial class TorrentDetailsViewModel : ObservableObject
 
     public void Stop() => _timer.Stop();
 
-    public Task SetPriorityAsync(int index, FilePriority priority) =>
-        Id is { } id ? Run(() => _engine.SetFilePriorityAsync(id, index, priority)) : Task.CompletedTask;
+    /// <summary>Set by the pane from the file list's selection (several with Ctrl/Shift).</summary>
+    public IReadOnlyList<FileItemViewModel> SelectedFiles { get; set; } = [];
+
+    /// <summary>What an action on a file applies to: the whole selection when the file is part of it, else just the file.</summary>
+    public IReadOnlyList<FileItemViewModel> TargetsOf(FileItemViewModel file) =>
+        SelectedFiles.Contains(file) ? SelectedFiles : [file];
+
+    public async Task SetPriorityAsync(IReadOnlyList<FileItemViewModel> files, FilePriority priority)
+    {
+        if (Id is { } id)
+        {
+            await Run(() => _engine.SetFilePriorityAsync(id, files.Select(f => f.Index).ToList(), priority));
+            // The other files of the selection follow now, not on the next tick.
+            await RefreshAsync();
+        }
+    }
 
     private async Task Run(Func<Task> action)
     {

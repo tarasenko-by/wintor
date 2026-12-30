@@ -6,6 +6,7 @@
 #
 #   .\tests\ui\ui-tests.ps1 -Target sandbox   # preferred: isolated guest, may add/remove torrents
 #   .\tests\ui\ui-tests.ps1 -Target local     # this machine: read-only flows, never adds torrents
+#   .\tests\ui\ui-tests.ps1 -Target local -AppPid <pid> -AppScope local -Demo   # a running "wintor --demo"
 #
 # Results: tests\ui\artifacts\<run>\results.json plus screenshots.
 
@@ -14,6 +15,8 @@ param(
     [int]$AppPid = 0,
     [ValidateSet('sandbox', 'local')][string]$AppScope,
     [switch]$NoBuild,
+    # The app under test is "wintor --demo": its torrents and settings are thrown away, so tests may change them.
+    [switch]$Demo,
     [ValidateNotNullOrEmpty()][string]$WorkflowId = [guid]::NewGuid().ToString('N'),
     [string]$ArtifactDirectory = (Join-Path $PSScriptRoot "artifacts\$(Get-Date -Format 'yyyyMMdd-HHmmss')")
 )
@@ -27,6 +30,7 @@ $env:WINAPP_UI_WORKFLOW_ID = $WorkflowId
 $results = [Collections.Generic.List[object]]::new()
 $screenshots = [Collections.Generic.List[string]]::new()
 $uiStarted = $false
+$canChange = $Demo -or $Target -eq 'sandbox'
 
 # A legal, well-seeded test torrent (Big Buck Bunny). Only ever added inside the sandbox.
 $TestMagnet = 'magnet:?xt=urn:btih:dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c&dn=Big+Buck+Bunny'
@@ -39,7 +43,8 @@ function Invoke-WinAppChecked {
     if ($null -eq $code -or $code -ne 0) {
         throw "winapp $($Arguments -join ' ') failed (exit $code). $($output -join "`n")"
     }
-    $output
+    # winapp colors its output even when it is redirected; the codes would end up in the selectors read from it.
+    $output | ForEach-Object { "$_" -replace "$([char]27)\[[0-9;]*m", '' }
 }
 
 function Invoke-Ui {
@@ -48,13 +53,18 @@ function Invoke-Ui {
     Invoke-WinAppChecked (@('ui') + $Arguments + $ScopeArgs + $selector)
 }
 
+# -Attempts is for checks that use menus: a menu closes when the focus changes anywhere on the PC, and somebody may be
+# working on it. Such a check must be able to start over.
 function Test-UI {
-    param([string]$Name, [scriptblock]$Script)
-    try {
-        & $Script | Out-Null
-        $results.Add(@{ name = $Name; status = 'PASS' })
-    } catch {
-        $results.Add(@{ name = $Name; status = 'FAIL'; detail = "$_" })
+    param([string]$Name, [scriptblock]$Script, [int]$Attempts = 1)
+    foreach ($attempt in 1..$Attempts) {
+        try {
+            & $Script | Out-Null
+            $results.Add(@{ name = $Name; status = 'PASS'; attempts = $attempt })
+            return
+        } catch {
+            if ($attempt -eq $Attempts) { $results.Add(@{ name = $Name; status = 'FAIL'; detail = "$_"; attempts = $attempt }) }
+        }
     }
 }
 
@@ -70,12 +80,33 @@ function Save-Screenshot {
     $screenshots.Add($path)
 }
 
+# Opens a menu, which is a popup window of its own owned by the main one, and returns its handle.
+function Open-Popup {
+    param([string[]]$Arguments, [int]$MinHeight = 0)
+    foreach ($attempt in 1..4) {
+        Invoke-Ui $Arguments -Window $hwnd | Out-Null
+        Start-Sleep -Milliseconds 400
+        $popup = @(Invoke-Ui @('list-windows', '--json') | ConvertFrom-Json | ForEach-Object { $_ } |
+            Where-Object { $_.title -eq 'PopupHost' -and $_.height -gt $MinHeight }) | Select-Object -Last 1
+        if ($popup) { return [string]$popup.hwnd }
+    }
+    throw "No menu opened: $($Arguments -join ' ')"
+}
+
+# Slugs of the elements of a type inside another one, top to bottom.
+function Get-Slugs {
+    param([string]$Inside, [string]$Type, [int]$Depth = 2)
+    @(Invoke-Ui @('inspect', $Inside, '--depth', "$Depth") -Window $hwnd | Select-String "^\s*(\S+) $Type" |
+        ForEach-Object { $_.Matches.Groups[1].Value })
+}
+
 # ContentDialog buttons are template parts; their AutomationIds come from the template.
 function Close-Dialog { Invoke-Ui @('invoke', 'CloseButton'); Invoke-Ui @('wait-for', 'CloseButton', '--gone', '-t', '3000') }
 
 try {
     $ArtifactDirectory = [IO.Path]::GetFullPath($ArtifactDirectory)
     New-Item -ItemType Directory -Force -Path $ArtifactDirectory | Out-Null
+    if ($Demo -and $AppPid -eq 0) { throw '-Demo needs -AppPid: start "wintor --demo" first.' }
     if ($AppPid -lt 0) { throw 'AppPid must be positive, or zero to launch.' }
     if ($AppPid -gt 0) {
         if ($AppScope -ne $Target) {
@@ -172,20 +203,12 @@ try {
         }
     }
     Test-UI 'Columns menu turns a column on and off; locked ones cannot be turned off' {
-        function Open-ColumnsMenu {
-            Invoke-Ui @('invoke', 'ColumnsButton') -Window $hwnd | Out-Null
-            Start-Sleep -Milliseconds 400
-            # The menu is its own popup window owned by the main one.
-            $popup = @(Invoke-Ui @('list-windows', '--json') | ConvertFrom-Json | ForEach-Object { $_ } |
-                Where-Object { $_.title -eq 'PopupHost' -and $_.height -gt 150 }) | Select-Object -Last 1
-            if (-not $popup) { throw 'Columns menu did not open.' }
-            [string]$popup.hwnd
-        }
+        function Open-ColumnsMenu { Open-Popup @('invoke', 'ColumnsButton') 150 }
         $menu = Open-ColumnsMenu
         Invoke-Ui @('wait-for', 'ColumnToggleProgress', '-p', 'IsEnabled', '--value', 'False', '-t', '2000') -Window $menu | Out-Null
         Invoke-Ui @('wait-for', 'ColumnToggleStatus', '-p', 'IsEnabled', '--value', 'False', '-t', '1000') -Window $menu | Out-Null
-        Save-Screenshot '01d-columns.png'
-        if ($Target -ne 'sandbox') {
+        Save-Screenshot "01d-columns-$([guid]::NewGuid().ToString('N').Substring(0, 4)).png"
+        if (-not $canChange) {
             # Turning a column on gives back room from widened columns, which would undo the user's own widths here.
             Invoke-Ui @('send-keys', 'escape') -Window $menu | Out-Null
             return
@@ -199,7 +222,13 @@ try {
         if ($nowShown -eq $seedsShown) { throw "Toggling Seeds did not change the table (shown before: $seedsShown)." }
         $menu = Open-ColumnsMenu
         Invoke-Ui @('invoke', 'ColumnToggleSeeds') -Window $menu | Out-Null
-    }
+
+        # The defaults show the time left and leave the upload speed out.
+        $menu = Open-ColumnsMenu
+        Invoke-Ui @('invoke', 'ColumnsReset') -Window $menu | Out-Null
+        Invoke-Ui @('wait-for', 'HeaderTimeLeft', '-t', '2000') -Window $hwnd | Out-Null
+        Invoke-Ui @('wait-for', 'HeaderUploadSpeed', '--gone', '-t', '2000') -Window $hwnd | Out-Null
+    } -Attempts 3
     Test-UI 'Search box is in the title bar' { Invoke-Ui @('wait-for', 'SearchBox', '-t', '2000') }
     if ($hasTorrents) {
         Test-UI 'Search with no match shows "nothing found", clearing it brings the list back' {
@@ -210,6 +239,17 @@ try {
             # PowerShell 5.1 drops empty native arguments; the app trims the query, so a space clears it.
             Invoke-Ui @('set-value', 'TextBox', ' ') -Window $hwnd
             Invoke-Ui @('wait-for', 'NothingFound', '--gone', '-t', '3000') -Window $hwnd
+        }
+
+        Test-UI 'A row says its status once to screen readers' {
+            $tree = @(Invoke-Ui @('inspect', 'TorrentList', '--depth', '2') -Window $hwnd)
+            $row = $tree | Select-String '^\s*\S+ ListItem' | Select-Object -First 1
+            if (-not $row) { throw 'No torrent row found in the table.' }
+            $status = 'Downloading', 'Seeding', 'Paused', 'Queued', 'Done' | Where-Object { $row.Line -match $_ }
+            # Only English statuses are known here; in another language there is nothing to count.
+            foreach ($s in $status) {
+                if ([regex]::Matches($row.Line, $s).Count -ne 1) { throw "The row's name repeats '$s': $($row.Line)" }
+            }
         }
 
         # --- Details pane (read-only: selects a row and looks) -----------------------------
@@ -233,6 +273,70 @@ try {
             Start-Sleep -Milliseconds 500
             Save-Screenshot '07-details-speed.png'
             Invoke-Ui @('invoke', 'TabGeneral') -Window $hwnd | Out-Null
+        }
+        if ($Demo) {
+            # The demo's second torrent (Sintel) has several files; its first one is a single download.
+            Test-UI 'A file priority chosen in the Files tab sticks' {
+                Invoke-Ui @('invoke', @(Get-Slugs 'TorrentList' 'ListItem')[1]) -Window $hwnd | Out-Null
+                Invoke-Ui @('invoke', 'TabFiles') -Window $hwnd | Out-Null
+                Start-Sleep -Milliseconds 1200
+                $box = @(Get-Slugs 'FilesList' 'ComboBox' 4)[0]
+                $list = Open-Popup @('invoke', $box, '--action', 'expand')
+                Invoke-Ui @('invoke', 'High priority') -Window $list | Out-Null
+                Start-Sleep -Milliseconds 1500
+                $now = Invoke-Ui @('get-value', $box) -Window $hwnd
+                if ("$now" -notmatch 'High') { throw "The priority reads '$now'." }
+                Invoke-Ui @('invoke', 'TabGeneral') -Window $hwnd | Out-Null
+            } -Attempts 3
+            Test-UI 'Compact density makes the command bar and the rows lower, and Normal brings them back' {
+                function Set-Density([string]$Name) {
+                    Invoke-Ui @('invoke', 'SettingsItem') -Window $hwnd | Out-Null
+                    Invoke-Ui @('wait-for', 'DensityCard', '-t', '3000') -Window $hwnd | Out-Null
+                    $box = @(Get-Slugs 'DensityCard' 'ComboBox' 3)[0]
+                    $list = Open-Popup @('invoke', $box, '--action', 'expand')
+                    Invoke-Ui @('invoke', $Name) -Window $list | Out-Null
+                    Invoke-Ui @('invoke', 'NavTorrents') -Window $hwnd | Out-Null
+                    Start-Sleep -Milliseconds 1000
+                }
+                function Get-Heights {
+                    $page = "$(Invoke-Ui @('inspect', 'OpenFileButton', '--depth', '0') -Window $hwnd)"
+                    $rows = "$(Invoke-Ui @('inspect', 'TorrentList', '--depth', '1') -Window $hwnd)"
+                    $row = [regex]::Match($rows, 'ListItem .*?\(-?\d+,-?\d+ \d+x(\d+)\)').Groups[1].Value
+                    $button = [regex]::Match($page, '\(-?\d+,-?\d+ \d+x(\d+)\)').Groups[1].Value
+                    if (-not $row -or -not $button) { throw "No sizes in: $page" }
+                    [int]$button, [int]$row
+                }
+                Set-Density 'Normal'
+                $normal = Get-Heights
+                Set-Density 'Compact'
+                Save-Screenshot "09-compact-$([guid]::NewGuid().ToString('N').Substring(0, 4)).png"
+                $compact = Get-Heights
+                Set-Density 'Normal'
+                $back = Get-Heights
+                if ($compact[0] -ge $normal[0] -or $compact[1] -ge $normal[1]) { throw "Normal $normal, compact $compact." }
+                if ("$back" -ne "$normal") { throw "Normal $normal, after going back $back." }
+            } -Attempts 3
+            Test-UI 'Changing the order without a download limit offers one, once' {
+                Invoke-Ui @('invoke', 'SettingsItem') -Window $hwnd | Out-Null
+                Invoke-Ui @('wait-for', 'QueueBox', '-t', '3000') -Window $hwnd | Out-Null
+                Invoke-Ui @('set-value', 'QueueBox', '0') -Window $hwnd | Out-Null
+                Invoke-Ui @('invoke', 'NavTorrents') -Window $hwnd | Out-Null
+                Start-Sleep -Milliseconds 1200
+                $before = @(Get-Slugs 'TorrentList' 'ListItem')[2]
+                Invoke-Ui @('invoke', $before) -Window $hwnd | Out-Null
+                Invoke-Ui @('invoke', 'MoveUpButton') -Window $hwnd | Out-Null
+                Invoke-Ui @('wait-for', 'ActionButton', '-t', '3000') -Window $hwnd | Out-Null
+                Save-Screenshot '08-limit-tip.png'
+                Invoke-Ui @('invoke', 'ActionButton') -Window $hwnd | Out-Null
+                Invoke-Ui @('wait-for', 'ActionButton', '--gone', '-t', '3000') -Window $hwnd | Out-Null
+                # Five were downloading, so with the limit of three some of them wait now.
+                Start-Sleep -Milliseconds 1500
+                $rows = "$(Invoke-Ui @('inspect', 'TorrentList', '--depth', '2') -Window $hwnd)"
+                if ($rows -notmatch 'Queued') { throw 'The limit did not hold any torrent back.' }
+                Invoke-Ui @('invoke', 'MoveUpButton') -Window $hwnd | Out-Null
+                Start-Sleep -Milliseconds 600
+                Invoke-Ui @('wait-for', 'ActionButton', '--gone', '-t', '500') -Window $hwnd | Out-Null
+            }
         }
     }
 
@@ -275,32 +379,32 @@ try {
     # --- Actions -------------------------------------------------------------------------
     Test-UI 'Actions menu offers "When done", Off by default; a choice sticks and goes back to Off' {
         function Open-WhenDoneMenu {
-            Invoke-Ui @('invoke', 'NavActions') -Window $hwnd | Out-Null
-            Start-Sleep -Milliseconds 400
-            $popup = @(Invoke-Ui @('list-windows', '--json') | ConvertFrom-Json | ForEach-Object { $_ } |
-                Where-Object { $_.title -eq 'PopupHost' }) | Select-Object -Last 1
-            if (-not $popup) { throw 'Actions menu did not open.' }
-            Invoke-Ui @('wait-for', 'ActionsPauseAll', '-t', '2000') -Window ([string]$popup.hwnd) | Out-Null
-            Invoke-Ui @('invoke', 'WhenDoneMenu') -Window ([string]$popup.hwnd) | Out-Null
-            Start-Sleep -Milliseconds 400
-            # The submenu is a popup of its own, opened last.
-            $sub = @(Invoke-Ui @('list-windows', '--json') | ConvertFrom-Json | ForEach-Object { $_ } |
-                Where-Object { $_.title -eq 'PopupHost' -and $_.height -gt 200 }) | Select-Object -Last 1
-            if (-not $sub) { throw '"When done" submenu did not open.' }
-            [string]$sub.hwnd
+            foreach ($attempt in 1..4) {
+                try {
+                    $popup = Open-Popup @('invoke', 'NavActions')
+                    Invoke-Ui @('wait-for', 'ActionsPauseAll', '-t', '2000') -Window $popup | Out-Null
+                    Invoke-Ui @('invoke', 'WhenDoneMenu') -Window $popup | Out-Null
+                } catch { continue } # it closed again: see Open-Popup
+                Start-Sleep -Milliseconds 400
+                # The submenu is a popup of its own, opened last.
+                $sub = @(Invoke-Ui @('list-windows', '--json') | ConvertFrom-Json | ForEach-Object { $_ } |
+                    Where-Object { $_.title -eq 'PopupHost' -and $_.height -gt 200 }) | Select-Object -Last 1
+                if ($sub) { return [string]$sub.hwnd }
+            }
+            throw '"When done" submenu did not open.'
         }
         $menu = Open-WhenDoneMenu
         Invoke-Ui @('wait-for', 'WhenDone_Off', '-p', 'ToggleState', '--value', 'On', '-t', '2000') -Window $menu | Out-Null
         foreach ($id in 'WhenDone_Quit_Downloads', 'WhenDone_Restart_All', 'WhenDone_ShutDown_Downloads', 'WhenDone_ShutDown_All') {
             Invoke-Ui @('wait-for', $id, '-t', '1000') -Window $menu | Out-Null
         }
-        Save-Screenshot '04b-when-done.png'
+        Save-Screenshot "04b-when-done-$([guid]::NewGuid().ToString('N').Substring(0, 4)).png"
         # Only ever pick Quit here: even if it fired, it would close Wintor, never the PC running the tests.
         Invoke-Ui @('invoke', 'WhenDone_Quit_All') -Window $menu | Out-Null
         $menu = Open-WhenDoneMenu
         Invoke-Ui @('wait-for', 'WhenDone_Quit_All', '-p', 'ToggleState', '--value', 'On', '-t', '2000') -Window $menu | Out-Null
         Invoke-Ui @('invoke', 'WhenDone_Off') -Window $menu | Out-Null
-    }
+    } -Attempts 3
 
     # --- Settings ------------------------------------------------------------------------
     Test-UI 'Settings page opens' {
@@ -339,7 +443,11 @@ try {
 
     # --- Accessibility -------------------------------------------------------------------
     Test-UI 'App controls have AutomationIds' {
-        $inspection = Invoke-Ui @('inspect', '--interactive', '--json') -Window $hwnd | ConvertFrom-Json
+        # The table changes every second; an element that goes while the tree is read fails the whole read.
+        foreach ($attempt in 1..3) {
+            try { $inspection = Invoke-Ui @('inspect', '--interactive', '--json') -Window $hwnd | ConvertFrom-Json; break }
+            catch { if ($attempt -eq 3 -or "$_" -notmatch 'stale') { throw } }
+        }
         function Get-Elements($nodes) {
             foreach ($node in $nodes) {
                 if ($null -ne $node) { $node; Get-Elements $node.children }

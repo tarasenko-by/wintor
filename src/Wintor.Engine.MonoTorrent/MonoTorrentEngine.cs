@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Net;
 using MonoTorrent;
 using MonoTorrent.Client;
@@ -16,11 +17,29 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
     private EngineOptions _options = options;
     private ClientEngine? _engine;
 
-    // MonoTorrent restores every torrent as stopped, so we remember which ones the user paused.
-    private HashSet<string> _pausedIds = [];
+    // Guards the sets of ids below: torrents start, stop and go away on several threads at once.
+    private readonly Lock _idsLock = new();
 
-    // Torrents waiting in the app's download queue: stopped like paused ones, but shown as Queued.
+    // What the user or the queue wants a torrent to be; in neither set, it should run. MonoTorrent has only "stopped"
+    // for both, also after a restart.
+    private HashSet<string> _pausedIds = [];
     private HashSet<string> _queuedIds = [];
+
+    // Being removed: hidden at once, gone when its files are closed.
+    private readonly HashSet<string> _removingIds = [];
+
+    // How many actions are still bringing a torrent to what is wanted; meanwhile it already shows as that.
+    private readonly Dictionary<string, int> _switching = [];
+
+    // One change of a torrent's state at a time.
+    private readonly ConcurrentDictionary<string, SemaphoreSlim> _gates = [];
+    private readonly StartStopRooms _rooms = new();
+    private volatile bool _closing;
+
+    // One writer at a time, and only what changed since the last time.
+    private readonly SemaphoreSlim _filesLock = new(1, 1);
+    private HashSet<string> _savedPausedIds = [];
+    private HashSet<string> _savedQueuedIds = [];
 
     // Monitor.DownloadRate/UploadRate include protocol overhead (handshakes, keep-alives, "have"
     // messages), so a finished torrent would show traffic. We measure payload bytes only.
@@ -97,6 +116,8 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         _engine = engine;
         _pausedIds = await LoadIdsAsync(PausedPath);
         _queuedIds = await LoadIdsAsync(QueuedPath);
+        _savedPausedIds = [.. _pausedIds];
+        _savedQueuedIds = [.. _queuedIds];
         _hadDataIds = await LoadIdsAsync(HadDataPath);
         _orders = await LoadOrdersAsync(OrderPath);
 
@@ -124,7 +145,7 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
     public async Task<string> AddMagnetAsync(string magnetLink, string saveDirectory, bool queued = false)
     {
         MagnetLink magnet = MagnetLink.Parse(magnetLink.Trim());
-        TorrentManager? existing = Find(magnet.InfoHashes);
+        TorrentManager? existing = await FindAsync(magnet.InfoHashes);
         if (existing is not null)
         {
             return IdOf(existing);
@@ -155,10 +176,10 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
             torrent.Files.Select((f, i) => new TorrentMetadataFile(i, f.Path, f.Length)).ToList());
     }
 
-    public async Task<string> AddTorrentFileAsync(string torrentFilePath, string saveDirectory, IReadOnlySet<int>? skippedFiles = null, bool queued = false)
+    public async Task<string> AddTorrentFileAsync(string torrentFilePath, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities = null, bool queued = false)
     {
         Torrent torrent = await Torrent.LoadAsync(torrentFilePath);
-        TorrentManager? existing = Find(torrent.InfoHashes);
+        TorrentManager? existing = await FindAsync(torrent.InfoHashes);
         if (existing is not null)
         {
             return IdOf(existing);
@@ -166,15 +187,9 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
 
         Directory.CreateDirectory(saveDirectory);
         TorrentManager manager = await Engine.AddAsync(torrent, saveDirectory);
-        if (skippedFiles is { Count: > 0 })
+        foreach ((int index, FilePriority priority) in priorities ?? new Dictionary<int, FilePriority>())
         {
-            for (int i = 0; i < manager.Files.Count; i++)
-            {
-                if (skippedFiles.Contains(i))
-                {
-                    await manager.SetFilePriorityAsync(manager.Files[i], Priority.DoNotDownload);
-                }
-            }
+            await manager.SetFilePriorityAsync(manager.Files[index], ToEngine(priority));
         }
 
         await StartOrQueueNewAsync(manager, queued);
@@ -182,23 +197,29 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         return IdOf(manager);
     }
 
-    public async Task SetFilePriorityAsync(string id, int fileIndex, FilePriority priority)
+    public async Task SetFilePriorityAsync(string id, IReadOnlyCollection<int> fileIndexes, FilePriority priority)
     {
         TorrentManager manager = Get(id);
-        if (fileIndex < 0 || fileIndex >= manager.Files.Count)
+        if (fileIndexes.Any(i => i < 0 || i >= manager.Files.Count))
         {
-            throw new ArgumentOutOfRangeException(nameof(fileIndex));
+            throw new ArgumentOutOfRangeException(nameof(fileIndexes));
         }
 
-        await manager.SetFilePriorityAsync(manager.Files[fileIndex], priority switch
+        foreach (int index in fileIndexes)
         {
-            FilePriority.Skip => Priority.DoNotDownload,
-            FilePriority.Low => Priority.Low,
-            FilePriority.High => Priority.High,
-            _ => Priority.Normal,
-        });
+            await manager.SetFilePriorityAsync(manager.Files[index], ToEngine(priority));
+        }
+
         await SaveStateAsync();
     }
+
+    private static Priority ToEngine(FilePriority priority) => priority switch
+    {
+        FilePriority.Skip => Priority.DoNotDownload,
+        FilePriority.Low => Priority.Low,
+        FilePriority.High => Priority.High,
+        _ => Priority.Normal,
+    };
 
     public async Task SetSpeedLimitsAsync(string id, int maxDownloadRate, int maxUploadRate)
     {
@@ -261,7 +282,7 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         }
 
         // Playing means downloading: a paused torrent resumes.
-        await StartAsync(id);
+        await this.StartAsync(id);
 
         // No prebuffering: the link is ready at once, and the player waits for the pieces it reads.
         Stream stream = await manager.StreamProvider!.CreateStreamAsync(file, prebuffer: false);
@@ -271,7 +292,7 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
 
     public async Task<TorrentDetails?> GetDetailsAsync(string id)
     {
-        TorrentManager? manager = _engine?.Torrents.FirstOrDefault(t => IdOf(t) == id);
+        TorrentManager? manager = _engine is null ? null : Managers().FirstOrDefault(t => IdOf(t) == id);
         if (manager is null)
         {
             return null;
@@ -368,115 +389,341 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         };
     }
 
-    public async Task StartAsync(string id)
+    private enum Wanted
     {
-        TorrentManager manager = Get(id);
-        // First, so the row does not read "Queued" while the torrent is already starting.
-        if (_queuedIds.Remove(id))
+        Running,
+        Paused,
+        Queued,
+    }
+
+    public Task StartAsync(IReadOnlyCollection<string> ids) => SwitchAsync(ids, Wanted.Running);
+
+    public Task PauseAsync(IReadOnlyCollection<string> ids) => SwitchAsync(ids, Wanted.Paused);
+
+    public Task QueueAsync(IReadOnlyCollection<string> ids) => SwitchAsync(ids, Wanted.Queued);
+
+    public async Task RemoveAsync(IReadOnlyCollection<string> ids, bool deleteFiles)
+    {
+        await ForEachAsync(
+            ids,
+            id =>
+            {
+                _removingIds.Add(id);
+                // The player holds the files open; deleting them must not fail because of it.
+                _streams.Remove(id);
+            },
+            async (id, manager) =>
+            {
+                try
+                {
+                    await SettleAsync(id, manager);
+                    await Engine.RemoveAsync(manager, deleteFiles ? RemoveMode.CacheDataAndDownloadedData : RemoveMode.CacheDataOnly);
+                    lock (_idsLock)
+                    {
+                        _missingIds.Remove(id);
+                        _pausedIds.Remove(id);
+                        _queuedIds.Remove(id);
+                        _startedIds.Remove(id);
+                    }
+                }
+                finally
+                {
+                    // Failed: it shows up again.
+                    lock (_idsLock)
+                    {
+                        _removingIds.Remove(id);
+                    }
+                }
+            },
+            async () =>
+            {
+                HashSet<string> left = Managers().Select(IdOf).ToHashSet();
+                if (ids.Count(id => !left.Contains(id) && _orders.Remove(id)) > 0)
+                {
+                    await SaveOrdersAsync();
+                }
+
+                await SaveIdsAsync();
+                await SaveStateAsync();
+            });
+    }
+
+    /// <summary>
+    /// Notes what the torrents should be, which is what they show from now on, and then brings them there side by side.
+    /// </summary>
+    private Task SwitchAsync(IReadOnlyCollection<string> ids, Wanted wanted)
+    {
+        var wasPaused = new HashSet<string>();
+        return ForEachAsync(
+            ids,
+            id =>
+            {
+                if (_pausedIds.Contains(id))
+                {
+                    wasPaused.Add(id);
+                }
+
+                Want(id, wanted);
+            },
+            async (id, manager) =>
+            {
+                try
+                {
+                    await SettleAsync(id, manager);
+                }
+                catch (Exception) when (wanted == Wanted.Running && wasPaused.Contains(id))
+                {
+                    // Could not start (its drive is gone, say): it is still paused, not mysteriously stopped.
+                    lock (_idsLock)
+                    {
+                        if (WantedOf(id) == Wanted.Running)
+                        {
+                            Want(id, Wanted.Paused);
+                        }
+                    }
+
+                    throw;
+                }
+            },
+            SaveIdsAsync,
+            SaveIdsAsync);
+    }
+
+    /// <summary>
+    /// Runs an action on many torrents: <paramref name="note"/> for all of them before this returns (holding the lock),
+    /// then <paramref name="action"/> side by side, each with its torrent to itself, and <paramref name="save"/> once at
+    /// the end. Failures are collected; they do not stop the others.
+    /// </summary>
+    private async Task ForEachAsync(
+        IReadOnlyCollection<string> ids,
+        Action<string> note,
+        Func<string, TorrentManager, Task> action,
+        Func<Task> save,
+        Func<Task>? saveFirst = null)
+    {
+        var failures = new ConcurrentQueue<TorrentFailure>();
+        var torrents = new List<(string Id, TorrentManager Manager)>();
+        Dictionary<string, TorrentManager> managers = Managers().ToDictionary(IdOf);
+        lock (_idsLock)
         {
-            await SaveQueuedIdsAsync();
+            foreach (string id in ids.Distinct())
+            {
+                if (!managers.TryGetValue(id, out TorrentManager? manager) || _removingIds.Contains(id))
+                {
+                    failures.Enqueue(new(id, new KeyNotFoundException($"Torrent {id} is not in the engine.")));
+                    continue;
+                }
+
+                note(id);
+                _switching[id] = _switching.GetValueOrDefault(id) + 1;
+                torrents.Add((id, manager));
+            }
         }
 
-        if (manager.State is TorrentState.Paused or TorrentState.Stopped or TorrentState.Error or TorrentState.HashingPaused)
+        // Not on the caller's thread: checking folders on a sleeping disk would freeze the window.
+        Task all = Task.WhenAll(torrents.Select(t => Task.Run(async () =>
         {
-            if (manager.State is TorrentState.Error or TorrentState.Paused)
+            SemaphoreSlim gate = GateOf(t.Id);
+            await gate.WaitAsync();
+            try
             {
-                // Error: clears the error so the manager can start again (e.g. after the user freed disk space).
-                // Paused: MonoTorrent resumes a pause in a fresh mode that counts the written blocks of each piece from
-                // zero but keeps the piece picker, which already counts the blocks received before. A piece the pause
-                // caught half-written is then never hash checked and never asked for again, and the torrent sits at
-                // 99 % with seeds connected. A real start sets the picker up again from what is on disk.
-                await manager.StopAsync();
+                await action(t.Id, t.Manager);
+            }
+            catch (Exception e)
+            {
+                failures.Enqueue(new(t.Id, e));
+            }
+            finally
+            {
+                gate.Release();
+                lock (_idsLock)
+                {
+                    if (--_switching[t.Id] == 0)
+                    {
+                        _switching.Remove(t.Id);
+                    }
+                }
+            }
+        })));
+
+        try
+        {
+            // Wintor may be closed before the last torrent got there.
+            await (saveFirst?.Invoke() ?? Task.CompletedTask);
+        }
+        finally
+        {
+            await all;
+        }
+
+        await save();
+        if (!failures.IsEmpty)
+        {
+            throw new TorrentActionException([.. failures]);
+        }
+    }
+
+    /// <summary>
+    /// Brings a torrent to what is wanted of it. That can change on the way (pause, start, pause again), so it is looked
+    /// up before every step. Only for the holder of the torrent's gate.
+    /// </summary>
+    private async Task SettleAsync(string id, TorrentManager manager)
+    {
+        if (!Managers().Contains(manager))
+        {
+            // Removed while this action waited for its turn: nothing left to start or stop.
+            return;
+        }
+
+        // A torrent that is starting or checking its files can switch itself back on right after it was stopped: then
+        // look again a moment later.
+        bool lookAgain = false;
+        for (int waits = 0; ;)
+        {
+            TorrentState state = manager.State;
+            bool removing;
+            lock (_idsLock)
+            {
+                removing = _removingIds.Contains(id);
             }
 
-            // The folder may have been deleted while the torrent was stopped.
-            Directory.CreateDirectory(manager.SavePath);
-            if (_missingIds.Remove(id) || FilesMissing(manager))
+            if (_closing && !removing)
             {
-                await manager.HashCheckAsync(autoStart: true);
+                return;
+            }
+
+            Wanted wanted = removing ? Wanted.Queued : WantedOf(id);
+            bool running = state is not (TorrentState.Stopped or TorrentState.Error or TorrentState.Paused or TorrentState.HashingPaused);
+            if (state == TorrentState.Stopping)
+            {
+                await Task.Delay(20);
+            }
+            else if (wanted == Wanted.Running)
+            {
+                if (state is TorrentState.Error or TorrentState.Paused)
+                {
+                    // Error: clears the error so the manager can start again (e.g. after the user freed disk space).
+                    // Paused: MonoTorrent resumes a pause in a fresh mode that counts the written blocks of each piece
+                    // from zero but keeps the piece picker, which already counts the blocks received before. A piece the
+                    // pause caught half-written is then never hash checked and never asked for again, and the torrent
+                    // sits at 99 % with seeds connected. That is why pausing stops a torrent (below): a real start sets
+                    // the picker up again from what is on disk.
+                    await StopNowAsync(manager);
+                }
+                else if (running)
+                {
+                    return;
+                }
+                else
+                {
+                    await StartNowAsync(manager, id);
+                }
+            }
+            else if (state == TorrentState.Starting && waits < 250)
+            {
+                // Over in moments, and stopping in the middle does not hold.
+                waits++;
+                lookAgain = true;
+                await Task.Delay(20);
+            }
+            else if (state == TorrentState.Hashing && wanted == Wanted.Paused)
+            {
+                // The one real pause: stopping would throw the check away.
+                await manager.PauseAsync();
+                lookAgain = true;
+                await Task.Delay(20);
+            }
+            else if (running || state == TorrentState.Paused
+                || (wanted == Wanted.Queued && state == TorrentState.HashingPaused) || (removing && state == TorrentState.Error))
+            {
+                lookAgain |= state is TorrentState.Hashing or TorrentState.Starting;
+                await StopNowAsync(manager);
+            }
+            else if (lookAgain)
+            {
+                lookAgain = false;
+                await Task.Delay(200);
             }
             else
             {
-                await manager.StartAsync();
+                return;
             }
+        }
+    }
 
+    /// <summary>
+    /// Stops a torrent without waiting for its trackers. They are still told, in the background, but one that is slow or
+    /// down takes from seconds up to a minute to answer.
+    /// </summary>
+    private async Task StopNowAsync(TorrentManager manager)
+    {
+        try
+        {
+            await _rooms.RunStopAsync(() => manager.StopAsync(TimeSpan.Zero));
+        }
+        catch (IOException) when (manager.State == TorrentState.Stopped)
+        {
+            // It stopped but could not write what it has (it was just deleting the older file): the next start checks
+            // the files instead.
+        }
+    }
+
+    private async Task StartNowAsync(TorrentManager manager, string id)
+    {
+        // The folder may have been deleted while the torrent was stopped.
+        Directory.CreateDirectory(manager.SavePath);
+        bool missing;
+        lock (_idsLock)
+        {
+            missing = _missingIds.Contains(id);
+        }
+
+        if (manager.State == TorrentState.Stopped && (missing || FilesMissing(manager)))
+        {
+            // Starting then checks what is really there and downloads the rest.
+            await manager.SetNeedsHashCheckAsync();
+        }
+
+        await _rooms.RunStartAsync(manager.StartAsync);
+        lock (_idsLock)
+        {
+            _missingIds.Remove(id);
             _startedIds.Add(id);
         }
+    }
 
-        if (_pausedIds.Remove(id))
+    private SemaphoreSlim GateOf(string id) => _gates.GetOrAdd(id, _ => new SemaphoreSlim(1, 1));
+
+    private void Want(string id, Wanted wanted)
+    {
+        lock (_idsLock)
         {
-            await SavePausedIdsAsync();
+            _pausedIds.Remove(id);
+            _queuedIds.Remove(id);
+            if (wanted != Wanted.Running)
+            {
+                (wanted == Wanted.Paused ? _pausedIds : _queuedIds).Add(id);
+            }
         }
     }
 
-    public async Task PauseAsync(string id)
+    private Wanted WantedOf(string id) => LookUp(id).Wanted;
+
+    private (Wanted Wanted, bool Switching, bool Missing) LookUp(string id)
     {
-        TorrentManager manager = Get(id);
-        if (manager.State is not (TorrentState.Paused or TorrentState.Stopped or TorrentState.HashingPaused))
+        lock (_idsLock)
         {
-            await manager.PauseAsync();
-        }
-
-        if (_pausedIds.Add(id))
-        {
-            await SavePausedIdsAsync();
-        }
-
-        if (_queuedIds.Remove(id))
-        {
-            await SaveQueuedIdsAsync();
+            Wanted wanted = _queuedIds.Contains(id) ? Wanted.Queued : _pausedIds.Contains(id) ? Wanted.Paused : Wanted.Running;
+            return (wanted, _switching.ContainsKey(id), _missingIds.Contains(id));
         }
     }
 
-    public async Task QueueAsync(string id)
+    private bool IsSwitching()
     {
-        TorrentManager manager = Get(id);
-        // Stopped, not paused: a waiting torrent should not hold on to peers and connection slots others could use.
-        if (manager.State is not (TorrentState.Stopped or TorrentState.Error))
+        lock (_idsLock)
         {
-            await manager.StopAsync();
+            return _switching.Count > 0;
         }
-
-        if (_queuedIds.Add(id))
-        {
-            await SaveQueuedIdsAsync();
-        }
-
-        if (_pausedIds.Remove(id))
-        {
-            await SavePausedIdsAsync();
-        }
-    }
-
-    public async Task RemoveAsync(string id, bool deleteFiles)
-    {
-        TorrentManager manager = Get(id);
-        // The player holds the files open; deleting them must not fail because of it.
-        _streams.Remove(id);
-        if (manager.State != TorrentState.Stopped)
-        {
-            await manager.StopAsync();
-        }
-
-        await Engine.RemoveAsync(manager, deleteFiles ? RemoveMode.CacheDataAndDownloadedData : RemoveMode.CacheDataOnly);
-        _missingIds.Remove(id);
-        _mediaFiles.Remove(id);
-        if (_pausedIds.Remove(id))
-        {
-            await SavePausedIdsAsync();
-        }
-
-        if (_queuedIds.Remove(id))
-        {
-            await SaveQueuedIdsAsync();
-        }
-
-        if (_orders.Remove(id))
-        {
-            await SaveOrdersAsync();
-        }
-
-        await SaveStateAsync();
     }
 
     public IReadOnlyList<TorrentSnapshot> GetSnapshots()
@@ -486,10 +733,17 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
             return [];
         }
 
-        var snapshots = _engine.Torrents.Select(ToSnapshot).ToList();
+        HashSet<string> removing;
+        lock (_idsLock)
+        {
+            removing = [.. _removingIds];
+        }
+
+        var snapshots = Managers().Where(m => !removing.Contains(IdOf(m))).Select(ToSnapshot).ToList();
         foreach (string id in _rates.Keys.Except(snapshots.Select(s => s.Id)).ToList())
         {
             _rates.Remove(id);
+            _mediaFiles.Remove(id);
         }
 
         // Asked for once a second anyway, so this is where closed players are noticed.
@@ -503,20 +757,49 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
 
     public async Task SaveStateAsync()
     {
-        if (_engine is not null)
+        if (_engine is null)
         {
-            await _engine.SaveStateAsync(StatePath);
+            return;
+        }
+
+        await _filesLock.WaitAsync();
+        try
+        {
+            for (int attempt = 1; ; attempt++)
+            {
+                try
+                {
+                    await _engine.SaveStateAsync(StatePath);
+                    break;
+                }
+                catch (IOException) when (attempt < 10)
+                {
+                    // It also writes what every torrent has, and trips over one that is writing the same file as it starts.
+                    await Task.Delay(50);
+                }
+            }
 
             // Torrents not started this session keep what we knew about them.
-            var hadData = _engine.Torrents
-                .Where(t => t.Bitfield.TrueCount > 0 || (!_startedIds.Contains(IdOf(t)) && _hadDataIds.Contains(IdOf(t))))
-                .Select(IdOf)
-                .ToHashSet();
-            if (!hadData.SetEquals(_hadDataIds))
+            HashSet<string> hadData;
+            lock (_idsLock)
             {
+                hadData = Managers()
+                    .Where(t => t.Bitfield.TrueCount > 0 || (!_startedIds.Contains(IdOf(t)) && _hadDataIds.Contains(IdOf(t))))
+                    .Select(IdOf)
+                    .ToHashSet();
+                if (hadData.SetEquals(_hadDataIds))
+                {
+                    return;
+                }
+
                 _hadDataIds = hadData;
-                await File.WriteAllLinesAsync(HadDataPath, _hadDataIds);
             }
+
+            await File.WriteAllLinesAsync(HadDataPath, hadData);
+        }
+        finally
+        {
+            _filesLock.Release();
         }
     }
 
@@ -529,11 +812,39 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
 
         _streams.Dispose();
 
-        // Save before stopping so torrents that were running restart automatically next launch.
-        await SaveStateAsync();
-        await _engine.StopAllAsync(TimeSpan.FromSeconds(5));
-        _engine.Dispose();
-        _engine = null;
+        // Torrents still on their way to started or stopped stay as they are: what was wanted is saved, and the next
+        // launch goes by that. Removing is finished, or they would come back.
+        _closing = true;
+        for (int i = 0; i < 250 && IsSwitching(); i++)
+        {
+            await Task.Delay(20);
+        }
+
+        try
+        {
+            // Save before stopping so torrents that were running restart automatically next launch.
+            await SaveIdsAsync();
+            await SaveStateAsync();
+        }
+        catch (IOException)
+        {
+            // It is saved after every change too, so there is an earlier one; the torrents must still stop.
+        }
+
+        try
+        {
+            // A moment for the trackers to hear about it; one that is down must not keep Wintor from quitting.
+            await _engine.StopAllAsync(TimeSpan.FromSeconds(2));
+        }
+        catch (Exception e) when (e is TorrentException or IOException)
+        {
+            // One was already stopping, or could not write what it has. The others have stopped.
+        }
+        finally
+        {
+            _engine.Dispose();
+            _engine = null;
+        }
     }
 
     private EngineSettings CreateSettings() =>
@@ -554,8 +865,40 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
             DhtEndPoint = new IPEndPoint(IPAddress.Any, _options.ListenPort),
         }.ToSettings();
 
-    private TorrentManager? Find(InfoHashes infoHashes) =>
-        Engine.Torrents.FirstOrDefault(t => t.InfoHashes.V1OrV2.Equals(infoHashes.V1OrV2));
+    /// <summary>The torrent if it was already added. One that is just being removed is waited for: it is added anew.</summary>
+    private async Task<TorrentManager?> FindAsync(InfoHashes infoHashes)
+    {
+        while (Managers().FirstOrDefault(t => t.InfoHashes.V1OrV2.Equals(infoHashes.V1OrV2)) is { } manager)
+        {
+            lock (_idsLock)
+            {
+                if (!_removingIds.Contains(IdOf(manager)))
+                {
+                    return manager;
+                }
+            }
+
+            await Task.Delay(20);
+        }
+
+        return null;
+    }
+
+    /// <summary>A copy: torrents come and go on MonoTorrent's own thread while others look through the list.</summary>
+    private TorrentManager[] Managers()
+    {
+        while (true)
+        {
+            try
+            {
+                return [.. Engine.Torrents.ToList()];
+            }
+            catch (Exception e) when (e is InvalidOperationException or ArgumentException && _engine is not null)
+            {
+                // Changed while it was copied.
+            }
+        }
+    }
 
     private static async Task<HashSet<string>> LoadIdsAsync(string path)
     {
@@ -574,23 +917,52 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         }
     }
 
-    private Task SavePausedIdsAsync() => File.WriteAllLinesAsync(PausedPath, _pausedIds);
+    /// <summary>Writes which torrents are paused and queued, if that changed.</summary>
+    private async Task SaveIdsAsync()
+    {
+        await _filesLock.WaitAsync();
+        try
+        {
+            HashSet<string> paused, queued;
+            lock (_idsLock)
+            {
+                paused = [.. _pausedIds];
+                queued = [.. _queuedIds];
+            }
 
-    private Task SaveQueuedIdsAsync() => File.WriteAllLinesAsync(QueuedPath, _queuedIds);
+            if (!paused.SetEquals(_savedPausedIds))
+            {
+                await File.WriteAllLinesAsync(PausedPath, paused);
+                _savedPausedIds = paused;
+            }
+
+            if (!queued.SetEquals(_savedQueuedIds))
+            {
+                await File.WriteAllLinesAsync(QueuedPath, queued);
+                _savedQueuedIds = queued;
+            }
+        }
+        finally
+        {
+            _filesLock.Release();
+        }
+    }
 
     /// <summary>A torrent just added starts at once, or waits in the queue without ever having connected.</summary>
     private async Task StartOrQueueNewAsync(TorrentManager manager, bool queued)
     {
         if (queued)
         {
-            if (_queuedIds.Add(IdOf(manager)))
+            lock (_idsLock)
             {
-                await SaveQueuedIdsAsync();
+                _queuedIds.Add(IdOf(manager));
             }
+
+            await SaveIdsAsync();
         }
         else
         {
-            await manager.StartAsync();
+            await _rooms.RunStartAsync(manager.StartAsync);
         }
     }
 
@@ -602,6 +974,20 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
     /// for a moment) and starts again. A paused one stays stopped, which looks the same.
     /// </summary>
     private async Task ChangeRequesterAsync(TorrentManager manager, IPieceRequester requester)
+    {
+        SemaphoreSlim gate = GateOf(IdOf(manager));
+        await gate.WaitAsync();
+        try
+        {
+            await ChangeRequesterCoreAsync(manager, requester);
+        }
+        finally
+        {
+            gate.Release();
+        }
+    }
+
+    private async Task ChangeRequesterCoreAsync(TorrentManager manager, IPieceRequester requester)
     {
         bool resume = manager.State is TorrentState.Downloading or TorrentState.Seeding or TorrentState.Metadata
             or TorrentState.Starting or TorrentState.Hashing or TorrentState.FetchingHashes;
@@ -617,7 +1003,7 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
 
             if (manager.State != TorrentState.Stopped)
             {
-                await manager.StopAsync(TimeSpan.FromSeconds(5));
+                await StopNowAsync(manager);
             }
 
             try
@@ -631,10 +1017,10 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
             }
         }
 
-        if (resume)
+        // Paused or queued meanwhile: that action waits at the gate and has nothing left to stop.
+        if (resume && WantedOf(IdOf(manager)) == Wanted.Running)
         {
-            await manager.StartAsync();
-            _startedIds.Add(IdOf(manager));
+            await StartNowAsync(manager, IdOf(manager));
         }
     }
 
@@ -647,7 +1033,7 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
             foreach (string id in ids)
             {
                 _streams.Remove(id);
-                if (_engine?.Torrents.FirstOrDefault(t => IdOf(t) == id) is { } manager)
+                if (_engine is not null && Managers().FirstOrDefault(t => IdOf(t) == id) is { } manager)
                 {
                     await ChangeRequesterAsync(manager, CreateRequester(_orders.GetValueOrDefault(id, DownloadOrder.Default)));
                 }
@@ -707,11 +1093,19 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
     /// <summary>True when the torrent had downloaded data but none of its files are on disk any more.</summary>
     private bool FilesMissing(TorrentManager manager) =>
         manager.HasMetadata
-        && (manager.Bitfield.TrueCount > 0 || _hadDataIds.Contains(IdOf(manager)))
+        && (manager.Bitfield.TrueCount > 0 || HadData(IdOf(manager)))
         && !manager.Files.Any(f => File.Exists(f.DownloadCompleteFullPath) || File.Exists(f.DownloadIncompleteFullPath));
 
+    private bool HadData(string id)
+    {
+        lock (_idsLock)
+        {
+            return _hadDataIds.Contains(id);
+        }
+    }
+
     private TorrentManager Get(string id) =>
-        Engine.Torrents.FirstOrDefault(t => IdOf(t) == id)
+        Managers().FirstOrDefault(t => IdOf(t) == id)
         ?? throw new KeyNotFoundException($"Torrent {id} is not in the engine.");
 
     private static string IdOf(TorrentManager manager) => manager.InfoHashes.V1OrV2.ToHex();
@@ -743,11 +1137,12 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         }
 
         var now = TimeSpan.FromMilliseconds(Environment.TickCount64);
-        bool missing = _missingIds.Contains(id);
+        (Wanted wanted, bool switching, bool missing) = LookUp(id);
+        TorrentStatus status = StatusOf(manager.State, wanted, switching, missing);
         return new(
             Id: id,
             Name: manager.Name,
-            Status: missing ? TorrentStatus.Error : StatusOf(manager, id),
+            Status: status,
             Progress: SelectedProgress(manager) / 100.0,
             TotalSize: manager.Torrent is { } torrent ? SelectedSize(manager, torrent) : manager.MagnetLink?.Size ?? 0,
             DownloadRate: rate.Down.Sample(manager.Monitor.DataBytesReceived, now),
@@ -762,7 +1157,8 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
             UploadLimit = manager.Settings.MaximumUploadRate,
             Order = _orders.GetValueOrDefault(id, DownloadOrder.Default),
             MediaFileIndex = MediaFileOf(manager, id),
-            Problem = missing ? TorrentProblem.FilesMissing
+            Problem = status != TorrentStatus.Error ? TorrentProblem.None
+                : missing ? TorrentProblem.FilesMissing
                 : manager.State == TorrentState.Error ? TorrentProblems.Classify(manager.Error?.Exception)
                 : TorrentProblem.None,
         };
@@ -770,13 +1166,26 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
 
     /// <summary>
     /// MonoTorrent has no queue and restores every torrent as stopped, so a stopped torrent reads as what the user or
-    /// the queue made it.
+    /// the queue made it. While it is on its way there, it already shows as what was asked for.
     /// </summary>
-    private TorrentStatus StatusOf(TorrentManager manager, string id) =>
-        manager.State != TorrentState.Stopped ? ToStatus(manager.State)
-        : _queuedIds.Contains(id) ? TorrentStatus.Queued
-        : _pausedIds.Contains(id) ? TorrentStatus.Paused
-        : TorrentStatus.Stopped;
+    private static TorrentStatus StatusOf(TorrentState state, Wanted wanted, bool switching, bool missing)
+    {
+        if (switching && wanted == Wanted.Running)
+        {
+            return state is TorrentState.Stopped or TorrentState.Stopping or TorrentState.Paused or TorrentState.HashingPaused or TorrentState.Error
+                ? TorrentStatus.Starting
+                : ToStatus(state);
+        }
+
+        return missing ? TorrentStatus.Error
+            : state != TorrentState.Stopped && (!switching || state == TorrentState.Error) ? ToStatus(state)
+            : wanted switch
+            {
+                Wanted.Queued => TorrentStatus.Queued,
+                Wanted.Paused => TorrentStatus.Paused,
+                _ => TorrentStatus.Stopped,
+            };
+    }
 
     private static TorrentStatus ToStatus(TorrentState state) => state switch
     {

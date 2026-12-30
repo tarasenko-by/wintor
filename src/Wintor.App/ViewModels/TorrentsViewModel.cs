@@ -25,6 +25,9 @@ public partial class TorrentsViewModel : ObservableObject
     private int _userActions;
     private bool _runningQueue;
 
+    // Rows are being dragged: the list itself moves them in Torrents, so a refresh must not put them back meanwhile.
+    private bool _dragging;
+
     public TorrentsViewModel(ITorrentEngine engine, AppSettings settings, SpeedHistory speedHistory)
     {
         _engine = engine;
@@ -182,36 +185,46 @@ public partial class TorrentsViewModel : ObservableObject
     public async Task AddMagnetAsync(string magnetLink, string? folder = null) =>
         await RunAsync(async () => Reveal(await _engine.AddMagnetAsync(magnetLink, folder ?? _settings.DownloadDirectory, HasQueueLimit)));
 
-    public async Task AddTorrentFileAsync(string path, string? folder = null, IReadOnlySet<int>? skippedFiles = null) =>
-        await RunAsync(async () => Reveal(await _engine.AddTorrentFileAsync(path, folder ?? _settings.DownloadDirectory, skippedFiles, HasQueueLimit)));
+    public async Task AddTorrentFileAsync(string path, string? folder = null, IReadOnlyDictionary<int, FilePriority>? priorities = null) =>
+        await RunAsync(async () => Reveal(await _engine.AddTorrentFileAsync(path, folder ?? _settings.DownloadDirectory, priorities, HasQueueLimit)));
 
     // --- Actions ---
 
     public async Task RemoveAsync(IReadOnlyList<TorrentItemViewModel> items, bool deleteFiles) =>
         await RunAsync(async () =>
         {
-            foreach (TorrentItemViewModel item in items)
+            string[] ids = [.. items.Select(i => i.Id)];
+            string[] failed = [];
+            try
             {
-                await _engine.RemoveAsync(item.Id, deleteFiles);
-                _settings.Queue.Remove(item.Id);
-                _settings.ForcedDownloads.Remove(item.Id);
-                _settings.TorrentLabels.Remove(item.Id);
+                await _engine.RemoveAsync(ids, deleteFiles);
             }
+            catch (TorrentActionException e)
+            {
+                failed = [.. e.Failures.Select(f => f.Id)];
+                throw;
+            }
+            finally
+            {
+                foreach (string id in ids.Except(failed))
+                {
+                    _settings.Queue.Remove(id);
+                    _settings.ForcedDownloads.Remove(id);
+                    _settings.TorrentLabels.Remove(id);
+                }
 
-            _settings.Save();
+                _settings.Save();
+            }
         });
 
     /// <summary>Pauses torrents, queued ones included: a paused torrent leaves the queue until it is resumed.</summary>
     public Task PauseAsync(IEnumerable<TorrentItemViewModel> items) =>
-        RunAsync(async () =>
+        RunAsync(() =>
         {
-            foreach (TorrentItemViewModel item in items.Where(i => i.CanPause).ToList())
-            {
-                await _engine.PauseAsync(item.Id);
-                _settings.ForcedDownloads.Remove(item.Id);
-            }
-
+            string[] ids = [.. items.Where(i => i.CanPause).Select(i => i.Id)];
+            _settings.ForcedDownloads.RemoveAll(ids.Contains);
             _settings.Save();
+            return _engine.PauseAsync(ids);
         });
 
     /// <summary>
@@ -219,15 +232,16 @@ public partial class TorrentsViewModel : ObservableObject
     /// taken (see <see cref="DownloadQueue"/>). Nothing else is paused to make room.
     /// </summary>
     public Task ResumeAsync(IEnumerable<TorrentItemViewModel> items) =>
-        RunAsync(async () =>
+        RunAsync(() =>
         {
-            foreach (TorrentItemViewModel item in items.Where(i => i.CanResume).ToList())
+            List<TorrentItemViewModel> resumed = items.Where(i => i.CanResume).ToList();
+            foreach (TorrentItemViewModel item in resumed)
             {
                 Force(item.Id, item.IsComplete);
-                await _engine.StartAsync(item.Id);
             }
 
             _settings.Save();
+            return _engine.StartAsync([.. resumed.Select(i => i.Id)]);
         });
 
     /// <summary>
@@ -235,19 +249,10 @@ public partial class TorrentsViewModel : ObservableObject
     /// torrents just seed.
     /// </summary>
     public Task ResumeAllAsync() =>
-        RunAsync(async () =>
+        RunAsync(() =>
         {
-            foreach (TorrentItemViewModel item in _items.Values.Where(i => !i.CanPause).ToList())
-            {
-                if (HasQueueLimit && !item.IsComplete)
-                {
-                    await _engine.QueueAsync(item.Id);
-                }
-                else
-                {
-                    await _engine.StartAsync(item.Id);
-                }
-            }
+            ILookup<bool, string> waits = _items.Values.Where(i => !i.CanPause).ToLookup(i => HasQueueLimit && !i.IsComplete, i => i.Id);
+            return TorrentActionException.WhenAllAsync(_engine.QueueAsync([.. waits[true]]), _engine.StartAsync([.. waits[false]]));
         });
 
     /// <summary>Per-torrent limits in KiB/s; 0 = none of its own (the global limit from Settings still applies).</summary>
@@ -332,7 +337,8 @@ public partial class TorrentsViewModel : ObservableObject
     public void Move(IReadOnlyList<TorrentItemViewModel> items, int step)
     {
         List<string> queue = _settings.Queue;
-        var moving = items.Select(i => i.Id).Where(queue.Contains).ToList();
+        var ids = items.Select(i => i.Id).ToHashSet();
+        var moving = queue.Where(ids.Contains).ToList();
         if (moving.Count == 0)
         {
             return;
@@ -346,8 +352,7 @@ public partial class TorrentsViewModel : ObservableObject
         else
         {
             // Move one at a time, nearest to the destination first, so a selected block keeps its shape.
-            IEnumerable<string> order = step < 0 ? moving.OrderBy(queue.IndexOf) : moving.OrderByDescending(queue.IndexOf);
-            foreach (string id in order)
+            foreach (string id in step < 0 ? moving : Enumerable.Reverse(moving))
             {
                 int from = queue.IndexOf(id);
                 int to = Math.Clamp(from + step, 0, queue.Count - 1);
@@ -359,6 +364,72 @@ public partial class TorrentsViewModel : ObservableObject
         _settings.Save();
         Sort = TorrentSort.Queue;
         SortDescending = false;
+        Refresh();
+    }
+
+    /// <summary>"Download first" has something to do: an unfinished torrent that others are ahead of.</summary>
+    public bool CanDownloadFirst(IReadOnlyList<TorrentItemViewModel> items)
+    {
+        var ids = Unfinished(items).Select(i => i.Id).ToHashSet();
+        return ids.Count > 0 && !QueueOrder.AreFirst(_snapshots, _settings.Queue, ids);
+    }
+
+    /// <summary>The part of a selection that still downloads: finished torrents have no use for "Download first".</summary>
+    public static IReadOnlyList<TorrentItemViewModel> Unfinished(IReadOnlyList<TorrentItemViewModel> items) =>
+        items.Where(i => !i.IsComplete).ToList();
+
+    /// <summary>The user starts dragging rows; only in the № order. <see cref="EndDrag"/> must follow.</summary>
+    public void BeginDrag() => _dragging = true;
+
+    /// <summary>
+    /// The drag is over and the list has moved the rows in <see cref="Torrents"/>: the user's order takes that over.
+    /// Returns false when nothing moved (dropped in place, or cancelled).
+    /// </summary>
+    public bool EndDrag(IReadOnlyList<TorrentItemViewModel> dragged)
+    {
+        if (!_dragging)
+        {
+            return false;
+        }
+
+        _dragging = false;
+        var shown = Torrents.Select(t => t.Id).ToList();
+        if (SortDescending)
+        {
+            shown.Reverse();
+        }
+
+        bool moved = QueueOrder.ApplyDrag(_settings.Queue, shown, dragged.Select(t => t.Id).ToHashSet());
+        if (moved)
+        {
+            _settings.Save();
+        }
+
+        Refresh();
+        return moved;
+    }
+
+    /// <summary>
+    /// After a change of the order: the download limit to offer when there is none, because without it the order does
+    /// nothing. Offered once, then never again.
+    /// </summary>
+    public int? TakeLimitOffer()
+    {
+        if (_settings.OrderHintShown
+            || QueueOrder.LimitToOffer(_snapshots, _settings.MaxActiveDownloads ?? 0, AppSettings.DefaultMaxActiveDownloads) is not { } limit)
+        {
+            return null;
+        }
+
+        _settings.OrderHintShown = true;
+        _settings.Save();
+        return limit;
+    }
+
+    public void SetDownloadLimit(int limit)
+    {
+        _settings.MaxActiveDownloads = limit;
+        _settings.Save();
         Refresh();
     }
 
@@ -516,19 +587,14 @@ public partial class TorrentsViewModel : ObservableObject
         {
             // Lets the refresh that asked for this finish with its snapshots first.
             await Task.Yield();
-            foreach (string id in plan.Hold.Concat(plan.Start))
+            if (actions == _userActions)
             {
-                if (actions != _userActions)
-                {
-                    break;
-                }
-
-                await (plan.Hold.Contains(id) ? _engine.QueueAsync(id) : _engine.StartAsync(id));
+                await TorrentActionException.WhenAllAsync(_engine.QueueAsync(plan.Hold), _engine.StartAsync(plan.Start));
             }
         }
         catch (Exception e)
         {
-            ErrorMessage = e.Message;
+            ErrorMessage = Describe(e);
         }
         finally
         {
@@ -546,14 +612,37 @@ public partial class TorrentsViewModel : ObservableObject
         ErrorMessage = null;
         try
         {
-            await action();
+            Task running = action();
+            // The engine already shows what was asked for, while the torrents are still on their way there.
+            Refresh();
+            await running;
         }
         catch (Exception e)
         {
-            ErrorMessage = e.Message;
+            ErrorMessage = Describe(e);
         }
 
         Refresh();
+    }
+
+    /// <summary>What went wrong, with the names of the torrents it went wrong for (the first few of them).</summary>
+    private string Describe(Exception e)
+    {
+        const int Shown = 3;
+        if (e is not TorrentActionException failed)
+        {
+            return e.Message;
+        }
+
+        var lines = failed.Failures.Take(Shown)
+            .Select(f => _items.TryGetValue(f.Id, out TorrentItemViewModel? item) ? $"{item.Name}: {f.Error.Message}" : f.Error.Message)
+            .ToList();
+        if (failed.Failures.Count > Shown)
+        {
+            lines.Add(Strings.Format("Error_MoreTorrents", failed.Failures.Count - Shown));
+        }
+
+        return string.Join(Environment.NewLine, lines);
     }
 
     /// <summary>A new torrent should be visible: drop a view or search that would hide it.</summary>
@@ -646,6 +735,11 @@ public partial class TorrentsViewModel : ObservableObject
     /// <summary>Updates the visible list in place (moves, inserts, removes) so selection and scroll survive.</summary>
     private void SyncVisible()
     {
+        if (_dragging)
+        {
+            return; // EndDrag catches up
+        }
+
         List<TorrentItemViewModel> wanted = TorrentQuery.Sort(_snapshots.Where(InView).ToList(), Sort, SortDescending, _settings.Queue)
             .Select(s => _items[s.Id])
             .ToList();

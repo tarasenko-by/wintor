@@ -62,6 +62,7 @@
   <data name="Size_Progress" xml:space="preserve"><value>{0} di {1} · {2}%</value></data>
   <data name="Peers" xml:space="preserve"><value>Seed {0} · Peer {1}</value></data>
   <data name="Error_EngineStart" xml:space="preserve"><value>Impossibile avviare il motore torrent: {0}</value></data>
+  <data name="Error_MoreTorrents" xml:space="preserve"><value>Altri torrent con errori: {0}</value></data>
   <data name="MagnetDialog_Title" xml:space="preserve"><value>Aggiungi link magnet</value></data>
   <data name="MagnetDialog_Header" xml:space="preserve"><value>Link magnet</value></data>
   <data name="MagnetDialog_Add" xml:space="preserve"><value>Aggiungi</value></data>
@@ -151,6 +152,11 @@
   <data name="BackdropCard.Description" xml:space="preserve"><value>Colori a tinta unita, oppure Mica o Acrylic di Windows dietro la barra del titolo e il riquadro laterale. La trasparenza richiede che gli effetti di trasparenza di Windows siano attivi.</value></data>
   <data name="BackdropBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sfondo della finestra</value></data>
   <data name="BackdropSolid.Content" xml:space="preserve"><value>Tinta unita</value></data>
+  <data name="DensityCard.Header" xml:space="preserve"><value>Densità</value></data>
+  <data name="DensityCard.Description" xml:space="preserve"><value>La vista compatta riduce le righe della tabella, la barra dei comandi e i margini dell’elenco dei torrent. La dimensione del testo non cambia.</value></data>
+  <data name="DensityBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Densità</value></data>
+  <data name="DensityNormal.Content" xml:space="preserve"><value>Normale</value></data>
+  <data name="DensityCompact.Content" xml:space="preserve"><value>Compatta</value></data>
   <data name="NotifyCard.Header" xml:space="preserve"><value>Notifica al termine di un download</value></data>
   <data name="NotifyCard.Description" xml:space="preserve"><value>Una notifica di Windows con un pulsante che apre la cartella.</value></data>
   <data name="NotifySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Notifica al termine di un download</value></data>
@@ -224,6 +230,16 @@
   <data name="Menu_NewLabel" xml:space="preserve"><value>Nuova etichetta…</value></data>
   <data name="Menu_NoLabel" xml:space="preserve"><value>Rimuovi etichetta</value></data>
   <data name="Menu_Order" xml:space="preserve"><value>Ordine</value></data>
+  <data name="Menu_DownloadFirst" xml:space="preserve"><value>Scarica per primo</value></data>
+  <data name="AddDialogPriorityLow.Content" xml:space="preserve"><value>Bassa</value></data>
+  <data name="AddDialogPriorityHigh.Content" xml:space="preserve"><value>Alta</value></data>
+  <data name="AddDialog_PriorityOf" xml:space="preserve"><value>Priorità: {0}</value></data>
+  <data name="DragTip_Title" xml:space="preserve"><value>Si trascina nell’ordine {0}</value></data>
+  <data name="DragTip_Text" xml:space="preserve"><value>La tabella è ordinata per un’altra colonna. Ordinala per {0} per disporre i torrent come preferisci.</value></data>
+  <data name="LimitTip_Title" xml:space="preserve"><value>L’ordine non ha ancora effetto</value></data>
+  <data name="LimitTip_Text" xml:space="preserve"><value>Tutti i torrent si scaricano insieme. Con un limite si scaricano i primi e gli altri aspettano il loro turno. Puoi cambiarlo nelle impostazioni.</value></data>
+  <data name="LimitTip_Action" xml:space="preserve"><value>Limita a {0}</value></data>
+  <data name="LimitTip_Close" xml:space="preserve"><value>Non ora</value></data>
   <data name="Menu_MoveTop" xml:space="preserve"><value>Sposta in alto</value></data>
   <data name="Menu_MoveUp" xml:space="preserve"><value>Sposta su</value></data>
   <data name="Menu_MoveDown" xml:space="preserve"><value>Sposta giù</value></data>

@@ -15,6 +15,13 @@ public enum WindowBackdrop
     AcrylicThin,
 }
 
+/// <summary>How tightly the torrents page is laid out. Text keeps its size.</summary>
+public enum Density
+{
+    Normal,
+    Compact,
+}
+
 /// <summary>The notification-area icon: the color logo (the default), or a monochrome bolt and tray like the Windows icons.</summary>
 public enum TrayIconStyle
 {
@@ -44,6 +51,8 @@ public sealed class AppSettings
     public ElementTheme Theme { get; set; } = ElementTheme.Default;
 
     public WindowBackdrop Backdrop { get; set; } = WindowBackdrop.None;
+
+    public Density Density { get; set; } = Density.Normal;
 
     /// <summary>KiB/s; 0 means unlimited.</summary>
     public int MaxDownloadKiB { get; set; }
@@ -96,6 +105,9 @@ public sealed class AppSettings
     /// <summary>Torrents the user started by hand past the limit: they download until done and never wait in the queue.</summary>
     public List<string> ForcedDownloads { get; set; } = [];
 
+    /// <summary>The user was told once that the order does nothing without a download limit (Core/QueueOrder).</summary>
+    public bool OrderHintShown { get; set; }
+
     public TorrentSort Sort { get; set; } = TorrentSort.Queue;
 
     public bool SortDescending { get; set; }
@@ -110,7 +122,13 @@ public sealed class AppSettings
     public Dictionary<string, string> TorrentLabels { get; set; } = [];
 
     /// <summary>Table columns the user turned off (see ViewModels/TableColumns for the keys).</summary>
-    public List<string> HiddenColumns { get; set; } = ["TimeLeft", "Seeds", "Peers"];
+    public List<string> HiddenColumns { get; set; } = [.. ColumnDefaults.Hidden];
+
+    /// <summary>
+    /// The last <see cref="ColumnDefaults.Revision"/> applied to <see cref="HiddenColumns"/>. Null only in a settings
+    /// file from before it existed, until <see cref="Load"/> fills it in.
+    /// </summary>
+    public int? ColumnsRevision { get; set; }
 
     /// <summary>Column widths the user dragged, in DIPs, by column key.</summary>
     public Dictionary<string, double> ColumnWidths { get; set; } = [];
@@ -148,6 +166,8 @@ public sealed class AppSettings
 
         // An update must not suddenly hold back downloads the user has running: only a new install starts with a limit.
         settings.MaxActiveDownloads ??= existed ? 0 : DefaultMaxActiveDownloads;
+        // "Time left" became a default column: shown once to everyone, then the user's choice again.
+        settings.ColumnsRevision = ColumnDefaults.Upgrade(settings.HiddenColumns, settings.ColumnsRevision ?? 0);
         // An older install starts counting its days of use from this update. StoreReview saves it at startup.
         settings.FirstLaunch ??= DateTimeOffset.Now;
         settings._filePath = path;

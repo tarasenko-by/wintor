@@ -62,6 +62,7 @@
   <data name="Size_Progress" xml:space="preserve"><value>{0} / {1} · {2}%</value></data>
   <data name="Peers" xml:space="preserve"><value>种子 {0} · 用户 {1}</value></data>
   <data name="Error_EngineStart" xml:space="preserve"><value>无法启动 Torrent 引擎：{0}</value></data>
+  <data name="Error_MoreTorrents" xml:space="preserve"><value>其他出错的种子：{0}</value></data>
   <data name="MagnetDialog_Title" xml:space="preserve"><value>添加磁力链接</value></data>
   <data name="MagnetDialog_Header" xml:space="preserve"><value>磁力链接</value></data>
   <data name="MagnetDialog_Add" xml:space="preserve"><value>添加</value></data>
@@ -151,6 +152,11 @@
   <data name="BackdropCard.Description" xml:space="preserve"><value>纯色，或在标题栏和侧边栏后方使用 Windows 的 Mica 或 Acrylic。透明效果需要开启 Windows 透明效果。</value></data>
   <data name="BackdropBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>窗口背景</value></data>
   <data name="BackdropSolid.Content" xml:space="preserve"><value>纯色</value></data>
+  <data name="DensityCard.Header" xml:space="preserve"><value>密度</value></data>
+  <data name="DensityCard.Description" xml:space="preserve"><value>紧凑模式会缩小表格行、命令栏和种子列表的边距。文字大小不变。</value></data>
+  <data name="DensityBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>密度</value></data>
+  <data name="DensityNormal.Content" xml:space="preserve"><value>标准</value></data>
+  <data name="DensityCompact.Content" xml:space="preserve"><value>紧凑</value></data>
   <data name="NotifyCard.Header" xml:space="preserve"><value>下载完成时通知</value></data>
   <data name="NotifyCard.Description" xml:space="preserve"><value>Windows 通知，带有可打开文件夹的按钮。</value></data>
   <data name="NotifySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>下载完成时通知</value></data>
@@ -224,6 +230,16 @@
   <data name="Menu_NewLabel" xml:space="preserve"><value>新建标签…</value></data>
   <data name="Menu_NoLabel" xml:space="preserve"><value>移除标签</value></data>
   <data name="Menu_Order" xml:space="preserve"><value>顺序</value></data>
+  <data name="Menu_DownloadFirst" xml:space="preserve"><value>优先下载</value></data>
+  <data name="AddDialogPriorityLow.Content" xml:space="preserve"><value>低</value></data>
+  <data name="AddDialogPriorityHigh.Content" xml:space="preserve"><value>高</value></data>
+  <data name="AddDialog_PriorityOf" xml:space="preserve"><value>优先级：{0}</value></data>
+  <data name="DragTip_Title" xml:space="preserve"><value>按 {0} 排序时才能拖动</value></data>
+  <data name="DragTip_Text" xml:space="preserve"><value>表格目前按其他列排序。按 {0} 排序后，即可将种子拖动成自己的顺序。</value></data>
+  <data name="LimitTip_Title" xml:space="preserve"><value>顺序目前不起作用</value></data>
+  <data name="LimitTip_Text" xml:space="preserve"><value>所有种子都在同时下载。设置上限后，排在前面的先下载，其余的排队等待。可以在“设置”中更改。</value></data>
+  <data name="LimitTip_Action" xml:space="preserve"><value>限制为 {0} 个</value></data>
+  <data name="LimitTip_Close" xml:space="preserve"><value>以后再说</value></data>
   <data name="Menu_MoveTop" xml:space="preserve"><value>移到顶部</value></data>
   <data name="Menu_MoveUp" xml:space="preserve"><value>上移</value></data>
   <data name="Menu_MoveDown" xml:space="preserve"><value>下移</value></data>

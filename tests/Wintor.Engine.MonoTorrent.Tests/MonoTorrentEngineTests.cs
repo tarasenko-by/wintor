@@ -190,18 +190,20 @@ public sealed class MonoTorrentEngineTests : IDisposable
     }
 
     [Fact]
-    public async Task AddTorrentFile_SkipsChosenFiles()
+    public async Task AddTorrentFile_AppliesChosenPriorities()
     {
         string torrentPath = await CreateTorrentFileAsync();
         await using var engine = await CreateEngineAsync();
         TorrentMetadata metadata = await engine.ReadTorrentFileAsync(torrentPath);
-        int skipped = metadata.Files.Single(f => f.Path == "b.txt").Index;
+        int a = metadata.Files.Single(f => f.Path == "a.txt").Index;
+        int b = metadata.Files.Single(f => f.Path == "b.txt").Index;
 
-        string id = await engine.AddTorrentFileAsync(torrentPath, DownloadDir, new HashSet<int> { skipped });
+        string id = await engine.AddTorrentFileAsync(
+            torrentPath, DownloadDir, new Dictionary<int, FilePriority> { [a] = FilePriority.High, [b] = FilePriority.Skip });
 
         TorrentDetails details = (await engine.GetDetailsAsync(id))!;
+        Assert.Equal(FilePriority.High, details.Files.Single(f => f.Path == "a.txt").Priority);
         Assert.Equal(FilePriority.Skip, details.Files.Single(f => f.Path == "b.txt").Priority);
-        Assert.Equal(FilePriority.Normal, details.Files.Single(f => f.Path == "a.txt").Priority);
     }
 
     [Fact]
@@ -226,7 +228,7 @@ public sealed class MonoTorrentEngineTests : IDisposable
         await using var engine = await CreateEngineAsync();
         TorrentMetadata metadata = await engine.ReadTorrentFileAsync(torrentPath);
         int skipped = metadata.Files.Single(f => f.Path == "b.txt").Index;
-        await engine.AddTorrentFileAsync(torrentPath, saveDir, new HashSet<int> { skipped });
+        await engine.AddTorrentFileAsync(torrentPath, saveDir, new Dictionary<int, FilePriority> { [skipped] = FilePriority.Skip });
         await WaitUntilAsync(() => engine.GetSnapshots().Single().IsComplete);
 
         TorrentSnapshot snapshot = engine.GetSnapshots().Single();
@@ -243,11 +245,25 @@ public sealed class MonoTorrentEngineTests : IDisposable
         string id = await engine.AddTorrentFileAsync(torrentPath, DownloadDir);
         int index = (await engine.GetDetailsAsync(id))!.Files.Single(f => f.Path == "a.txt").Index;
 
-        await engine.SetFilePriorityAsync(id, index, FilePriority.High);
+        await engine.SetFilePriorityAsync(id, [index], FilePriority.High);
 
         TorrentDetails details = (await engine.GetDetailsAsync(id))!;
         Assert.Equal(FilePriority.High, details.Files.Single(f => f.Path == "a.txt").Priority);
         Assert.Equal(FilePriority.Normal, details.Files.Single(f => f.Path == "b.txt").Priority);
+    }
+
+    [Fact]
+    public async Task SetFilePriority_ChangesSeveralFilesAtOnce()
+    {
+        string torrentPath = await CreateTorrentFileAsync();
+        await using var engine = await CreateEngineAsync();
+        string id = await engine.AddTorrentFileAsync(torrentPath, DownloadDir);
+
+        await engine.SetFilePriorityAsync(id, [0, 1], FilePriority.Low);
+
+        Assert.All((await engine.GetDetailsAsync(id))!.Files, f => Assert.Equal(FilePriority.Low, f.Priority));
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => engine.SetFilePriorityAsync(id, [0, 2], FilePriority.High));
+        Assert.All((await engine.GetDetailsAsync(id))!.Files, f => Assert.Equal(FilePriority.Low, f.Priority));
     }
 
     [Fact]

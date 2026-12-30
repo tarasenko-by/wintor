@@ -30,7 +30,8 @@ public partial class TableColumns : ObservableObject
         new(nameof(Queue), 44, 44, false),
         new(nameof(Size), 84, 64, false),
         new(nameof(Progress), 136, 88, true),
-        new(nameof(Status), 112, 72, true),
+        // At its minimum the icon and a short status ("Paused", "Seeding") still fit; longer ones are trimmed.
+        new(nameof(Status), 136, 88, true),
         new(nameof(Down), 88, 80, false),
         new(nameof(Up), 88, 80, false),
         new(nameof(TimeLeft), 80, 76, false),
@@ -66,7 +67,7 @@ public partial class TableColumns : ObservableObject
     public partial GridLength Progress { get; set; } = new(136);
 
     [ObservableProperty]
-    public partial GridLength Status { get; set; } = new(112);
+    public partial GridLength Status { get; set; } = new(136);
 
     [ObservableProperty]
     public partial GridLength Down { get; set; } = new(88);
@@ -189,7 +190,7 @@ public partial class TableColumns : ObservableObject
             return;
         }
 
-        _settings.HiddenColumns = [nameof(TimeLeft), nameof(Seeds), nameof(Peers)];
+        _settings.HiddenColumns = [.. ColumnDefaults.Hidden];
         _settings.ColumnWidths.Clear();
         _settings.Save();
         Fit(_lastWidth);

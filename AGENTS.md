@@ -97,7 +97,7 @@ winapp run src\Wintor.App
   a green build is not proof that the UI works.
 - AI agents verify UI in the background (UI Automation, logs, tests) and never take over the
   developer's mouse and keyboard. `tests/ui/ui-tests.ps1` does that (`-Target local -AppPid <pid>
-  -AppScope local -NoBuild -ArtifactDirectory <dir>` against a running app, or `-Target sandbox`);
+  -AppScope local -NoBuild -ArtifactDirectory <dir>` against a running app, plus `-Demo` when that is `wintor --demo`, or `-Target sandbox`);
   what UIA cannot judge goes to `tests/ui/manual-checks.md`.
 - Give every interactive element an `AutomationProperties.AutomationId`; the UI tests rely on them.
 - Screenshots (README, Microsoft Store) come only from `wintor --demo` — sample torrents of open content, English,
