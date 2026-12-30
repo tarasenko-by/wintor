@@ -674,4 +674,15 @@
   <data name="TrackersDialog_Header" xml:space="preserve"><value>Adressen, eine pro Zeile</value></data>
   <data name="TrackersDialog_Add" xml:space="preserve"><value>Hinzufügen</value></data>
   <data name="RemoveTrackerDialog_Title" xml:space="preserve"><value>Diesen Tracker entfernen?</value></data>
+  <data name="Status_SeedingLimit" xml:space="preserve"><value>Limit erreicht</value></data>
+  <data name="Menu_SeedingLimit" xml:space="preserve"><value>Seed-Limit…</value></data>
+  <data name="SeedingDialog_Title" xml:space="preserve"><value>Seed-Limit</value></data>
+  <data name="SeedingDialog_Ratio" xml:space="preserve"><value>Verhältnis (1 = so viel hochgeladen wie die eigene Größe)</value></data>
+  <data name="SeedingDialog_Hours" xml:space="preserve"><value>Seed-Dauer, Stunden</value></data>
+  <data name="SeedingDialog_Hint" xml:space="preserve"><value>0 bedeutet kein Limit. Was zuerst eintritt, stoppt den Torrent; seine Dateien bleiben. Hat er schon so viel geteilt, stoppt er sofort. Nach einem erneuten Start teilt er noch einmal bis zum Limit.</value></data>
+  <data name="Info_SeedingTime" xml:space="preserve"><value>Seed-Dauer</value></data>
+  <data name="Info_SeedingLimit" xml:space="preserve"><value>Seed-Limit</value></data>
+  <data name="Info_LimitRatio" xml:space="preserve"><value>Verhältnis {0}</value></data>
+  <data name="Info_LimitEither" xml:space="preserve"><value>{0} oder {1}</value></data>
+  <data name="Info_LimitReached" xml:space="preserve"><value>Gestoppt: {0}</value></data>
 </root>

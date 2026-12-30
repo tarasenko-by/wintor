@@ -876,6 +876,81 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
         }
     }
 
+    /// <summary>When the chosen torrents have seeded enough. Prefilled with their limit when they all share it.</summary>
+    private async Task AskSeedingLimitAsync(IReadOnlyList<TorrentItemViewModel> targets)
+    {
+        if (targets.Count == 0 || _showingDialog)
+        {
+            return;
+        }
+
+        static NumberBox Box(string header, string id, double value, double small, double large)
+        {
+            var box = new NumberBox
+            {
+                Header = Strings.Get(header),
+                Minimum = 0,
+                Value = value,
+                SmallChange = small,
+                LargeChange = large,
+                SpinButtonPlacementMode = NumberBoxSpinButtonPlacementMode.Compact,
+            };
+            AutomationProperties.SetAutomationId(box, id);
+            return box;
+        }
+
+        List<SeedingLimit?> limits = targets.Select(t => t.Snapshot?.Seeding.OwnLimit).Distinct().ToList();
+        SeedingLimit shared = limits.Count == 1 && limits[0] is { } own ? own : SeedingLimit.None;
+        NumberBox ratio = Box("SeedingDialog_Ratio", "SeedingLimitRatio", shared.Ratio ?? 0, 0.5, 1);
+        NumberBox hours = Box("SeedingDialog_Hours", "SeedingLimitHours", Math.Round(shared.Time?.TotalHours ?? 0, 2), 1, 24);
+        var dialog = Dialogs.Prepare(new ContentDialog
+        {
+            Title = Strings.Get("SeedingDialog_Title"),
+            Content = new StackPanel
+            {
+                Spacing = 12,
+                MinWidth = 360,
+                Children =
+                {
+                    new TextBlock
+                    {
+                        Text = targets.Count == 1 ? targets[0].Name : Strings.Format("RemoveDialog_Several", targets.Count),
+                        Style = (Style)Application.Current.Resources["BodyStrongTextBlockStyle"],
+                        TextTrimming = TextTrimming.CharacterEllipsis,
+                    },
+                    ratio,
+                    hours,
+                    new TextBlock
+                    {
+                        Text = Strings.Get("SeedingDialog_Hint"),
+                        Style = (Style)Application.Current.Resources["SecondaryCaptionStyle"],
+                        TextWrapping = TextWrapping.Wrap,
+                    },
+                },
+            },
+            PrimaryButtonText = Strings.Get("SpeedDialog_Apply"),
+            CloseButtonText = Strings.Get("Cancel"),
+            DefaultButton = ContentDialogButton.Primary,
+        }, XamlRoot);
+
+        _showingDialog = true;
+        try
+        {
+            if (await dialog.ShowQueuedAsync() == ContentDialogResult.Primary)
+            {
+                // An empty box (NaN) means no limit.
+                static double Number(double value, double most) => double.IsNaN(value) ? 0 : Math.Clamp(value, 0, most);
+                await ViewModel.SetSeedingLimitAsync(
+                    targets,
+                    new SeedingLimit(Number(ratio.Value, 1_000_000), TimeSpan.FromHours(Number(hours.Value, 1_000_000))));
+            }
+        }
+        finally
+        {
+            _showingDialog = false;
+        }
+    }
+
     // --- Context menu: one menu for every row, filled for the row it opens on ---
 
     private void ItemMenu_Opening(object? sender, object e)
@@ -942,6 +1017,7 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
 
         _itemMenu.Items.Add(FilesMenu(targets));
         _itemMenu.Items.Add(Entry("Menu_SpeedLimit", HugeIconKind.DashboardSpeed01, () => _ = AskSpeedLimitsAsync(targets)));
+        _itemMenu.Items.Add(Entry("Menu_SeedingLimit", HugeIconKind.Hourglass, () => _ = AskSeedingLimitAsync(targets)));
         _itemMenu.Items.Add(DownloadOrderMenu(targets));
         _itemMenu.Items.Add(new MenuFlyoutSeparator());
         _itemMenu.Items.Add(LabelMenu(targets));

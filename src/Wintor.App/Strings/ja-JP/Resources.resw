@@ -674,4 +674,15 @@
   <data name="TrackersDialog_Header" xml:space="preserve"><value>アドレス（1 行に 1 つ）</value></data>
   <data name="TrackersDialog_Add" xml:space="preserve"><value>追加</value></data>
   <data name="RemoveTrackerDialog_Title" xml:space="preserve"><value>このトラッカーを削除しますか？</value></data>
+  <data name="Status_SeedingLimit" xml:space="preserve"><value>上限到達</value></data>
+  <data name="Menu_SeedingLimit" xml:space="preserve"><value>シード上限…</value></data>
+  <data name="SeedingDialog_Title" xml:space="preserve"><value>シード上限</value></data>
+  <data name="SeedingDialog_Ratio" xml:space="preserve"><value>共有比（1 = サイズと同じ量をアップロード）</value></data>
+  <data name="SeedingDialog_Hours" xml:space="preserve"><value>シード時間（時間）</value></data>
+  <data name="SeedingDialog_Hint" xml:space="preserve"><value>0 は無制限です。先に達した方でトレントが停止し、ファイルは残ります。すでに達している場合はすぐに停止します。もう一度開始すると、再び上限までシードします。</value></data>
+  <data name="Info_SeedingTime" xml:space="preserve"><value>シード時間</value></data>
+  <data name="Info_SeedingLimit" xml:space="preserve"><value>シード上限</value></data>
+  <data name="Info_LimitRatio" xml:space="preserve"><value>共有比 {0}</value></data>
+  <data name="Info_LimitEither" xml:space="preserve"><value>{0} または {1}</value></data>
+  <data name="Info_LimitReached" xml:space="preserve"><value>停止：{0}</value></data>
 </root>

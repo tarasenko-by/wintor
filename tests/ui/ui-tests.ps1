@@ -401,6 +401,28 @@ try {
                     if ((Get-Row $name) -match 'Moving|to move') { throw "Still moving: $(Get-Row $name)" }
                 }
             } -Attempts 3
+            Test-UI 'A seeding limit stops a torrent and says why; a higher one lets it go on' {
+                function Set-SeedingLimit([string]$Ratio) {
+                    Show-RowMenu $hwnd 'Sintel'
+                    $menu = @(Invoke-Ui @('list-windows', '--json') | ConvertFrom-Json | ForEach-Object { $_ } |
+                        Where-Object { $_.title -eq 'PopupHost' -and $_.height -gt 200 }) | Select-Object -Last 1
+                    Invoke-Ui @('invoke', 'Menu_SeedingLimit') -Window "$($menu.hwnd)" | Out-Null
+                    Invoke-Ui @('wait-for', 'SeedingLimitRatio', '-t', '3000') | Out-Null
+                    Invoke-Ui @('set-value', 'SeedingLimitRatio', $Ratio) | Out-Null
+                    Save-Screenshot "14-seeding-limit-$Ratio.png"
+                    Invoke-Ui @('invoke', 'PrimaryButton') | Out-Null
+                    Invoke-Ui @('wait-for', 'SeedingLimitRatio', '--gone', '-t', '3000') | Out-Null
+                    Start-Sleep -Milliseconds 1500
+                }
+                Set-SeedingLimit '1'
+                $row = Get-Row 'Sintel'
+                if ($row -notmatch 'Limit reached') { throw "Not stopped: $row" }
+                Save-Screenshot '14-seeding-limit-reached.png'
+                Set-SeedingLimit '5'
+                $row = Get-Row 'Sintel'
+                if ($row -match 'limit reached' -or $row -notmatch 'Seeding') { throw "Does not go on: $row" }
+                Set-SeedingLimit '0'
+            }
             Test-UI 'Trackers can be added and removed; what is no address is refused' {
                 Invoke-Ui @('invoke', @(Get-Slugs 'TorrentList' 'ListItem')[0]) -Window $hwnd | Out-Null
                 Invoke-Ui @('invoke', 'TabTrackers') -Window $hwnd | Out-Null

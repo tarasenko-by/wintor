@@ -5,6 +5,8 @@ while testing; tick them off after a look by hand. Newest on top.
 
 ## Open
 
+- [ ] **Seeding limit** — a legal torrent that is seeding: a limit of 0.01 hours stops it within a minute with "Limit
+      reached"; restart, it still says so. Resume seeds again; the "Transfer" section shows ratio, time and limit.
 - [ ] **Trackers** — a private torrent of your own (Create torrent → Private): the Trackers tab has no "Add trackers…" and no
       remove buttons, and says why. A public legal torrent: remove its tracker, add it again, "Ask for peers now", restart.
 - [ ] **Feeds** — with a real feed of legal torrents (for example https://distrowatch.com/news/torrents.xml): a rule that

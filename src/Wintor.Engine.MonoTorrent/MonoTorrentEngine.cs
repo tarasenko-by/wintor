@@ -202,6 +202,7 @@ public sealed partial class MonoTorrentEngine(EngineOptions options) : ITorrentE
         }
 
         await RestoreTrackersAsync();
+        await StartWatchingSeedingAsync();
 
         // Wintor was closed before they were done. Until they are, these torrents stand still.
         _ = GoOnMovingAsync();
@@ -676,7 +677,7 @@ public sealed partial class MonoTorrentEngine(EngineOptions options) : ITorrentE
             Transfer = new TransferInfo(
                 TimeActive: running && manager.StartTime > DateTime.MinValue ? DateTime.Now - manager.StartTime : TimeSpan.Zero,
                 Downloaded: manager.Monitor.DataBytesReceived,
-                Uploaded: manager.Monitor.DataBytesSent,
+                Uploaded: summary.Seeding.Uploaded,
                 Remaining: Math.Max(summary.TotalSize - summary.DownloadedBytes, 0),
                 Wasted: manager.HashFails * pieceLength,
                 PieceCount: pieceCount,
@@ -747,6 +748,7 @@ public sealed partial class MonoTorrentEngine(EngineOptions options) : ITorrentE
                 }
 
                 await ForgetTrackersAsync(id => ids.Contains(id) && !left.Contains(id));
+                await ForgetSeedingAsync(id => ids.Contains(id) && !left.Contains(id));
                 await SaveIdsAsync();
                 await SaveStateAsync();
             });
@@ -1024,6 +1026,10 @@ public sealed partial class MonoTorrentEngine(EngineOptions options) : ITorrentE
             {
                 (wanted == Wanted.Paused ? _pausedIds : _queuedIds).Add(id);
             }
+            else
+            {
+                SeedAnew(id);
+            }
         }
     }
 
@@ -1191,6 +1197,7 @@ public sealed partial class MonoTorrentEngine(EngineOptions options) : ITorrentE
         _closing = true;
         InterruptCheck();
         InterruptMoves();
+        await StopWatchingSeedingAsync();
         for (int i = 0; i < 250 && IsSwitching(); i++)
         {
             await Task.Delay(20);
@@ -1539,6 +1546,7 @@ public sealed partial class MonoTorrentEngine(EngineOptions options) : ITorrentE
             FileWork = work,
             DownloadLimit = manager.Settings.MaximumDownloadRate,
             UploadLimit = manager.Settings.MaximumUploadRate,
+            Seeding = SeedingOf(id, standsStill: wanted == Wanted.Paused),
             Order = _orders.GetValueOrDefault(id, DownloadOrder.Default),
             MediaFileIndex = MediaFileOf(manager, id),
             Problem = status != TorrentStatus.Error ? TorrentProblem.None
