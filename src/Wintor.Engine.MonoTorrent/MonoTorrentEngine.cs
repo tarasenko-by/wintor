@@ -201,6 +201,8 @@ public sealed partial class MonoTorrentEngine(EngineOptions options) : ITorrentE
             }
         }
 
+        await RestoreTrackersAsync();
+
         // Wintor was closed before they were done. Until they are, these torrents stand still.
         _ = GoOnMovingAsync();
 
@@ -659,7 +661,7 @@ public sealed partial class MonoTorrentEngine(EngineOptions options) : ITorrentE
             Trackers: manager.TrackerManager.Tiers
                 .SelectMany(tier => tier.Trackers)
                 .Select(t => new TrackerEntry(
-                    t.Uri.ToString(),
+                    t.Uri.OriginalString,
                     t.Status switch
                     {
                         TrackerState.Connecting => TrackerStatus.Connecting,
@@ -744,6 +746,7 @@ public sealed partial class MonoTorrentEngine(EngineOptions options) : ITorrentE
                     await SaveOrdersAsync();
                 }
 
+                await ForgetTrackersAsync(id => ids.Contains(id) && !left.Contains(id));
                 await SaveIdsAsync();
                 await SaveStateAsync();
             });

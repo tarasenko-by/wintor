@@ -665,4 +665,13 @@
   <data name="FilesMove_NotFound" xml:space="preserve"><value>此种子的文件不在“{0}”中</value></data>
   <data name="FilesMove_Different" xml:space="preserve"><value>“{0}”是另一个文件：其大小与此种子不符</value></data>
   <data name="Error_PlayWhileMoving" xml:space="preserve"><value>文件正在移动，完成后即可播放。</value></data>
+  <data name="AddTrackersButton.Text" xml:space="preserve"><value>添加 Tracker…</value></data>
+  <data name="AskTrackersButton.Text" xml:space="preserve"><value>立即请求用户</value></data>
+  <data name="PrivateTrackersHint.Text" xml:space="preserve"><value>私有种子：用户只来自其自带的 Tracker，因此无法更改。</value></data>
+  <data name="RemoveTrackerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>移除 Tracker</value></data>
+  <data name="RemoveTrackerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>移除 Tracker</value></data>
+  <data name="TrackersDialog_Title" xml:space="preserve"><value>添加 Tracker</value></data>
+  <data name="TrackersDialog_Header" xml:space="preserve"><value>地址，每行一个</value></data>
+  <data name="TrackersDialog_Add" xml:space="preserve"><value>添加</value></data>
+  <data name="RemoveTrackerDialog_Title" xml:space="preserve"><value>移除此 Tracker？</value></data>
 </root>

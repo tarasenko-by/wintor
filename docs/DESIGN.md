@@ -176,6 +176,9 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
   - **"Find moved files…"** is for files the user moved. It takes the folder that holds them or the torrent's own folder,
     also a renamed one, then checks them. A folder without them, or with a file of another size, is refused, because the
     torrent would write into somebody else's file.
+  - **Trackers tab**: "Add trackers…" takes one address per line, as when creating a torrent; removing one asks first, since
+    an address with a personal key is hard to get back. "Ask for peers now" rests for 30 seconds after a click: trackers ban
+    clients that ask all the time. A private torrent says that its trackers cannot be changed, instead of offering it.
   - Problems are said in plain words with the way out, not as exception text: "Files not found — resume to
     download them again", "Not enough disk space — free some and resume" (`TorrentProblem`). Resume fixes each
     of them. No network shows one warning `InfoBar` above the table instead of every row looking stuck.

@@ -665,4 +665,13 @@
   <data name="FilesMove_NotFound" xml:space="preserve"><value>Bu torrentin dosyaları “{0}” içinde değil</value></data>
   <data name="FilesMove_Different" xml:space="preserve"><value>“{0}” başka bir dosya: boyutu bu torrentle uyuşmuyor</value></data>
   <data name="Error_PlayWhileMoving" xml:space="preserve"><value>Dosyalar taşınıyor. Bitince oynatabilirsiniz.</value></data>
+  <data name="AddTrackersButton.Text" xml:space="preserve"><value>İzleyici ekle…</value></data>
+  <data name="AskTrackersButton.Text" xml:space="preserve"><value>Şimdi eş iste</value></data>
+  <data name="PrivateTrackersHint.Text" xml:space="preserve"><value>Özel torrent: eşler yalnızca kendi izleyicilerinden gelir, bu yüzden değiştirilemez.</value></data>
+  <data name="RemoveTrackerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>İzleyiciyi kaldır</value></data>
+  <data name="RemoveTrackerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>İzleyiciyi kaldır</value></data>
+  <data name="TrackersDialog_Title" xml:space="preserve"><value>İzleyici ekle</value></data>
+  <data name="TrackersDialog_Header" xml:space="preserve"><value>Adresler, her satıra bir tane</value></data>
+  <data name="TrackersDialog_Add" xml:space="preserve"><value>Ekle</value></data>
+  <data name="RemoveTrackerDialog_Title" xml:space="preserve"><value>Bu izleyici kaldırılsın mı?</value></data>
 </root>

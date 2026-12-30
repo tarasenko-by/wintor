@@ -5,6 +5,8 @@ while testing; tick them off after a look by hand. Newest on top.
 
 ## Open
 
+- [ ] **Trackers** — a private torrent of your own (Create torrent → Private): the Trackers tab has no "Add trackers…" and no
+      remove buttons, and says why. A public legal torrent: remove its tracker, add it again, "Ask for peers now", restart.
 - [ ] **Feeds** — with a real feed of legal torrents (for example https://distrowatch.com/news/torrents.xml): a rule that
       fits a few items, "Only new ones"; leave Wintor in the notification area for a day. New items arrive by themselves
       with one notification per batch, a click on it opens Wintor. Restart, sleep and wake the PC: nothing comes twice.

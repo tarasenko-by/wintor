@@ -102,6 +102,21 @@ public interface ITorrentEngine : IAsyncDisposable
     /// </summary>
     Task LocateFilesAsync(IReadOnlyCollection<string> ids, string directory);
 
+    /// <summary>
+    /// Adds trackers and asks them for peers; those the torrent has already are passed over. Refused for a private torrent
+    /// (<see cref="TorrentDetails.IsPrivate"/>), as peers may only come from its own tracker.
+    /// </summary>
+    Task AddTrackersAsync(string id, IReadOnlyCollection<string> urls);
+
+    /// <summary>Removes a tracker, for good. Refused for a private torrent too.</summary>
+    Task RemoveTrackerAsync(string id, string url);
+
+    /// <summary>
+    /// Asks the trackers for peers now instead of when they are due, and waits for the answers. Does nothing while the
+    /// torrent does not run.
+    /// </summary>
+    Task ReannounceAsync(string id);
+
     /// <summary>Gives one or several files of a torrent the same priority.</summary>
     Task SetFilePriorityAsync(string id, IReadOnlyCollection<int> fileIndexes, FilePriority priority);
 

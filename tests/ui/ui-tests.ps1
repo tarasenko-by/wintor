@@ -401,6 +401,35 @@ try {
                     if ((Get-Row $name) -match 'Moving|to move') { throw "Still moving: $(Get-Row $name)" }
                 }
             } -Attempts 3
+            Test-UI 'Trackers can be added and removed; what is no address is refused' {
+                Invoke-Ui @('invoke', @(Get-Slugs 'TorrentList' 'ListItem')[0]) -Window $hwnd | Out-Null
+                Invoke-Ui @('invoke', 'TabTrackers') -Window $hwnd | Out-Null
+                Invoke-Ui @('wait-for', 'AddTrackersButton', '-t', '3000') -Window $hwnd | Out-Null
+                Start-Sleep -Milliseconds 1200
+                $before = @(Get-Slugs 'TrackersList' 'ListItem' 1).Count
+                Invoke-Ui @('invoke', 'AddTrackersButton') -Window $hwnd | Out-Null
+                Invoke-Ui @('wait-for', 'TrackersInput', '-t', '3000') | Out-Null
+                Invoke-Ui @('set-value', 'TrackersInput', 'no address') | Out-Null
+                Invoke-Ui @('invoke', 'PrimaryButton') | Out-Null
+                Invoke-Ui @('wait-for', 'TrackersProblem', '-t', '3000') | Out-Null
+                Save-Screenshot '13-add-trackers.png'
+                Invoke-Ui @('set-value', 'TrackersInput', 'udp://tracker.example.org:1337/announce') | Out-Null
+                Invoke-Ui @('invoke', 'PrimaryButton') | Out-Null
+                Invoke-Ui @('wait-for', 'TrackersInput', '--gone', '-t', '3000') | Out-Null
+                Start-Sleep -Milliseconds 1500
+                $rows = @(Get-Slugs 'TrackersList' 'ListItem' 1).Count
+                if ($rows -ne $before + 1) { throw "$before trackers before, $rows after adding one." }
+                Save-Screenshot '13-trackers.png'
+                Invoke-Ui @('invoke', 'AskTrackersButton') -Window $hwnd | Out-Null
+                Invoke-Ui @('wait-for', 'AskTrackersButton', '-p', 'IsEnabled', '--value', 'False', '-t', '3000') -Window $hwnd | Out-Null
+                Invoke-Ui @('invoke', @(Get-Slugs 'TrackersList' 'Button' 3)[-1]) -Window $hwnd | Out-Null
+                Invoke-Ui @('wait-for', 'PrimaryButton', '-t', '3000') | Out-Null
+                Invoke-Ui @('invoke', 'PrimaryButton') | Out-Null
+                Start-Sleep -Milliseconds 1800
+                $rows = @(Get-Slugs 'TrackersList' 'ListItem' 1).Count
+                if ($rows -ne $before) { throw "$before trackers before, $rows after removing the new one." }
+                Invoke-Ui @('invoke', 'TabGeneral') -Window $hwnd | Out-Null
+            }
             Test-UI 'Compact density makes the command bar and the rows lower, and Normal brings them back' {
                 function Set-Density([string]$Name) {
                     Invoke-Ui @('invoke', 'SettingsItem') -Window $hwnd | Out-Null

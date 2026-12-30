@@ -665,4 +665,13 @@
   <data name="FilesMove_NotFound" xml:space="preserve"><value>Файлів цього торента немає в «{0}»</value></data>
   <data name="FilesMove_Different" xml:space="preserve"><value>«{0}» — інший файл: його розмір не відповідає цьому торенту</value></data>
   <data name="Error_PlayWhileMoving" xml:space="preserve"><value>Файли переносяться. Їх можна буде відкрити, коли перенесення завершиться.</value></data>
+  <data name="AddTrackersButton.Text" xml:space="preserve"><value>Додати трекери…</value></data>
+  <data name="AskTrackersButton.Text" xml:space="preserve"><value>Опитати зараз</value></data>
+  <data name="PrivateTrackersHint.Text" xml:space="preserve"><value>Приватний торент: піри надходять лише з його трекерів, тому змінити їх не можна.</value></data>
+  <data name="RemoveTrackerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Видалити трекер</value></data>
+  <data name="RemoveTrackerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Видалити трекер</value></data>
+  <data name="TrackersDialog_Title" xml:space="preserve"><value>Додати трекери</value></data>
+  <data name="TrackersDialog_Header" xml:space="preserve"><value>Адреси, по одній у рядку</value></data>
+  <data name="TrackersDialog_Add" xml:space="preserve"><value>Додати</value></data>
+  <data name="RemoveTrackerDialog_Title" xml:space="preserve"><value>Видалити цей трекер?</value></data>
 </root>
