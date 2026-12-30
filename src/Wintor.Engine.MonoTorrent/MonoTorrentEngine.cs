@@ -178,6 +178,8 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         foreach (TorrentManager manager in engine.Torrents)
         {
             string id = IdOf(manager);
+            HybridTorrents.DoWithoutV2Hashes(manager);
+            await HybridTorrents.LoadFastResumeAsync(manager, settings);
             if (_orders.TryGetValue(id, out DownloadOrder? order))
             {
                 // Restored torrents are stopped: the only state in which MonoTorrent lets the requester change.
@@ -316,6 +318,7 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
 
         Directory.CreateDirectory(saveDirectory);
         TorrentManager manager = await Engine.AddAsync(magnet, saveDirectory);
+        HybridTorrents.DoWithoutV2Hashes(manager);
         await StartOrQueueNewAsync(manager, queued);
         await SaveStateAsync();
         return IdOf(manager);
@@ -357,7 +360,10 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         }
 
         Directory.CreateDirectory(saveDirectory);
-        TorrentManager manager = await Engine.AddAsync(torrent, saveDirectory);
+        // By its path: MonoTorrent then keeps the whole file for the next launch. Of a loaded torrent it keeps only the
+        // trackers and the files, and loses the v2 hashes, the web seeds and the comment.
+        TorrentManager manager = await Engine.AddAsync(torrentFilePath, saveDirectory);
+        HybridTorrents.DoWithoutV2Hashes(manager);
         foreach ((int index, FilePriority priority) in priorities ?? new Dictionary<int, FilePriority>())
         {
             await manager.SetFilePriorityAsync(manager.Files[index], ToEngine(priority));
