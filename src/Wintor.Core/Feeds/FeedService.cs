@@ -70,6 +70,12 @@ public sealed class FeedService
     /// <summary>Feeds, rules, states or items changed. Comes on any thread.</summary>
     public event Action? Changed;
 
+    /// <summary>
+    /// Everything that was due has been handed to the app or put off: the moment to tell the user about all of it at
+    /// once. Comes on any thread, also when there was nothing.
+    /// </summary>
+    public event Action? AddingFinished;
+
     public IReadOnlyList<FeedSubscription> Feeds
     {
         get
@@ -312,8 +318,9 @@ public sealed class FeedService
     }
 
     /// <summary>
-    /// What a rule, saved or still being edited, makes of the items its feeds have now. A regular expression may take
-    /// up to <see cref="FeedRuleMatcher.PatternTimeout"/>: call it off the UI thread.
+    /// What a rule, saved or still being edited, makes of the items its feeds have now. Of several releases of one
+    /// episode, or one torrent in several feeds, only the one that would be downloaded matches. A regular expression
+    /// may take up to <see cref="FeedRuleMatcher.PatternTimeout"/>: call it off the UI thread.
     /// </summary>
     public IReadOnlyList<FeedPreviewEntry> Preview(FeedRule rule)
     {
@@ -343,11 +350,38 @@ public sealed class FeedService
             }
         }
 
+        FeedHistory history;
         lock (_lock)
         {
-            return result.ConvertAll(e => e.Match == FeedMatch.Matches ? e with { Match = _history.Decide(e.FeedId, rule, e.Item) } : e);
+            history = new FeedHistory { Added = [.. _history.Added], Pending = [.. _history.Pending] };
         }
+
+        var before = new FeedHistory { Added = history.Added, Pending = [.. history.Pending] };
+        foreach (int i in InOrderOfAdding(result))
+        {
+            FeedPreviewEntry entry = result[i];
+            FeedMatch match = history.Decide(entry.FeedId, rule, entry.Item);
+            if (match == FeedMatch.Matches)
+            {
+                history.AddPending(CreatePending(entry.FeedId, entry.Item, rule));
+            }
+            else if (match == FeedMatch.AlreadyAdded && before.Decide(entry.FeedId, rule, entry.Item) == FeedMatch.Matches)
+            {
+                match = FeedMatch.SameTorrent;
+            }
+
+            result[i] = entry with { Match = match };
+        }
+
+        return result;
     }
+
+    // As ApplyRules does it: a PROPER first, then the oldest first (feeds start with the newest).
+    private static List<int> InOrderOfAdding(List<FeedPreviewEntry> entries) => Enumerable.Range(0, entries.Count)
+        .Where(i => entries[i].Match == FeedMatch.Matches)
+        .Reverse()
+        .OrderByDescending(i => EpisodeInfo.Parse(entries[i].Item.Title)?.Revision ?? 0)
+        .ToList();
 
     // ---- Work ----
 
@@ -451,6 +485,41 @@ public sealed class FeedService
         lock (_lock)
         {
             _history.AddPending(CreatePending(feedId, item, _config.Rules.Find(r => r.Id == ruleId)) with { IsByHand = true });
+            _store.SaveHistory(_history);
+        }
+
+        Changed?.Invoke();
+        await AddPendingAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// Downloads what a saved rule matches in its feeds right now, because the user said yes to it. By the rule's own
+    /// terms: each episode once, nothing that was added before. Call it off the UI thread, like <see cref="Preview"/>.
+    /// </summary>
+    public async Task DownloadMatchesAsync(string ruleId, CancellationToken cancellationToken = default)
+    {
+        if (Rules.FirstOrDefault(r => r.Id == ruleId) is not { } rule)
+        {
+            return;
+        }
+
+        List<FeedPreviewEntry> matches = Preview(rule).Where(e => e.Match == FeedMatch.Matches).Reverse().ToList();
+        lock (_lock)
+        {
+            // The rule or a feed may be gone by now, or a check may have been quicker.
+            if (!_config.Rules.Exists(r => r.Id == ruleId))
+            {
+                return;
+            }
+
+            foreach (FeedPreviewEntry entry in matches.Where(e => _config.Feeds.Exists(f => f.Id == e.FeedId)))
+            {
+                if (_history.Decide(entry.FeedId, rule, entry.Item) == FeedMatch.Matches)
+                {
+                    _history.AddPending(CreatePending(entry.FeedId, entry.Item, rule));
+                }
+            }
+
             _store.SaveHistory(_history);
         }
 
@@ -718,6 +787,7 @@ public sealed class FeedService
         finally
         {
             _adding.Release();
+            AddingFinished?.Invoke();
         }
     }
 
@@ -757,6 +827,7 @@ public sealed class FeedService
                 SaveDirectory = rule?.SaveDirectory,
                 Label = rule?.Label,
                 AddPaused = rule?.AddPaused ?? false,
+                IsByHand = pending.IsByHand,
                 Replaces = present,
             }, cancellationToken).ConfigureAwait(false);
             Finish(pending, () => _history.AddDone(pending, infoHash, id, _time.GetUtcNow()), isAdded: true);

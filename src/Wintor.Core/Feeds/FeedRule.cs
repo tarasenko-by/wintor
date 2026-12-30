@@ -73,6 +73,9 @@ public enum FeedMatch
     AlreadyAdded,
     EpisodeAlreadyAdded,
 
+    /// <summary>The same torrent as another item that matches, usually from another feed.</summary>
+    SameTorrent,
+
     /// <summary>A rule higher in the list takes it.</summary>
     TakenByAnotherRule,
 }
