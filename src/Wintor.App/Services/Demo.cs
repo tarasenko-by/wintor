@@ -30,8 +30,8 @@ public static class Demo
     }
 
     /// <summary>
-    /// Fresh settings for every demo run: three labels, a column layout that shows time left, English, and the real
-    /// Wintor's window size.
+    /// Fresh settings for every demo run: three labels, the default columns, English, and the real Wintor's
+    /// window size.
     /// </summary>
     public static AppSettings CreateSettings(string dataDirectory, DemoEngine engine)
     {
@@ -49,7 +49,6 @@ public static class Demo
         settings.Theme = _theme;
         settings.Language = "en-US";
         settings.DownloadDirectory = @"C:\Downloads";
-        settings.HiddenColumns = ["Seeds", "Peers"];
         foreach ((string name, string color) in DemoEngine.Labels)
         {
             settings.Labels.Add(name);
