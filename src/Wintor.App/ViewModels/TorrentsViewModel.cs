@@ -186,13 +186,13 @@ public partial class TorrentsViewModel : ObservableObject
 
     // With a limit, a new torrent joins the end of the queue; the refresh after the add starts it if a slot is free.
     public async Task AddMagnetAsync(string magnetLink, string? folder = null) =>
-        await RunAsync(async () => Reveal(await _engine.AddMagnetAsync(magnetLink, folder ?? _settings.DownloadDirectory, HasQueueLimit)));
+        await RunAsync(async () => Reveal(await _engine.AddMagnetAsync(magnetLink, folder ?? _settings.DownloadDirectory, NewDownload)));
 
     public async Task AddTorrentFileAsync(string path, string? folder = null, IReadOnlyDictionary<int, FilePriority>? priorities = null) =>
-        await RunAsync(async () => Reveal(await _engine.AddTorrentFileAsync(path, folder ?? _settings.DownloadDirectory, priorities, HasQueueLimit)));
+        await RunAsync(async () => Reveal(await _engine.AddTorrentFileAsync(path, folder ?? _settings.DownloadDirectory, priorities, NewDownload)));
 
     /// <summary>From the watched folder: no user is waiting for it, so the view stays as it is. Throws when it fails.</summary>
-    public Task AddQuietlyAsync(string path) => _engine.AddTorrentFileAsync(path, _settings.DownloadDirectory, null, HasQueueLimit);
+    public Task AddQuietlyAsync(string path) => _engine.AddTorrentFileAsync(path, _settings.DownloadDirectory, null, NewDownload);
 
     /// <summary>
     /// Seeds a torrent made of files on this PC (<see cref="ITorrentCreator"/>). It checks them first, which looks like a
@@ -569,6 +569,9 @@ public partial class TorrentsViewModel : ObservableObject
     }
 
     private bool HasQueueLimit => _settings.MaxActiveDownloads > 0;
+
+    /// <summary>With a queue, a new download waits for it to say when.</summary>
+    private AddAs NewDownload => HasQueueLimit ? AddAs.Queued : AddAs.Started;
 
     /// <summary>A torrent the user starts by hand runs past the limit until it is done (see <see cref="DownloadQueue"/>).</summary>
     private void Force(string id, bool isComplete)
