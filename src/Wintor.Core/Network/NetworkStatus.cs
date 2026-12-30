@@ -9,7 +9,7 @@ public enum NetworkState
     /// <summary>Torrents use only the chosen adapter.</summary>
     Bound,
 
-    /// <summary>The chosen adapter cannot be used, so torrents have no network at all.</summary>
+    /// <summary>The chosen adapter or proxy cannot be used, so torrents have no network at all.</summary>
     WaitingForAdapter,
 }
 
@@ -36,12 +36,24 @@ public enum NetworkWaitReason
     /// </summary>
     WeakHostSend,
 
-    /// <summary>The adapter is ready; Wintor waits a moment for it to settle and for torrents to stop.</summary>
+    /// <summary>The adapter is ready; Wintor waits a moment for it to settle, for torrents to stop or for the proxy's answer.</summary>
     Settling,
+
+    /// <summary>A proxy is turned on without a usable address or login.</summary>
+    ProxyIncomplete,
+
+    /// <summary>The proxy does not answer.</summary>
+    ProxyUnreachable,
+
+    /// <summary>The proxy does not accept the user name and password, or wants some and there are none.</summary>
+    ProxyLoginRefused,
+
+    /// <summary>Something answers at the proxy's address, but not as a SOCKS5 proxy.</summary>
+    ProxyNotSocks5,
 }
 
 /// <param name="State">Which network torrents may use.</param>
-/// <param name="Binding">The chosen adapter; null when <see cref="NetworkState.Unrestricted"/>.</param>
+/// <param name="Binding">The chosen adapter, if there is one.</param>
 /// <param name="Reason">Why torrents wait, if they do.</param>
 public sealed record NetworkStatus(NetworkState State, NetworkBinding? Binding = null, NetworkWaitReason Reason = NetworkWaitReason.None)
 {

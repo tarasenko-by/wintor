@@ -25,6 +25,11 @@ internal sealed class NetworkGate(INetworkAdapters adapters, IAdapterDns dns) : 
     /// </summary>
     public event Action? AdapterLost;
 
+    /// <summary>
+    /// A connection to the proxy failed. That may be the proxy or only bad luck; the gate stays open. Comes on any thread.
+    /// </summary>
+    public event Action? TunnelTrouble;
+
     internal INetworkAdapters Adapters { get; } = adapters;
 
     internal IAdapterDns Dns { get; } = dns;
@@ -89,6 +94,8 @@ internal sealed class NetworkGate(INetworkAdapters adapters, IAdapterDns dns) : 
         AdapterLost?.Invoke();
     }
 
+    internal void ReportTunnelTrouble() => TunnelTrouble?.Invoke();
+
     private int Replace(GateSession? next)
     {
         GateSession? previous;
@@ -113,13 +120,17 @@ internal sealed record NetworkRoute(BoundAdapter? Adapter = null, ITcpTunnel? Tu
 }
 
 /// <summary>
-/// The place for SOCKS5. With a tunnel every TCP connection goes to <see cref="Server"/>, host names travel to it
+/// A proxy (<see cref="Socks5Tunnel"/>). With a tunnel every TCP connection goes to <see cref="Server"/>, host names travel to it
 /// unresolved, and everything it cannot carry (UDP trackers, DHT, incoming connections, our own DNS) is refused. There
 /// is no fallback to a direct connection.
 /// </summary>
 internal interface ITcpTunnel
 {
     EndPoint Server { get; }
+
+    /// <summary>Whether the server, over a socket already connected to it, would take our connections.</summary>
+    /// <exception cref="ProxyException">It would not.</exception>
+    Task CheckAsync(Socket server, CancellationToken cancellationToken);
 
     /// <summary>Asks the server, over a socket already connected to it, for a connection to <paramref name="destination"/>.</summary>
     Task OpenAsync(Socket server, EndPoint destination, CancellationToken cancellationToken);
