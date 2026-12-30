@@ -33,6 +33,9 @@ public sealed class DemoEngine : ITorrentEngine
         public TimeSpan Active { get; init; } = TimeSpan.FromHours(2);
         public DownloadOrder Order { get; set; } = DownloadOrder.Default;
         public Dictionary<int, FilePriority> Priorities { get; } = [];
+
+        /// <summary>When its turn to be checked came, or comes (see RecheckAsync).</summary>
+        public double? CheckedFrom { get; set; }
     }
 
     private readonly List<Item> _items =
@@ -98,6 +101,9 @@ public sealed class DemoEngine : ITorrentEngine
     private readonly DateTime _start = DateTime.UtcNow;
     private double _lastSeconds;
 
+    // A check takes this long for every torrent, one after the other.
+    private const double CheckSeconds = 20;
+
     /// <summary>Downloads at a time in the demo: the five running ones, so the last torrent waits in the queue.</summary>
     public const int MaxActiveDownloads = 5;
 
@@ -131,7 +137,7 @@ public sealed class DemoEngine : ITorrentEngine
 
     public Task ApplyOptionsAsync(EngineOptions options) => Task.CompletedTask;
 
-    public Task<string> AddMagnetAsync(string magnetLink, string saveDirectory, bool queued = false) =>
+    public Task<string> AddMagnetAsync(string magnetLink, string saveDirectory, AddAs addAs = AddAs.Started) =>
         throw new InvalidOperationException("The demo does not add torrents.");
 
     /// <summary>Whatever file is picked, the add dialog shows this one; adding it fails like any other.</summary>
@@ -144,8 +150,13 @@ public sealed class DemoEngine : ITorrentEngine
             sintel.Files.Select((f, i) => new TorrentMetadataFile(i, f.Path, (long)(sintel.Size * f.Share))).ToList()));
     }
 
-    public Task<string> AddTorrentFileAsync(string torrentFilePath, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities = null, bool queued = false) =>
+    public Task<string> AddTorrentFileAsync(string torrentFilePath, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities = null, AddAs addAs = AddAs.Started) =>
         throw new InvalidOperationException("The demo does not add torrents.");
+
+    public Task<string> AddTorrentFileAsync(ReadOnlyMemory<byte> torrentFile, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities = null, AddAs addAs = AddAs.Started) =>
+        throw new InvalidOperationException("The demo does not add torrents.");
+
+    public bool HasTorrent(string id) => _items.Any(i => i.Id == id);
 
     // A magnet link whose files are not known yet goes back to getting them.
     public Task StartAsync(IReadOnlyCollection<string> ids) =>
@@ -154,6 +165,30 @@ public sealed class DemoEngine : ITorrentEngine
             : TorrentStatus.Downloading);
 
     public Task PauseAsync(IReadOnlyCollection<string> ids) => SetStatus(ids, _ => TorrentStatus.Paused);
+
+    public Task RecheckAsync(IReadOnlyCollection<string> ids)
+    {
+        double turn = Math.Max(Now, _items.Max(i => i.CheckedFrom + CheckSeconds) ?? 0);
+        foreach (Item item in _items.Where(i => ids.Contains(i.Id)))
+        {
+            item.CheckedFrom = turn;
+            turn += CheckSeconds;
+        }
+
+        return Task.CompletedTask;
+    }
+
+    public Task CancelRecheckAsync(IReadOnlyCollection<string> ids)
+    {
+        foreach (Item item in _items.Where(i => ids.Contains(i.Id)))
+        {
+            item.CheckedFrom = null;
+        }
+
+        return Task.CompletedTask;
+    }
+
+    private double Now => (DateTime.UtcNow - _start).TotalSeconds;
 
     public Task QueueAsync(IReadOnlyCollection<string> ids) => SetStatus(ids, _ => TorrentStatus.Queued);
 
@@ -196,10 +231,15 @@ public sealed class DemoEngine : ITorrentEngine
 
     public IReadOnlyList<TorrentSnapshot> GetSnapshots()
     {
-        double now = (DateTime.UtcNow - _start).TotalSeconds;
+        double now = Now;
+        foreach (Item item in _items.Where(i => i.CheckedFrom + CheckSeconds < now))
+        {
+            item.CheckedFrom = null;
+        }
+
         double elapsed = Math.Clamp(now - _lastSeconds, 0, 5);
         _lastSeconds = now;
-        foreach (Item item in _items.Where(i => i.Status == TorrentStatus.Downloading))
+        foreach (Item item in _items.Where(i => i.Status == TorrentStatus.Downloading && i.CheckedFrom is null))
         {
             // Downloads creep forward but never finish: a "download finished" notification would spoil a screenshot.
             item.Progress = Math.Min(0.985, item.Progress + Rate(item.BaseDown, item, now) * elapsed / item.Size);
@@ -216,10 +256,10 @@ public sealed class DemoEngine : ITorrentEngine
             return Task.FromResult<TorrentDetails?>(null);
         }
 
-        double now = (DateTime.UtcNow - _start).TotalSeconds;
+        double now = Now;
         TorrentSnapshot summary = ToSnapshot(item, now);
         var random = new Random(item.Id.GetHashCode());
-        bool running = item.Status is TorrentStatus.Downloading or TorrentStatus.Seeding;
+        bool running = item.CheckedFrom is null && item.Status is TorrentStatus.Downloading or TorrentStatus.Seeding;
         long pieceLength = item.Size > 4 * GiB ? 8 * MiB : 4 * MiB;
         int pieces = item.Size > 0 ? (int)Math.Max(1, item.Size / pieceLength) : 0;
 
@@ -266,12 +306,13 @@ public sealed class DemoEngine : ITorrentEngine
 
     private static TorrentSnapshot ToSnapshot(Item item, double seconds)
     {
-        bool downloading = item.Status == TorrentStatus.Downloading;
-        bool transferring = downloading || item.Status == TorrentStatus.Seeding;
+        bool checking = item.CheckedFrom is not null;
+        bool downloading = !checking && item.Status == TorrentStatus.Downloading;
+        bool transferring = downloading || (!checking && item.Status == TorrentStatus.Seeding);
         return new TorrentSnapshot(
             item.Id,
             item.Name,
-            item.Status,
+            checking ? TorrentStatus.Checking : item.Status,
             item.Progress,
             item.Size,
             downloading ? Rate(item.BaseDown, item, seconds) : 0,
@@ -282,6 +323,10 @@ public sealed class DemoEngine : ITorrentEngine
             null)
         {
             ContentPath = Path.Combine(Folder, item.Name),
+            HasMetadata = item.Size > 0,
+            Recheck = item.CheckedFrom is { } from
+                ? new Recheck(seconds < from ? null : Math.Min((seconds - from) / CheckSeconds, 1), item.Status is not (TorrentStatus.Paused or TorrentStatus.Stopped or TorrentStatus.Queued))
+                : null,
             Order = item.Order,
             MediaFileIndex = MediaFiles.MainFile(item.Files.Select((f, i) => (i, f.Path, (long)(item.Size * f.Share)))),
         };

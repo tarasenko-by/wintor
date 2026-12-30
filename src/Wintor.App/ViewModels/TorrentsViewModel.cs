@@ -186,13 +186,13 @@ public partial class TorrentsViewModel : ObservableObject
 
     // With a limit, a new torrent joins the end of the queue; the refresh after the add starts it if a slot is free.
     public async Task AddMagnetAsync(string magnetLink, string? folder = null) =>
-        await RunAsync(async () => Reveal(await _engine.AddMagnetAsync(magnetLink, folder ?? _settings.DownloadDirectory, HasQueueLimit)));
+        await RunAsync(async () => Reveal(await _engine.AddMagnetAsync(magnetLink, folder ?? _settings.DownloadDirectory, NewDownload)));
 
     public async Task AddTorrentFileAsync(string path, string? folder = null, IReadOnlyDictionary<int, FilePriority>? priorities = null) =>
-        await RunAsync(async () => Reveal(await _engine.AddTorrentFileAsync(path, folder ?? _settings.DownloadDirectory, priorities, HasQueueLimit)));
+        await RunAsync(async () => Reveal(await _engine.AddTorrentFileAsync(path, folder ?? _settings.DownloadDirectory, priorities, NewDownload)));
 
     /// <summary>From the watched folder: no user is waiting for it, so the view stays as it is. Throws when it fails.</summary>
-    public Task AddQuietlyAsync(string path) => _engine.AddTorrentFileAsync(path, _settings.DownloadDirectory, null, HasQueueLimit);
+    public Task AddQuietlyAsync(string path) => _engine.AddTorrentFileAsync(path, _settings.DownloadDirectory, null, NewDownload);
 
     /// <summary>
     /// Seeds a torrent made of files on this PC (<see cref="ITorrentCreator"/>). It checks them first, which looks like a
@@ -280,6 +280,16 @@ public partial class TorrentsViewModel : ObservableObject
             ILookup<bool, string> waits = _items.Values.Where(i => !i.CanPause).ToLookup(i => HasQueueLimit && !i.IsComplete, i => i.Id);
             return TorrentActionException.WhenAllAsync(_engine.QueueAsync([.. waits[true]]), _engine.StartAsync([.. waits[false]]));
         });
+
+    /// <summary>Checks the files of torrents again; paused and queued ones stay that way.</summary>
+    public Task RecheckAsync(IReadOnlyList<TorrentItemViewModel> items) =>
+        RunAsync(() => _engine.RecheckAsync([.. items.Where(CanRecheck).Select(i => i.Id)]));
+
+    public Task CancelRecheckAsync(IReadOnlyList<TorrentItemViewModel> items) =>
+        RunAsync(() => _engine.CancelRecheckAsync([.. items.Where(i => i.IsRechecking).Select(i => i.Id)]));
+
+    /// <summary>Its files are known, and nobody has asked for it yet.</summary>
+    public static bool CanRecheck(TorrentItemViewModel item) => item.HasMetadata && !item.IsRechecking;
 
     /// <summary>Per-torrent limits in KiB/s; 0 = none of its own (the global limit from Settings still applies).</summary>
     public Task SetSpeedLimitsAsync(IReadOnlyList<TorrentItemViewModel> items, int downloadKiB, int uploadKiB) =>
@@ -570,6 +580,9 @@ public partial class TorrentsViewModel : ObservableObject
 
     private bool HasQueueLimit => _settings.MaxActiveDownloads > 0;
 
+    /// <summary>With a queue, a new download waits for it to say when.</summary>
+    private AddAs NewDownload => HasQueueLimit ? AddAs.Queued : AddAs.Started;
+
     /// <summary>A torrent the user starts by hand runs past the limit until it is done (see <see cref="DownloadQueue"/>).</summary>
     private void Force(string id, bool isComplete)
     {
@@ -706,7 +719,7 @@ public partial class TorrentsViewModel : ObservableObject
                 item = new TorrentItemViewModel(snapshot.Id);
                 _items[snapshot.Id] = item;
             }
-            else if (_refreshedOnce && !item.IsComplete && snapshot.IsComplete && !_made.Remove(snapshot.Id))
+            else if (_refreshedOnce && !item.IsComplete && snapshot.IsComplete && !_made.Remove(snapshot.Id) && !item.IsRechecking)
             {
                 Completed?.Invoke(snapshot);
             }

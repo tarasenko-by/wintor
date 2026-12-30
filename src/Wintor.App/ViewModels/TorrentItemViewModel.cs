@@ -87,10 +87,17 @@ public partial class TorrentItemViewModel(string id) : ObservableObject
     [ObservableProperty]
     public partial string AccessibleName { get; set; } = "";
 
-    public bool CanPause => Status is not (TorrentStatus.Paused or TorrentStatus.Stopped or TorrentStatus.Stopping);
+    /// <summary>A paused torrent whose files are being checked is still paused. Pausing a running one ends its check.</summary>
+    public bool CanPause =>
+        Status is not (TorrentStatus.Paused or TorrentStatus.Stopped or TorrentStatus.Stopping) && Snapshot?.Recheck is not { ThenRuns: false };
 
     /// <summary>Stopped, or waiting in the queue: resuming starts it now. A queued torrent can be paused too.</summary>
     public bool CanResume => !CanPause || IsQueued;
+
+    /// <summary>The user asked for a check of its files (<see cref="ITorrentEngine.RecheckAsync"/>).</summary>
+    public bool IsRechecking => Snapshot?.Recheck is not null;
+
+    public bool HasMetadata => Snapshot?.HasMetadata == true;
 
     public bool IsQueued => Status == TorrentStatus.Queued;
 
@@ -117,8 +124,8 @@ public partial class TorrentItemViewModel(string id) : ObservableObject
             LabelBrush = LabelColors.BrushOf(labelColor);
         }
         Status = s.Status;
-        ProgressPercent = s.Progress * 100;
-        ProgressText = s.TotalSize > 0 ? Formatting.Percent(s.Progress) : "";
+        ProgressPercent = s.ShownProgress * 100;
+        ProgressText = s.TotalSize > 0 ? Formatting.Percent(s.ShownProgress) : "";
         IsIndeterminate = s.Status is TorrentStatus.FetchingMetadata or TorrentStatus.Starting;
         IsError = s.Status == TorrentStatus.Error;
 
@@ -132,6 +139,7 @@ public partial class TorrentItemViewModel(string id) : ObservableObject
         {
             TorrentStatus.Error when s.Problem is not (TorrentProblem.None or TorrentProblem.Other) => Strings.Get("Problem_" + s.Problem),
             TorrentStatus.Error when s.ErrorMessage is not null => Strings.Format("Status_ErrorDetails", s.ErrorMessage),
+            TorrentStatus.Checking when s.Recheck is { Progress: null } => Strings.Get("Status_CheckWaiting"),
             TorrentStatus.Stopped or TorrentStatus.Paused when s.IsComplete => Strings.Get("Status_Done"),
             _ => Strings.Get("Status_" + s.Status),
         };

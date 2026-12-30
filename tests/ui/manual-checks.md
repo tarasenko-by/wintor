@@ -18,6 +18,9 @@ while testing; tick them off after a look by hand. Newest on top.
       a warning, the numbers stay. Restart: still on.
 - [ ] **Connection cards in high contrast** — a contrast theme with a disconnected adapter chosen: the warning above the page
       and the marked adapter are readable; Narrator reads the warning when it appears.
+- [ ] **Check files** — a finished legal torrent and a half-done one, both selected, right-click → Check files: one shows
+      a moving percentage, the other waits. Change a few bytes in a file first: its torrent ends below 100 % and gets the
+      bad part again. A paused one stays paused. Close Wintor on the way (`wintor --quit`): the check goes on after a start.
 - [ ] **Torrents from a folder** — Settings → Downloads → Add torrents from a folder: the picker opens, Cancel leaves it
       off; a folder with .torrent files asks "Add them / Only new ones / Cancel". Save a legal .torrent there from Edge,
       Chrome and Firefox: it is added within seconds, the file stays. A folder on a network share and on a USB stick:

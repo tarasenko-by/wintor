@@ -492,4 +492,7 @@
   <data name="CreateDialog_Done" xml:space="preserve"><value>种子已创建</value></data>
   <data name="CreateDialog_Seeding" xml:space="preserve"><value>Wintor 会先校验文件，然后开始做种。请不要移动文件。</value></data>
   <data name="CreateDialog_SeedFailed" xml:space="preserve"><value>做种未开始：{0}</value></data>
+  <data name="Menu_CheckFiles" xml:space="preserve"><value>检查文件</value></data>
+  <data name="Menu_StopChecking" xml:space="preserve"><value>停止检查文件</value></data>
+  <data name="Status_CheckWaiting" xml:space="preserve"><value>等待检查文件</value></data>
 </root>

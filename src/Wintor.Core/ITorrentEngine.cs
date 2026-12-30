@@ -1,5 +1,17 @@
 namespace Wintor.Core;
 
+/// <summary>What a torrent does once it is added.</summary>
+public enum AddAs
+{
+    Started,
+
+    /// <summary>Waits in the download queue, as after <see cref="ITorrentEngine.QueueAsync"/>. Never connects before.</summary>
+    Queued,
+
+    /// <summary>Waits for the user, as after <see cref="ITorrentEngine.PauseAsync"/>. Never connects before.</summary>
+    Paused,
+}
+
 /// <summary>
 /// The only way the app talks to a BitTorrent implementation.
 /// Keeps the UI independent of the concrete engine (MonoTorrent today, maybe libtorrent later).
@@ -22,20 +34,25 @@ public interface ITorrentEngine : IAsyncDisposable
     event Action<NetworkStatus>? NetworkStatusChanged;
 
     /// <summary>
-    /// Adds a magnet link and starts it, or with <paramref name="queued"/> holds it back as <see cref="QueueAsync"/> does.
-    /// Returns the torrent id; an already added torrent returns its existing id.
+    /// Adds a magnet link. Returns the torrent id. A torrent that is there already returns its existing id and stays
+    /// exactly as it is: its folder, its files and whether it runs.
     /// </summary>
-    Task<string> AddMagnetAsync(string magnetLink, string saveDirectory, bool queued = false);
+    Task<string> AddMagnetAsync(string magnetLink, string saveDirectory, AddAs addAs = AddAs.Started);
 
     /// <summary>Reads a .torrent file without adding it, so the user can pick files.</summary>
     Task<TorrentMetadata> ReadTorrentFileAsync(string torrentFilePath);
 
     /// <summary>
-    /// Adds a .torrent file and starts it (or with <paramref name="queued"/> holds it back as <see cref="QueueAsync"/>
-    /// does). <paramref name="priorities"/> has the files that are not <see cref="FilePriority.Normal"/>, by index.
-    /// Returns the torrent id; an already added torrent returns its existing id.
+    /// Adds a .torrent file. <paramref name="priorities"/> has the files that are not <see cref="FilePriority.Normal"/>,
+    /// by index. Returns the torrent id; for one that is there already see <see cref="AddMagnetAsync"/>.
     /// </summary>
-    Task<string> AddTorrentFileAsync(string torrentFilePath, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities = null, bool queued = false);
+    Task<string> AddTorrentFileAsync(string torrentFilePath, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities = null, AddAs addAs = AddAs.Started);
+
+    /// <summary>The same for the content of a .torrent file that is not on disk (it came from a feed, say).</summary>
+    Task<string> AddTorrentFileAsync(ReadOnlyMemory<byte> torrentFile, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities = null, AddAs addAs = AddAs.Started);
+
+    /// <summary>Whether a torrent with this id is there (and not just being removed).</summary>
+    bool HasTorrent(string id);
 
     // Start, pause, queue and remove take any number of torrents and handle them side by side. By the time the call
     // returns its task, GetSnapshots already shows what was asked for; the task ends when the torrents got there. Of
@@ -55,6 +72,17 @@ public interface ITorrentEngine : IAsyncDisposable
 
     /// <summary>Stops and removes torrents, optionally deleting the downloaded files.</summary>
     Task RemoveAsync(IReadOnlyCollection<string> ids, bool deleteFiles);
+
+    /// <summary>
+    /// Reads all files of torrents again and compares them with what the torrent says, one torrent after the other. They
+    /// stand still meanwhile and then go on as they were: running, queued or paused. What is damaged or gone is downloaded
+    /// again, by running torrents at once. The task ends when all are checked; a check that Wintor's end broke off goes on
+    /// at the next launch. Pausing, removing and playing a torrent end its check.
+    /// </summary>
+    Task RecheckAsync(IReadOnlyCollection<string> ids);
+
+    /// <summary>Ends checks: the torrents go on as before them, with what they had.</summary>
+    Task CancelRecheckAsync(IReadOnlyCollection<string> ids);
 
     /// <summary>Gives one or several files of a torrent the same priority.</summary>
     Task SetFilePriorityAsync(string id, IReadOnlyCollection<int> fileIndexes, FilePriority priority);

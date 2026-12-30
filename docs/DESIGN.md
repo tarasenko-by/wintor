@@ -142,6 +142,11 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
   - **File priorities** (Don't download, Low, Normal, High; Normal unless the user says otherwise): a box on every row of
     the Files tab and the row menu, both for the whole selection when the row is part of it. In the add dialog the
     tick is "download or not" and a quiet box next to the size has the other three.
+  - **"Check files"** (row menu, one or several torrents) reads what is on the disk again and corrects the progress. One
+    torrent is checked at a time, as they would only slow each other down on one disk; the others read "Waiting to check
+    files". The bar shows how far the check is. It asks nothing, as it deletes nothing. Afterwards the torrent goes back to
+    what it did: paused, queued, downloading or seeding. "Stop checking files" keeps what was known before, and
+    closing Wintor on the way starts the check again next time. A check brings no "Download finished" notification.
   - Problems are said in plain words with the way out, not as exception text: "Files not found — resume to
     download them again", "Not enough disk space — free some and resume" (`TorrentProblem`). Resume fixes each
     of them. No network shows one warning `InfoBar` above the table instead of every row looking stuck.
