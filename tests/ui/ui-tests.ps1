@@ -489,7 +489,7 @@ try {
         Invoke-Ui @('wait-for', 'SettingsNothingFound', '--gone', '-t', '3000') -Window $hwnd | Out-Null
     }
     Test-UI 'Settings has appearance, speed, connection and Windows sections' {
-        foreach ($id in 'ThemeBox', 'BackdropBox', 'WatchFolderSwitch', 'NotifySwitch', 'QueueBox', 'DownloadLimitBox', 'UploadLimitBox', 'PortBox', 'StartupSwitch', 'KeepAwakeSwitch', 'TraySwitch', 'TrayIconBox') {
+        foreach ($id in 'ThemeBox', 'BackdropBox', 'WatchFolderSwitch', 'NotifySwitch', 'QueueBox', 'DownloadLimitBox', 'UploadLimitBox', 'PortBox', 'NetworkBox', 'IpFilterSwitch', 'StartupSwitch', 'KeepAwakeSwitch', 'TraySwitch', 'TrayIconBox') {
             Invoke-Ui @('wait-for', $id, '-t', '2000') | Out-Null
         }
     }
@@ -525,6 +525,51 @@ try {
             Save-Screenshot "10-speed-schedule-$([guid]::NewGuid().ToString('N').Substring(0, 4)).png"
             Invoke-Ui @('invoke', 'ScheduleSwitch') -Window $hwnd | Out-Null
         } -Attempts 3
+    }
+    if ($Demo) {
+        Test-UI 'Network adapter: a disconnected VPN stays chosen, says so on every page, and leaving it asks' {
+            function Select-Adapter([string]$Name) {
+                if ("$(Invoke-Ui @('inspect', 'NetworkBox', '--depth', '0') -Window $hwnd)" -notmatch '\[expanded\]') {
+                    Invoke-Ui @('invoke', 'NetworkBox') -Window $hwnd | Out-Null
+                    Start-Sleep -Milliseconds 500
+                }
+                $item = Invoke-Ui @('inspect', 'NetworkBox', '--depth', '2') -Window $hwnd |
+                    Select-String "^\s*(\S+) ListItem `"$Name" | Select-Object -First 1
+                if (-not $item) { throw "No adapter $Name in the list." }
+                Invoke-Ui @('invoke', $item.Matches.Groups[1].Value) -Window $hwnd | Out-Null
+                Start-Sleep -Milliseconds 800
+            }
+            function Assert-Chosen([string]$Expected) {
+                $text = "$(Invoke-Ui @('get-value', 'NetworkBox') -Window $hwnd)"
+                if ($text -notmatch $Expected) { throw "Expected '$Expected' to be chosen, the box says: $text" }
+            }
+            # A failed attempt may have left an adapter chosen: then going back to "Any" asks.
+            function Reset-Adapter {
+                Select-Adapter 'Any'
+                try { Invoke-Ui @('invoke', 'PrimaryButton') -Window $hwnd | Out-Null } catch { }
+                Invoke-Ui @('wait-for', 'ConnectionBar', '--gone', '-t', '3000') -Window $hwnd | Out-Null
+            }
+
+            Reset-Adapter
+            Select-Adapter 'Work VPN'
+            Invoke-Ui @('wait-for', 'ConnectionBar', '-t', '3000') -Window $hwnd | Out-Null
+            Assert-Chosen 'Work VPN.+not connected'
+            Invoke-Ui @('invoke', 'NavTorrents') -Window $hwnd | Out-Null
+            Invoke-Ui @('wait-for', 'ConnectionBarButton', '-t', '3000') -Window $hwnd | Out-Null
+            Invoke-Ui @('invoke', 'ConnectionBarButton') -Window $hwnd | Out-Null
+            Invoke-Ui @('wait-for', 'NetworkBox', '-t', '3000') -Window $hwnd | Out-Null
+
+            Select-Adapter 'Any'
+            Invoke-Ui @('invoke', 'CloseButton') -Window $hwnd | Out-Null
+            Start-Sleep -Milliseconds 600
+            Assert-Chosen 'Work VPN'
+            Invoke-Ui @('wait-for', 'ConnectionBar', '-t', '1000') -Window $hwnd | Out-Null
+
+            Select-Adapter 'Any'
+            Invoke-Ui @('invoke', 'PrimaryButton') -Window $hwnd | Out-Null
+            Invoke-Ui @('wait-for', 'ConnectionBar', '--gone', '-t', '3000') -Window $hwnd | Out-Null
+            Assert-Chosen 'Any'
+        } -Attempts 2
     }
     Test-UI 'About expander opens' {
         Expand-Card 'AboutCard'

@@ -6,6 +6,7 @@ using Wintor.App.Services;
 using Wintor.App.ViewModels;
 using Wintor.Core;
 using Wintor.Engine.MonoTorrent;
+using Wintor.Engine.MonoTorrent.Network;
 
 namespace Wintor.App;
 
@@ -81,6 +82,8 @@ public partial class App : Application
 
     private static async Task StartAsync()
     {
+        // Side by side: a long list must not hold up the window. The engine blocks everyone until it is there.
+        _ = Services.GetRequiredService<IpFilterService>().StartAsync();
         await Services.GetRequiredService<TorrentsViewModel>().InitializeAsync();
         Services.GetRequiredService<WatchFolderService>().Start();
     }
@@ -165,6 +168,9 @@ public partial class App : Application
             {
                 Log = (message, exception) => Log.Write("network", message, exception),
             })
+            .AddSingleton<INetworkAdapterList>(_ => demo is null ? new NetworkAdapterList() : new DemoAdapters())
+            .AddSingleton<IpFilterService>()
+            .AddSingleton<ConnectionService>()
             .AddSingleton<ITorrentCreator, MonoTorrentCreator>()
             .AddSingleton<NotificationService>()
             .AddSingleton<StoreReview>()

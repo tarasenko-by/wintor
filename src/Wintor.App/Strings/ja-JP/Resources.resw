@@ -175,6 +175,38 @@
   <data name="PortCard.Header" xml:space="preserve"><value>受信ポート</value></data>
   <data name="PortCard.Description" xml:space="preserve"><value>他のピアはこのポートであなたに接続します。Wintor はルーターにこのポートを開くよう要求します (UPnP)。</value></data>
   <data name="PortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>受信ポート</value></data>
+  <data name="NetworkCard.Header" xml:space="preserve"><value>ネットワーク アダプター</value></data>
+  <data name="NetworkBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ネットワーク アダプター</value></data>
+  <data name="Network_Any" xml:space="preserve"><value>指定なし</value></data>
+  <data name="Network_ItemOff" xml:space="preserve"><value>{0} — 未接続</value></data>
+  <data name="Network_Description" xml:space="preserve"><value>ここで VPN を選ぶと、トレントはその接続だけを使います。切断されると停止します。</value></data>
+  <data name="Network_BoundText" xml:space="preserve"><value>トレントはこのアダプターだけを使います。ルーターのポート開放 (UPnP) とローカル ピア検出は、アダプターを迂回するためオフです。</value></data>
+  <data name="Network_OffTitle" xml:space="preserve"><value>「{0}」は接続されていません</value></data>
+  <data name="Network_NoAddressTitle" xml:space="preserve"><value>「{0}」にはまだネットワーク アドレスがありません</value></data>
+  <data name="Network_SettlingTitle" xml:space="preserve"><value>「{0}」経由で接続しています…</value></data>
+  <data name="Network_WaitText" xml:space="preserve"><value>トレントは停止しています。接続の準備ができると自動的に再開します。Wintor が別のネットワークに切り替えることはありません。</value></data>
+  <data name="Network_SameAddressTitle" xml:space="preserve"><value>「{0}」のアドレスが別のアダプターと同じです</value></data>
+  <data name="Network_SameAddressText" xml:space="preserve"><value>Wintor は両者を区別できないため、トレントを停止しました。もう一方のアダプターがオフになるかアドレスが変わると再開します。</value></data>
+  <data name="Network_WeakHostTitle" xml:space="preserve"><value>Windows は「{0}」の通信を別のアダプターから送信することがあります</value></data>
+  <data name="Network_WeakHostText" xml:space="preserve"><value>そのためトレントを停止しました。このアダプターのインターネット共有 (または「weak host send」オプション) をオフにすると再開します。</value></data>
+  <data name="Network_LeaveTitle" xml:space="preserve"><value>「{0}」だけを使う設定をやめますか?</value></data>
+  <data name="Network_LeaveForAnyText" xml:space="preserve"><value>トレントは Windows が選んだネットワークを使うため、実際の IP アドレスが他の人に見える可能性があります。</value></data>
+  <data name="Network_LeaveText" xml:space="preserve"><value>トレントは「{0}」を経由し、その接続の IP アドレスが他の人に見えます。</value></data>
+  <data name="Network_Leave" xml:space="preserve"><value>切り替える</value></data>
+  <data name="ConnectionBarButton.Content" xml:space="preserve"><value>設定を開く</value></data>
+  <data name="IpFilterCard.Header" xml:space="preserve"><value>IP フィルター</value></data>
+  <data name="IpFilterSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>IP フィルター</value></data>
+  <data name="IpFilterChooseButton.Content" xml:space="preserve"><value>ファイルを選択…</value></data>
+  <data name="IpFilterChooseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>別の IP フィルター ファイルを選択</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>フィルター ファイルを再読み込み</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>フィルター ファイルを再読み込み</value></data>
+  <data name="IpFilter_Description" xml:space="preserve"><value>トレントは、選んだリスト (.dat、.p2p、CIDR) のアドレスには接続しません。トラッカーは対象外です。</value></data>
+  <data name="IpFilter_Loading" xml:space="preserve"><value>リストを読み込んでいます…</value></data>
+  <data name="IpFilter_Lines" xml:space="preserve"><value>{0} · 読み込んだ行: {1:N0}、スキップ: {2:N0}</value></data>
+  <data name="IpFilter_NotTurnedOn" xml:space="preserve"><value>このファイルは読み取れないか、アドレスが含まれていません。フィルターはオフです。</value></data>
+  <data name="IpFilter_NotUpdated" xml:space="preserve"><value>ファイルは読み取れないか、アドレスが含まれていません。以前のリストを引き続き使用します。</value></data>
+  <data name="IpFilter_NotLoadedTitle" xml:space="preserve"><value>IP フィルターのリストを読み取れませんでした</value></data>
+  <data name="IpFilter_NotLoadedText" xml:space="preserve"><value>リストがないため、トレントは誰にも接続しません。ファイルを選び直すか、フィルターをオフにしてください。</value></data>
   <data name="SettingsWindowsHeader.Text" xml:space="preserve"><value>Windows</value></data>
   <data name="StartupCard.Header" xml:space="preserve"><value>Windows の起動時に開始</value></data>
   <data name="StartupCard.Description" xml:space="preserve"><value>サインイン時に通知領域で起動します。</value></data>

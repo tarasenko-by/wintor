@@ -175,6 +175,38 @@
   <data name="PortCard.Header" xml:space="preserve"><value>Порт для входящих соединений</value></data>
   <data name="PortCard.Description" xml:space="preserve"><value>Через этот порт к вам подключаются другие пиры. Wintor сам просит роутер открыть его (UPnP).</value></data>
   <data name="PortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Порт для входящих соединений</value></data>
+  <data name="NetworkCard.Header" xml:space="preserve"><value>Сетевой адаптер</value></data>
+  <data name="NetworkBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Сетевой адаптер</value></data>
+  <data name="Network_Any" xml:space="preserve"><value>Любой</value></data>
+  <data name="Network_ItemOff" xml:space="preserve"><value>{0} — нет подключения</value></data>
+  <data name="Network_Description" xml:space="preserve"><value>Выберите здесь VPN, и торренты будут работать только через него. Если он отключится, они остановятся.</value></data>
+  <data name="Network_BoundText" xml:space="preserve"><value>Торренты работают только через этот адаптер. Открытие порта на роутере (UPnP) и поиск пиров в локальной сети выключены: они идут мимо него.</value></data>
+  <data name="Network_OffTitle" xml:space="preserve"><value>«{0}» не подключён</value></data>
+  <data name="Network_NoAddressTitle" xml:space="preserve"><value>«{0}» ещё не получил сетевой адрес</value></data>
+  <data name="Network_SettlingTitle" xml:space="preserve"><value>Подключаемся через «{0}»…</value></data>
+  <data name="Network_WaitText" xml:space="preserve"><value>Торренты остановлены и продолжат сами, когда он будет готов. На другую сеть Wintor не переключится.</value></data>
+  <data name="Network_SameAddressTitle" xml:space="preserve"><value>У «{0}» тот же адрес, что и у другого адаптера</value></data>
+  <data name="Network_SameAddressText" xml:space="preserve"><value>Wintor не может их различить, поэтому торренты остановлены. Они продолжат, когда другой адаптер отключится или сменит адрес.</value></data>
+  <data name="Network_WeakHostTitle" xml:space="preserve"><value>Windows может отправить трафик «{0}» через другой адаптер</value></data>
+  <data name="Network_WeakHostText" xml:space="preserve"><value>Поэтому торренты остановлены. Выключите для этого адаптера общий доступ к интернету (или параметр «weak host send»), и они продолжат.</value></data>
+  <data name="Network_LeaveTitle" xml:space="preserve"><value>Больше не ограничиваться «{0}»?</value></data>
+  <data name="Network_LeaveForAnyText" xml:space="preserve"><value>Торренты пойдут через ту сеть, которую выберет Windows, и другие смогут увидеть ваш настоящий IP-адрес.</value></data>
+  <data name="Network_LeaveText" xml:space="preserve"><value>Торренты пойдут через «{0}», и другие увидят IP-адрес этого подключения.</value></data>
+  <data name="Network_Leave" xml:space="preserve"><value>Переключить</value></data>
+  <data name="ConnectionBarButton.Content" xml:space="preserve"><value>Открыть параметры</value></data>
+  <data name="IpFilterCard.Header" xml:space="preserve"><value>IP-фильтр</value></data>
+  <data name="IpFilterSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>IP-фильтр</value></data>
+  <data name="IpFilterChooseButton.Content" xml:space="preserve"><value>Выбрать файл…</value></data>
+  <data name="IpFilterChooseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Выбрать другой файл IP-фильтра</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Прочитать файл фильтра заново</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Прочитать файл фильтра заново</value></data>
+  <data name="IpFilter_Description" xml:space="preserve"><value>Торренты не соединяются с адресами из выбранного списка: .dat, .p2p или CIDR. На трекеры фильтр не действует.</value></data>
+  <data name="IpFilter_Loading" xml:space="preserve"><value>Читаем список…</value></data>
+  <data name="IpFilter_Lines" xml:space="preserve"><value>{0} · загружено строк: {1:N0}, пропущено: {2:N0}</value></data>
+  <data name="IpFilter_NotTurnedOn" xml:space="preserve"><value>Файл не читается, или в нём нет адресов. Фильтр выключен.</value></data>
+  <data name="IpFilter_NotUpdated" xml:space="preserve"><value>Файл не читается, или в нём нет адресов. Действует прежний список.</value></data>
+  <data name="IpFilter_NotLoadedTitle" xml:space="preserve"><value>Не удалось прочитать список IP-фильтра</value></data>
+  <data name="IpFilter_NotLoadedText" xml:space="preserve"><value>Без него торренты ни с кем не соединяются. Выберите файл заново или выключите фильтр.</value></data>
   <data name="SettingsWindowsHeader.Text" xml:space="preserve"><value>Windows</value></data>
   <data name="StartupCard.Header" xml:space="preserve"><value>Запускать вместе с Windows</value></data>
   <data name="StartupCard.Description" xml:space="preserve"><value>При входе в систему Wintor запускается в области уведомлений.</value></data>

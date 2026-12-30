@@ -34,6 +34,7 @@ public sealed partial class MainWindow : Window
     private readonly WhenDoneService _whenDone = App.Services.GetRequiredService<WhenDoneService>();
     private readonly SpeedLimitsService _speedLimits = App.Services.GetRequiredService<SpeedLimitsService>();
     private readonly KeepAwakeService _keepAwake = App.Services.GetRequiredService<KeepAwakeService>();
+    private readonly ConnectionService _connection = App.Services.GetRequiredService<ConnectionService>();
     private readonly StoreReview _storeReview = App.Services.GetRequiredService<StoreReview>();
     private TrayIcon? _tray;
     private bool _exiting;
@@ -84,6 +85,8 @@ public sealed partial class MainWindow : Window
         _speedLimits.Changed += UpdateActionsItem;
         SetupTray();
         UpdateActionsItem();
+        _connection.Changed += UpdateConnectionBar;
+        UpdateConnectionBar();
 
         SyncLabelItems();
         _torrents.Labels.CollectionChanged += (_, _) => SyncLabelItems();
@@ -412,6 +415,40 @@ public sealed partial class MainWindow : Window
         }
     }
 
+    /// <summary>Says why torrents have no network and that they go on by themselves, above the page and in the tray's tooltip.</summary>
+    private void UpdateConnectionBar()
+    {
+        ConnectionNotice? notice = _connection.Notice;
+        bool wasShown = ConnectionBarHost.Visibility == Visibility.Visible;
+        bool show = notice is not null && (wasShown || !notice.IsBrief);
+        if (show && (ConnectionBar.Title != notice!.Title || ConnectionBar.Message != notice.Message))
+        {
+            ConnectionBar.Title = notice.Title;
+            ConnectionBar.Message = notice.Message;
+            Log.Action("network notice");
+        }
+
+        ConnectionBarHost.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+        ShowSettingsButton();
+        UpdateTrayTooltip();
+    }
+
+    /// <summary>The way to the settings, unless they are on screen already.</summary>
+    private void ShowSettingsButton() =>
+        ConnectionBarButton.Visibility = ContentFrame.Content is SettingsPage ? Visibility.Collapsed : Visibility.Visible;
+
+    private void ConnectionBarButton_Click(object sender, RoutedEventArgs e)
+    {
+        NavView.SelectedItem = NavView.SettingsItem;
+        (ContentFrame.Content as SettingsPage)?.ShowConnection();
+    }
+
+    private void UpdateTrayTooltip()
+    {
+        string? text = ConnectionBarHost.Visibility == Visibility.Visible ? ConnectionBar.Title : _torrents.TotalSpeedText;
+        _tray?.SetTooltip(string.IsNullOrEmpty(text) ? "Wintor" : "Wintor\n" + text);
+    }
+
     private void Navigate(Type page)
     {
         if (ContentFrame.CurrentSourcePageType != page)
@@ -425,6 +462,7 @@ public sealed partial class MainWindow : Window
     private void ContentFrame_Navigated(object sender, NavigationEventArgs e)
     {
         Log.Action("page: " + e.SourcePageType.Name);
+        ShowSettingsButton();
         SearchHost.Visibility = e.Content is ISearchablePage ? Visibility.Visible : Visibility.Collapsed;
         if (e.Content is ISearchablePage page)
         {
@@ -643,7 +681,7 @@ public sealed partial class MainWindow : Window
         {
             if (e.PropertyName == nameof(TorrentsViewModel.TotalSpeedText))
             {
-                _tray?.SetTooltip(string.IsNullOrEmpty(_torrents.TotalSpeedText) ? "Wintor" : "Wintor\n" + _torrents.TotalSpeedText);
+                UpdateTrayTooltip();
             }
         };
     }

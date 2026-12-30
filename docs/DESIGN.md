@@ -68,6 +68,19 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
     then named once on the torrents page and in Settings until it is replaced or gone.
   - The folder gone, or its network: a warning under the card, nothing is forgotten, and Wintor keeps looking.
   - What a torrent itself downloads into the folder is never added.
+- **Network adapter** (Settings → Connection, "Any" by default; `Services/ConnectionService`): torrents use only the chosen
+  adapter, usually a VPN.
+  - The names are the ones Windows shows. A chosen adapter that is off or gone stays in the list, marked "not connected".
+    It never turns into "Any" by itself, and Wintor never switches to another network.
+  - While torrents have no network because of it, a warning above **every** page says why and that they continue by
+    themselves; the tray tooltip says it too. The second or two in which a VPN connects does not open the warning.
+  - Leaving a chosen adapter asks first: the mouse wheel or an arrow key over the box must not reveal the real IP address.
+  - Never promise "no leaks" in the interface; say what Wintor does.
+- **IP filter** (same place, off by default; `Services/IpFilterService`): the switch asks for a file the first time, the card
+  then says how many lines were loaded and skipped. Trackers are not filtered.
+  - Torrents connect to no one until an enabled list is loaded. A list that cannot be read at launch is a warning above
+    every page, with the filter still on: only the user turns it off.
+  - A new file that cannot be read, or has no addresses in it, leaves the previous list in use and says so.
 - **Creating a torrent** (torrents page → … → Create torrent…; `Core/ITorrentCreator`): one dialog from the choice of a
   file or folder to the finished .torrent. It asks only what Wintor cannot know; the piece size is chosen by itself.
   - Trackers: one per line, a blank line starts the next tier. None is suggested: Wintor favors no one's tracker. A private

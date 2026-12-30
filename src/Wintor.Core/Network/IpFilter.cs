@@ -48,6 +48,13 @@ public sealed class IpFilter
 
     public static IpFilter Empty { get; } = new([]);
 
+    /// <summary>Blocks every address. Stands in for a chosen list until it is read, so that nobody slips through before.</summary>
+    public static IpFilter Everything { get; } = new(
+    [
+        new IpRange(IPAddress.Any, IPAddress.Broadcast),
+        new IpRange(IPAddress.IPv6Any, IPAddress.Parse("ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff")),
+    ]);
+
     /// <summary>How many separate ranges are left after merging the ones that overlap or touch.</summary>
     public int RangeCount => _first4.Length + _first6.Length;
 

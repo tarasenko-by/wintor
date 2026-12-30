@@ -5,6 +5,19 @@ while testing; tick them off after a look by hand. Newest on top.
 
 ## Open
 
+- [ ] **Torrents only through a VPN** — on a PC with a real VPN, with a legal torrent downloading. Settings → Connection →
+      Network adapter: the VPN is in the list under the name Windows shows. Choose it: the torrent goes on within a minute.
+      Disconnect the VPN: speeds drop to zero within seconds, the row says "Waiting for network…", the warning above every
+      page names the VPN, and Resource Monitor → Network shows no Wintor traffic. Connect it again: the torrent goes on by
+      itself. Restart Wintor with the VPN off: the adapter is still chosen, nothing is downloaded. The same with each kind
+      you have (WireGuard, OpenVPN, the VPN's own app) and after the PC slept. Compare the address a torrent IP check
+      page sees with the VPN's.
+- [ ] **IP filter file** — Settings → Connection → IP filter: the picker opens, Cancel leaves it off; a real list (.dat or
+      .p2p, also one of a few hundred thousand lines) says how many lines were loaded and skipped, and the window stays
+      responsive meanwhile. "Read the filter file again" after editing the file changes the numbers. A photo renamed to .dat:
+      a warning, the numbers stay. Restart: still on.
+- [ ] **Connection cards in high contrast** — a contrast theme with a disconnected adapter chosen: the warning above the page
+      and the marked adapter are readable; Narrator reads the warning when it appears.
 - [ ] **Check files** — a finished legal torrent and a half-done one, both selected, right-click → Check files: one shows
       a moving percentage, the other waits. Change a few bytes in a file first: its torrent ends below 100 % and gets the
       bad part again. A paused one stays paused. Close Wintor on the way (`wintor --quit`): the check goes on after a start.

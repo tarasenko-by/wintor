@@ -1,6 +1,6 @@
 # Wintor privacy policy
 
-_Last updated: October 24, 2026_
+_Last updated: December 30, 2026_
 
 Wintor is a BitTorrent client. It is open source (GPL-3.0-or-later); you can read exactly what it does at
 <https://github.com/tarasenko-by/wintor>.
@@ -33,7 +33,9 @@ client:
 it gave the player.
 
 Wintor talks only to the peers, trackers and DHT nodes of the torrents you add. If you need your IP address hidden,
-use a VPN you trust; Wintor itself does not hide it.
+use a VPN you trust; Wintor itself does not hide it. In Settings → Connection you can tie torrents to the VPN's
+network adapter: when it disconnects, torrents stop instead of using another network. The adapter's name and your IP
+filter list are stored only on your device.
 
 ## Links
 

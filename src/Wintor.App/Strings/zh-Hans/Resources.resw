@@ -175,6 +175,38 @@
   <data name="PortCard.Header" xml:space="preserve"><value>监听端口</value></data>
   <data name="PortCard.Description" xml:space="preserve"><value>其他用户通过此端口连接到你。Wintor 会请求路由器打开该端口 (UPnP)。</value></data>
   <data name="PortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>监听端口</value></data>
+  <data name="NetworkCard.Header" xml:space="preserve"><value>网络适配器</value></data>
+  <data name="NetworkBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>网络适配器</value></data>
+  <data name="Network_Any" xml:space="preserve"><value>任意</value></data>
+  <data name="Network_ItemOff" xml:space="preserve"><value>{0} — 未连接</value></data>
+  <data name="Network_Description" xml:space="preserve"><value>在此选择 VPN 后，种子只通过它传输。VPN 断开时，种子会停止。</value></data>
+  <data name="Network_BoundText" xml:space="preserve"><value>种子只使用此适配器。路由器端口映射 (UPnP) 和本地用户发现已关闭，因为它们会绕过此适配器。</value></data>
+  <data name="Network_OffTitle" xml:space="preserve"><value>“{0}”未连接</value></data>
+  <data name="Network_NoAddressTitle" xml:space="preserve"><value>“{0}”尚未获得网络地址</value></data>
+  <data name="Network_SettlingTitle" xml:space="preserve"><value>正在通过“{0}”连接…</value></data>
+  <data name="Network_WaitText" xml:space="preserve"><value>种子已停止，连接就绪后会自动继续。Wintor 不会切换到其他网络。</value></data>
+  <data name="Network_SameAddressTitle" xml:space="preserve"><value>“{0}”与另一个适配器的地址相同</value></data>
+  <data name="Network_SameAddressText" xml:space="preserve"><value>Wintor 无法区分它们，因此种子已停止。另一个适配器关闭或更换地址后，种子会继续。</value></data>
+  <data name="Network_WeakHostTitle" xml:space="preserve"><value>Windows 可能会通过其他适配器发送“{0}”的流量</value></data>
+  <data name="Network_WeakHostText" xml:space="preserve"><value>因此种子已停止。请关闭此适配器的 Internet 共享（或“weak host send”选项），种子就会继续。</value></data>
+  <data name="Network_LeaveTitle" xml:space="preserve"><value>不再只使用“{0}”？</value></data>
+  <data name="Network_LeaveForAnyText" xml:space="preserve"><value>种子将使用 Windows 选择的网络，其他人可能会看到你的真实 IP 地址。</value></data>
+  <data name="Network_LeaveText" xml:space="preserve"><value>种子将通过“{0}”传输，其他人会看到该连接的 IP 地址。</value></data>
+  <data name="Network_Leave" xml:space="preserve"><value>切换</value></data>
+  <data name="ConnectionBarButton.Content" xml:space="preserve"><value>打开设置</value></data>
+  <data name="IpFilterCard.Header" xml:space="preserve"><value>IP 过滤器</value></data>
+  <data name="IpFilterSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>IP 过滤器</value></data>
+  <data name="IpFilterChooseButton.Content" xml:space="preserve"><value>选择文件…</value></data>
+  <data name="IpFilterChooseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>选择其他 IP 过滤器文件</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>重新读取过滤器文件</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>重新读取过滤器文件</value></data>
+  <data name="IpFilter_Description" xml:space="preserve"><value>种子不会连接所选列表中的地址：.dat、.p2p 或 CIDR。Tracker 不受过滤。</value></data>
+  <data name="IpFilter_Loading" xml:space="preserve"><value>正在读取列表…</value></data>
+  <data name="IpFilter_Lines" xml:space="preserve"><value>{0} · 已加载 {1:N0} 行，跳过 {2:N0} 行</value></data>
+  <data name="IpFilter_NotTurnedOn" xml:space="preserve"><value>此文件无法读取或不含任何地址。过滤器已关闭。</value></data>
+  <data name="IpFilter_NotUpdated" xml:space="preserve"><value>文件无法读取或不含任何地址。仍使用之前的列表。</value></data>
+  <data name="IpFilter_NotLoadedTitle" xml:space="preserve"><value>无法读取 IP 过滤器列表</value></data>
+  <data name="IpFilter_NotLoadedText" xml:space="preserve"><value>没有该列表，种子不会连接任何人。请重新选择文件或关闭过滤器。</value></data>
   <data name="SettingsWindowsHeader.Text" xml:space="preserve"><value>Windows</value></data>
   <data name="StartupCard.Header" xml:space="preserve"><value>随 Windows 启动</value></data>
   <data name="StartupCard.Description" xml:space="preserve"><value>登录时在通知区域启动。</value></data>

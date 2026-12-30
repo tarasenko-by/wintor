@@ -175,6 +175,38 @@
   <data name="PortCard.Header" xml:space="preserve"><value>Puerto de escucha</value></data>
   <data name="PortCard.Description" xml:space="preserve"><value>Los demás pares se conectan contigo por este puerto. Wintor pide a tu router que lo abra (UPnP).</value></data>
   <data name="PortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Puerto de escucha</value></data>
+  <data name="NetworkCard.Header" xml:space="preserve"><value>Adaptador de red</value></data>
+  <data name="NetworkBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Adaptador de red</value></data>
+  <data name="Network_Any" xml:space="preserve"><value>Cualquiera</value></data>
+  <data name="Network_ItemOff" xml:space="preserve"><value>{0} — no conectado</value></data>
+  <data name="Network_Description" xml:space="preserve"><value>Elija aquí una VPN y los torrents usarán solo esa conexión. Si se desconecta, se detienen.</value></data>
+  <data name="Network_BoundText" xml:space="preserve"><value>Los torrents usan solo este adaptador. La apertura del puerto en el router (UPnP) y la búsqueda de pares locales están desactivadas: lo eludirían.</value></data>
+  <data name="Network_OffTitle" xml:space="preserve"><value>«{0}» no está conectado</value></data>
+  <data name="Network_NoAddressTitle" xml:space="preserve"><value>«{0}» aún no tiene dirección de red</value></data>
+  <data name="Network_SettlingTitle" xml:space="preserve"><value>Conectando a través de «{0}»…</value></data>
+  <data name="Network_WaitText" xml:space="preserve"><value>Los torrents se han detenido y continuarán solos cuando la conexión esté lista. Wintor no cambia a otra red.</value></data>
+  <data name="Network_SameAddressTitle" xml:space="preserve"><value>«{0}» tiene la misma dirección que otro adaptador</value></data>
+  <data name="Network_SameAddressText" xml:space="preserve"><value>Wintor no puede distinguirlos, por eso los torrents se han detenido. Continuarán cuando el otro adaptador se apague o cambie de dirección.</value></data>
+  <data name="Network_WeakHostTitle" xml:space="preserve"><value>Windows puede enviar el tráfico de «{0}» por otro adaptador</value></data>
+  <data name="Network_WeakHostText" xml:space="preserve"><value>Por eso los torrents se han detenido. Desactive el uso compartido de Internet de este adaptador (o su opción «weak host send») y continuarán.</value></data>
+  <data name="Network_LeaveTitle" xml:space="preserve"><value>¿Dejar de usar solo «{0}»?</value></data>
+  <data name="Network_LeaveForAnyText" xml:space="preserve"><value>Los torrents usarán la red que elija Windows y otros podrán ver su dirección IP real.</value></data>
+  <data name="Network_LeaveText" xml:space="preserve"><value>Los torrents irán por «{0}» y otros verán la dirección IP de esa conexión.</value></data>
+  <data name="Network_Leave" xml:space="preserve"><value>Cambiar</value></data>
+  <data name="ConnectionBarButton.Content" xml:space="preserve"><value>Abrir configuración</value></data>
+  <data name="IpFilterCard.Header" xml:space="preserve"><value>Filtro de IP</value></data>
+  <data name="IpFilterSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Filtro de IP</value></data>
+  <data name="IpFilterChooseButton.Content" xml:space="preserve"><value>Elegir archivo…</value></data>
+  <data name="IpFilterChooseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Elegir otro archivo de filtro de IP</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Volver a leer el archivo del filtro</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Volver a leer el archivo del filtro</value></data>
+  <data name="IpFilter_Description" xml:space="preserve"><value>Los torrents no se conectan a las direcciones de la lista elegida: .dat, .p2p o CIDR. Los trackers no se filtran.</value></data>
+  <data name="IpFilter_Loading" xml:space="preserve"><value>Leyendo la lista…</value></data>
+  <data name="IpFilter_Lines" xml:space="preserve"><value>{0} · líneas cargadas: {1:N0}, omitidas: {2:N0}</value></data>
+  <data name="IpFilter_NotTurnedOn" xml:space="preserve"><value>Este archivo no se puede leer o no contiene direcciones. El filtro está desactivado.</value></data>
+  <data name="IpFilter_NotUpdated" xml:space="preserve"><value>El archivo no se puede leer o no contiene direcciones. Se sigue aplicando la lista anterior.</value></data>
+  <data name="IpFilter_NotLoadedTitle" xml:space="preserve"><value>No se pudo leer la lista del filtro de IP</value></data>
+  <data name="IpFilter_NotLoadedText" xml:space="preserve"><value>Sin ella, los torrents no se conectan con nadie. Elija el archivo de nuevo o desactive el filtro.</value></data>
   <data name="SettingsWindowsHeader.Text" xml:space="preserve"><value>Windows</value></data>
   <data name="StartupCard.Header" xml:space="preserve"><value>Iniciar con Windows</value></data>
   <data name="StartupCard.Description" xml:space="preserve"><value>Se inicia en el área de notificaciones al iniciar sesión.</value></data>
