@@ -33,6 +33,7 @@ public sealed partial class MainWindow : Window
     private readonly NotificationService _notifications = App.Services.GetRequiredService<NotificationService>();
     private readonly WhenDoneService _whenDone = App.Services.GetRequiredService<WhenDoneService>();
     private readonly SpeedLimitsService _speedLimits = App.Services.GetRequiredService<SpeedLimitsService>();
+    private readonly KeepAwakeService _keepAwake = App.Services.GetRequiredService<KeepAwakeService>();
     private readonly StoreReview _storeReview = App.Services.GetRequiredService<StoreReview>();
     private TrayIcon? _tray;
     private bool _exiting;
@@ -370,7 +371,18 @@ public sealed partial class MainWindow : Window
     private async void OnWhenDone(WhenDoneRule rule)
     {
         ShowAndActivate();
-        if (!await WhenDoneDialog.ConfirmAsync(RootGrid.XamlRoot, rule))
+        _keepAwake.IsCountingDown = true;
+        bool goAhead;
+        try
+        {
+            goAhead = await WhenDoneDialog.ConfirmAsync(RootGrid.XamlRoot, rule);
+        }
+        finally
+        {
+            _keepAwake.IsCountingDown = false;
+        }
+
+        if (!goAhead)
         {
             return;
         }
@@ -381,9 +393,11 @@ public sealed partial class MainWindow : Window
                 Exit();
                 break;
             case WhenDoneAction.Sleep:
+                _keepAwake.LetSleep();
                 _ = Task.Run(Power.Sleep); // returns only after the PC wakes up
                 break;
             case WhenDoneAction.Hibernate:
+                _keepAwake.LetSleep();
                 _ = Task.Run(Power.Hibernate);
                 break;
             // Torrents stop first (resume data saved, as with "wintor --quit"), then Windows goes down.
@@ -697,6 +711,7 @@ public sealed partial class MainWindow : Window
         finally
         {
             _engineStopped = true;
+            _keepAwake.Dispose(); // not earlier: the torrents had to be saved first
             _tray?.Dispose();
             _notifications.Unregister();
             if (_restartAfterExit)

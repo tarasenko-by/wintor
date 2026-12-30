@@ -418,4 +418,8 @@
   <data name="Schedule_DaysStart" xml:space="preserve"><value>The days on which the time starts.</value></data>
   <data name="Actions_AltLimitsTurnOn" xml:space="preserve"><value>Turn on alternative speed limits</value></data>
   <data name="Actions_AltLimitsTurnOff" xml:space="preserve"><value>Turn off alternative speed limits</value></data>
+  <data name="KeepAwakeCard.Header" xml:space="preserve"><value>Keep the PC awake while downloading</value></data>
+  <data name="KeepAwakeCard.Description" xml:space="preserve"><value>The screen still turns off. On battery, the PC sleeps as usual.</value></data>
+  <data name="KeepAwakeSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Keep the PC awake while downloading</value></data>
+  <data name="KeepAwake_Reason" xml:space="preserve"><value>Torrents are downloading</value></data>
 </root>

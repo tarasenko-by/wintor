@@ -19,14 +19,16 @@ public partial class SettingsViewModel : ObservableObject
     private readonly AppSettings _settings;
     private readonly ITorrentEngine _engine;
     private readonly SpeedLimitsService _speedLimits;
+    private readonly KeepAwakeService _keepAwake;
     private readonly int _startLanguageIndex;
     private bool _loading = true;
 
-    public SettingsViewModel(AppSettings settings, ITorrentEngine engine, SpeedLimitsService speedLimits)
+    public SettingsViewModel(AppSettings settings, ITorrentEngine engine, SpeedLimitsService speedLimits, KeepAwakeService keepAwake)
     {
         _settings = settings;
         _engine = engine;
         _speedLimits = speedLimits;
+        _keepAwake = keepAwake;
         DownloadDirectory = settings.DownloadDirectory;
         ThemeIndex = settings.Theme switch { ElementTheme.Light => 1, ElementTheme.Dark => 2, _ => 0 };
         BackdropIndex = (int)settings.Backdrop;
@@ -45,6 +47,7 @@ public partial class SettingsViewModel : ObservableObject
         UpdateLimitsText();
         MaxActiveDownloads = settings.MaxActiveDownloads ?? 0;
         ListenPort = settings.ListenPort;
+        KeepAwake = settings.KeepAwake;
         CloseToTray = settings.CloseToTray;
         TrayIconIndex = (int)settings.TrayIcon;
         NotifyWhenComplete = settings.NotifyWhenComplete;
@@ -128,6 +131,9 @@ public partial class SettingsViewModel : ObservableObject
 
     [ObservableProperty]
     public partial double ListenPort { get; set; }
+
+    [ObservableProperty]
+    public partial bool KeepAwake { get; set; }
 
     [ObservableProperty]
     public partial bool CloseToTray { get; set; }
@@ -296,6 +302,15 @@ public partial class SettingsViewModel : ObservableObject
     {
         int port = double.IsNaN(value) ? AppSettings.DefaultListenPort : (int)Math.Clamp(value, 1024, 65535);
         SaveEngine(s => s.ListenPort = port);
+    }
+
+    partial void OnKeepAwakeChanged(bool value)
+    {
+        Save(s => s.KeepAwake = value);
+        if (!_loading)
+        {
+            _keepAwake.Check();
+        }
     }
 
     partial void OnCloseToTrayChanged(bool value) => Save(s => s.CloseToTray = value);

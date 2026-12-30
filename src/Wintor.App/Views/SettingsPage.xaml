@@ -280,6 +280,15 @@
                 Message="{x:Bind ViewModel.StartupNote, Mode=OneWay}"
                 Severity="Informational" />
             <toolkit:SettingsCard
+                x:Uid="KeepAwakeCard"
+                AutomationProperties.AutomationId="KeepAwakeCard"
+                HeaderIcon="{icons:Huge Kind=Coffee02, Size=20}">
+                <ToggleSwitch
+                    x:Uid="KeepAwakeSwitch"
+                    AutomationProperties.AutomationId="KeepAwakeSwitch"
+                    IsOn="{x:Bind ViewModel.KeepAwake, Mode=TwoWay}" />
+            </toolkit:SettingsCard>
+            <toolkit:SettingsCard
                 x:Uid="TrayCard"
                 AutomationProperties.AutomationId="TrayCard"
                 HeaderIcon="{icons:Huge Kind=AppWindow, Size=20}">

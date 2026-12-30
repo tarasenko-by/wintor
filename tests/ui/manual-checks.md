@@ -5,6 +5,11 @@ while testing; tick them off after a look by hand. Newest on top.
 
 ## Open
 
+- [ ] **Keep the PC awake** — Settings → Windows, on. With a legal torrent downloading, `powercfg /requests` (as
+      administrator) lists Wintor under SYSTEM and nothing under DISPLAY; it is gone within seconds after Pause all, after
+      turning the setting off, after pulling the laptop's plug, and after quitting. On a PC you can spare, with sleep set to
+      1 minute: it stays on while downloading, the screen goes off, and it falls asleep after the download is done; "When
+      done → Sleep" still puts it to sleep (also a Modern Standby laptop), and it does not wake up again by itself.
 - [ ] **Alternative speed limits** — Settings → Speed → Alternative speed limits, 200 / 50 KB/s; with a legal torrent
       downloading, Actions → "Turn on alternative speed limits": the speed drops within seconds, Actions gets a dot, its
       tooltip says so; the notification area menu now offers to turn them off, and that works. Schedule from two minutes

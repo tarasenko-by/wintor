@@ -418,4 +418,8 @@
   <data name="Schedule_DaysStart" xml:space="preserve"><value>Dni, w których okres się zaczyna.</value></data>
   <data name="Actions_AltLimitsTurnOn" xml:space="preserve"><value>Włącz alternatywne limity szybkości</value></data>
   <data name="Actions_AltLimitsTurnOff" xml:space="preserve"><value>Wyłącz alternatywne limity szybkości</value></data>
+  <data name="KeepAwakeCard.Header" xml:space="preserve"><value>Nie usypiaj komputera podczas pobierania</value></data>
+  <data name="KeepAwakeCard.Description" xml:space="preserve"><value>Ekran i tak się wyłącza. Na baterii komputer usypia jak zwykle.</value></data>
+  <data name="KeepAwakeSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Nie usypiaj komputera podczas pobierania</value></data>
+  <data name="KeepAwake_Reason" xml:space="preserve"><value>Trwa pobieranie torrentów</value></data>
 </root>
