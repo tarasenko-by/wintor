@@ -36,7 +36,7 @@ public sealed partial class MonoTorrentEngine
         ForEachAsync(ids, id => _checkIds.Add(id), CheckAsync, SaveAfterCheckAsync, SaveIdsAsync, takesGate: false);
 
     public Task CancelRecheckAsync(IReadOnlyCollection<string> ids) =>
-        ForEachAsync(ids, EndCheck, SettleAsync, SaveIdsAsync);
+        ForEachAsync(ids, EndCheck, GoOnAsync, SaveIdsAsync);
 
     private async Task SaveAfterCheckAsync()
     {
@@ -111,9 +111,16 @@ public sealed partial class MonoTorrentEngine
         }
         finally
         {
-            await WithGateAsync(id, () => SettleAsync(id, manager));
+            await WithGateAsync(id, () => GoOnAsync(id, manager));
         }
     }
+
+    /// <summary>
+    /// After it stood still: what is wanted of it by now. One whose files are gone waits for the user, because starting
+    /// it would download everything again. Only for the holder of the torrent's gate.
+    /// </summary>
+    private Task GoOnAsync(string id, TorrentManager manager) =>
+        LookUp(id).Missing ? Task.CompletedTask : SettleAsync(id, manager);
 
     private async Task WithGateAsync(string id, Func<Task> action)
     {

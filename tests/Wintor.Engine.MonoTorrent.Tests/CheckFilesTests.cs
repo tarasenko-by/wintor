@@ -139,22 +139,30 @@ public sealed class CheckFilesTests : IDisposable
         Assert.False(File.Exists(PathOf("a")));
     }
 
-    [Fact]
-    public async Task FilesGoneAndPutBack_AreFoundByAsking()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task FilesGoneAndPutBack_AreFoundByAsking(bool pause)
     {
         await using var engine = await CreateEngineAsync();
         string id = await SeedAsync(engine, "a", 4 * Piece);
-        await engine.PauseAsync(id);
+        if (pause)
+        {
+            await engine.PauseAsync(id);
+        }
+
         File.Move(PathOf("a"), PathOf("a") + ".away");
 
         await engine.RecheckAsync([id]);
         TorrentSnapshot missing = engine.GetSnapshots().Single();
         Assert.Equal(TorrentProblem.FilesMissing, missing.Problem);
         Assert.True(missing.IsComplete, "It forgot what it had.");
+        await Task.Delay(500);
+        Assert.False(File.Exists(PathOf("a")), "It downloads everything again without being asked.");
 
         File.Move(PathOf("a") + ".away", PathOf("a"));
         await engine.RecheckAsync([id]);
-        Assert.Equal(TorrentStatus.Paused, engine.GetSnapshots().Single().Status);
+        await WaitUntilAsync(() => engine.GetSnapshots().Single().Status == (pause ? TorrentStatus.Paused : TorrentStatus.Seeding));
         Assert.True(engine.GetSnapshots().Single().IsComplete);
     }
 
