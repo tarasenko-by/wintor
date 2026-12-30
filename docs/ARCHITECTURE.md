@@ -26,6 +26,7 @@ You can work on one layer without knowing the others. A new engine feature is: a
 | `Core/TorrentProblem.cs` | Failures the UI can explain (files missing, disk full, no access) |
 | `Core/SpeedSchedule.cs` | Which pair of speed limits applies now: the schedule, the choice made by hand, clock and time zone changes |
 | `Core/KeepAwakeWatch.cs` | When the PC must not go to sleep by itself; `App/Services/KeepAwakeService` asks Windows |
+| `Core/FolderInbox.cs` | Which .torrent files of the watched folder are to be added; `App/Services/WatchFolderService` lists the folder and adds them |
 | `Core/TorrentQuery.cs`, `Formatting.cs`, `TorrentInput.cs`, `RateMeter.cs` | Filtering/sorting, human-readable sizes and speeds, magnet/file detection, payload speed |
 | `Engine.MonoTorrent/MonoTorrentEngine.cs` | The adapter: state files, start/pause bookkeeping (many torrents side by side; `StartStopRooms` keeps starts and stops apart), mapping MonoTorrent types to Core records |
 | `Engine.MonoTorrent/Network` | `NetworkGate`: the only source of the engine's sockets and DNS answers, tied to the chosen adapter or not. `EngineNetwork` watches the adapter, closes the gate at once when it goes away and has the adapter hold and resume its torrents. Never create a `ClientEngine` without its `Factories` |
@@ -51,7 +52,7 @@ All under the app's local data folder (`AppSettings` knows the path):
 
 | File | Owner | Holds |
 |---|---|---|
-| `settings.json` | `AppSettings` | Preferences, labels and their colors, queue order and download limit, column layout |
+| `settings.json` | `AppSettings` | Preferences, labels and their colors, queue order and download limit, column layout, files already seen in the watched folder |
 | `engine.state` | MonoTorrent | The torrents themselves (restored on launch) |
 | `cache/` | MonoTorrent | Fast-resume data, magnet metadata, DHT nodes |
 | `paused.txt` | engine adapter | Ids the user paused — MonoTorrent restores everything as stopped |

@@ -188,6 +188,9 @@ public partial class TorrentsViewModel : ObservableObject
     public async Task AddTorrentFileAsync(string path, string? folder = null, IReadOnlyDictionary<int, FilePriority>? priorities = null) =>
         await RunAsync(async () => Reveal(await _engine.AddTorrentFileAsync(path, folder ?? _settings.DownloadDirectory, priorities, HasQueueLimit)));
 
+    /// <summary>From the watched folder: no user is waiting for it, so the view stays as it is. Throws when it fails.</summary>
+    public Task AddQuietlyAsync(string path) => _engine.AddTorrentFileAsync(path, _settings.DownloadDirectory, null, HasQueueLimit);
+
     // --- Actions ---
 
     public async Task RemoveAsync(IReadOnlyList<TorrentItemViewModel> items, bool deleteFiles) =>

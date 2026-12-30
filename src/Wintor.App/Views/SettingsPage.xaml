@@ -106,6 +106,31 @@
                     Click="ChangeFolder_Click" />
             </toolkit:SettingsCard>
             <toolkit:SettingsCard
+                x:Uid="WatchFolderCard"
+                AutomationProperties.AutomationId="WatchFolderCard"
+                Description="{x:Bind ViewModel.WatchFolderText, Mode=OneWay}"
+                HeaderIcon="{icons:Huge Kind=FolderImport, Size=20}">
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                    <Button
+                        x:Uid="ChangeWatchFolderButton"
+                        AutomationProperties.AutomationId="ChangeWatchFolderButton"
+                        Click="ChangeWatchFolder_Click"
+                        Visibility="{x:Bind ViewModel.WatchFolderIsOn, Mode=OneWay}" />
+                    <ToggleSwitch
+                        x:Name="WatchFolderSwitch"
+                        x:Uid="WatchFolderSwitch"
+                        AutomationProperties.AutomationId="WatchFolderSwitch"
+                        IsOn="{x:Bind ViewModel.WatchFolderIsOn, Mode=OneWay}"
+                        Toggled="WatchFolderSwitch_Toggled" />
+                </StackPanel>
+            </toolkit:SettingsCard>
+            <InfoBar
+                AutomationProperties.AutomationId="WatchFolderNote"
+                IsClosable="False"
+                IsOpen="{x:Bind local:SettingsPage.HasText(ViewModel.WatchFolderNote), Mode=OneWay}"
+                Message="{x:Bind ViewModel.WatchFolderNote, Mode=OneWay}"
+                Severity="Warning" />
+            <toolkit:SettingsCard
                 x:Uid="NotifyCard"
                 AutomationProperties.AutomationId="NotifyCard"
                 HeaderIcon="{icons:Huge Kind=Notification01, Size=20}">

@@ -5,6 +5,10 @@ while testing; tick them off after a look by hand. Newest on top.
 
 ## Open
 
+- [ ] **Torrents from a folder** — Settings → Downloads → Add torrents from a folder: the picker opens, Cancel leaves it
+      off; a folder with .torrent files asks "Add them / Only new ones / Cancel". Save a legal .torrent there from Edge,
+      Chrome and Firefox: it is added within seconds, the file stays. A folder on a network share and on a USB stick:
+      unplug it, a warning appears within half a minute; plug it in, the warning goes and new files are added.
 - [ ] **Keep the PC awake** — Settings → Windows, on. With a legal torrent downloading, `powercfg /requests` (as
       administrator) lists Wintor under SYSTEM and nothing under DISPLAY; it is gone within seconds after Pause all, after
       turning the setting off, after pulling the laptop's plug, and after quitting. On a PC you can spare, with sleep set to

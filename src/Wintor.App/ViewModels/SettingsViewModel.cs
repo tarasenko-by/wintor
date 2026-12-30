@@ -20,15 +20,17 @@ public partial class SettingsViewModel : ObservableObject
     private readonly ITorrentEngine _engine;
     private readonly SpeedLimitsService _speedLimits;
     private readonly KeepAwakeService _keepAwake;
+    private readonly WatchFolderService _watchFolder;
     private readonly int _startLanguageIndex;
     private bool _loading = true;
 
-    public SettingsViewModel(AppSettings settings, ITorrentEngine engine, SpeedLimitsService speedLimits, KeepAwakeService keepAwake)
+    public SettingsViewModel(AppSettings settings, ITorrentEngine engine, SpeedLimitsService speedLimits, KeepAwakeService keepAwake, WatchFolderService watchFolder)
     {
         _settings = settings;
         _engine = engine;
         _speedLimits = speedLimits;
         _keepAwake = keepAwake;
+        _watchFolder = watchFolder;
         DownloadDirectory = settings.DownloadDirectory;
         ThemeIndex = settings.Theme switch { ElementTheme.Light => 1, ElementTheme.Dark => 2, _ => 0 };
         BackdropIndex = (int)settings.Backdrop;
@@ -45,6 +47,7 @@ public partial class SettingsViewModel : ObservableObject
             .Select(d => new ScheduleDay(d, settings.SpeedSchedule.Days.HasFlag(SpeedSchedule.ToFlag(d)), SaveSchedule))
             .ToList();
         UpdateLimitsText();
+        UpdateWatchFolder();
         MaxActiveDownloads = settings.MaxActiveDownloads ?? 0;
         ListenPort = settings.ListenPort;
         KeepAwake = settings.KeepAwake;
@@ -70,6 +73,17 @@ public partial class SettingsViewModel : ObservableObject
 
     [ObservableProperty]
     public partial string DownloadDirectory { get; set; }
+
+    [ObservableProperty]
+    public partial bool WatchFolderIsOn { get; set; }
+
+    /// <summary>The watched folder, or what it is for while there is none.</summary>
+    [ObservableProperty]
+    public partial string WatchFolderText { get; set; } = "";
+
+    /// <summary>What is wrong with the watched folder or its files.</summary>
+    [ObservableProperty]
+    public partial string? WatchFolderNote { get; set; }
 
     /// <summary>0 as in Windows, 1 light, 2 dark.</summary>
     [ObservableProperty]
@@ -278,9 +292,25 @@ public partial class SettingsViewModel : ObservableObject
     {
         _speedLimits.Changed += UpdateLimitsText;
         UpdateLimitsText();
+        _watchFolder.Changed += UpdateWatchFolder;
+        UpdateWatchFolder();
     }
 
-    public void Detach() => _speedLimits.Changed -= UpdateLimitsText;
+    public void Detach()
+    {
+        _speedLimits.Changed -= UpdateLimitsText;
+        _watchFolder.Changed -= UpdateWatchFolder;
+    }
+
+    private void UpdateWatchFolder()
+    {
+        WatchFolderIsOn = _watchFolder.IsOn;
+        WatchFolderText = _watchFolder.IsOn ? _settings.WatchFolder : Strings.Get("WatchFolder_Description");
+        IReadOnlyList<string> bad = _watchFolder.BadFiles;
+        WatchFolderNote = _watchFolder.IsMissing ? Strings.Get("WatchFolder_Missing")
+            : bad.Count > 0 ? WatchFolderService.DescribeBad(bad)
+            : null;
+    }
 
     private void UpdateLimitsText()
     {

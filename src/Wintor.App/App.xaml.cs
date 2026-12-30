@@ -60,7 +60,7 @@ public partial class App : Application
         bool startHidden = activation?.Kind == ExtendedActivationKind.StartupTask && settings.CloseToTray;
 
         Window = new MainWindow();
-        _ = Services.GetRequiredService<TorrentsViewModel>().InitializeAsync();
+        _ = StartAsync();
 #if DEBUG
         startHidden |= FaultInjection.IsOn;
 #endif
@@ -77,6 +77,12 @@ public partial class App : Application
 #if DEBUG
         FaultInjection.Start();
 #endif
+    }
+
+    private static async Task StartAsync()
+    {
+        await Services.GetRequiredService<TorrentsViewModel>().InitializeAsync();
+        Services.GetRequiredService<WatchFolderService>().Start();
     }
 
     /// <summary>
@@ -166,6 +172,7 @@ public partial class App : Application
             .AddSingleton<WhenDoneService>()
             .AddSingleton<SpeedLimitsService>()
             .AddSingleton<KeepAwakeService>()
+            .AddSingleton<WatchFolderService>()
             .AddTransient<TorrentDetailsViewModel>()
             .AddTransient<SettingsViewModel>()
             .BuildServiceProvider();
