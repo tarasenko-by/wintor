@@ -164,6 +164,7 @@ public partial class App : Application
             .AddSingleton(history)
             .AddSingleton<TorrentsViewModel>()
             .AddSingleton<WhenDoneService>()
+            .AddSingleton<SpeedLimitsService>()
             .AddTransient<TorrentDetailsViewModel>()
             .AddTransient<SettingsViewModel>()
             .BuildServiceProvider();

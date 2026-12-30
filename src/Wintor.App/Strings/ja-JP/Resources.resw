@@ -392,4 +392,30 @@
   <data name="WhatsNew_043_OtherApps" xml:space="preserve"><value>ファイルを Wintor にドラッグしたり、ファイルを選んだり、リンクをコピーしたりしている間にほかのアプリが応答しなくなっても、Wintor は開いたままになりました。</value></data>
   <data name="WhatsNew_044_Icon" xml:space="preserve"><value>Wintor のアイコンが新しくなりました。トレイの上に稲妻を描いたデザインで、スタート メニュー、タスク バー、通知領域に表示されます。</value></data>
   <data name="WhatsNew_044_Stability" xml:space="preserve"><value>予期せず終了することが少なくなりました。Windows やほかのアプリで起きた障害に、これまでより多くの場面で耐えられるようになり、終了時に発生することがあったクラッシュも修正しました。</value></data>
+  <data name="AltLimitsCard.Header" xml:space="preserve"><value>代替の速度制限</value></data>
+  <data name="AltLimits_Description" xml:space="preserve"><value>もう 1 組の速度制限です。[操作]、通知領域のアイコン、またはスケジュールでオンにします。</value></data>
+  <data name="AltLimits_On" xml:space="preserve"><value>代替の速度制限がオンです</value></data>
+  <data name="AltLimits_OnUntil" xml:space="preserve"><value>代替の速度制限がオンです ({0} まで)</value></data>
+  <data name="AltDownloadCard.Header" xml:space="preserve"><value>ダウンロード速度の制限</value></data>
+  <data name="AltDownloadCard.Description" xml:space="preserve"><value>単位は KB/s です。0 は無制限です。</value></data>
+  <data name="AltDownloadBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>代替のダウンロード速度の制限 (KB/s)</value></data>
+  <data name="AltUploadCard.Header" xml:space="preserve"><value>アップロード速度の制限</value></data>
+  <data name="AltUploadCard.Description" xml:space="preserve"><value>単位は KB/s です。0 は無制限です。</value></data>
+  <data name="AltUploadBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>代替のアップロード速度の制限 (KB/s)</value></data>
+  <data name="ScheduleCard.Header" xml:space="preserve"><value>スケジュールでオンにする</value></data>
+  <data name="ScheduleSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>スケジュールで代替の速度制限をオンにする</value></data>
+  <data name="Schedule_Description" xml:space="preserve"><value>選択した時刻と曜日に適用します。</value></data>
+  <data name="Schedule_TurnsOn" xml:space="preserve"><value>オンになる時刻: {0}</value></data>
+  <data name="Schedule_TurnsOff" xml:space="preserve"><value>オフになる時刻: {0}</value></data>
+  <data name="Schedule_Always" xml:space="preserve"><value>常にオン: 毎日、終日。</value></data>
+  <data name="Schedule_NoDays" xml:space="preserve"><value>1 日以上選択してください。</value></data>
+  <data name="ScheduleFromCard.Header" xml:space="preserve"><value>開始</value></data>
+  <data name="ScheduleFromPicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>代替の制限をオンにする時刻</value></data>
+  <data name="ScheduleToCard.Header" xml:space="preserve"><value>終了</value></data>
+  <data name="ScheduleToPicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>代替の制限をオフにする時刻</value></data>
+  <data name="Schedule_NextDay" xml:space="preserve"><value>翌日</value></data>
+  <data name="ScheduleDaysCard.Header" xml:space="preserve"><value>曜日</value></data>
+  <data name="Schedule_DaysStart" xml:space="preserve"><value>時間帯が始まる曜日です。</value></data>
+  <data name="Actions_AltLimitsTurnOn" xml:space="preserve"><value>代替の速度制限をオンにする</value></data>
+  <data name="Actions_AltLimitsTurnOff" xml:space="preserve"><value>代替の速度制限をオフにする</value></data>
 </root>

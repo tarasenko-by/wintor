@@ -5,6 +5,11 @@ while testing; tick them off after a look by hand. Newest on top.
 
 ## Open
 
+- [ ] **Alternative speed limits** — Settings → Speed → Alternative speed limits, 200 / 50 KB/s; with a legal torrent
+      downloading, Actions → "Turn on alternative speed limits": the speed drops within seconds, Actions gets a dot, its
+      tooltip says so; the notification area menu now offers to turn them off, and that works. Schedule from two minutes
+      from now until four: they go on and off by themselves, also when the PC slept through the start. Change the Windows
+      time zone while Settings is open: "Turns on / off" follows within seconds. High contrast: chosen days stand out.
 - [ ] **Compact density** — Settings → Appearance → Density → Compact, back to the torrents: rows, command bar and
       margins shrink at once, nothing flickers between light and dark, scrolling and the selection stay. Narrow window:
       commands in "…" have icon and label. Restart: still compact. High contrast and 200 % scaling look right.

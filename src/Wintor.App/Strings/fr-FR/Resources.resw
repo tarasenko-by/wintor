@@ -392,4 +392,30 @@
   <data name="WhatsNew_043_OtherApps" xml:space="preserve"><value>Si une autre application cesse de répondre pendant que vous faites glisser un fichier sur Wintor, choisissez un fichier ou copiez un lien, Wintor reste désormais ouvert.</value></data>
   <data name="WhatsNew_044_Icon" xml:space="preserve"><value>Wintor a une nouvelle icône, un éclair au-dessus d’un bac : dans le menu Démarrer, la barre des tâches et la zone de notification.</value></data>
   <data name="WhatsNew_044_Stability" xml:space="preserve"><value>Moins de fermetures inattendues : Wintor résiste désormais à davantage de défaillances de Windows et d’autres applications, et un plantage possible au moment de quitter est corrigé.</value></data>
+  <data name="AltLimitsCard.Header" xml:space="preserve"><value>Limites de vitesse alternatives</value></data>
+  <data name="AltLimits_Description" xml:space="preserve"><value>Une deuxième paire de limites. À activer depuis Actions, l’icône de la zone de notification ou selon un horaire.</value></data>
+  <data name="AltLimits_On" xml:space="preserve"><value>Les limites de vitesse alternatives sont actives</value></data>
+  <data name="AltLimits_OnUntil" xml:space="preserve"><value>Les limites de vitesse alternatives sont actives jusqu’à {0}</value></data>
+  <data name="AltDownloadCard.Header" xml:space="preserve"><value>Limite de téléchargement</value></data>
+  <data name="AltDownloadCard.Description" xml:space="preserve"><value>Ko/s ; 0 = illimité.</value></data>
+  <data name="AltDownloadBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Limite de téléchargement alternative, Ko/s</value></data>
+  <data name="AltUploadCard.Header" xml:space="preserve"><value>Limite d’envoi</value></data>
+  <data name="AltUploadCard.Description" xml:space="preserve"><value>Ko/s ; 0 = illimité.</value></data>
+  <data name="AltUploadBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Limite d’envoi alternative, Ko/s</value></data>
+  <data name="ScheduleCard.Header" xml:space="preserve"><value>Selon un horaire</value></data>
+  <data name="ScheduleSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Activer les limites de vitesse alternatives selon un horaire</value></data>
+  <data name="Schedule_Description" xml:space="preserve"><value>Aux heures et aux jours choisis.</value></data>
+  <data name="Schedule_TurnsOn" xml:space="preserve"><value>Activation : {0}</value></data>
+  <data name="Schedule_TurnsOff" xml:space="preserve"><value>Désactivation : {0}</value></data>
+  <data name="Schedule_Always" xml:space="preserve"><value>Toujours actives : tous les jours, 24 h sur 24.</value></data>
+  <data name="Schedule_NoDays" xml:space="preserve"><value>Choisissez au moins un jour.</value></data>
+  <data name="ScheduleFromCard.Header" xml:space="preserve"><value>De</value></data>
+  <data name="ScheduleFromPicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Heure d’activation des limites alternatives</value></data>
+  <data name="ScheduleToCard.Header" xml:space="preserve"><value>À</value></data>
+  <data name="ScheduleToPicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Heure de désactivation des limites alternatives</value></data>
+  <data name="Schedule_NextDay" xml:space="preserve"><value>Le lendemain</value></data>
+  <data name="ScheduleDaysCard.Header" xml:space="preserve"><value>Jours</value></data>
+  <data name="Schedule_DaysStart" xml:space="preserve"><value>Les jours où la période commence.</value></data>
+  <data name="Actions_AltLimitsTurnOn" xml:space="preserve"><value>Activer les limites de vitesse alternatives</value></data>
+  <data name="Actions_AltLimitsTurnOff" xml:space="preserve"><value>Désactiver les limites de vitesse alternatives</value></data>
 </root>

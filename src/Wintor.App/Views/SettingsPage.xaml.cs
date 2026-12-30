@@ -66,7 +66,14 @@ public sealed partial class SettingsPage : Page, ISearchablePage
     protected override async void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
+        ViewModel.Attach();
         await ViewModel.LoadStartupAsync();
+    }
+
+    protected override void OnNavigatedFrom(NavigationEventArgs e)
+    {
+        base.OnNavigatedFrom(e);
+        ViewModel.Detach();
     }
 
     /// <summary>A card matches on its header and description; an expander also on its inner cards (License, …).</summary>
