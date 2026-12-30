@@ -100,7 +100,7 @@ public sealed class EngineNetworkTests : IAsyncLifetime
         _network.Check();
 
         Assert.Null(_network.Gate.Current); // already, on this thread
-        await WaitAsync(() => _network.Status.Reason == NetworkWaitReason.AdapterMissing && _calls.Contains("suspend"), 5);
+        await WaitAsync(() => _network.Status.Reason == NetworkWaitReason.AdapterMissing && openWhileStopping is not null, 5);
         Assert.False(openWhileStopping);
         await Task.Delay(500);
         Assert.Null(_network.Gate.Current);

@@ -55,7 +55,7 @@ internal sealed class LocalSwarm : IAsyncDisposable
 
     public string TorrentPath => Path.Combine(Root, "sample.torrent");
 
-    public static async Task<LocalSwarm> StartAsync(int size = 2 << 20, bool hostNames = false, int seederRate = 0)
+    public static async Task<LocalSwarm> StartAsync(int size = 2 << 20, bool hostNames = false, int seederRate = 0, bool trackerKnowsSeeder = false)
     {
         var swarm = new LocalSwarm();
         Directory.CreateDirectory(Path.Combine(swarm.Root, "seed"));
@@ -65,7 +65,8 @@ internal sealed class LocalSwarm : IAsyncDisposable
         await File.WriteAllBytesAsync(file, swarm._data);
 
         byte[] noPeers = Encoding.ASCII.GetBytes("d8:intervali1800e5:peers0:e");
-        swarm.HttpTrackerPort = swarm.ServeHttp("http-tracker", _ => noPeers);
+        swarm.HttpTrackerPort = swarm.ServeHttp("http-tracker", _ => !trackerKnowsSeeder ? noPeers :
+            [.. "d8:intervali1800e5:peers6:"u8, 127, 0, 0, 1, (byte)(swarm.SeederUri.Port >> 8), (byte)swarm.SeederUri.Port, (byte)'e']);
         swarm.WebSeedPort = swarm.ServeHttp("web-seed", _ => null);
         swarm.UdpTrackerPort = swarm.ServeUdp("udp-tracker", AnswerAnnounce);
         swarm.DhtPort = swarm.ServeUdp("dht", _ => null);
@@ -174,6 +175,7 @@ internal sealed class LocalSwarm : IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
+        await DrainAsync(_seeder!);
         foreach (ClientEngine engine in _engines.Append(_seeder!))
         {
             await engine.StopAllAsync(TimeSpan.FromSeconds(1));
@@ -190,6 +192,24 @@ internal sealed class LocalSwarm : IAsyncDisposable
         {
             // Best effort; the OS cleans the temp folder eventually.
         }
+    }
+
+    /// <summary>
+    /// All engines of a process share one queue for what a speed limit holds back, and it goes strictly in order. A
+    /// limit is refilled only while its engine lives, so what a limited engine leaves there when it is disposed blocks
+    /// every limited engine after it for good: the next test's seeder would not send a byte.
+    /// </summary>
+    private static async Task DrainAsync(ClientEngine engine)
+    {
+        if (engine.Settings.MaximumUploadRate == 0)
+        {
+            return;
+        }
+
+        var queue = (System.Collections.ICollection)typeof(ClientEngine).Assembly.GetType("MonoTorrent.Client.NetworkIO")!
+            .GetField("sendQueue", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!.GetValue(null)!;
+        await engine.UpdateSettingsAsync(new EngineSettingsBuilder(engine.Settings) { MaximumUploadRate = 0 }.ToSettings());
+        await WaitAsync(() => queue.Count == 0);
     }
 
     public int ServeHttp(string service, Func<string, byte[]?> answer, IPAddress? address = null)

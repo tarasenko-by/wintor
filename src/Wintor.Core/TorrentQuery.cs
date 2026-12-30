@@ -74,7 +74,7 @@ public static class TorrentQuery
         TorrentStatus.Downloading => 0,
         TorrentStatus.FetchingMetadata or TorrentStatus.Starting => 1,
         TorrentStatus.Checking => 2,
-        TorrentStatus.Queued => 3,
+        TorrentStatus.Queued or TorrentStatus.WaitingForNetwork => 3,
         TorrentStatus.Seeding => 4,
         TorrentStatus.Paused => 5,
         TorrentStatus.Stopped or TorrentStatus.Stopping => 6,
