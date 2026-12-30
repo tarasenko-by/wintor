@@ -73,6 +73,17 @@ public interface ITorrentEngine : IAsyncDisposable
     /// <summary>Stops and removes torrents, optionally deleting the downloaded files.</summary>
     Task RemoveAsync(IReadOnlyCollection<string> ids, bool deleteFiles);
 
+    /// <summary>
+    /// Reads all files of torrents again and compares them with what the torrent says, one torrent after the other. They
+    /// stand still meanwhile and then go on as they were: running, queued or paused. What is damaged or gone is downloaded
+    /// again, by running torrents at once. The task ends when all are checked; a check that Wintor's end broke off goes on
+    /// at the next launch. Pausing, removing and playing a torrent end its check.
+    /// </summary>
+    Task RecheckAsync(IReadOnlyCollection<string> ids);
+
+    /// <summary>Ends checks: the torrents go on as before them, with what they had.</summary>
+    Task CancelRecheckAsync(IReadOnlyCollection<string> ids);
+
     /// <summary>Gives one or several files of a torrent the same priority.</summary>
     Task SetFilePriorityAsync(string id, IReadOnlyCollection<int> fileIndexes, FilePriority priority);
 

@@ -93,6 +93,32 @@ public sealed class EngineOnNetworkTests : IDisposable
     }
 
     [Fact]
+    public async Task VpnGoesWhileFilesAreChecked_TheCheckGoesOn_AndTorrentsUseTheNewAddress()
+    {
+        await using LocalSwarm swarm = await StartAsync(size: 256 << 20, trackerKnowsSeeder: true);
+        _adapters.Set(FakeAdapters.VpnAdapter("127.0.0.2"));
+        await using MonoTorrentEngine engine = Create(swarm, FakeAdapters.Vpn);
+        await engine.InitializeAsync();
+        string id = await engine.AddTorrentFileAsync(swarm.TorrentPath, Path.Combine(swarm.Root, "seed"));
+        await WaitAsync(() => StatusOf(engine, id) == TorrentStatus.Seeding);
+        string other = await engine.AddMagnetAsync(OtherMagnet, swarm.Root);
+
+        Task checking = engine.RecheckAsync([id]);
+        await WaitAsync(() => engine.GetSnapshots().Single(s => s.Id == id).Recheck?.Progress > 0);
+        _adapters.Set();
+        await WaitAsync(() => StatusOf(engine, other) == TorrentStatus.WaitingForNetwork);
+        Assert.Equal(TorrentStatus.Checking, StatusOf(engine, id));
+        await checking;
+        await WaitAsync(() => StatusOf(engine, id) == TorrentStatus.WaitingForNetwork);
+        Assert.True(engine.GetSnapshots().Single(s => s.Id == id).IsComplete);
+
+        _adapters.Set(FakeAdapters.VpnAdapter("127.0.0.3"));
+        await WaitAsync(() => StatusOf(engine, id) == TorrentStatus.Seeding);
+        using var peer = new TcpClient();
+        await peer.ConnectAsync(IPAddress.Parse("127.0.0.3"), _port);
+    }
+
+    [Fact]
     public async Task ChoosingAnAdapterWhileRunning_EverythingMovesToIt_AlsoAPendingGoodbye()
     {
         await using LocalSwarm swarm = await StartAsync();

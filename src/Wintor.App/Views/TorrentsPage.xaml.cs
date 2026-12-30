@@ -924,6 +924,17 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
             _itemMenu.Items.Add(Entry("Menu_CopyMagnet", HugeIconKind.Link01, () => _ = CopyMagnetAsync(item.Id)));
         }
 
+        if (targets.All(t => t.IsRechecking))
+        {
+            _itemMenu.Items.Add(Entry("Menu_StopChecking", HugeIconKind.Cancel01, () => _ = ViewModel.CancelRecheckAsync(targets)));
+        }
+        else
+        {
+            MenuFlyoutItem check = Entry("Menu_CheckFiles", HugeIconKind.FileSearch, () => _ = ViewModel.RecheckAsync(targets));
+            check.IsEnabled = targets.Any(TorrentsViewModel.CanRecheck);
+            _itemMenu.Items.Add(check);
+        }
+
         _itemMenu.Items.Add(Entry("Menu_SpeedLimit", HugeIconKind.DashboardSpeed01, () => _ = AskSpeedLimitsAsync(targets)));
         _itemMenu.Items.Add(DownloadOrderMenu(targets));
         _itemMenu.Items.Add(new MenuFlyoutSeparator());

@@ -281,6 +281,16 @@ public partial class TorrentsViewModel : ObservableObject
             return TorrentActionException.WhenAllAsync(_engine.QueueAsync([.. waits[true]]), _engine.StartAsync([.. waits[false]]));
         });
 
+    /// <summary>Checks the files of torrents again; paused and queued ones stay that way.</summary>
+    public Task RecheckAsync(IReadOnlyList<TorrentItemViewModel> items) =>
+        RunAsync(() => _engine.RecheckAsync([.. items.Where(CanRecheck).Select(i => i.Id)]));
+
+    public Task CancelRecheckAsync(IReadOnlyList<TorrentItemViewModel> items) =>
+        RunAsync(() => _engine.CancelRecheckAsync([.. items.Where(i => i.IsRechecking).Select(i => i.Id)]));
+
+    /// <summary>Its files are known, and nobody has asked for it yet.</summary>
+    public static bool CanRecheck(TorrentItemViewModel item) => item.HasMetadata && !item.IsRechecking;
+
     /// <summary>Per-torrent limits in KiB/s; 0 = none of its own (the global limit from Settings still applies).</summary>
     public Task SetSpeedLimitsAsync(IReadOnlyList<TorrentItemViewModel> items, int downloadKiB, int uploadKiB) =>
         RunAsync(async () =>
@@ -709,7 +719,7 @@ public partial class TorrentsViewModel : ObservableObject
                 item = new TorrentItemViewModel(snapshot.Id);
                 _items[snapshot.Id] = item;
             }
-            else if (_refreshedOnce && !item.IsComplete && snapshot.IsComplete && !_made.Remove(snapshot.Id))
+            else if (_refreshedOnce && !item.IsComplete && snapshot.IsComplete && !_made.Remove(snapshot.Id) && !item.IsRechecking)
             {
                 Completed?.Invoke(snapshot);
             }
