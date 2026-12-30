@@ -44,8 +44,9 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
 - **Torrent list = table + details pane, no drill-in** (as in µTorrent / BitTorrent, Windows 11 look):
   - The table sits in a card. Column headers are quiet buttons: click sorts, again flips, the active one shows an
     arrow. Numbers are right-aligned, text left-aligned, one line per row (40 px), names trimmed with a tooltip.
-  - Columns: №, Name (+ label pill), Size, Progress, Status, Down, Up, Time left, Seeds, Peers. By default the
-    first seven show. Right-click the header (or its ⚙ button) to pick columns; **Name, Progress and Status are
+  - Columns: №, Name (+ label pill), Size, Progress, Status, Down, Up, Time left, Seeds, Peers. Up, Seeds and
+    Peers are off by default: with Up on, the name no longer fits a typical torrent at the default window size. An
+    update may turn a column on once (`Core/ColumnDefaults`), never again after the user hides it. Right-click the header (or its ⚙ button) to pick columns; **Name, Progress and Status are
     locked on**. Dividers between headers are always drawn (stronger on hover). Dragging one trades width between
     the two columns next to it only, so it follows the pointer and nothing else moves; each column stops at its
     minimum (the name at 200 px). No divider after the last column. Double-click resets. Turning a column on gives

@@ -189,7 +189,7 @@ public partial class TableColumns : ObservableObject
             return;
         }
 
-        _settings.HiddenColumns = [nameof(TimeLeft), nameof(Seeds), nameof(Peers)];
+        _settings.HiddenColumns = [.. ColumnDefaults.Hidden];
         _settings.ColumnWidths.Clear();
         _settings.Save();
         Fit(_lastWidth);

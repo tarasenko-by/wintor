@@ -6,6 +6,7 @@
 #
 #   .\tests\ui\ui-tests.ps1 -Target sandbox   # preferred: isolated guest, may add/remove torrents
 #   .\tests\ui\ui-tests.ps1 -Target local     # this machine: read-only flows, never adds torrents
+#   .\tests\ui\ui-tests.ps1 -Target local -AppPid <pid> -AppScope local -Demo   # a running "wintor --demo"
 #
 # Results: tests\ui\artifacts\<run>\results.json plus screenshots.
 
@@ -14,6 +15,8 @@ param(
     [int]$AppPid = 0,
     [ValidateSet('sandbox', 'local')][string]$AppScope,
     [switch]$NoBuild,
+    # The app under test is "wintor --demo": its torrents and settings are thrown away, so tests may change them.
+    [switch]$Demo,
     [ValidateNotNullOrEmpty()][string]$WorkflowId = [guid]::NewGuid().ToString('N'),
     [string]$ArtifactDirectory = (Join-Path $PSScriptRoot "artifacts\$(Get-Date -Format 'yyyyMMdd-HHmmss')")
 )
@@ -27,6 +30,7 @@ $env:WINAPP_UI_WORKFLOW_ID = $WorkflowId
 $results = [Collections.Generic.List[object]]::new()
 $screenshots = [Collections.Generic.List[string]]::new()
 $uiStarted = $false
+$canChange = $Demo -or $Target -eq 'sandbox'
 
 # A legal, well-seeded test torrent (Big Buck Bunny). Only ever added inside the sandbox.
 $TestMagnet = 'magnet:?xt=urn:btih:dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c&dn=Big+Buck+Bunny'
@@ -39,7 +43,8 @@ function Invoke-WinAppChecked {
     if ($null -eq $code -or $code -ne 0) {
         throw "winapp $($Arguments -join ' ') failed (exit $code). $($output -join "`n")"
     }
-    $output
+    # winapp colors its output even when it is redirected; the codes would end up in the selectors read from it.
+    $output | ForEach-Object { "$_" -replace "$([char]27)\[[0-9;]*m", '' }
 }
 
 function Invoke-Ui {
@@ -76,6 +81,7 @@ function Close-Dialog { Invoke-Ui @('invoke', 'CloseButton'); Invoke-Ui @('wait-
 try {
     $ArtifactDirectory = [IO.Path]::GetFullPath($ArtifactDirectory)
     New-Item -ItemType Directory -Force -Path $ArtifactDirectory | Out-Null
+    if ($Demo -and $AppPid -eq 0) { throw '-Demo needs -AppPid: start "wintor --demo" first.' }
     if ($AppPid -lt 0) { throw 'AppPid must be positive, or zero to launch.' }
     if ($AppPid -gt 0) {
         if ($AppScope -ne $Target) {
@@ -185,7 +191,7 @@ try {
         Invoke-Ui @('wait-for', 'ColumnToggleProgress', '-p', 'IsEnabled', '--value', 'False', '-t', '2000') -Window $menu | Out-Null
         Invoke-Ui @('wait-for', 'ColumnToggleStatus', '-p', 'IsEnabled', '--value', 'False', '-t', '1000') -Window $menu | Out-Null
         Save-Screenshot '01d-columns.png'
-        if ($Target -ne 'sandbox') {
+        if (-not $canChange) {
             # Turning a column on gives back room from widened columns, which would undo the user's own widths here.
             Invoke-Ui @('send-keys', 'escape') -Window $menu | Out-Null
             return
@@ -199,6 +205,12 @@ try {
         if ($nowShown -eq $seedsShown) { throw "Toggling Seeds did not change the table (shown before: $seedsShown)." }
         $menu = Open-ColumnsMenu
         Invoke-Ui @('invoke', 'ColumnToggleSeeds') -Window $menu | Out-Null
+
+        # The defaults show the time left and leave the upload speed out.
+        $menu = Open-ColumnsMenu
+        Invoke-Ui @('invoke', 'ColumnsReset') -Window $menu | Out-Null
+        Invoke-Ui @('wait-for', 'HeaderTimeLeft', '-t', '2000') -Window $hwnd | Out-Null
+        Invoke-Ui @('wait-for', 'HeaderUploadSpeed', '--gone', '-t', '2000') -Window $hwnd | Out-Null
     }
     Test-UI 'Search box is in the title bar' { Invoke-Ui @('wait-for', 'SearchBox', '-t', '2000') }
     if ($hasTorrents) {
