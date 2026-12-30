@@ -485,4 +485,15 @@
   <data name="TrackersDialog_Header" xml:space="preserve"><value>Adresler, her satıra bir tane</value></data>
   <data name="TrackersDialog_Add" xml:space="preserve"><value>Ekle</value></data>
   <data name="RemoveTrackerDialog_Title" xml:space="preserve"><value>Bu izleyici kaldırılsın mı?</value></data>
+  <data name="Status_SeedingLimit" xml:space="preserve"><value>Sınıra ulaşıldı</value></data>
+  <data name="Menu_SeedingLimit" xml:space="preserve"><value>Paylaşım sınırı…</value></data>
+  <data name="SeedingDialog_Title" xml:space="preserve"><value>Paylaşım sınırı</value></data>
+  <data name="SeedingDialog_Ratio" xml:space="preserve"><value>Oran (1 = boyutu kadar gönderildi)</value></data>
+  <data name="SeedingDialog_Hours" xml:space="preserve"><value>Paylaşım süresi, saat</value></data>
+  <data name="SeedingDialog_Hint" xml:space="preserve"><value>0, sınır yok demektir. Hangisi önce gerçekleşirse torrenti durdurur; dosyaları kalır. Zaten bu kadar paylaştıysa hemen durur. Yeniden başlatırsanız sınıra kadar bir kez daha paylaşır.</value></data>
+  <data name="Info_SeedingTime" xml:space="preserve"><value>Paylaşım süresi</value></data>
+  <data name="Info_SeedingLimit" xml:space="preserve"><value>Paylaşım sınırı</value></data>
+  <data name="Info_LimitRatio" xml:space="preserve"><value>oran {0}</value></data>
+  <data name="Info_LimitEither" xml:space="preserve"><value>{0} veya {1}</value></data>
+  <data name="Info_LimitReached" xml:space="preserve"><value>Durduruldu: {0}</value></data>
 </root>

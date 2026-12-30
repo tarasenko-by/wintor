@@ -71,6 +71,15 @@ public sealed record TorrentSnapshot(
 
     public bool HasSpeedLimit => DownloadLimit > 0 || UploadLimit > 0;
 
+    /// <summary>What it has seeded over all sessions, and the limit of that.</summary>
+    public SeedingInfo Seeding { get; init; } = SeedingInfo.Empty;
+
+    /// <summary>Uploaded divided by the size of what is downloaded, over all sessions; 0 before anything is.</summary>
+    public double ShareRatio => DownloadedBytes > 0 ? (double)Seeding.Uploaded / DownloadedBytes : 0;
+
+    /// <summary>It is done and stands still because it has seeded enough.</summary>
+    public bool IsSeedingLimitReached => IsComplete && Status == TorrentStatus.Paused && Seeding.Stop != SeedingStop.None;
+
     public DownloadOrder Order { get; init; } = DownloadOrder.Default;
 
     /// <summary>The file "Play" opens (<see cref="MediaFiles.MainFile"/>), or null when nothing in it plays.</summary>

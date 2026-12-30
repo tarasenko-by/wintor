@@ -272,12 +272,14 @@ public partial class TorrentsViewModel : ObservableObject
 
     /// <summary>
     /// "Resume all" keeps to the limit: paused downloads go back into the queue, which starts as many as fit. Finished
-    /// torrents just seed.
+    /// torrents just seed, except those that have seeded enough: they are done, not waiting.
     /// </summary>
     public Task ResumeAllAsync() =>
         RunAsync(() =>
         {
-            ILookup<bool, string> waits = _items.Values.Where(i => !i.CanPause).ToLookup(i => HasQueueLimit && !i.IsComplete, i => i.Id);
+            ILookup<bool, string> waits = _items.Values
+                .Where(i => !i.CanPause && i.Snapshot?.IsSeedingLimitReached != true)
+                .ToLookup(i => HasQueueLimit && !i.IsComplete, i => i.Id);
             return TorrentActionException.WhenAllAsync(_engine.QueueAsync([.. waits[true]]), _engine.StartAsync([.. waits[false]]));
         });
 
@@ -322,6 +324,10 @@ public partial class TorrentsViewModel : ObservableObject
                 await _engine.SetSpeedLimitsAsync(item.Id, Math.Max(downloadKiB, 0) * 1024, Math.Max(uploadKiB, 0) * 1024);
             }
         });
+
+    /// <summary>When these torrents have seeded enough; nothing or 0 is no limit of its own.</summary>
+    public Task SetSeedingLimitAsync(IReadOnlyList<TorrentItemViewModel> items, SeedingLimit limit) =>
+        RunAsync(() => _engine.SetSeedingLimitAsync([.. items.Select(i => i.Id)], limit.IsNone ? null : limit));
 
     /// <summary>Turns one part of the download order on or off for every torrent given, keeping the other part.</summary>
     public Task SetDownloadOrderAsync(IReadOnlyList<TorrentItemViewModel> items, Func<DownloadOrder, DownloadOrder> change) =>

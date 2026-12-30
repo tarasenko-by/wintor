@@ -485,4 +485,15 @@
   <data name="TrackersDialog_Header" xml:space="preserve"><value>Адреси, по одній у рядку</value></data>
   <data name="TrackersDialog_Add" xml:space="preserve"><value>Додати</value></data>
   <data name="RemoveTrackerDialog_Title" xml:space="preserve"><value>Видалити цей трекер?</value></data>
+  <data name="Status_SeedingLimit" xml:space="preserve"><value>Ліміт досягнуто</value></data>
+  <data name="Menu_SeedingLimit" xml:space="preserve"><value>Ліміт роздачі…</value></data>
+  <data name="SeedingDialog_Title" xml:space="preserve"><value>Ліміт роздачі</value></data>
+  <data name="SeedingDialog_Ratio" xml:space="preserve"><value>Рейтинг (1 — віддано стільки, скільки важить торент)</value></data>
+  <data name="SeedingDialog_Hours" xml:space="preserve"><value>Час роздачі, годин</value></data>
+  <data name="SeedingDialog_Hint" xml:space="preserve"><value>0 — без ліміту. Торент зупиниться за тим, що настане раніше; файли залишаться. Якщо він уже стільки роздав, зупиниться одразу. Запустіть його знову — і він роздасть ще раз до ліміту.</value></data>
+  <data name="Info_SeedingTime" xml:space="preserve"><value>Час роздачі</value></data>
+  <data name="Info_SeedingLimit" xml:space="preserve"><value>Ліміт роздачі</value></data>
+  <data name="Info_LimitRatio" xml:space="preserve"><value>рейтинг {0}</value></data>
+  <data name="Info_LimitEither" xml:space="preserve"><value>{0} або {1}</value></data>
+  <data name="Info_LimitReached" xml:space="preserve"><value>Зупинено: {0}</value></data>
 </root>

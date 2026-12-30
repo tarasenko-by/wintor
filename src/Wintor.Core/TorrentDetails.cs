@@ -78,9 +78,6 @@ public sealed record TransferInfo(
     int ConnectedLeechers)
 {
     public static TransferInfo Empty { get; } = new(TimeSpan.Zero, 0, 0, 0, 0, 0, 0, 0, 0);
-
-    /// <summary>Uploaded divided by downloaded this session; 0 before anything was downloaded.</summary>
-    public double Ratio => Downloaded > 0 ? (double)Uploaded / Downloaded : 0;
 }
 
 /// <summary>Folds per-piece facts into a fixed number of buckets for drawing a bar of any width.</summary>

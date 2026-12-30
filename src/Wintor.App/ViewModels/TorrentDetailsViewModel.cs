@@ -371,7 +371,9 @@ public partial class TorrentDetailsViewModel : ObservableObject
             new(Strings.Get("Info_Downloaded"), Formatting.Bytes(t.Downloaded)),
             new(Strings.Get("Info_Uploaded"), Formatting.Bytes(t.Uploaded)),
             new(Strings.Get("Info_Remaining"), Formatting.Bytes(t.Remaining)),
-            new(Strings.Get("Info_Ratio"), t.Ratio.ToString("0.000")),
+            new(Strings.Get("Info_Ratio"), s.ShareRatio.ToString("0.000")),
+            new(Strings.Get("Info_SeedingTime"), s.Seeding.Time > TimeSpan.Zero ? Formatting.Duration(s.Seeding.Time) : "—"),
+            new(Strings.Get("Info_SeedingLimit"), LimitText(s)),
             new(Strings.Get("Info_DownloadSpeed"), Formatting.Rate(s.DownloadRate)),
             new(Strings.Get("Info_UploadSpeed"), Formatting.Rate(s.UploadRate)),
             new(Strings.Get("Info_DownloadLimit"), s.DownloadLimit > 0 ? Formatting.Rate(s.DownloadLimit) : Strings.Get("Info_NoLimit")),
@@ -380,6 +382,21 @@ public partial class TorrentDetailsViewModel : ObservableObject
             new(Strings.Get("Info_Peers"), Strings.Format("Info_Connected", t.ConnectedLeechers)),
             new(Strings.Get("Info_Wasted"), Formatting.Bytes(t.Wasted)),
         ];
+    }
+
+    /// <summary>The limit, or the part of it that stopped the torrent.</summary>
+    private static string LimitText(TorrentSnapshot s)
+    {
+        SeedingLimit limit = s.Seeding.Limit;
+        string? ratio = limit.Ratio is { } r ? Strings.Format("Info_LimitRatio", r.ToString("0.##")) : null;
+        string? time = limit.Time is { } t ? Formatting.Duration(t) : null;
+        if (s.IsSeedingLimitReached && (s.Seeding.Stop == SeedingStop.Ratio ? ratio : time) is { } reached)
+        {
+            return Strings.Format("Info_LimitReached", reached);
+        }
+
+        return ratio is not null && time is not null ? Strings.Format("Info_LimitEither", ratio, time)
+            : ratio ?? time ?? Strings.Get("Info_NoLimit");
     }
 
     private static List<InfoRow> GeneralRows(TorrentDetails d)

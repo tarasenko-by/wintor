@@ -485,4 +485,15 @@
   <data name="TrackersDialog_Header" xml:space="preserve"><value>地址，每行一个</value></data>
   <data name="TrackersDialog_Add" xml:space="preserve"><value>添加</value></data>
   <data name="RemoveTrackerDialog_Title" xml:space="preserve"><value>移除此 Tracker？</value></data>
+  <data name="Status_SeedingLimit" xml:space="preserve"><value>已达上限</value></data>
+  <data name="Menu_SeedingLimit" xml:space="preserve"><value>做种上限…</value></data>
+  <data name="SeedingDialog_Title" xml:space="preserve"><value>做种上限</value></data>
+  <data name="SeedingDialog_Ratio" xml:space="preserve"><value>分享率（1 = 上传量等于自身大小）</value></data>
+  <data name="SeedingDialog_Hours" xml:space="preserve"><value>做种时间（小时）</value></data>
+  <data name="SeedingDialog_Hint" xml:space="preserve"><value>0 表示无限制。先达到的条件会停止该种子，文件会保留。如果已经达到，会立即停止。再次启动后，会重新做种直到上限。</value></data>
+  <data name="Info_SeedingTime" xml:space="preserve"><value>做种时间</value></data>
+  <data name="Info_SeedingLimit" xml:space="preserve"><value>做种上限</value></data>
+  <data name="Info_LimitRatio" xml:space="preserve"><value>分享率 {0}</value></data>
+  <data name="Info_LimitEither" xml:space="preserve"><value>{0} 或 {1}</value></data>
+  <data name="Info_LimitReached" xml:space="preserve"><value>已停止：{0}</value></data>
 </root>

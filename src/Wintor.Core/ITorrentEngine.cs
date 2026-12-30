@@ -123,6 +123,17 @@ public interface ITorrentEngine : IAsyncDisposable
     /// <summary>Speed limits for one torrent, in bytes per second; 0 means no limit of its own (the global one still applies).</summary>
     Task SetSpeedLimitsAsync(string id, int maxDownloadRate, int maxUploadRate);
 
+    /// <summary>
+    /// When these torrents have seeded enough: each is then paused, with <see cref="SeedingInfo.Stop"/> saying why. Null
+    /// goes by the general limit, <see cref="SeedingLimit.None"/> seeds without end. One past the limit stops right away;
+    /// one that stands still because of an earlier limit goes on when the new one allows it. A torrent started again after
+    /// its limit seeds up to the limit once more.
+    /// </summary>
+    Task SetSeedingLimitAsync(IReadOnlyCollection<string> ids, SeedingLimit? limit);
+
+    /// <summary>The limit of every torrent without its own; none until this is called. Not remembered across restarts.</summary>
+    Task SetGeneralSeedingLimitAsync(SeedingLimit limit);
+
     /// <summary>Which pieces this torrent asks for first. Remembered across restarts; reconnects to its peers when it runs.</summary>
     Task SetDownloadOrderAsync(string id, DownloadOrder order);
 

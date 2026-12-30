@@ -485,4 +485,15 @@
   <data name="TrackersDialog_Header" xml:space="preserve"><value>Endereços, um por linha</value></data>
   <data name="TrackersDialog_Add" xml:space="preserve"><value>Adicionar</value></data>
   <data name="RemoveTrackerDialog_Title" xml:space="preserve"><value>Remover este tracker?</value></data>
+  <data name="Status_SeedingLimit" xml:space="preserve"><value>Limite atingido</value></data>
+  <data name="Menu_SeedingLimit" xml:space="preserve"><value>Limite de semeadura…</value></data>
+  <data name="SeedingDialog_Title" xml:space="preserve"><value>Limite de semeadura</value></data>
+  <data name="SeedingDialog_Ratio" xml:space="preserve"><value>Proporção (1 = enviado o equivalente ao tamanho)</value></data>
+  <data name="SeedingDialog_Hours" xml:space="preserve"><value>Tempo de semeadura, horas</value></data>
+  <data name="SeedingDialog_Hint" xml:space="preserve"><value>0 significa sem limite. O que ocorrer primeiro para o torrent; os arquivos permanecem. Se ele já semeou tanto, para imediatamente. Ao iniciá-lo de novo, ele semeia mais uma vez até o limite.</value></data>
+  <data name="Info_SeedingTime" xml:space="preserve"><value>Tempo de semeadura</value></data>
+  <data name="Info_SeedingLimit" xml:space="preserve"><value>Limite de semeadura</value></data>
+  <data name="Info_LimitRatio" xml:space="preserve"><value>proporção {0}</value></data>
+  <data name="Info_LimitEither" xml:space="preserve"><value>{0} ou {1}</value></data>
+  <data name="Info_LimitReached" xml:space="preserve"><value>Parado: {0}</value></data>
 </root>
