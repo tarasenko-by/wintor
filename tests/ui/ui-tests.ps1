@@ -224,6 +224,17 @@ try {
             Invoke-Ui @('wait-for', 'NothingFound', '--gone', '-t', '3000') -Window $hwnd
         }
 
+        Test-UI 'A row says its status once to screen readers' {
+            $tree = @(Invoke-Ui @('inspect', 'TorrentList', '--depth', '2') -Window $hwnd)
+            $row = $tree | Select-String '^\s*\S+ ListItem' | Select-Object -First 1
+            if (-not $row) { throw 'No torrent row found in the table.' }
+            $status = 'Downloading', 'Seeding', 'Paused', 'Queued', 'Done' | Where-Object { $row.Line -match $_ }
+            # Only English statuses are known here; in another language there is nothing to count.
+            foreach ($s in $status) {
+                if ([regex]::Matches($row.Line, $s).Count -ne 1) { throw "The row's name repeats '$s': $($row.Line)" }
+            }
+        }
+
         # --- Details pane (read-only: selects a row and looks) -----------------------------
         Test-UI 'Selecting a row shows its details in the pane below' {
             Invoke-Ui @('wait-for', 'DetailsNothingSelected', '-t', '2000') -Window $hwnd | Out-Null

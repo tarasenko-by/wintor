@@ -57,6 +57,10 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
   - Progress color says the state: **blue** downloading, **green** finished and seeding, **grey** paused / stopped /
     queued (red on error). Piece bars use `PieceBarBrush` (green).
     Use the `Torrent*Brush` palette keys, never ad-hoc colors.
+  - Status is an icon and text (`Core/StatusGroup`), both in secondary text color; only an error is red
+    (`SystemFillColorCriticalBrush`). The icons for downloading, done and paused are those of the side pane's views.
+    The icon is hidden from screen readers: the row's name already says the status. In a narrow column the text is
+    trimmed (full text in the tooltip) and the icon stays.
   - Click selects (Ctrl/Shift for several, Ctrl+A, Esc clears); the selected torrent shows in the pane below.
     Right-click menu acts on the whole selection when the row is part of it. № order: Alt+↑/↓, the "Order" menu, or the command bar
     (Move up / Move down, and Move to top / bottom under "…").
