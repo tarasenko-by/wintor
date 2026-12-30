@@ -401,19 +401,26 @@ try {
                     if ((Get-Row $name) -match 'Moving|to move') { throw "Still moving: $(Get-Row $name)" }
                 }
             } -Attempts 3
-            Test-UI 'A seeding limit stops a torrent and says why; a higher one lets it go on' {
-                function Set-SeedingLimit([string]$Ratio) {
-                    Show-RowMenu $hwnd 'Sintel'
-                    $menu = @(Invoke-Ui @('list-windows', '--json') | ConvertFrom-Json | ForEach-Object { $_ } |
-                        Where-Object { $_.title -eq 'PopupHost' -and $_.height -gt 200 }) | Select-Object -Last 1
-                    Invoke-Ui @('invoke', 'Menu_SeedingLimit') -Window "$($menu.hwnd)" | Out-Null
+            function Set-SeedingLimit([string]$Ratio) {
+                Show-RowMenu $hwnd 'Sintel'
+                $menu = @(Invoke-Ui @('list-windows', '--json') | ConvertFrom-Json | ForEach-Object { $_ } |
+                    Where-Object { $_.title -eq 'PopupHost' -and $_.height -gt 200 }) | Select-Object -Last 1
+                Invoke-Ui @('invoke', 'Menu_SeedingLimit') -Window "$($menu.hwnd)" | Out-Null
+                Invoke-Ui @('wait-for', 'SeedingLimitOwn', '-t', '3000') | Out-Null
+                if ($Ratio -match '^\d') {
+                    Invoke-Ui @('invoke', 'SeedingLimitOwn') | Out-Null
                     Invoke-Ui @('wait-for', 'SeedingLimitRatio', '-t', '3000') | Out-Null
                     Invoke-Ui @('set-value', 'SeedingLimitRatio', $Ratio) | Out-Null
-                    Save-Screenshot "14-seeding-limit-$Ratio.png"
-                    Invoke-Ui @('invoke', 'PrimaryButton') | Out-Null
+                } else {
+                    Invoke-Ui @('invoke', "SeedingLimit$Ratio") | Out-Null
                     Invoke-Ui @('wait-for', 'SeedingLimitRatio', '--gone', '-t', '3000') | Out-Null
-                    Start-Sleep -Milliseconds 1500
                 }
+                Save-Screenshot "14-seeding-limit-$Ratio.png"
+                Invoke-Ui @('invoke', 'PrimaryButton') | Out-Null
+                Invoke-Ui @('wait-for', 'SeedingLimitOwn', '--gone', '-t', '3000') | Out-Null
+                Start-Sleep -Milliseconds 1500
+            }
+            Test-UI 'A seeding limit stops a torrent and says why; a higher one lets it go on' {
                 Set-SeedingLimit '1'
                 $row = Get-Row 'Sintel'
                 if ($row -notmatch 'Limit reached') { throw "Not stopped: $row" }
@@ -421,7 +428,31 @@ try {
                 Set-SeedingLimit '5'
                 $row = Get-Row 'Sintel'
                 if ($row -match 'limit reached' -or $row -notmatch 'Seeding') { throw "Does not go on: $row" }
-                Set-SeedingLimit '0'
+                Set-SeedingLimit 'AsSettings'
+            }
+            Test-UI 'The general seeding limit stops torrents, but not one with "No limit"' {
+                function Set-General([string]$Ratio) {
+                    Invoke-Ui @('invoke', 'SettingsItem') -Window $hwnd | Out-Null
+                    Invoke-Ui @('wait-for', 'SeedingLimitCard', '-t', '3000') -Window $hwnd | Out-Null
+                    Expand-Card 'SeedingLimitCard'
+                    Invoke-Ui @('scroll-into-view', 'SeedingHoursBox') -Window $hwnd | Out-Null
+                    Invoke-Ui @('set-value', 'SeedingRatioBox', $Ratio) -Window $hwnd | Out-Null
+                    Start-Sleep -Milliseconds 2500 # applied once the box has stood still
+                    Save-Screenshot "15-general-seeding-limit-$Ratio.png"
+                    $card = "$(Invoke-Ui @('inspect', 'SeedingLimitCard', '--depth', '3') -Window $hwnd)" -replace '\s+', ' '
+                    if ($card -notmatch $(if ($Ratio -eq '0') { 'Off:' } else { "ratio $Ratio" })) { throw "The card says: $card" }
+                    Invoke-Ui @('invoke', 'NavTorrents') -Window $hwnd | Out-Null
+                    Invoke-Ui @('wait-for', 'TorrentList', '-t', '3000') -Window $hwnd | Out-Null
+                    Start-Sleep -Milliseconds 1500
+                }
+                Set-General '1'
+                if ((Get-Row 'Sintel') -notmatch 'Limit reached') { throw "Not stopped: $(Get-Row 'Sintel')" }
+                Set-SeedingLimit 'None'
+                if ((Get-Row 'Sintel') -notmatch 'Seeding') { throw "Its own choice does not win: $(Get-Row 'Sintel')" }
+                Set-SeedingLimit 'AsSettings'
+                if ((Get-Row 'Sintel') -notmatch 'Limit reached') { throw "Does not go by Settings: $(Get-Row 'Sintel')" }
+                Set-General '0'
+                if ((Get-Row 'Sintel') -notmatch 'Seeding') { throw "Does not go on: $(Get-Row 'Sintel')" }
             }
             Test-UI 'Trackers can be added and removed; what is no address is refused' {
                 Invoke-Ui @('invoke', @(Get-Slugs 'TorrentList' 'ListItem')[0]) -Window $hwnd | Out-Null
@@ -609,7 +640,7 @@ try {
         Invoke-Ui @('wait-for', 'SettingsNothingFound', '--gone', '-t', '3000') -Window $hwnd | Out-Null
     }
     Test-UI 'Settings has appearance, speed, connection and Windows sections' {
-        foreach ($id in 'ThemeBox', 'BackdropBox', 'WatchFolderSwitch', 'NotifySwitch', 'QueueBox', 'DownloadLimitBox', 'UploadLimitBox', 'PortBox', 'NetworkBox', 'ProxySwitch', 'IpFilterSwitch', 'StartupSwitch', 'KeepAwakeSwitch', 'TraySwitch', 'TrayIconBox') {
+        foreach ($id in 'ThemeBox', 'BackdropBox', 'WatchFolderSwitch', 'NotifySwitch', 'QueueBox', 'SeedingLimitCard', 'DownloadLimitBox', 'UploadLimitBox', 'PortBox', 'NetworkBox', 'ProxySwitch', 'IpFilterSwitch', 'StartupSwitch', 'KeepAwakeSwitch', 'TraySwitch', 'TrayIconBox') {
             Invoke-Ui @('wait-for', $id, '-t', '2000') | Out-Null
         }
     }

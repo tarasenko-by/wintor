@@ -131,7 +131,8 @@ public interface ITorrentEngine : IAsyncDisposable
     /// </summary>
     Task SetSeedingLimitAsync(IReadOnlyCollection<string> ids, SeedingLimit? limit);
 
-    /// <summary>The limit of every torrent without its own; none until this is called. Not remembered across restarts.</summary>
+    /// <summary>The limit of every torrent without its own; none until this is called. Not remembered across restarts:
+    /// call it before <see cref="InitializeAsync"/>, and after that has finished, but not in between.</summary>
     Task SetGeneralSeedingLimitAsync(SeedingLimit limit);
 
     /// <summary>Which pieces this torrent asks for first. Remembered across restarts; reconnects to its peers when it runs.</summary>

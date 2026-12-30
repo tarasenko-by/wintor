@@ -685,4 +685,17 @@
   <data name="Info_LimitRatio" xml:space="preserve"><value>共有比 {0}</value></data>
   <data name="Info_LimitEither" xml:space="preserve"><value>{0} または {1}</value></data>
   <data name="Info_LimitReached" xml:space="preserve"><value>停止：{0}</value></data>
+  <data name="SeedingLimit_Off" xml:space="preserve"><value>オフ：完了したトレントは停止するまでシードします。上限を設定すると、すでに超えているものも停止します。</value></data>
+  <data name="SeedingLimit_On" xml:space="preserve"><value>完了したトレントは次の値で停止します：{0}。ファイルは残ります。トレント個別の上限が優先されます。</value></data>
+  <data name="SeedingRatioCard.Description" xml:space="preserve"><value>1 = サイズと同じ量をアップロード。0 は無制限です。</value></data>
+  <data name="SeedingHoursCard.Description" xml:space="preserve"><value>0 は無制限です。両方を設定すると、先に達した方でトレントが停止します。</value></data>
+  <data name="SeedingDialog_AsSettings" xml:space="preserve"><value>設定に従う：{0}</value></data>
+  <data name="SeedingDialog_NoneInSettings" xml:space="preserve"><value>無制限</value></data>
+  <data name="SeedingDialog_NoLimit" xml:space="preserve"><value>無制限</value></data>
+  <data name="SeedingDialog_Own" xml:space="preserve"><value>個別の上限</value></data>
+  <data name="SeedingRatioCard.Header" xml:space="preserve"><value>共有比</value></data>
+  <data name="SeedingLimitCard.Header" xml:space="preserve"><value>シード上限</value></data>
+  <data name="SeedingHoursCard.Header" xml:space="preserve"><value>シード時間（時間）</value></data>
+  <data name="SeedingRatioBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>共有比</value></data>
+  <data name="SeedingHoursBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>シード時間（時間）</value></data>
 </root>

@@ -685,4 +685,17 @@
   <data name="Info_LimitRatio" xml:space="preserve"><value>ratio {0}</value></data>
   <data name="Info_LimitEither" xml:space="preserve"><value>{0} ou {1}</value></data>
   <data name="Info_LimitReached" xml:space="preserve"><value>Arrêté : {0}</value></data>
+  <data name="SeedingLimit_Off" xml:space="preserve"><value>Désactivée : les torrents terminés sont partagés jusqu’à ce que vous les arrêtiez. Une limite arrête aussi ceux qui la dépassent déjà.</value></data>
+  <data name="SeedingLimit_On" xml:space="preserve"><value>Les torrents terminés s’arrêtent à : {0}. Leurs fichiers restent. La limite propre à un torrent est prioritaire.</value></data>
+  <data name="SeedingRatioCard.Description" xml:space="preserve"><value>1 = autant envoyé que sa taille ; 0 signifie aucune limite.</value></data>
+  <data name="SeedingHoursCard.Description" xml:space="preserve"><value>0 signifie aucune limite. Avec les deux, la première atteinte arrête le torrent.</value></data>
+  <data name="SeedingDialog_AsSettings" xml:space="preserve"><value>Comme dans les paramètres : {0}</value></data>
+  <data name="SeedingDialog_NoneInSettings" xml:space="preserve"><value>aucune limite</value></data>
+  <data name="SeedingDialog_NoLimit" xml:space="preserve"><value>Aucune limite</value></data>
+  <data name="SeedingDialog_Own" xml:space="preserve"><value>Limite propre</value></data>
+  <data name="SeedingRatioCard.Header" xml:space="preserve"><value>Ratio</value></data>
+  <data name="SeedingLimitCard.Header" xml:space="preserve"><value>Limite de partage</value></data>
+  <data name="SeedingHoursCard.Header" xml:space="preserve"><value>Durée de partage, heures</value></data>
+  <data name="SeedingRatioBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ratio</value></data>
+  <data name="SeedingHoursBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Durée de partage, heures</value></data>
 </root>

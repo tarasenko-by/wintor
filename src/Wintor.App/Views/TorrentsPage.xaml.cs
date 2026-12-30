@@ -876,7 +876,10 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
         }
     }
 
-    /// <summary>When the chosen torrents have seeded enough. Prefilled with their limit when they all share it.</summary>
+    /// <summary>
+    /// When the chosen torrents have seeded enough: as in Settings, never, or at a limit of their own. Shows what they
+    /// have now; when they differ, nothing is chosen until the user does.
+    /// </summary>
     private async Task AskSeedingLimitAsync(IReadOnlyList<TorrentItemViewModel> targets)
     {
         if (targets.Count == 0 || _showingDialog)
@@ -900,9 +903,42 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
         }
 
         List<SeedingLimit?> limits = targets.Select(t => t.Snapshot?.Seeding.OwnLimit).Distinct().ToList();
-        SeedingLimit shared = limits.Count == 1 && limits[0] is { } own ? own : SeedingLimit.None;
-        NumberBox ratio = Box("SeedingDialog_Ratio", "SeedingLimitRatio", shared.Ratio ?? 0, 0.5, 1);
-        NumberBox hours = Box("SeedingDialog_Hours", "SeedingLimitHours", Math.Round(shared.Time?.TotalHours ?? 0, 2), 1, 24);
+        SeedingLimit general = ViewModel.GeneralSeedingLimit;
+        // A limit of their own starts from the one in Settings.
+        SeedingLimit start = limits is [{ IsNone: false } own] ? own : general;
+        NumberBox ratio = Box("SeedingDialog_Ratio", "SeedingLimitRatio", start.Ratio ?? 0, 0.5, 1);
+        NumberBox hours = Box("SeedingDialog_Hours", "SeedingLimitHours", Math.Round(start.Time?.TotalHours ?? 0, 2), 1, 24);
+
+        static RadioButton Choice(string text, string id)
+        {
+            var choice = new RadioButton { Content = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap } };
+            AutomationProperties.SetName(choice, text);
+            AutomationProperties.SetAutomationId(choice, id);
+            return choice;
+        }
+
+        RadioButton asSettings = Choice(
+            Strings.Format("SeedingDialog_AsSettings", SeedingLimitService.Describe(general) ?? Strings.Get("SeedingDialog_NoneInSettings")),
+            "SeedingLimitAsSettings");
+        RadioButton none = Choice(Strings.Get("SeedingDialog_NoLimit"), "SeedingLimitNone");
+        RadioButton ownLimit = Choice(Strings.Get("SeedingDialog_Own"), "SeedingLimitOwn");
+        var choices = new RadioButtons { Items = { asSettings, none, ownLimit } };
+        AutomationProperties.SetName(choices, Strings.Get("SeedingDialog_Title"));
+        var boxes = new StackPanel
+        {
+            Spacing = 12,
+            Children =
+            {
+                ratio,
+                hours,
+                new TextBlock
+                {
+                    Text = Strings.Get("SeedingDialog_Hint"),
+                    Style = (Style)Application.Current.Resources["SecondaryCaptionStyle"],
+                    TextWrapping = TextWrapping.Wrap,
+                },
+            },
+        };
         var dialog = Dialogs.Prepare(new ContentDialog
         {
             Title = Strings.Get("SeedingDialog_Title"),
@@ -918,14 +954,8 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
                         Style = (Style)Application.Current.Resources["BodyStrongTextBlockStyle"],
                         TextTrimming = TextTrimming.CharacterEllipsis,
                     },
-                    ratio,
-                    hours,
-                    new TextBlock
-                    {
-                        Text = Strings.Get("SeedingDialog_Hint"),
-                        Style = (Style)Application.Current.Resources["SecondaryCaptionStyle"],
-                        TextWrapping = TextWrapping.Wrap,
-                    },
+                    choices,
+                    boxes,
                 },
             },
             PrimaryButtonText = Strings.Get("SpeedDialog_Apply"),
@@ -933,16 +963,27 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
             DefaultButton = ContentDialogButton.Primary,
         }, XamlRoot);
 
+        void ShowChoice()
+        {
+            boxes.Visibility = choices.SelectedIndex == 2 ? Visibility.Visible : Visibility.Collapsed;
+            dialog.IsPrimaryButtonEnabled = choices.SelectedIndex >= 0;
+        }
+
+        choices.SelectionChanged += (_, _) => ShowChoice();
+        choices.SelectedIndex = limits switch { [null] => 0, [{ IsNone: true }] => 1, [_] => 2, _ => -1 };
+        ShowChoice();
+
         _showingDialog = true;
         try
         {
             if (await dialog.ShowQueuedAsync() == ContentDialogResult.Primary)
             {
-                // An empty box (NaN) means no limit.
-                static double Number(double value, double most) => double.IsNaN(value) ? 0 : Math.Clamp(value, 0, most);
-                await ViewModel.SetSeedingLimitAsync(
-                    targets,
-                    new SeedingLimit(Number(ratio.Value, 1_000_000), TimeSpan.FromHours(Number(hours.Value, 1_000_000))));
+                await ViewModel.SetSeedingLimitAsync(targets, choices.SelectedIndex switch
+                {
+                    0 => null,
+                    1 => SeedingLimit.None,
+                    _ => SeedingLimit.FromHours(ratio.Value, hours.Value),
+                });
             }
         }
         finally

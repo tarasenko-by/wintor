@@ -69,6 +69,17 @@ public sealed class AppSettings
     public int MaxUploadKiB { get; set; }
 
     /// <summary>
+    /// Finished torrents without a limit of their own stop at this ratio (uploaded ÷ size) or after this many hours of
+    /// seeding, whichever comes first; 0 means no limit.
+    /// </summary>
+    public double SeedingRatio { get; set; }
+
+    public double SeedingHours { get; set; }
+
+    [JsonIgnore]
+    public SeedingLimit SeedingLimit => SeedingLimit.FromHours(SeedingRatio, SeedingHours);
+
+    /// <summary>
     /// The second pair of limits, KiB/s; 0 means unlimited. Not zero from the start: turning them on has to do something.
     /// </summary>
     public int AlternativeDownloadKiB { get; set; } = 1024;

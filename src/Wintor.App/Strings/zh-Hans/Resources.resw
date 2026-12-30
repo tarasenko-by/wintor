@@ -685,4 +685,17 @@
   <data name="Info_LimitRatio" xml:space="preserve"><value>分享率 {0}</value></data>
   <data name="Info_LimitEither" xml:space="preserve"><value>{0} 或 {1}</value></data>
   <data name="Info_LimitReached" xml:space="preserve"><value>已停止：{0}</value></data>
+  <data name="SeedingLimit_Off" xml:space="preserve"><value>已关闭：完成的种子会一直做种，直到您停止。设置上限后，已超过上限的种子也会停止。</value></data>
+  <data name="SeedingLimit_On" xml:space="preserve"><value>完成的种子达到以下上限时停止：{0}。文件会保留。种子自己的上限优先。</value></data>
+  <data name="SeedingRatioCard.Description" xml:space="preserve"><value>1 = 上传量等于自身大小；0 表示无限制。</value></data>
+  <data name="SeedingHoursCard.Description" xml:space="preserve"><value>0 表示无限制。两者都设置时，先达到的条件会停止该种子。</value></data>
+  <data name="SeedingDialog_AsSettings" xml:space="preserve"><value>按照设置：{0}</value></data>
+  <data name="SeedingDialog_NoneInSettings" xml:space="preserve"><value>无限制</value></data>
+  <data name="SeedingDialog_NoLimit" xml:space="preserve"><value>无限制</value></data>
+  <data name="SeedingDialog_Own" xml:space="preserve"><value>单独的上限</value></data>
+  <data name="SeedingRatioCard.Header" xml:space="preserve"><value>分享率</value></data>
+  <data name="SeedingLimitCard.Header" xml:space="preserve"><value>做种上限</value></data>
+  <data name="SeedingHoursCard.Header" xml:space="preserve"><value>做种时间（小时）</value></data>
+  <data name="SeedingRatioBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>分享率</value></data>
+  <data name="SeedingHoursBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>做种时间（小时）</value></data>
 </root>

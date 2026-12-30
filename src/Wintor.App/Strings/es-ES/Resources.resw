@@ -685,4 +685,17 @@
   <data name="Info_LimitRatio" xml:space="preserve"><value>ratio {0}</value></data>
   <data name="Info_LimitEither" xml:space="preserve"><value>{0} o {1}</value></data>
   <data name="Info_LimitReached" xml:space="preserve"><value>Detenido: {0}</value></data>
+  <data name="SeedingLimit_Off" xml:space="preserve"><value>Desactivado: los torrents terminados se comparten hasta que los detengas. Un límite también detiene los que ya lo superan.</value></data>
+  <data name="SeedingLimit_On" xml:space="preserve"><value>Los torrents terminados se detienen al alcanzar: {0}. Sus archivos se conservan. El límite propio de un torrent tiene prioridad.</value></data>
+  <data name="SeedingRatioCard.Description" xml:space="preserve"><value>1 = se ha subido tanto como su tamaño; 0 significa sin límite.</value></data>
+  <data name="SeedingHoursCard.Description" xml:space="preserve"><value>0 significa sin límite. Con ambos, lo que ocurra primero detiene el torrent.</value></data>
+  <data name="SeedingDialog_AsSettings" xml:space="preserve"><value>Como en Configuración: {0}</value></data>
+  <data name="SeedingDialog_NoneInSettings" xml:space="preserve"><value>sin límite</value></data>
+  <data name="SeedingDialog_NoLimit" xml:space="preserve"><value>Sin límite</value></data>
+  <data name="SeedingDialog_Own" xml:space="preserve"><value>Límite propio</value></data>
+  <data name="SeedingRatioCard.Header" xml:space="preserve"><value>Ratio</value></data>
+  <data name="SeedingLimitCard.Header" xml:space="preserve"><value>Límite de siembra</value></data>
+  <data name="SeedingHoursCard.Header" xml:space="preserve"><value>Tiempo de siembra, horas</value></data>
+  <data name="SeedingRatioBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ratio</value></data>
+  <data name="SeedingHoursBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tiempo de siembra, horas</value></data>
 </root>

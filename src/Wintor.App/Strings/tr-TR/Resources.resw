@@ -685,4 +685,17 @@
   <data name="Info_LimitRatio" xml:space="preserve"><value>oran {0}</value></data>
   <data name="Info_LimitEither" xml:space="preserve"><value>{0} veya {1}</value></data>
   <data name="Info_LimitReached" xml:space="preserve"><value>Durduruldu: {0}</value></data>
+  <data name="SeedingLimit_Off" xml:space="preserve"><value>Kapalı: biten torrentler siz durdurana kadar paylaşılır. Sınır, onu zaten aşmış olanları da durdurur.</value></data>
+  <data name="SeedingLimit_On" xml:space="preserve"><value>Biten torrentler şu sınırda durur: {0}. Dosyaları kalır. Torrentin kendi sınırı önceliklidir.</value></data>
+  <data name="SeedingRatioCard.Description" xml:space="preserve"><value>1 = boyutu kadar gönderildi; 0, sınır yok demektir.</value></data>
+  <data name="SeedingHoursCard.Description" xml:space="preserve"><value>0, sınır yok demektir. İkisi de ayarlıysa hangisi önce gerçekleşirse torrenti durdurur.</value></data>
+  <data name="SeedingDialog_AsSettings" xml:space="preserve"><value>Ayarlardaki gibi: {0}</value></data>
+  <data name="SeedingDialog_NoneInSettings" xml:space="preserve"><value>sınır yok</value></data>
+  <data name="SeedingDialog_NoLimit" xml:space="preserve"><value>Sınır yok</value></data>
+  <data name="SeedingDialog_Own" xml:space="preserve"><value>Kendi sınırı</value></data>
+  <data name="SeedingRatioCard.Header" xml:space="preserve"><value>Oran</value></data>
+  <data name="SeedingLimitCard.Header" xml:space="preserve"><value>Paylaşım sınırı</value></data>
+  <data name="SeedingHoursCard.Header" xml:space="preserve"><value>Paylaşım süresi, saat</value></data>
+  <data name="SeedingRatioBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Oran</value></data>
+  <data name="SeedingHoursBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Paylaşım süresi, saat</value></data>
 </root>

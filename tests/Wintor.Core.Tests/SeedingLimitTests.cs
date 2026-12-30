@@ -22,6 +22,18 @@ public class SeedingLimitTests
         Assert.True(new SeedingLimit(ratio, TimeSpan.Zero).IsNone);
 
     [Theory]
+    [InlineData(2.5, 48.0, 2.5, 48.0)]
+    [InlineData(0.0, 1.5, null, 1.5)]
+    [InlineData(double.NaN, double.NaN, null, null)]
+    [InlineData(-3.0, -1.0, null, null)]
+    [InlineData(1e300, double.PositiveInfinity, 1e6, 1e6)]
+    public void FromHours_TakesWhateverABoxOrAFileHolds(double ratio, double hours, double? expectedRatio, double? expectedHours)
+    {
+        SeedingLimit limit = SeedingLimit.FromHours(ratio, hours);
+        Assert.Equal((expectedRatio, expectedHours), (limit.Ratio, limit.Time?.TotalHours));
+    }
+
+    [Theory]
     [InlineData(TorrentStatus.Paused, 1.0, SeedingStop.Ratio, true)]
     [InlineData(TorrentStatus.Paused, 1.0, SeedingStop.None, false)]
     [InlineData(TorrentStatus.Paused, 0.5, SeedingStop.Ratio, false)]

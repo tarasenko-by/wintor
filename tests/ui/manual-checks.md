@@ -5,6 +5,9 @@ while testing; tick them off after a look by hand. Newest on top.
 
 ## Open
 
+- [ ] **General seeding limit** — Settings → Downloads → Seeding limit, with two legal torrents seeding, one of them on "No
+      limit" (right-click → Seeding limit…): 0.01 hours stops the other one only. Restart: the same. Clear the box: it seeds
+      again. Hold the up button of the ratio box down to 5: no torrent with a lower ratio stops on the way.
 - [ ] **Seeding limit** — a legal torrent that is seeding: a limit of 0.01 hours stops it within a minute with "Limit
       reached"; restart, it still says so. Resume seeds again; the "Transfer" section shows ratio, time and limit.
 - [ ] **Trackers** — a private torrent of your own (Create torrent → Private): the Trackers tab has no "Add trackers…" and no

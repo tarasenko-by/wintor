@@ -388,15 +388,13 @@ public partial class TorrentDetailsViewModel : ObservableObject
     private static string LimitText(TorrentSnapshot s)
     {
         SeedingLimit limit = s.Seeding.Limit;
-        string? ratio = limit.Ratio is { } r ? Strings.Format("Info_LimitRatio", r.ToString("0.##")) : null;
-        string? time = limit.Time is { } t ? Formatting.Duration(t) : null;
-        if (s.IsSeedingLimitReached && (s.Seeding.Stop == SeedingStop.Ratio ? ratio : time) is { } reached)
+        if (s.IsSeedingLimitReached
+            && (s.Seeding.Stop == SeedingStop.Ratio ? SeedingLimitService.DescribeRatio(limit) : SeedingLimitService.DescribeTime(limit)) is { } reached)
         {
             return Strings.Format("Info_LimitReached", reached);
         }
 
-        return ratio is not null && time is not null ? Strings.Format("Info_LimitEither", ratio, time)
-            : ratio ?? time ?? Strings.Get("Info_NoLimit");
+        return SeedingLimitService.Describe(limit) ?? Strings.Get("Info_NoLimit");
     }
 
     private static List<InfoRow> GeneralRows(TorrentDetails d)

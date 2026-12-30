@@ -325,9 +325,12 @@ public partial class TorrentsViewModel : ObservableObject
             }
         });
 
-    /// <summary>When these torrents have seeded enough; nothing or 0 is no limit of its own.</summary>
-    public Task SetSeedingLimitAsync(IReadOnlyList<TorrentItemViewModel> items, SeedingLimit limit) =>
-        RunAsync(() => _engine.SetSeedingLimitAsync([.. items.Select(i => i.Id)], limit.IsNone ? null : limit));
+    /// <summary>When torrents without their own limit have seeded enough (Settings).</summary>
+    public SeedingLimit GeneralSeedingLimit => _settings.SeedingLimit;
+
+    /// <summary>When these torrents have seeded enough; null goes by the general limit.</summary>
+    public Task SetSeedingLimitAsync(IReadOnlyList<TorrentItemViewModel> items, SeedingLimit? limit) =>
+        RunAsync(() => _engine.SetSeedingLimitAsync([.. items.Select(i => i.Id)], limit));
 
     /// <summary>Turns one part of the download order on or off for every torrent given, keeping the other part.</summary>
     public Task SetDownloadOrderAsync(IReadOnlyList<TorrentItemViewModel> items, Func<DownloadOrder, DownloadOrder> change) =>
@@ -600,6 +603,7 @@ public partial class TorrentsViewModel : ObservableObject
     {
         try
         {
+            await _engine.SetGeneralSeedingLimitAsync(_settings.SeedingLimit);
             await _engine.InitializeAsync();
         }
         catch (Exception e)

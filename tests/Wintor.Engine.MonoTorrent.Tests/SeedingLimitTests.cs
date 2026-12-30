@@ -94,6 +94,35 @@ public sealed class SeedingLimitTests : IDisposable
     }
 
     [Fact]
+    public async Task GeneralLimit_SetBeforeTheStart_AppliesToWhatWasSeededBefore_AndForgetsNothing()
+    {
+        string general, own;
+        await using (MonoTorrentEngine engine = await CreateEngineAsync())
+        {
+            general = await SeedAsync(engine, "a");
+            own = await SeedAsync(engine, "b");
+            await engine.SetSeedingLimitAsync([own], Hour);
+            await engine.SetGeneralSeedingLimitAsync(Second);
+            await ReachedAsync(engine, general);
+        }
+
+        // As the app does it: the limit first, then the start. What the general limit stopped stays so.
+        await using MonoTorrentEngine restarted = await CreateEngineAsync(Second);
+        await WaitAsync(() => Of(restarted, own).Status == TorrentStatus.Seeding);
+        await Task.Delay(1500);
+        Assert.True(Of(restarted, general).IsSeedingLimitReached);
+        Assert.Equal((null, Second), (Of(restarted, general).Seeding.OwnLimit, Of(restarted, general).Seeding.Limit));
+        Assert.Equal((TorrentStatus.Seeding, Hour), (Of(restarted, own).Status, Of(restarted, own).Seeding.OwnLimit));
+
+        // Back to "as in Settings": the general limit has been passed long ago.
+        await restarted.SetSeedingLimitAsync([own], null);
+        await ReachedAsync(restarted, own);
+        // "No limit" outranks it.
+        await restarted.SetSeedingLimitAsync([own], SeedingLimit.None);
+        await WaitAsync(() => Of(restarted, own).Status == TorrentStatus.Seeding);
+    }
+
+    [Fact]
     public async Task Ratio_CountsWhatOthersGot_OverSessions()
     {
         string id;
@@ -173,9 +202,10 @@ public sealed class SeedingLimitTests : IDisposable
         await other.StopAllAsync(TimeSpan.FromSeconds(1));
     }
 
-    private async Task<MonoTorrentEngine> CreateEngineAsync()
+    private async Task<MonoTorrentEngine> CreateEngineAsync(SeedingLimit? general = null)
     {
         var engine = new MonoTorrentEngine(new EngineOptions { DataDirectory = Path.Combine(_root, "data"), ListenPort = _port });
+        await engine.SetGeneralSeedingLimitAsync(general ?? SeedingLimit.None);
         await engine.InitializeAsync();
         return engine;
     }

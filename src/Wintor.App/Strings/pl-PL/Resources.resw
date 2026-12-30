@@ -685,4 +685,17 @@
   <data name="Info_LimitRatio" xml:space="preserve"><value>współczynnik {0}</value></data>
   <data name="Info_LimitEither" xml:space="preserve"><value>{0} lub {1}</value></data>
   <data name="Info_LimitReached" xml:space="preserve"><value>Zatrzymano: {0}</value></data>
+  <data name="SeedingLimit_Off" xml:space="preserve"><value>Wyłączony: ukończone torrenty są seedowane, dopóki ich nie zatrzymasz. Limit zatrzyma też te, które już go przekroczyły.</value></data>
+  <data name="SeedingLimit_On" xml:space="preserve"><value>Ukończone torrenty zatrzymują się przy: {0}. Ich pliki pozostają. Własny limit torrenta ma pierwszeństwo.</value></data>
+  <data name="SeedingRatioCard.Description" xml:space="preserve"><value>1 = wysłano tyle, ile wynosi rozmiar; 0 oznacza brak limitu.</value></data>
+  <data name="SeedingHoursCard.Description" xml:space="preserve"><value>0 oznacza brak limitu. Gdy ustawisz oba, torrent zatrzyma to, co nastąpi pierwsze.</value></data>
+  <data name="SeedingDialog_AsSettings" xml:space="preserve"><value>Jak w ustawieniach: {0}</value></data>
+  <data name="SeedingDialog_NoneInSettings" xml:space="preserve"><value>brak limitu</value></data>
+  <data name="SeedingDialog_NoLimit" xml:space="preserve"><value>Bez limitu</value></data>
+  <data name="SeedingDialog_Own" xml:space="preserve"><value>Własny limit</value></data>
+  <data name="SeedingRatioCard.Header" xml:space="preserve"><value>Współczynnik</value></data>
+  <data name="SeedingLimitCard.Header" xml:space="preserve"><value>Limit seedowania</value></data>
+  <data name="SeedingHoursCard.Header" xml:space="preserve"><value>Czas seedowania, godziny</value></data>
+  <data name="SeedingRatioBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Współczynnik</value></data>
+  <data name="SeedingHoursBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Czas seedowania, godziny</value></data>
 </root>

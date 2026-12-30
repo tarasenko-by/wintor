@@ -19,6 +19,7 @@ public partial class SettingsViewModel : ObservableObject
     private readonly AppSettings _settings;
     private readonly ITorrentEngine _engine;
     private readonly SpeedLimitsService _speedLimits;
+    private readonly SeedingLimitService _seedingLimit;
     private readonly KeepAwakeService _keepAwake;
     private readonly WatchFolderService _watchFolder;
     private readonly ConnectionService _connection;
@@ -26,12 +27,13 @@ public partial class SettingsViewModel : ObservableObject
     private readonly int _startLanguageIndex;
     private bool _loading = true;
 
-    public SettingsViewModel(AppSettings settings, ITorrentEngine engine, SpeedLimitsService speedLimits, KeepAwakeService keepAwake, WatchFolderService watchFolder,
+    public SettingsViewModel(AppSettings settings, ITorrentEngine engine, SpeedLimitsService speedLimits, SeedingLimitService seedingLimit, KeepAwakeService keepAwake, WatchFolderService watchFolder,
         ConnectionService connection, IpFilterService ipFilter)
     {
         _settings = settings;
         _engine = engine;
         _speedLimits = speedLimits;
+        _seedingLimit = seedingLimit;
         _keepAwake = keepAwake;
         _watchFolder = watchFolder;
         _connection = connection;
@@ -55,6 +57,9 @@ public partial class SettingsViewModel : ObservableObject
         UpdateWatchFolder();
         UpdateConnection();
         MaxActiveDownloads = settings.MaxActiveDownloads ?? 0;
+        SeedingRatio = settings.SeedingRatio;
+        SeedingHours = settings.SeedingHours;
+        UpdateSeedingText();
         ListenPort = settings.ListenPort;
         ProxyIsOn = settings.ProxyIsOn;
         ProxyHost = settings.ProxyHost;
@@ -153,6 +158,17 @@ public partial class SettingsViewModel : ObservableObject
     public partial double MaxActiveDownloads { get; set; }
 
     public double MaxActiveDownloadsLimit => DownloadQueue.MaxLimit;
+
+    /// <summary>Uploaded ÷ size at which finished torrents stop; 0 means no limit.</summary>
+    [ObservableProperty]
+    public partial double SeedingRatio { get; set; }
+
+    [ObservableProperty]
+    public partial double SeedingHours { get; set; }
+
+    /// <summary>When finished torrents stop, or that they do not.</summary>
+    [ObservableProperty]
+    public partial string SeedingLimitText { get; set; } = "";
 
     [ObservableProperty]
     public partial double ListenPort { get; set; }
@@ -457,6 +473,27 @@ public partial class SettingsViewModel : ObservableObject
     // The torrent list applies it on its next refresh, within a second (Core/DownloadQueue).
     partial void OnMaxActiveDownloadsChanged(double value) =>
         Save(s => s.MaxActiveDownloads = double.IsNaN(value) ? 0 : (int)Math.Clamp(value, 0, DownloadQueue.MaxLimit));
+
+    partial void OnSeedingRatioChanged(double value) => SaveSeedingLimit();
+
+    partial void OnSeedingHoursChanged(double value) => SaveSeedingLimit();
+
+    private void SaveSeedingLimit()
+    {
+        if (_loading)
+        {
+            return;
+        }
+
+        // An empty box is NaN, which the settings file cannot hold.
+        _seedingLimit.Set(double.IsNaN(SeedingRatio) ? 0 : SeedingRatio, double.IsNaN(SeedingHours) ? 0 : SeedingHours);
+        UpdateSeedingText();
+    }
+
+    private void UpdateSeedingText() =>
+        SeedingLimitText = SeedingLimitService.Describe(_settings.SeedingLimit) is { } limit
+            ? Strings.Format("SeedingLimit_On", limit)
+            : Strings.Get("SeedingLimit_Off");
 
     partial void OnListenPortChanged(double value)
     {

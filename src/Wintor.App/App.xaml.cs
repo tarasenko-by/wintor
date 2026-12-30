@@ -184,6 +184,7 @@ public partial class App : Application
             .AddSingleton<TorrentsViewModel>()
             .AddSingleton<WhenDoneService>()
             .AddSingleton<SpeedLimitsService>()
+            .AddSingleton<SeedingLimitService>()
             .AddSingleton<KeepAwakeService>()
             .AddSingleton<WatchFolderService>()
             .AddSingleton<INetworkHttp>(s => demoFeeds ?? (INetworkHttp)new EngineHttp((MonoTorrentEngine)s.GetRequiredService<ITorrentEngine>()))

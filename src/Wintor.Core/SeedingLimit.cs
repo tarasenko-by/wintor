@@ -22,6 +22,9 @@ public sealed record SeedingLimit
         Time = time > TimeSpan.Zero ? time : null;
     }
 
+    /// <summary>From two boxes of a form: 0 or an empty box (NaN) is no limit.</summary>
+    public static SeedingLimit FromHours(double ratio, double hours) => new(Number(ratio), TimeSpan.FromHours(Number(hours)));
+
     public double? Ratio { get; }
 
     public TimeSpan? Time { get; }
@@ -32,6 +35,9 @@ public sealed record SeedingLimit
         ratio >= Ratio ? SeedingStop.Ratio
         : time >= Time ? SeedingStop.Time
         : SeedingStop.None;
+
+    // Sane numbers only: more hours than this do not fit a TimeSpan.
+    private static double Number(double value) => double.IsNaN(value) ? 0 : Math.Clamp(value, 0, 1_000_000);
 }
 
 /// <summary>What a torrent has seeded, over all sessions.</summary>

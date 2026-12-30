@@ -152,6 +152,38 @@
                     SpinButtonPlacementMode="Compact"
                     Value="{x:Bind ViewModel.MaxActiveDownloads, Mode=TwoWay}" />
             </toolkit:SettingsCard>
+            <toolkit:SettingsExpander
+                x:Uid="SeedingLimitCard"
+                AutomationProperties.AutomationId="SeedingLimitCard"
+                Description="{x:Bind ViewModel.SeedingLimitText, Mode=OneWay}"
+                HeaderIcon="{icons:Huge Kind=Hourglass, Size=20}">
+                <toolkit:SettingsExpander.Items>
+                    <toolkit:SettingsCard x:Uid="SeedingRatioCard" Padding="58,8,16,8">
+                        <NumberBox
+                            x:Uid="SeedingRatioBox"
+                            MinWidth="200"
+                            AutomationProperties.AutomationId="SeedingRatioBox"
+                            LargeChange="1"
+                            Maximum="1000000"
+                            Minimum="0"
+                            SmallChange="0.5"
+                            SpinButtonPlacementMode="Compact"
+                            Value="{x:Bind ViewModel.SeedingRatio, Mode=TwoWay}" />
+                    </toolkit:SettingsCard>
+                    <toolkit:SettingsCard x:Uid="SeedingHoursCard" Padding="58,8,16,8">
+                        <NumberBox
+                            x:Uid="SeedingHoursBox"
+                            MinWidth="200"
+                            AutomationProperties.AutomationId="SeedingHoursBox"
+                            LargeChange="24"
+                            Maximum="1000000"
+                            Minimum="0"
+                            SmallChange="1"
+                            SpinButtonPlacementMode="Compact"
+                            Value="{x:Bind ViewModel.SeedingHours, Mode=TwoWay}" />
+                    </toolkit:SettingsCard>
+                </toolkit:SettingsExpander.Items>
+            </toolkit:SettingsExpander>
 
             <!--  Speed  -->
             <TextBlock x:Uid="SettingsSpeedHeader" Style="{StaticResource SectionHeaderStyle}" />

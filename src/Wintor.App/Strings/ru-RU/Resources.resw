@@ -685,4 +685,17 @@
   <data name="Info_LimitRatio" xml:space="preserve"><value>рейтинг {0}</value></data>
   <data name="Info_LimitEither" xml:space="preserve"><value>{0} или {1}</value></data>
   <data name="Info_LimitReached" xml:space="preserve"><value>Остановлен: {0}</value></data>
+  <data name="SeedingLimit_Off" xml:space="preserve"><value>Выключен: готовые торренты раздаются, пока вы их не остановите. Лимит остановит и те, что его уже превысили.</value></data>
+  <data name="SeedingLimit_On" xml:space="preserve"><value>Готовые торренты останавливаются по лимиту: {0}. Файлы остаются. Свой лимит торрента важнее.</value></data>
+  <data name="SeedingRatioCard.Description" xml:space="preserve"><value>1 — отдано столько, сколько весит торрент; 0 — без лимита.</value></data>
+  <data name="SeedingHoursCard.Description" xml:space="preserve"><value>0 — без лимита. Если заданы оба, торрент остановится по тому, что наступит раньше.</value></data>
+  <data name="SeedingDialog_AsSettings" xml:space="preserve"><value>Как в настройках: {0}</value></data>
+  <data name="SeedingDialog_NoneInSettings" xml:space="preserve"><value>без лимита</value></data>
+  <data name="SeedingDialog_NoLimit" xml:space="preserve"><value>Без лимита</value></data>
+  <data name="SeedingDialog_Own" xml:space="preserve"><value>Свой лимит</value></data>
+  <data name="SeedingRatioCard.Header" xml:space="preserve"><value>Рейтинг</value></data>
+  <data name="SeedingLimitCard.Header" xml:space="preserve"><value>Лимит раздачи</value></data>
+  <data name="SeedingHoursCard.Header" xml:space="preserve"><value>Время раздачи, часов</value></data>
+  <data name="SeedingRatioBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Рейтинг</value></data>
+  <data name="SeedingHoursBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Время раздачи, часов</value></data>
 </root>

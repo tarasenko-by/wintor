@@ -685,4 +685,17 @@
   <data name="Info_LimitRatio" xml:space="preserve"><value>ratio {0}</value></data>
   <data name="Info_LimitEither" xml:space="preserve"><value>{0} or {1}</value></data>
   <data name="Info_LimitReached" xml:space="preserve"><value>Stopped: {0}</value></data>
+  <data name="SeedingLimit_Off" xml:space="preserve"><value>Off: finished torrents seed until you stop them. A limit also stops those already past it.</value></data>
+  <data name="SeedingLimit_On" xml:space="preserve"><value>Finished torrents stop at: {0}. Their files stay. A torrent’s own limit comes first.</value></data>
+  <data name="SeedingRatioCard.Description" xml:space="preserve"><value>1 = uploaded as much as its size; 0 means no limit.</value></data>
+  <data name="SeedingHoursCard.Description" xml:space="preserve"><value>0 means no limit. With both set, whichever comes first stops the torrent.</value></data>
+  <data name="SeedingDialog_AsSettings" xml:space="preserve"><value>As in Settings: {0}</value></data>
+  <data name="SeedingDialog_NoneInSettings" xml:space="preserve"><value>no limit</value></data>
+  <data name="SeedingDialog_NoLimit" xml:space="preserve"><value>No limit</value></data>
+  <data name="SeedingDialog_Own" xml:space="preserve"><value>Its own limit</value></data>
+  <data name="SeedingRatioCard.Header" xml:space="preserve"><value>Ratio</value></data>
+  <data name="SeedingLimitCard.Header" xml:space="preserve"><value>Seeding limit</value></data>
+  <data name="SeedingHoursCard.Header" xml:space="preserve"><value>Seeding time, hours</value></data>
+  <data name="SeedingRatioBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ratio</value></data>
+  <data name="SeedingHoursBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Seeding time, hours</value></data>
 </root>
