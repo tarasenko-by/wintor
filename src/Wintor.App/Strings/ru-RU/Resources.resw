@@ -178,7 +178,7 @@
   <data name="NetworkCard.Header" xml:space="preserve"><value>Сетевой адаптер</value></data>
   <data name="NetworkBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Сетевой адаптер</value></data>
   <data name="Network_Any" xml:space="preserve"><value>Любой</value></data>
-  <data name="Network_ItemOff" xml:space="preserve"><value>{0} — не подключён</value></data>
+  <data name="Network_ItemOff" xml:space="preserve"><value>{0} — нет подключения</value></data>
   <data name="Network_Description" xml:space="preserve"><value>Выберите здесь VPN, и торренты будут работать только через него. Если он отключится, они остановятся.</value></data>
   <data name="Network_BoundText" xml:space="preserve"><value>Торренты работают только через этот адаптер. Открытие порта на роутере (UPnP) и поиск пиров в локальной сети выключены: они идут мимо него.</value></data>
   <data name="Network_OffTitle" xml:space="preserve"><value>«{0}» не подключён</value></data>

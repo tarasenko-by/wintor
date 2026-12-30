@@ -160,7 +160,7 @@
                 <!--  Above every page: whatever the user looks at, torrents without a network must not just seem stuck.  -->
                 <Border
                     x:Name="ConnectionBarHost"
-                    Padding="24,12,24,0"
+                    Padding="24,12,24,8"
                     Background="{ThemeResource ContentLayerBrush}"
                     Visibility="Collapsed">
                     <InfoBar

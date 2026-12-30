@@ -44,6 +44,8 @@ later, x64 and ARM64. The Store keeps it up to date. To build it yourself, see [
 - Speed limits for everything and for each torrent; listening port, start with Windows
 - Keeps seeding in the notification area when the window is closed, with a color or monochrome icon;
   "download finished" notifications
+- Ties torrents to one network adapter, such as a VPN: when it disconnects, they stop and wait instead of using
+  another network; an IP filter from a .dat, .p2p or CIDR list
 - Explains problems in plain words — files deleted, disk full, no network — and resumes when you fix them
 - Play a video or a song while it downloads, in your own player (VLC, mpv, …); download in order, or the first and
   last pieces first

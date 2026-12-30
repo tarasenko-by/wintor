@@ -349,7 +349,9 @@ public partial class SettingsViewModel : ObservableObject
         {
             IpFilterProblem.NotTurnedOn => Strings.Get("IpFilter_NotTurnedOn"),
             IpFilterProblem.NotUpdated => Strings.Get("IpFilter_NotUpdated"),
-            _ => null, // a lost list is said above every page (MainWindow)
+            // Also said above every page (MainWindow), unless a missing network takes that place.
+            IpFilterProblem.NotLoaded => Strings.Get("IpFilter_NotLoadedTitle") + "\n" + Strings.Get("IpFilter_NotLoadedText"),
+            _ => null,
         };
     }
 
