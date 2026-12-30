@@ -45,6 +45,8 @@ while testing; tick them off after a look by hand. Newest on top.
 - [ ] **Table** — hover highlights a row; click selects and fills the pane below; Ctrl/Shift-click selects several;
       column headers sort (arrow shows the direction, click again flips); narrow the window — Seeds/Peers, Time left,
       Up, Status, Size, № disappear in that order and come back.
+- [ ] **Status icons** — each status has its icon in the text's grey; an error row (delete a finished torrent's
+      folder, restart) has a red icon and text; dragging the Status column to its minimum keeps the icon and trims the text.
 - [ ] **Progress colors** — downloading green, seeding blue, paused / stopped grey, error red.
 - [ ] **Details pane** — drag the splitter (the line lights up), double-click resets; the height is remembered.
       General: "Downloaded" fills while downloading, "Availability" shows parts peers have; Speed graph moves.

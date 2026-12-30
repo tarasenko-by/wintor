@@ -82,6 +82,8 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
 
     public static bool HasText(string? text) => !string.IsNullOrEmpty(text);
 
+    public static Visibility VisibleUnless(bool hidden) => hidden ? Visibility.Collapsed : Visibility.Visible;
+
     public string SearchPlaceholder => Strings.Get("Search_Torrents");
 
     public void ApplySearch(string text) => ViewModel.Search = text.Trim();

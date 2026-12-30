@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using Wintor.App.Icons;
 using Wintor.App.Services;
 using Wintor.Core;
 
@@ -59,6 +60,10 @@ public partial class TorrentItemViewModel(string id) : ObservableObject
 
     [ObservableProperty]
     public partial string StatusText { get; set; } = "";
+
+    /// <summary>Drawn before <see cref="StatusText"/>, so the state reads at a glance and in a narrow column.</summary>
+    [ObservableProperty]
+    public partial HugeIconKind StatusIcon { get; set; }
 
     [ObservableProperty]
     public partial string SizeText { get; set; } = "";
@@ -129,6 +134,18 @@ public partial class TorrentItemViewModel(string id) : ObservableObject
             TorrentStatus.Error when s.ErrorMessage is not null => Strings.Format("Status_ErrorDetails", s.ErrorMessage),
             TorrentStatus.Stopped or TorrentStatus.Paused when s.IsComplete => Strings.Get("Status_Done"),
             _ => Strings.Get("Status_" + s.Status),
+        };
+
+        StatusIcon = StatusGroups.Of(s) switch
+        {
+            StatusGroup.Downloading => HugeIconKind.Download01,
+            StatusGroup.Seeding => HugeIconKind.Upload01,
+            StatusGroup.Queued => HugeIconKind.Clock01,
+            StatusGroup.Preparing => HugeIconKind.Loading03,
+            StatusGroup.Paused => HugeIconKind.Pause,
+            StatusGroup.Stopped => HugeIconKind.Stop,
+            StatusGroup.Done => HugeIconKind.CheckmarkCircle01,
+            _ => HugeIconKind.AlertCircle,
         };
 
         SizeText = s.TotalSize > 0 ? Formatting.Bytes(s.TotalSize) : "";
