@@ -13,6 +13,9 @@ namespace Wintor.App.Views;
 public sealed partial class SettingsPage : Page, ISearchablePage
 {
     private readonly WatchFolderService _watchFolder = App.Services.GetRequiredService<WatchFolderService>();
+    private readonly IpFilterService _ipFilter = App.Services.GetRequiredService<IpFilterService>();
+    private bool _fillingAdapters;
+    private bool _askingAboutAdapter;
 
     public SettingsPage()
     {
@@ -70,12 +73,15 @@ public sealed partial class SettingsPage : Page, ISearchablePage
     {
         base.OnNavigatedTo(e);
         ViewModel.Attach();
+        ViewModel.AdaptersMayHaveChanged += FillAdapters;
+        FillAdapters();
         await ViewModel.LoadStartupAsync();
     }
 
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
         base.OnNavigatedFrom(e);
+        ViewModel.AdaptersMayHaveChanged -= FillAdapters;
         ViewModel.Detach();
     }
 
@@ -156,6 +162,118 @@ public sealed partial class SettingsPage : Page, ISearchablePage
         AutomationProperties.SetAutomationId(dialog, "WatchFolderDialog");
         return await dialog.ShowQueuedAsync();
     }
+
+    /// <summary>Brings the network adapter into view, for the message about it above the page.</summary>
+    public void ShowConnection() => UiThread.Post("settings", () => NetworkCard.StartBringIntoView(new BringIntoViewOptions { VerticalAlignmentRatio = 0.3 }),
+        Microsoft.UI.Dispatching.DispatcherQueuePriority.Low);
+
+    private async void FillAdapters()
+    {
+        // An open list would close under the user's hand; it is filled again when they are done with it.
+        if (NetworkBox.IsDropDownOpen || _askingAboutAdapter)
+        {
+            return;
+        }
+
+        IReadOnlyList<AdapterChoice> choices = await ViewModel.GetAdapterChoicesAsync();
+        if (NetworkBox.IsDropDownOpen || _askingAboutAdapter
+            || (NetworkBox.ItemsSource is IReadOnlyList<AdapterChoice> shown && shown.SequenceEqual(choices)
+                && (NetworkBox.SelectedItem as AdapterChoice)?.IsChosen == true))
+        {
+            return;
+        }
+
+        _fillingAdapters = true;
+        NetworkBox.ItemsSource = choices;
+        NetworkBox.SelectedItem = choices.First(c => c.IsChosen);
+        _fillingAdapters = false;
+    }
+
+    private void NetworkBox_DropDownOpened(object sender, object e) => Log.Action("network adapters");
+
+    private void NetworkBox_DropDownClosed(object sender, object e) => FillAdapters();
+
+    /// <summary>
+    /// Leaving the chosen adapter can show the user's real address, and a turn of the mouse wheel over the box is enough
+    /// to pick another one: Wintor asks first, and goes on through the old one meanwhile.
+    /// </summary>
+    private async void NetworkBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_fillingAdapters || _askingAboutAdapter || NetworkBox.SelectedItem is not AdapterChoice choice || choice.Binding == ViewModel.Binding)
+        {
+            return;
+        }
+
+        if (ViewModel.Binding is { } old)
+        {
+            _askingAboutAdapter = true;
+            try
+            {
+                ContentDialog dialog = Dialogs.Prepare(new ContentDialog
+                {
+                    Title = Strings.Format("Network_LeaveTitle", old.AdapterName),
+                    Content = new TextBlock
+                    {
+                        Text = choice.Binding is null ? Strings.Get("Network_LeaveForAnyText") : Strings.Format("Network_LeaveText", choice.Binding.AdapterName),
+                        TextWrapping = TextWrapping.Wrap,
+                    },
+                    PrimaryButtonText = Strings.Get("Network_Leave"),
+                    CloseButtonText = Strings.Get("Cancel"),
+                    DefaultButton = ContentDialogButton.Close,
+                }, XamlRoot);
+                AutomationProperties.SetAutomationId(dialog, "NetworkLeaveDialog");
+                if (await dialog.ShowQueuedAsync() == ContentDialogResult.Primary)
+                {
+                    await ViewModel.BindAsync(choice.Binding);
+                }
+            }
+            finally
+            {
+                _askingAboutAdapter = false;
+            }
+        }
+        else
+        {
+            await ViewModel.BindAsync(choice.Binding);
+        }
+
+        FillAdapters();
+    }
+
+    private async void IpFilterSwitch_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (IpFilterSwitch.IsOn == ViewModel.IpFilterIsOn)
+        {
+            return; // the view model moved the switch, not the user
+        }
+
+        if (!IpFilterSwitch.IsOn)
+        {
+            _ipFilter.TurnOff();
+            return;
+        }
+
+        if (_ipFilter.HasFile)
+        {
+            await _ipFilter.TurnOnAsync();
+        }
+        else if (await Shell.PickFileAsync() is { } file)
+        {
+            await _ipFilter.ImportAsync(file);
+        }
+
+        IpFilterSwitch.IsOn = ViewModel.IpFilterIsOn;
+    }
+
+    private async void IpFilterChoose_Click(object sender, RoutedEventArgs e)
+    {
+        if (await Shell.PickFileAsync() is { } file)
+        {
+            await _ipFilter.ImportAsync(file);
+        }
+    }
+
+    private async void IpFilterRefresh_Click(object sender, RoutedEventArgs e) => await _ipFilter.ImportAsync(null);
 
     private async void ChangeFolder_Click(object sender, RoutedEventArgs e)
     {

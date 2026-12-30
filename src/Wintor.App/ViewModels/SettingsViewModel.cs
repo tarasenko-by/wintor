@@ -21,16 +21,21 @@ public partial class SettingsViewModel : ObservableObject
     private readonly SpeedLimitsService _speedLimits;
     private readonly KeepAwakeService _keepAwake;
     private readonly WatchFolderService _watchFolder;
+    private readonly ConnectionService _connection;
+    private readonly IpFilterService _ipFilter;
     private readonly int _startLanguageIndex;
     private bool _loading = true;
 
-    public SettingsViewModel(AppSettings settings, ITorrentEngine engine, SpeedLimitsService speedLimits, KeepAwakeService keepAwake, WatchFolderService watchFolder)
+    public SettingsViewModel(AppSettings settings, ITorrentEngine engine, SpeedLimitsService speedLimits, KeepAwakeService keepAwake, WatchFolderService watchFolder,
+        ConnectionService connection, IpFilterService ipFilter)
     {
         _settings = settings;
         _engine = engine;
         _speedLimits = speedLimits;
         _keepAwake = keepAwake;
         _watchFolder = watchFolder;
+        _connection = connection;
+        _ipFilter = ipFilter;
         DownloadDirectory = settings.DownloadDirectory;
         ThemeIndex = settings.Theme switch { ElementTheme.Light => 1, ElementTheme.Dark => 2, _ => 0 };
         BackdropIndex = (int)settings.Backdrop;
@@ -48,6 +53,7 @@ public partial class SettingsViewModel : ObservableObject
             .ToList();
         UpdateLimitsText();
         UpdateWatchFolder();
+        UpdateConnection();
         MaxActiveDownloads = settings.MaxActiveDownloads ?? 0;
         ListenPort = settings.ListenPort;
         KeepAwake = settings.KeepAwake;
@@ -145,6 +151,29 @@ public partial class SettingsViewModel : ObservableObject
 
     [ObservableProperty]
     public partial double ListenPort { get; set; }
+
+    /// <summary>What tying torrents to an adapter does, or what is wrong with the chosen one.</summary>
+    [ObservableProperty]
+    public partial string NetworkText { get; set; } = "";
+
+    [ObservableProperty]
+    public partial bool IpFilterIsOn { get; set; }
+
+    /// <summary>A file was chosen before; it may be another one's turn, also while the filter is off.</summary>
+    [ObservableProperty]
+    public partial bool IpFilterHasFile { get; set; }
+
+    /// <summary>Not reading a list right now.</summary>
+    [ObservableProperty]
+    public partial bool IpFilterIsReady { get; set; } = true;
+
+    /// <summary>The list in use and how many of its lines make sense, or what the filter is for.</summary>
+    [ObservableProperty]
+    public partial string IpFilterText { get; set; } = "";
+
+    /// <summary>What is wrong with the list.</summary>
+    [ObservableProperty]
+    public partial string? IpFilterNote { get; set; }
 
     [ObservableProperty]
     public partial bool KeepAwake { get; set; }
@@ -294,12 +323,64 @@ public partial class SettingsViewModel : ObservableObject
         UpdateLimitsText();
         _watchFolder.Changed += UpdateWatchFolder;
         UpdateWatchFolder();
+        _connection.Changed += UpdateConnection;
+        UpdateConnection();
     }
 
     public void Detach()
     {
         _speedLimits.Changed -= UpdateLimitsText;
         _watchFolder.Changed -= UpdateWatchFolder;
+        _connection.Changed -= UpdateConnection;
+    }
+
+    private void UpdateConnection()
+    {
+        NetworkText = _connection.Notice is { } notice && _connection.Status.State == NetworkState.WaitingForAdapter ? notice.Title
+            : Strings.Get(_connection.Binding is null ? "Network_Description" : "Network_BoundText");
+
+        IpFilterIsOn = _ipFilter.IsOn;
+        IpFilterHasFile = _ipFilter.HasFile;
+        IpFilterIsReady = !_ipFilter.IsLoading;
+        IpFilterText = _ipFilter.IsLoading ? Strings.Get("IpFilter_Loading")
+            : _ipFilter.IsOn && _ipFilter.Lines is { } lines ? Strings.Format("IpFilter_Lines", Path.GetFileName(_settings.IpFilterFile), lines.Loaded, lines.Skipped)
+            : Strings.Get("IpFilter_Description");
+        IpFilterNote = _ipFilter.Problem switch
+        {
+            IpFilterProblem.NotTurnedOn => Strings.Get("IpFilter_NotTurnedOn"),
+            IpFilterProblem.NotUpdated => Strings.Get("IpFilter_NotUpdated"),
+            _ => null, // a lost list is said above every page (MainWindow)
+        };
+    }
+
+    /// <summary>"Any", every adapter of this PC, and the chosen one even if it is gone. Not for the UI thread's own pace: await it.</summary>
+    public async Task<IReadOnlyList<AdapterChoice>> GetAdapterChoicesAsync()
+    {
+        IReadOnlyList<NetworkAdapter> adapters = await _connection.GetAdaptersAsync();
+        NetworkBinding? binding = _connection.Binding;
+        NetworkAdapter? chosen = binding?.Find(adapters);
+        var choices = new List<AdapterChoice> { new(null, Strings.Get("Network_Any"), Strings.Get("Network_Any"), binding is null) };
+        choices.AddRange(adapters.Select(a => new AdapterChoice(
+            a == chosen ? binding : NetworkBinding.To(a),
+            a.IsUp ? a.Name : Strings.Format("Network_ItemOff", a.Name),
+            string.IsNullOrEmpty(a.Description) || a.Description == a.Name ? a.Name : $"{a.Name} · {a.Description}",
+            a == chosen)));
+        if (binding is not null && chosen is null)
+        {
+            choices.Add(new AdapterChoice(binding, Strings.Format("Network_ItemOff", binding.AdapterName), binding.AdapterName, true));
+        }
+
+        return choices;
+    }
+
+    public Task BindAsync(NetworkBinding? binding) => _connection.BindAsync(binding);
+
+    public NetworkBinding? Binding => _connection.Binding;
+
+    public event Action? AdaptersMayHaveChanged
+    {
+        add => _connection.Changed += value;
+        remove => _connection.Changed -= value;
     }
 
     private void UpdateWatchFolder()

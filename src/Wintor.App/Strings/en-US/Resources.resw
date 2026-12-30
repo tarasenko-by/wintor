@@ -175,6 +175,38 @@
   <data name="PortCard.Header" xml:space="preserve"><value>Listening port</value></data>
   <data name="PortCard.Description" xml:space="preserve"><value>Other peers connect to you on this port. Wintor asks your router to open it (UPnP).</value></data>
   <data name="PortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Listening port</value></data>
+  <data name="NetworkCard.Header" xml:space="preserve"><value>Network adapter</value></data>
+  <data name="NetworkBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Network adapter</value></data>
+  <data name="Network_Any" xml:space="preserve"><value>Any</value></data>
+  <data name="Network_ItemOff" xml:space="preserve"><value>{0} — not connected</value></data>
+  <data name="Network_Description" xml:space="preserve"><value>Choose a VPN here, and torrents use only it. When it disconnects, they stop.</value></data>
+  <data name="Network_BoundText" xml:space="preserve"><value>Torrents use only this adapter. Opening a port on the router (UPnP) and local peer discovery are off: they would go past it.</value></data>
+  <data name="Network_OffTitle" xml:space="preserve"><value>“{0}” is not connected</value></data>
+  <data name="Network_NoAddressTitle" xml:space="preserve"><value>“{0}” has no network address yet</value></data>
+  <data name="Network_SettlingTitle" xml:space="preserve"><value>Connecting through “{0}”…</value></data>
+  <data name="Network_WaitText" xml:space="preserve"><value>Torrents have stopped and will continue by themselves when it is ready. Wintor does not switch to another network.</value></data>
+  <data name="Network_SameAddressTitle" xml:space="preserve"><value>“{0}” has the same address as another adapter</value></data>
+  <data name="Network_SameAddressText" xml:space="preserve"><value>Wintor cannot tell them apart, so torrents have stopped. They will continue when the other adapter is off or has another address.</value></data>
+  <data name="Network_WeakHostTitle" xml:space="preserve"><value>Windows may send the traffic of “{0}” through another adapter</value></data>
+  <data name="Network_WeakHostText" xml:space="preserve"><value>That is why torrents have stopped. Turn off internet sharing for this adapter (or its “weak host send” option), and they will continue.</value></data>
+  <data name="Network_LeaveTitle" xml:space="preserve"><value>Stop using only “{0}”?</value></data>
+  <data name="Network_LeaveForAnyText" xml:space="preserve"><value>Torrents will use whatever network Windows chooses, and others may see your real IP address.</value></data>
+  <data name="Network_LeaveText" xml:space="preserve"><value>Torrents will go through “{0}”, and others will see the IP address of that connection.</value></data>
+  <data name="Network_Leave" xml:space="preserve"><value>Switch</value></data>
+  <data name="ConnectionBarButton.Content" xml:space="preserve"><value>Open settings</value></data>
+  <data name="IpFilterCard.Header" xml:space="preserve"><value>IP filter</value></data>
+  <data name="IpFilterSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>IP filter</value></data>
+  <data name="IpFilterChooseButton.Content" xml:space="preserve"><value>Choose file…</value></data>
+  <data name="IpFilterChooseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Choose another IP filter file</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Read the filter file again</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Read the filter file again</value></data>
+  <data name="IpFilter_Description" xml:space="preserve"><value>Torrents do not connect to the addresses in a list you choose: .dat, .p2p or CIDR. Trackers are not filtered.</value></data>
+  <data name="IpFilter_Loading" xml:space="preserve"><value>Reading the list…</value></data>
+  <data name="IpFilter_Lines" xml:space="preserve"><value>{0} · lines loaded: {1:N0}, skipped: {2:N0}</value></data>
+  <data name="IpFilter_NotTurnedOn" xml:space="preserve"><value>This file cannot be read or has no addresses in it. The filter is off.</value></data>
+  <data name="IpFilter_NotUpdated" xml:space="preserve"><value>The file cannot be read or has no addresses in it. The previous list still applies.</value></data>
+  <data name="IpFilter_NotLoadedTitle" xml:space="preserve"><value>The IP filter list could not be read</value></data>
+  <data name="IpFilter_NotLoadedText" xml:space="preserve"><value>Torrents do not connect to anyone without it. Choose the file again or turn the filter off.</value></data>
   <data name="SettingsWindowsHeader.Text" xml:space="preserve"><value>Windows</value></data>
   <data name="StartupCard.Header" xml:space="preserve"><value>Start with Windows</value></data>
   <data name="StartupCard.Description" xml:space="preserve"><value>Starts in the notification area when you sign in.</value></data>

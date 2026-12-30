@@ -175,6 +175,38 @@
   <data name="PortCard.Header" xml:space="preserve"><value>Dinleme bağlantı noktası</value></data>
   <data name="PortCard.Description" xml:space="preserve"><value>Diğer eşler size bu bağlantı noktasından bağlanır. Wintor, yönlendiricinizden bunu açmasını ister (UPnP).</value></data>
   <data name="PortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Dinleme bağlantı noktası</value></data>
+  <data name="NetworkCard.Header" xml:space="preserve"><value>Ağ bağdaştırıcısı</value></data>
+  <data name="NetworkBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ağ bağdaştırıcısı</value></data>
+  <data name="Network_Any" xml:space="preserve"><value>Herhangi biri</value></data>
+  <data name="Network_ItemOff" xml:space="preserve"><value>{0} — bağlı değil</value></data>
+  <data name="Network_Description" xml:space="preserve"><value>Buradan bir VPN seçin; torrentler yalnızca onu kullanır. Bağlantısı kesilirse dururlar.</value></data>
+  <data name="Network_BoundText" xml:space="preserve"><value>Torrentler yalnızca bu bağdaştırıcıyı kullanır. Yönlendiricide port açma (UPnP) ve yerel eş bulma kapalıdır: bunlar onu atlardı.</value></data>
+  <data name="Network_OffTitle" xml:space="preserve"><value>“{0}” bağlı değil</value></data>
+  <data name="Network_NoAddressTitle" xml:space="preserve"><value>“{0}” henüz bir ağ adresi almadı</value></data>
+  <data name="Network_SettlingTitle" xml:space="preserve"><value>“{0}” üzerinden bağlanılıyor…</value></data>
+  <data name="Network_WaitText" xml:space="preserve"><value>Torrentler durdu ve bağlantı hazır olunca kendiliğinden devam edecek. Wintor başka bir ağa geçmez.</value></data>
+  <data name="Network_SameAddressTitle" xml:space="preserve"><value>“{0}” başka bir bağdaştırıcıyla aynı adrese sahip</value></data>
+  <data name="Network_SameAddressText" xml:space="preserve"><value>Wintor ikisini ayırt edemediği için torrentler durdu. Diğer bağdaştırıcı kapanınca veya adresi değişince devam ederler.</value></data>
+  <data name="Network_WeakHostTitle" xml:space="preserve"><value>Windows, “{0}” trafiğini başka bir bağdaştırıcıdan gönderebilir</value></data>
+  <data name="Network_WeakHostText" xml:space="preserve"><value>Bu yüzden torrentler durdu. Bu bağdaştırıcı için internet paylaşımını (veya “weak host send” seçeneğini) kapatın; devam ederler.</value></data>
+  <data name="Network_LeaveTitle" xml:space="preserve"><value>Artık yalnızca “{0}” kullanılmasın mı?</value></data>
+  <data name="Network_LeaveForAnyText" xml:space="preserve"><value>Torrentler Windows’un seçtiği ağı kullanır ve başkaları gerçek IP adresinizi görebilir.</value></data>
+  <data name="Network_LeaveText" xml:space="preserve"><value>Torrentler “{0}” üzerinden çalışır ve başkaları bu bağlantının IP adresini görür.</value></data>
+  <data name="Network_Leave" xml:space="preserve"><value>Değiştir</value></data>
+  <data name="ConnectionBarButton.Content" xml:space="preserve"><value>Ayarları aç</value></data>
+  <data name="IpFilterCard.Header" xml:space="preserve"><value>IP filtresi</value></data>
+  <data name="IpFilterSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>IP filtresi</value></data>
+  <data name="IpFilterChooseButton.Content" xml:space="preserve"><value>Dosya seç…</value></data>
+  <data name="IpFilterChooseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Başka bir IP filtresi dosyası seç</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Filtre dosyasını yeniden oku</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Filtre dosyasını yeniden oku</value></data>
+  <data name="IpFilter_Description" xml:space="preserve"><value>Torrentler seçtiğiniz listedeki adreslere bağlanmaz: .dat, .p2p veya CIDR. İzleyiciler filtrelenmez.</value></data>
+  <data name="IpFilter_Loading" xml:space="preserve"><value>Liste okunuyor…</value></data>
+  <data name="IpFilter_Lines" xml:space="preserve"><value>{0} · yüklenen satır: {1:N0}, atlanan: {2:N0}</value></data>
+  <data name="IpFilter_NotTurnedOn" xml:space="preserve"><value>Bu dosya okunamıyor veya içinde adres yok. Filtre kapalı.</value></data>
+  <data name="IpFilter_NotUpdated" xml:space="preserve"><value>Dosya okunamıyor veya içinde adres yok. Önceki liste geçerliliğini koruyor.</value></data>
+  <data name="IpFilter_NotLoadedTitle" xml:space="preserve"><value>IP filtresi listesi okunamadı</value></data>
+  <data name="IpFilter_NotLoadedText" xml:space="preserve"><value>Liste olmadan torrentler kimseye bağlanmaz. Dosyayı yeniden seçin veya filtreyi kapatın.</value></data>
   <data name="SettingsWindowsHeader.Text" xml:space="preserve"><value>Windows</value></data>
   <data name="StartupCard.Header" xml:space="preserve"><value>Windows ile başlat</value></data>
   <data name="StartupCard.Description" xml:space="preserve"><value>Oturum açtığınızda bildirim alanında başlar.</value></data>

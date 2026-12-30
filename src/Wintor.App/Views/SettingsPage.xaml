@@ -286,6 +286,65 @@
                     SpinButtonPlacementMode="Compact"
                     Value="{x:Bind ViewModel.ListenPort, Mode=TwoWay}" />
             </toolkit:SettingsCard>
+            <toolkit:SettingsCard
+                x:Name="NetworkCard"
+                x:Uid="NetworkCard"
+                AutomationProperties.AutomationId="NetworkCard"
+                Description="{x:Bind ViewModel.NetworkText, Mode=OneWay}"
+                HeaderIcon="{icons:Huge Kind=ComputerEthernet, Size=20}">
+                <ComboBox
+                    x:Name="NetworkBox"
+                    x:Uid="NetworkBox"
+                    Width="240"
+                    AutomationProperties.AutomationId="NetworkBox"
+                    DropDownClosed="NetworkBox_DropDownClosed"
+                    DropDownOpened="NetworkBox_DropDownOpened"
+                    SelectionChanged="NetworkBox_SelectionChanged">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:AdapterChoice">
+                            <TextBlock
+                                Text="{x:Bind Text, Mode=OneTime}"
+                                TextTrimming="CharacterEllipsis"
+                                ToolTipService.ToolTip="{x:Bind Details, Mode=OneTime}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </toolkit:SettingsCard>
+            <toolkit:SettingsCard
+                x:Uid="IpFilterCard"
+                AutomationProperties.AutomationId="IpFilterCard"
+                Description="{x:Bind ViewModel.IpFilterText, Mode=OneWay}"
+                HeaderIcon="{icons:Huge Kind=BrickWallShield, Size=20}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button
+                        x:Uid="IpFilterRefreshButton"
+                        AutomationProperties.AutomationId="IpFilterRefreshButton"
+                        Click="IpFilterRefresh_Click"
+                        Content="{icons:Huge Kind=Refresh01}"
+                        IsEnabled="{x:Bind ViewModel.IpFilterIsReady, Mode=OneWay}"
+                        Visibility="{x:Bind ViewModel.IpFilterIsOn, Mode=OneWay}" />
+                    <Button
+                        x:Uid="IpFilterChooseButton"
+                        AutomationProperties.AutomationId="IpFilterChooseButton"
+                        Click="IpFilterChoose_Click"
+                        IsEnabled="{x:Bind ViewModel.IpFilterIsReady, Mode=OneWay}"
+                        Visibility="{x:Bind ViewModel.IpFilterHasFile, Mode=OneWay}" />
+                    <ToggleSwitch
+                        x:Name="IpFilterSwitch"
+                        x:Uid="IpFilterSwitch"
+                        Margin="8,0,0,0"
+                        AutomationProperties.AutomationId="IpFilterSwitch"
+                        IsEnabled="{x:Bind ViewModel.IpFilterIsReady, Mode=OneWay}"
+                        IsOn="{x:Bind ViewModel.IpFilterIsOn, Mode=OneWay}"
+                        Toggled="IpFilterSwitch_Toggled" />
+                </StackPanel>
+            </toolkit:SettingsCard>
+            <InfoBar
+                AutomationProperties.AutomationId="IpFilterNote"
+                IsClosable="False"
+                IsOpen="{x:Bind local:SettingsPage.HasText(ViewModel.IpFilterNote), Mode=OneWay}"
+                Message="{x:Bind ViewModel.IpFilterNote, Mode=OneWay}"
+                Severity="Warning" />
 
             <!--  Windows integration  -->
             <TextBlock x:Uid="SettingsWindowsHeader" Style="{StaticResource SectionHeaderStyle}" />

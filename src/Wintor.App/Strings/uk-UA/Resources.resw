@@ -175,6 +175,38 @@
   <data name="PortCard.Header" xml:space="preserve"><value>Порт для вхідних з’єднань</value></data>
   <data name="PortCard.Description" xml:space="preserve"><value>Через цей порт до вас підключаються інші піри. Wintor сам просить маршрутизатор відкрити його (UPnP).</value></data>
   <data name="PortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Порт для вхідних з’єднань</value></data>
+  <data name="NetworkCard.Header" xml:space="preserve"><value>Мережевий адаптер</value></data>
+  <data name="NetworkBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Мережевий адаптер</value></data>
+  <data name="Network_Any" xml:space="preserve"><value>Будь-який</value></data>
+  <data name="Network_ItemOff" xml:space="preserve"><value>{0} — не підключено</value></data>
+  <data name="Network_Description" xml:space="preserve"><value>Виберіть тут VPN, і торенти працюватимуть лише через нього. Якщо він відключиться, вони зупиняться.</value></data>
+  <data name="Network_BoundText" xml:space="preserve"><value>Торенти працюють лише через цей адаптер. Відкриття порту на роутері (UPnP) і пошук пірів у локальній мережі вимкнено: вони йдуть повз нього.</value></data>
+  <data name="Network_OffTitle" xml:space="preserve"><value>«{0}» не підключено</value></data>
+  <data name="Network_NoAddressTitle" xml:space="preserve"><value>«{0}» ще не отримав мережеву адресу</value></data>
+  <data name="Network_SettlingTitle" xml:space="preserve"><value>Підключаємося через «{0}»…</value></data>
+  <data name="Network_WaitText" xml:space="preserve"><value>Торенти зупинено; вони продовжать самі, коли він буде готовий. На іншу мережу Wintor не перемкнеться.</value></data>
+  <data name="Network_SameAddressTitle" xml:space="preserve"><value>«{0}» має ту саму адресу, що й інший адаптер</value></data>
+  <data name="Network_SameAddressText" xml:space="preserve"><value>Wintor не може їх розрізнити, тому торенти зупинено. Вони продовжать, коли інший адаптер вимкнеться або змінить адресу.</value></data>
+  <data name="Network_WeakHostTitle" xml:space="preserve"><value>Windows може надіслати трафік «{0}» через інший адаптер</value></data>
+  <data name="Network_WeakHostText" xml:space="preserve"><value>Тому торенти зупинено. Вимкніть для цього адаптера спільний доступ до інтернету (або параметр «weak host send»), і вони продовжать.</value></data>
+  <data name="Network_LeaveTitle" xml:space="preserve"><value>Більше не обмежуватися «{0}»?</value></data>
+  <data name="Network_LeaveForAnyText" xml:space="preserve"><value>Торенти підуть через ту мережу, яку вибере Windows, і інші зможуть побачити вашу справжню IP-адресу.</value></data>
+  <data name="Network_LeaveText" xml:space="preserve"><value>Торенти підуть через «{0}», і інші побачать IP-адресу цього підключення.</value></data>
+  <data name="Network_Leave" xml:space="preserve"><value>Перемкнути</value></data>
+  <data name="ConnectionBarButton.Content" xml:space="preserve"><value>Відкрити параметри</value></data>
+  <data name="IpFilterCard.Header" xml:space="preserve"><value>IP-фільтр</value></data>
+  <data name="IpFilterSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>IP-фільтр</value></data>
+  <data name="IpFilterChooseButton.Content" xml:space="preserve"><value>Вибрати файл…</value></data>
+  <data name="IpFilterChooseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Вибрати інший файл IP-фільтра</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Прочитати файл фільтра знову</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Прочитати файл фільтра знову</value></data>
+  <data name="IpFilter_Description" xml:space="preserve"><value>Торенти не з’єднуються з адресами з вибраного списку: .dat, .p2p або CIDR. На трекери фільтр не діє.</value></data>
+  <data name="IpFilter_Loading" xml:space="preserve"><value>Читаємо список…</value></data>
+  <data name="IpFilter_Lines" xml:space="preserve"><value>{0} · завантажено рядків: {1:N0}, пропущено: {2:N0}</value></data>
+  <data name="IpFilter_NotTurnedOn" xml:space="preserve"><value>Файл не читається, або в ньому немає адрес. Фільтр вимкнено.</value></data>
+  <data name="IpFilter_NotUpdated" xml:space="preserve"><value>Файл не читається, або в ньому немає адрес. Діє попередній список.</value></data>
+  <data name="IpFilter_NotLoadedTitle" xml:space="preserve"><value>Не вдалося прочитати список IP-фільтра</value></data>
+  <data name="IpFilter_NotLoadedText" xml:space="preserve"><value>Без нього торенти ні з ким не з’єднуються. Виберіть файл знову або вимкніть фільтр.</value></data>
   <data name="SettingsWindowsHeader.Text" xml:space="preserve"><value>Windows</value></data>
   <data name="StartupCard.Header" xml:space="preserve"><value>Запускати разом із Windows</value></data>
   <data name="StartupCard.Description" xml:space="preserve"><value>Під час входу в систему Wintor запускається в області сповіщень.</value></data>
