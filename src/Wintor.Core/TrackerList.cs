@@ -37,7 +37,7 @@ public static class TrackerList
         return tiers;
     }
 
-    private static bool IsTracker(string text) =>
+    public static bool IsTracker(string text) =>
         Uri.TryCreate(text, UriKind.Absolute, out Uri? uri) && uri.Scheme is ("http" or "https" or "udp") && uri.Host.Length > 0
         && !text.Any(char.IsWhiteSpace);
 }

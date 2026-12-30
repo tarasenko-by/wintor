@@ -306,6 +306,13 @@ public partial class TorrentsViewModel : ObservableObject
 
     public static bool CanLocateFiles(TorrentItemViewModel item) => item.HasMetadata && !item.IsMoving;
 
+    public Task AddTrackersAsync(string id, IReadOnlyCollection<string> urls) => RunAsync(() => _engine.AddTrackersAsync(id, urls));
+
+    public Task RemoveTrackerAsync(string id, string url) => RunAsync(() => _engine.RemoveTrackerAsync(id, url));
+
+    /// <summary>Asks the trackers for peers now. Ends when all have answered, or did not.</summary>
+    public Task AskTrackersAsync(string id) => RunAsync(() => _engine.ReannounceAsync(id));
+
     /// <summary>Per-torrent limits in KiB/s; 0 = none of its own (the global limit from Settings still applies).</summary>
     public Task SetSpeedLimitsAsync(IReadOnlyList<TorrentItemViewModel> items, int downloadKiB, int uploadKiB) =>
         RunAsync(async () =>

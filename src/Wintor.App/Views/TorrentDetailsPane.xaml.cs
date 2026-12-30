@@ -28,11 +28,10 @@ public sealed partial class TorrentDetailsPane : UserControl
 
     public TorrentDetailsViewModel ViewModel { get; } = App.Services.GetRequiredService<TorrentDetailsViewModel>();
 
-    // Through the table's view model, so a failure shows in the page's error bar like any other action.
     private async void PlayFile_Click(object sender, RoutedEventArgs e)
     {
         if (sender is Button { Tag: int index } && ViewModel.Id is { } id
-            && await App.Services.GetRequiredService<TorrentsViewModel>().PlayAsync(id, index) is { } link)
+            && await Torrents.PlayAsync(id, index) is { } link)
         {
             await NoPlayerDialog.ShowAsync(XamlRoot, link);
         }
@@ -67,6 +66,92 @@ public sealed partial class TorrentDetailsPane : UserControl
             _fileMenu.Items.Add(entry);
         }
     }
+
+    private async void AddTrackers_Click(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel.Id is not { } id)
+        {
+            return;
+        }
+
+        var input = new TextBox
+        {
+            Header = Strings.Get("TrackersDialog_Header"),
+            AcceptsReturn = true,
+            IsSpellCheckEnabled = false,
+            MinHeight = 120,
+            MaxHeight = 200,
+        };
+        AutomationProperties.SetAutomationId(input, "TrackersInput");
+        var problem = new InfoBar { IsClosable = false, Severity = InfoBarSeverity.Error, Visibility = Visibility.Collapsed };
+        AutomationProperties.SetAutomationId(problem, "TrackersProblem");
+        AutomationProperties.SetLiveSetting(problem, Microsoft.UI.Xaml.Automation.Peers.AutomationLiveSetting.Polite);
+        ContentDialog dialog = Dialogs.Prepare(new ContentDialog
+        {
+            Title = Strings.Get("TrackersDialog_Title"),
+            Content = new StackPanel { MinWidth = 400, Spacing = 12, Children = { input, problem } },
+            PrimaryButtonText = Strings.Get("TrackersDialog_Add"),
+            CloseButtonText = Strings.Get("Cancel"),
+            IsPrimaryButtonEnabled = false,
+        }, XamlRoot);
+        List<string> urls = [];
+        input.TextChanged += (_, _) =>
+        {
+            dialog.IsPrimaryButtonEnabled = !string.IsNullOrWhiteSpace(input.Text);
+            problem.IsOpen = false;
+            problem.Visibility = Visibility.Collapsed;
+        };
+        dialog.PrimaryButtonClick += (_, args) =>
+        {
+            urls = [.. TrackerList.Parse(input.Text, out string? bad).SelectMany(tier => tier)];
+            if (bad is not null)
+            {
+                args.Cancel = true;
+                problem.Message = Strings.Format("CreateDialog_BadTracker", bad);
+                problem.Visibility = Visibility.Visible;
+                problem.IsOpen = true;
+                input.Focus(FocusState.Programmatic);
+            }
+        };
+        if (await dialog.ShowQueuedAsync() == ContentDialogResult.Primary)
+        {
+            await Torrents.AddTrackersAsync(id, urls);
+        }
+    }
+
+    // Asked first: an address with a personal key is hard to get back.
+    private async void RemoveTracker_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { Tag: string url } || ViewModel.Id is not { } id)
+        {
+            return;
+        }
+
+        ContentDialog dialog = Dialogs.Prepare(new ContentDialog
+        {
+            Title = Strings.Get("RemoveTrackerDialog_Title"),
+            Content = new TextBlock { Text = url, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true },
+            PrimaryButtonText = Strings.Get("RemoveDialog_Remove"),
+            CloseButtonText = Strings.Get("Cancel"),
+        }, XamlRoot);
+        dialog.MakeDestructive();
+        if (await dialog.ShowQueuedAsync() == ContentDialogResult.Primary)
+        {
+            await Torrents.RemoveTrackerAsync(id, url);
+        }
+    }
+
+    private async void AskTrackers_Click(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel.Id is { } id)
+        {
+            ViewModel.NoteTrackersAsked();
+            await Torrents.AskTrackersAsync(id);
+        }
+    }
+
+    // Through the table's view model, so a failure shows in the page's error bar like any other action.
+    private static TorrentsViewModel Torrents => App.Services.GetRequiredService<TorrentsViewModel>();
 
     private void Tabs_SelectionChanged(SelectorBar sender, SelectorBarSelectionChangedEventArgs args) => UpdateViews();
 

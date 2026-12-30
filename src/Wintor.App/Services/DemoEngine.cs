@@ -28,7 +28,7 @@ public sealed class DemoEngine : ITorrentEngine
         public int Leechers { get; } = leechers;
         public double Phase { get; } = name.Length % 7;
         public (string Path, double Share)[] Files { get; init; } = [(name, 1)];
-        public string[] Trackers { get; init; } = ["udp://tracker.opentrackr.org:1337/announce"];
+        public string[] Trackers { get; set; } = ["udp://tracker.opentrackr.org:1337/announce"];
         public string? Label { get; init; }
         public TimeSpan Active { get; init; } = TimeSpan.FromHours(2);
         public DownloadOrder Order { get; set; } = DownloadOrder.Default;
@@ -189,6 +189,20 @@ public sealed class DemoEngine : ITorrentEngine
 
         return RecheckAsync(ids);
     }
+
+    public Task AddTrackersAsync(string id, IReadOnlyCollection<string> urls)
+    {
+        Get(id).Trackers = [.. Get(id).Trackers.Union(urls)];
+        return Task.CompletedTask;
+    }
+
+    public Task RemoveTrackerAsync(string id, string url)
+    {
+        Get(id).Trackers = [.. Get(id).Trackers.Where(t => t != url)];
+        return Task.CompletedTask;
+    }
+
+    public Task ReannounceAsync(string id) => Task.CompletedTask;
 
     private Task Begin(IReadOnlyCollection<string> ids, FileWorkKind work, string? movesTo = null)
     {

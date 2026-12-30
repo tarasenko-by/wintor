@@ -476,4 +476,13 @@
   <data name="FilesMove_NotFound" xml:space="preserve"><value>このトレントのファイルは「{0}」にありません</value></data>
   <data name="FilesMove_Different" xml:space="preserve"><value>「{0}」は別のファイルです。サイズがこのトレントと一致しません</value></data>
   <data name="Error_PlayWhileMoving" xml:space="preserve"><value>ファイルを移動中です。完了後に再生できます。</value></data>
+  <data name="AddTrackersButton.Text" xml:space="preserve"><value>トラッカーを追加…</value></data>
+  <data name="AskTrackersButton.Text" xml:space="preserve"><value>今すぐピアを問い合わせる</value></data>
+  <data name="PrivateTrackersHint.Text" xml:space="preserve"><value>プライベートトレントです。ピアは専用のトラッカーからのみ得られるため、変更できません。</value></data>
+  <data name="RemoveTrackerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>トラッカーを削除</value></data>
+  <data name="RemoveTrackerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>トラッカーを削除</value></data>
+  <data name="TrackersDialog_Title" xml:space="preserve"><value>トラッカーを追加</value></data>
+  <data name="TrackersDialog_Header" xml:space="preserve"><value>アドレス（1 行に 1 つ）</value></data>
+  <data name="TrackersDialog_Add" xml:space="preserve"><value>追加</value></data>
+  <data name="RemoveTrackerDialog_Title" xml:space="preserve"><value>このトラッカーを削除しますか？</value></data>
 </root>

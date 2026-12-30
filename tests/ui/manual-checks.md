@@ -5,6 +5,8 @@ while testing; tick them off after a look by hand. Newest on top.
 
 ## Open
 
+- [ ] **Trackers** — a private torrent of your own (Create torrent → Private): the Trackers tab has no "Add trackers…" and no
+      remove buttons, and says why. A public legal torrent: remove its tracker, add it again, "Ask for peers now", restart.
 - [ ] **Move files** — a seeding legal torrent with several files, right-click → Files → Move to another folder…: Cancel in
       the picker changes nothing. To a USB stick: a percentage, then seeding from there, the old folder is gone. Pull the
       stick out on the way: a message, the torrent goes on from the old folder. Play a video of it in VLC and move it on the
