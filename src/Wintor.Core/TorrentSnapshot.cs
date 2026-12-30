@@ -7,6 +7,12 @@ public enum TorrentStatus
 
     /// <summary>Waits in the download queue (Core/DownloadQueue) for a free slot; stopped until then.</summary>
     Queued,
+
+    /// <summary>
+    /// Should run, but the network the user chose for torrents is not there (<see cref="NetworkStatus"/> says why);
+    /// goes on by itself when it is back.
+    /// </summary>
+    WaitingForNetwork,
     Starting,
     FetchingMetadata,
     Checking,

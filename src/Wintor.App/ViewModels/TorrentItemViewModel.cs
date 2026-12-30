@@ -141,6 +141,7 @@ public partial class TorrentItemViewModel(string id) : ObservableObject
             StatusGroup.Downloading => HugeIconKind.Download01,
             StatusGroup.Seeding => HugeIconKind.Upload01,
             StatusGroup.Queued => HugeIconKind.Clock01,
+            StatusGroup.WaitingForNetwork => HugeIconKind.NoInternet,
             StatusGroup.Preparing => HugeIconKind.Loading03,
             StatusGroup.Paused => HugeIconKind.Pause,
             StatusGroup.Stopped => HugeIconKind.Stop,

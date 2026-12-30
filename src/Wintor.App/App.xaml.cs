@@ -155,7 +155,10 @@ public partial class App : Application
 
         return new ServiceCollection()
             .AddSingleton(settings)
-            .AddSingleton<ITorrentEngine>(_ => demo ?? (ITorrentEngine)new MonoTorrentEngine(settings.ToEngineOptions()))
+            .AddSingleton<ITorrentEngine>(_ => demo ?? (ITorrentEngine)new MonoTorrentEngine(settings.ToEngineOptions())
+            {
+                Log = (message, exception) => Log.Write("network", message, exception),
+            })
             .AddSingleton<NotificationService>()
             .AddSingleton<StoreReview>()
             .AddSingleton(history)

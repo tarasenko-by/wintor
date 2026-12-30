@@ -6,6 +6,7 @@ public class StatusGroupTests
     [InlineData(TorrentStatus.Downloading, 0.5, StatusGroup.Downloading)]
     [InlineData(TorrentStatus.Seeding, 1, StatusGroup.Seeding)]
     [InlineData(TorrentStatus.Queued, 0, StatusGroup.Queued)]
+    [InlineData(TorrentStatus.WaitingForNetwork, 1, StatusGroup.WaitingForNetwork)]
     [InlineData(TorrentStatus.Starting, 0.5, StatusGroup.Preparing)]
     [InlineData(TorrentStatus.FetchingMetadata, 0, StatusGroup.Preparing)]
     [InlineData(TorrentStatus.Checking, 1, StatusGroup.Preparing)]

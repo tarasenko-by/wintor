@@ -6,6 +6,7 @@ using MonoTorrent.Connections;
 using MonoTorrent.PiecePicking;
 using MonoTorrent.Trackers;
 using Wintor.Core;
+using Wintor.Engine.MonoTorrent.Network;
 
 namespace Wintor.Engine.MonoTorrent;
 
@@ -36,6 +37,14 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
     private readonly StartStopRooms _rooms = new();
     private volatile bool _closing;
 
+    // Every socket and DNS query of the engine goes through it.
+    private EngineNetwork? _network;
+
+    // There is no network torrents may use: they all stay stopped, whatever is wanted of them, and what is wanted stays
+    // as it is. Until InitializeAsync has read what is wanted (_loaded), a network that comes back only lifts this.
+    private bool _held = true;
+    private bool _loaded;
+
     // One writer at a time, and only what changed since the last time.
     private readonly SemaphoreSlim _filesLock = new(1, 1);
     private HashSet<string> _savedPausedIds = [];
@@ -48,6 +57,9 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
     // Torrents whose downloaded files vanished (folder deleted or moved). MonoTorrent would quietly start over from
     // zero, so they are held back and shown as a problem; resuming one rechecks and downloads what is gone.
     private readonly HashSet<string> _missingIds = [];
+
+    // Those of them the user started while there was no network.
+    private readonly HashSet<string> _downloadAgainIds = [];
 
     // MonoTorrent loads a torrent's piece map only when it starts, so we remember which torrents had data.
     private HashSet<string> _hadDataIds = [];
@@ -79,6 +91,25 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
 
     private string HadDataPath => Path.Combine(_options.DataDirectory, "had-data.txt");
 
+    /// <summary>Where failures go that no caller waits for.</summary>
+    public Action<string, Exception?>? Log { get; init; }
+
+    // Tests plug adapters in and out.
+    internal INetworkAdapters? Adapters { get; init; }
+
+    internal IAdapterDns? Dns { get; init; }
+
+    internal TimeSpan? SettleTime { get; init; }
+
+    internal TimeSpan? CheckInterval { get; init; }
+
+    internal NetworkGate? Gate => _network?.Gate;
+
+    public event Action<NetworkStatus>? NetworkStatusChanged;
+
+    public NetworkStatus NetworkStatus => _network?.Status
+        ?? (_options.Binding is { } binding ? new NetworkStatus(NetworkState.WaitingForAdapter, binding) : NetworkStatus.Unrestricted);
+
     private ClientEngine Engine =>
         _engine ?? throw new InvalidOperationException("Call InitializeAsync first.");
 
@@ -90,26 +121,46 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         }
 
         Directory.CreateDirectory(_options.DataDirectory);
-        EngineSettings settings = CreateSettings();
+        var network = new EngineNetwork(HoldAllAsync, ResumeAllAsync, Adapters, Dns, Log, SettleTime, CheckInterval);
+        network.StatusChanged += status => NetworkStatusChanged?.Invoke(status);
+        _network = network;
+        try
+        {
+            await InitializeAsync(network, cancellationToken);
+        }
+        catch when (_engine is null)
+        {
+            _network = null;
+            await network.DisposeAsync();
+            throw;
+        }
+    }
 
+    private async Task InitializeAsync(EngineNetwork network, CancellationToken cancellationToken)
+    {
+        // Before the engine exists: it must not do anything on a network that was not chosen.
+        network.Gate.Filter = _options.IpFilter;
+        await network.ConfigureAsync(_options.Binding);
+
+        EngineSettings settings = CreateSettings();
         ClientEngine engine;
         if (File.Exists(StatePath))
         {
             try
             {
-                engine = await ClientEngine.RestoreStateAsync(StatePath);
+                engine = await ClientEngine.RestoreStateAsync(StatePath, network.Factories);
                 await engine.UpdateSettingsAsync(settings);
             }
             catch (Exception)
             {
                 // A corrupt state file must not prevent the app from starting; keep it for diagnosis.
                 File.Move(StatePath, StatePath + ".corrupt", overwrite: true);
-                engine = new ClientEngine(settings);
+                engine = new ClientEngine(settings, network.Factories);
             }
         }
         else
         {
-            engine = new ClientEngine(settings);
+            engine = new ClientEngine(settings, network.Factories);
         }
 
         cancellationToken.ThrowIfCancellationRequested();
@@ -134,10 +185,119 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
             {
                 _missingIds.Add(id);
             }
-            else if (manager.State == TorrentState.Stopped && !_pausedIds.Contains(id) && !_queuedIds.Contains(id))
+        }
+
+        lock (_idsLock)
+        {
+            // From here on a network that comes back starts them itself.
+            _loaded = true;
+        }
+
+        foreach (TorrentManager manager in Managers())
+        {
+            SemaphoreSlim gate = GateOf(IdOf(manager));
+            await gate.WaitAsync();
+            try
             {
-                await manager.StartAsync();
+                await StartIfWantedAsync(IdOf(manager), manager);
+            }
+            finally
+            {
+                gate.Release();
+            }
+        }
+    }
+
+    /// <summary>The network went away: stops every torrent, but not for good.</summary>
+    private Task HoldAllAsync()
+    {
+        lock (_idsLock)
+        {
+            _held = true;
+        }
+
+        // Paused ones too when they are in the middle of a check, and failed ones: MonoTorrent opens its listeners and
+        // DHT anew, on the new address, only when it starts the first torrent after all were stopped.
+        return _engine is null ? Task.CompletedTask : ForEachAsync(PresentIds(), _ => { }, SettleAsync, () => Task.CompletedTask);
+    }
+
+    /// <summary>There is a network again: starts the torrents that are wanted running.</summary>
+    private Task ResumeAllAsync()
+    {
+        lock (_idsLock)
+        {
+            _held = false;
+            if (!_loaded)
+            {
+                return Task.CompletedTask;
+            }
+        }
+
+        List<string> ids = PresentIds().Where(id => LookUp(id) is { Wanted: Wanted.Running, Missing: false }).ToList();
+        return ForEachAsync(ids, _ => { }, StartIfWantedAsync, () => Task.CompletedTask);
+    }
+
+    private List<string> PresentIds()
+    {
+        List<string> ids = Managers().Select(IdOf).ToList();
+        lock (_idsLock)
+        {
+            return ids.Where(id => !_removingIds.Contains(id)).ToList();
+        }
+    }
+
+    /// <summary>
+    /// Starts a torrent nobody clicked, at launch and when the network is back. One whose files are gone waits for the
+    /// user instead. Only for the holder of the torrent's gate.
+    /// </summary>
+    private async Task StartIfWantedAsync(string id, TorrentManager manager)
+    {
+        if (_closing || manager.State != TorrentState.Stopped || !Managers().Contains(manager))
+        {
+            return;
+        }
+
+        bool downloadAgain;
+        lock (_idsLock)
+        {
+            downloadAgain = _downloadAgainIds.Contains(id);
+        }
+
+        if (!downloadAgain && FilesMissing(manager))
+        {
+            lock (_idsLock)
+            {
+                _missingIds.Add(id);
+            }
+        }
+
+        // Looked up last: whoever holds or removes torrents after this waits at the gate and stops it again.
+        if (LookUp(id) is not { Wanted: Wanted.Running, Missing: false, Held: false })
+        {
+            return;
+        }
+
+        if (downloadAgain)
+        {
+            await StartNowAsync(manager, id);
+        }
+        else
+        {
+            await _rooms.RunStartAsync(manager.StartAsync);
+            lock (_idsLock)
+            {
                 _startedIds.Add(id);
+            }
+        }
+    }
+
+    private bool IsHeld
+    {
+        get
+        {
+            lock (_idsLock)
+            {
+                return _held;
             }
         }
     }
@@ -161,6 +321,14 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
     public async Task ApplyOptionsAsync(EngineOptions options)
     {
         _options = options;
+        if (_network is { } network)
+        {
+            // First: choosing an adapter closes the old network at once, and new settings may open new sockets. Also
+            // while the engine is still loading, or it would go on with the old choice.
+            network.Gate.Filter = options.IpFilter;
+            await network.ConfigureAsync(options.Binding);
+        }
+
         if (_engine is not null)
         {
             await _engine.UpdateSettingsAsync(CreateSettings());
@@ -266,6 +434,12 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         if (fileIndex < 0 || fileIndex >= manager.Files.Count)
         {
             throw new ArgumentOutOfRangeException(nameof(fileIndex));
+        }
+
+        if (IsHeld)
+        {
+            // It could not start, and a player would wait for a link that gives nothing.
+            throw new InvalidOperationException("Torrents are waiting for the network.");
         }
 
         // MonoTorrent streams one file per torrent; the previous link ends.
@@ -421,6 +595,7 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
                     lock (_idsLock)
                     {
                         _missingIds.Remove(id);
+                        _downloadAgainIds.Remove(id);
                         _pausedIds.Remove(id);
                         _queuedIds.Remove(id);
                         _startedIds.Remove(id);
@@ -464,6 +639,14 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
                 }
 
                 Want(id, wanted);
+                if (_held && wanted == Wanted.Running)
+                {
+                    // Asked for by hand, so it starts with the others although its files are gone.
+                    if (_missingIds.Remove(id))
+                    {
+                        _downloadAgainIds.Add(id);
+                    }
+                }
             },
             async (id, manager) =>
             {
@@ -582,9 +765,11 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         {
             TorrentState state = manager.State;
             bool removing;
+            bool held;
             lock (_idsLock)
             {
                 removing = _removingIds.Contains(id);
+                held = _held;
             }
 
             if (_closing && !removing)
@@ -592,7 +777,9 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
                 return;
             }
 
-            Wanted wanted = removing ? Wanted.Queued : WantedOf(id);
+            // Without a network, as when removing: stopped for real, whatever it was doing.
+            bool mustStop = removing || held;
+            Wanted wanted = mustStop ? Wanted.Queued : WantedOf(id);
             bool running = state is not (TorrentState.Stopped or TorrentState.Error or TorrentState.Paused or TorrentState.HashingPaused);
             if (state == TorrentState.Stopping)
             {
@@ -634,7 +821,7 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
                 await Task.Delay(20);
             }
             else if (running || state == TorrentState.Paused
-                || (wanted == Wanted.Queued && state == TorrentState.HashingPaused) || (removing && state == TorrentState.Error))
+                || (wanted == Wanted.Queued && state == TorrentState.HashingPaused) || (mustStop && state == TorrentState.Error))
             {
                 lookAgain |= state is TorrentState.Hashing or TorrentState.Starting;
                 await StopNowAsync(manager);
@@ -688,6 +875,7 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         lock (_idsLock)
         {
             _missingIds.Remove(id);
+            _downloadAgainIds.Remove(id);
             _startedIds.Add(id);
         }
     }
@@ -709,12 +897,12 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
 
     private Wanted WantedOf(string id) => LookUp(id).Wanted;
 
-    private (Wanted Wanted, bool Switching, bool Missing) LookUp(string id)
+    private (Wanted Wanted, bool Switching, bool Missing, bool Held) LookUp(string id)
     {
         lock (_idsLock)
         {
             Wanted wanted = _queuedIds.Contains(id) ? Wanted.Queued : _pausedIds.Contains(id) ? Wanted.Paused : Wanted.Running;
-            return (wanted, _switching.ContainsKey(id), _missingIds.Contains(id));
+            return (wanted, _switching.ContainsKey(id), _missingIds.Contains(id), _held);
         }
     }
 
@@ -772,9 +960,10 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
                     await _engine.SaveStateAsync(StatePath);
                     break;
                 }
-                catch (IOException) when (attempt < 10)
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException && attempt < 10)
                 {
-                    // It also writes what every torrent has, and trips over one that is writing the same file as it starts.
+                    // It also writes what every torrent has, and trips over one that is writing the same file as it starts,
+                    // or deleting it: Windows then says "access denied".
                     await Task.Delay(50);
                 }
             }
@@ -826,7 +1015,7 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
             await SaveIdsAsync();
             await SaveStateAsync();
         }
-        catch (IOException)
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             // It is saved after every change too, so there is an earlier one; the torrents must still stop.
         }
@@ -844,6 +1033,9 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         {
             _engine.Dispose();
             _engine = null;
+
+            // Last: until here it carried the goodbyes to the trackers. Those still waiting for an answer end now.
+            await _network!.DisposeAsync();
         }
     }
 
@@ -962,7 +1154,17 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         }
         else
         {
-            await _rooms.RunStartAsync(manager.StartAsync);
+            string id = IdOf(manager);
+            SemaphoreSlim gate = GateOf(id);
+            await gate.WaitAsync();
+            try
+            {
+                await StartIfWantedAsync(id, manager);
+            }
+            finally
+            {
+                gate.Release();
+            }
         }
     }
 
@@ -1017,8 +1219,8 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
             }
         }
 
-        // Paused or queued meanwhile: that action waits at the gate and has nothing left to stop.
-        if (resume && WantedOf(IdOf(manager)) == Wanted.Running)
+        // Paused, queued or without a network meanwhile: that action waits at the gate and has nothing left to stop.
+        if (resume && WantedOf(IdOf(manager)) == Wanted.Running && !IsHeld)
         {
             await StartNowAsync(manager, IdOf(manager));
         }
@@ -1137,8 +1339,8 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         }
 
         var now = TimeSpan.FromMilliseconds(Environment.TickCount64);
-        (Wanted wanted, bool switching, bool missing) = LookUp(id);
-        TorrentStatus status = StatusOf(manager.State, wanted, switching, missing);
+        (Wanted wanted, bool switching, bool missing, bool held) = LookUp(id);
+        TorrentStatus status = StatusOf(manager.State, wanted, switching, missing, held);
         return new(
             Id: id,
             Name: manager.Name,
@@ -1167,9 +1369,15 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
     /// <summary>
     /// MonoTorrent has no queue and restores every torrent as stopped, so a stopped torrent reads as what the user or
     /// the queue made it. While it is on its way there, it already shows as what was asked for.
+    /// Without a network the ones that should run wait for it.
     /// </summary>
-    private static TorrentStatus StatusOf(TorrentState state, Wanted wanted, bool switching, bool missing)
+    private static TorrentStatus StatusOf(TorrentState state, Wanted wanted, bool switching, bool missing, bool held)
     {
+        if (held && wanted == Wanted.Running && !missing)
+        {
+            return TorrentStatus.WaitingForNetwork;
+        }
+
         if (switching && wanted == Wanted.Running)
         {
             return state is TorrentState.Stopped or TorrentState.Stopping or TorrentState.Paused or TorrentState.HashingPaused or TorrentState.Error

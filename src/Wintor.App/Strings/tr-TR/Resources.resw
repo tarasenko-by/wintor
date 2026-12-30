@@ -50,6 +50,7 @@
   <data name="Status_Stopped" xml:space="preserve"><value>Durduruldu</value></data>
   <data name="Status_Paused" xml:space="preserve"><value>Duraklatıldı</value></data>
   <data name="Status_Queued" xml:space="preserve"><value>Sırada</value></data>
+  <data name="Status_WaitingForNetwork" xml:space="preserve"><value>Ağ bekleniyor…</value></data>
   <data name="Status_Starting" xml:space="preserve"><value>Başlatılıyor…</value></data>
   <data name="Status_FetchingMetadata" xml:space="preserve"><value>Dosya listesi alınıyor…</value></data>
   <data name="Status_Checking" xml:space="preserve"><value>Dosyalar denetleniyor…</value></data>

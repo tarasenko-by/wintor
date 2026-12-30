@@ -9,8 +9,17 @@ public interface ITorrentEngine : IAsyncDisposable
     /// <summary>Loads saved torrents and starts listening for peers.</summary>
     Task InitializeAsync(CancellationToken cancellationToken = default);
 
-    /// <summary>Applies changed limits and port while running.</summary>
+    /// <summary>Applies changed limits, port, network adapter and IP filter while running.</summary>
     Task ApplyOptionsAsync(EngineOptions options);
+
+    /// <summary>
+    /// The network torrents use, or why they wait for it (<see cref="TorrentStatus.WaitingForNetwork"/>). Starting,
+    /// pausing and queueing work meanwhile and take effect when it is there.
+    /// </summary>
+    NetworkStatus NetworkStatus { get; }
+
+    /// <summary>Raised on any thread.</summary>
+    event Action<NetworkStatus>? NetworkStatusChanged;
 
     /// <summary>
     /// Adds a magnet link and starts it, or with <paramref name="queued"/> holds it back as <see cref="QueueAsync"/> does.

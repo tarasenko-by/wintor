@@ -50,6 +50,7 @@
   <data name="Status_Stopped" xml:space="preserve"><value>已停止</value></data>
   <data name="Status_Paused" xml:space="preserve"><value>已暂停</value></data>
   <data name="Status_Queued" xml:space="preserve"><value>排队中</value></data>
+  <data name="Status_WaitingForNetwork" xml:space="preserve"><value>正在等待网络…</value></data>
   <data name="Status_Starting" xml:space="preserve"><value>正在启动…</value></data>
   <data name="Status_FetchingMetadata" xml:space="preserve"><value>正在获取文件列表…</value></data>
   <data name="Status_Checking" xml:space="preserve"><value>正在检查文件…</value></data>

@@ -50,6 +50,7 @@
   <data name="Status_Stopped" xml:space="preserve"><value>Arrestato</value></data>
   <data name="Status_Paused" xml:space="preserve"><value>In pausa</value></data>
   <data name="Status_Queued" xml:space="preserve"><value>In coda</value></data>
+  <data name="Status_WaitingForNetwork" xml:space="preserve"><value>In attesa della rete…</value></data>
   <data name="Status_Starting" xml:space="preserve"><value>Avvio…</value></data>
   <data name="Status_FetchingMetadata" xml:space="preserve"><value>Recupero file…</value></data>
   <data name="Status_Checking" xml:space="preserve"><value>Verifica file…</value></data>

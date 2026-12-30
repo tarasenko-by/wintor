@@ -13,4 +13,10 @@ public sealed class EngineOptions
 
     /// <summary>Bytes per second; 0 means unlimited.</summary>
     public int MaxUploadRate { get; init; }
+
+    /// <summary>The only network adapter torrents may use; null lets Windows choose, as for any other app.</summary>
+    public NetworkBinding? Binding { get; init; }
+
+    /// <summary>Addresses torrents do not talk to. Trackers are not filtered.</summary>
+    public IpFilter IpFilter { get; init; } = IpFilter.Empty;
 }

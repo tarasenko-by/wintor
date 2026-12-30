@@ -50,6 +50,7 @@
   <data name="Status_Stopped" xml:space="preserve"><value>停止済み</value></data>
   <data name="Status_Paused" xml:space="preserve"><value>一時停止中</value></data>
   <data name="Status_Queued" xml:space="preserve"><value>待機中</value></data>
+  <data name="Status_WaitingForNetwork" xml:space="preserve"><value>ネットワークを待機中…</value></data>
   <data name="Status_Starting" xml:space="preserve"><value>開始中…</value></data>
   <data name="Status_FetchingMetadata" xml:space="preserve"><value>ファイル一覧を取得中…</value></data>
   <data name="Status_Checking" xml:space="preserve"><value>ファイルを確認中…</value></data>

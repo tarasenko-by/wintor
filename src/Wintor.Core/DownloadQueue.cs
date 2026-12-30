@@ -28,10 +28,13 @@ public static class DownloadQueue
     /// <summary>The most a user can set; more than this is not a queue any more.</summary>
     public const int MaxLimit = 100;
 
-    /// <summary>Downloading now, so it takes a slot. A queued torrent does not: it is waiting for one.</summary>
+    /// <summary>
+    /// Downloading now, so it takes a slot. A queued torrent does not: it is waiting for one. One that waits for the
+    /// network keeps its slot, or the queue would start everything while nothing can download.
+    /// </summary>
     public static bool IsActive(TorrentSnapshot t) =>
         t.Status is TorrentStatus.Downloading or TorrentStatus.FetchingMetadata
-        || (t.Status is TorrentStatus.Starting or TorrentStatus.Checking && !t.IsComplete);
+        || (t.Status is TorrentStatus.Starting or TorrentStatus.Checking or TorrentStatus.WaitingForNetwork && !t.IsComplete);
 
     /// <summary>
     /// What to start and what to hold back so that at most <paramref name="limit"/> torrents download; 0 or less
@@ -66,7 +69,8 @@ public static class DownloadQueue
                     break;
                 }
 
-                if (t.Status is TorrentStatus.Downloading or TorrentStatus.FetchingMetadata && !forced.Contains(t.Id))
+                if (t.Status is TorrentStatus.Downloading or TorrentStatus.FetchingMetadata or TorrentStatus.WaitingForNetwork
+                    && !t.IsComplete && !forced.Contains(t.Id))
                 {
                     hold.Add(t.Id);
                     unforced--;
