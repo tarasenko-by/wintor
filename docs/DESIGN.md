@@ -129,11 +129,21 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
   - **File priorities** (Don't download, Low, Normal, High; Normal unless the user says otherwise): a box on every row of
     the Files tab and the row menu, both for the whole selection when the row is part of it. In the add dialog the
     tick is "download or not" and a quiet box next to the size has the other three.
-  - **"Check files"** (row menu, one or several torrents) reads what is on the disk again and corrects the progress. One
+  - **"Files"** (submenu of the row menu, as these are rarely needed): check, move, find. What is going on has its "Stop"
+    in the row menu itself, and "Find moved files…" is there too when files are missing.
+  - **"Check files"** (one or several torrents) reads what is on the disk again and corrects the progress. One
     torrent is checked at a time, as they would only slow each other down on one disk; the others read "Waiting to check
     files". The bar shows how far the check is. It asks nothing, as it deletes nothing. Afterwards the torrent goes back to
     what it did: paused, queued, downloading or seeding. "Stop checking files" keeps what was known before, and
     closing Wintor on the way starts the check again next time. A check brings no "Download finished" notification.
+  - **"Move to another folder…"** (one or several) starts as soon as a folder is picked: the files that are there move, and
+    the rest is downloaded to the new place. One torrent at a time, with progress; paused and queued ones stay so. No file is
+    ever replaced, and the old files go only after the new ones are complete, so stopping, a full disk, a file open in a
+    player or a power cut leave every file in one of the two places. On the same drive it is a rename; to another drive an
+    open file is no obstacle, its old copy is deleted later. If a torrent cannot move, the message names the file and why.
+  - **"Find moved files…"** is for files the user moved. It takes the folder that holds them or the torrent's own folder,
+    also a renamed one, then checks them. A folder without them, or with a file of another size, is refused, because the
+    torrent would write into somebody else's file.
   - Problems are said in plain words with the way out, not as exception text: "Files not found — resume to
     download them again", "Not enough disk space — free some and resume" (`TorrentProblem`). Resume fixes each
     of them. No network shows one warning `InfoBar` above the table instead of every row looking stuck.

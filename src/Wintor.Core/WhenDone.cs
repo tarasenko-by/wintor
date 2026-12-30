@@ -91,6 +91,6 @@ public sealed class WhenDoneWatch
     /// <summary>Uploading a finished torrent, or about to (a finished one starting, being checked or waiting for the network).</summary>
     public static bool IsSeeding(TorrentSnapshot t) =>
         t.Status == TorrentStatus.Seeding
-        || (t.Status is TorrentStatus.Starting or TorrentStatus.Checking or TorrentStatus.WaitingForNetwork
-            && t.IsComplete && t.Recheck is not { ThenRuns: false });
+        || (t.Status is TorrentStatus.Starting or TorrentStatus.Checking or TorrentStatus.Moving or TorrentStatus.WaitingForNetwork
+            && t.IsComplete && t.FileWork is not { ThenRuns: false });
 }

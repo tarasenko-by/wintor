@@ -73,7 +73,7 @@ public static class TorrentQuery
     {
         TorrentStatus.Downloading => 0,
         TorrentStatus.FetchingMetadata or TorrentStatus.Starting => 1,
-        TorrentStatus.Checking => 2,
+        TorrentStatus.Checking or TorrentStatus.Moving => 2,
         TorrentStatus.Queued or TorrentStatus.WaitingForNetwork => 3,
         TorrentStatus.Seeding => 4,
         TorrentStatus.Paused => 5,

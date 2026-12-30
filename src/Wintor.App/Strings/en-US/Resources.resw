@@ -463,4 +463,17 @@
   <data name="Menu_CheckFiles" xml:space="preserve"><value>Check files</value></data>
   <data name="Menu_StopChecking" xml:space="preserve"><value>Stop checking files</value></data>
   <data name="Status_CheckWaiting" xml:space="preserve"><value>Waiting to check files</value></data>
+  <data name="Menu_Files" xml:space="preserve"><value>Files</value></data>
+  <data name="Menu_MoveFiles" xml:space="preserve"><value>Move to another folder…</value></data>
+  <data name="Menu_LocateFiles" xml:space="preserve"><value>Find moved files…</value></data>
+  <data name="Menu_StopMoving" xml:space="preserve"><value>Stop moving files</value></data>
+  <data name="Status_Moving" xml:space="preserve"><value>Moving files…</value></data>
+  <data name="Status_MoveWaiting" xml:space="preserve"><value>Waiting to move files</value></data>
+  <data name="FilesMove_AlreadyThere" xml:space="preserve"><value>“{0}” already exists, and Wintor does not replace files. If it belongs to this torrent, choose Files → Find moved files.</value></data>
+  <data name="FilesMove_DiskFull" xml:space="preserve"><value>The drive is full. The files stay where they were.</value></data>
+  <data name="FilesMove_InUse" xml:space="preserve"><value>“{0}” is open in another program. Close it there and try again.</value></data>
+  <data name="FilesMove_NoAccess" xml:space="preserve"><value>No access to “{0}”</value></data>
+  <data name="FilesMove_NotFound" xml:space="preserve"><value>This torrent’s files are not in “{0}”</value></data>
+  <data name="FilesMove_Different" xml:space="preserve"><value>“{0}” is another file: its size does not match this torrent</value></data>
+  <data name="Error_PlayWhileMoving" xml:space="preserve"><value>The files are being moved. Play them when that is done.</value></data>
 </root>

@@ -51,10 +51,7 @@ public sealed partial class MonoTorrentEngine
     private void EndCheck(string id)
     {
         _checkIds.Remove(id);
-        if (_check is { } check && check.Id == id)
-        {
-            check.IsEnded = true;
-        }
+        InterruptCheck(id);
     }
 
     /// <summary>Breaks off the check that is underway; its torrent stays on the list and is checked again later.</summary>
@@ -66,6 +63,15 @@ public sealed partial class MonoTorrentEngine
             {
                 check.IsEnded = true;
             }
+        }
+    }
+
+    /// <summary>The same for one torrent, by the holder of <see cref="_idsLock"/>.</summary>
+    private void InterruptCheck(string id)
+    {
+        if (_check is { } check && check.Id == id)
+        {
+            check.IsEnded = true;
         }
     }
 
@@ -88,6 +94,12 @@ public sealed partial class MonoTorrentEngine
         {
             while (IsToBeChecked(id) && !_closing)
             {
+                if (IsToBeMoved(id))
+                {
+                    await Task.Delay(100);
+                    continue;
+                }
+
                 // Looks up now and then, because its check may be called off meanwhile.
                 if (!await _checkRoom.WaitAsync(100))
                 {
@@ -174,7 +186,7 @@ public sealed partial class MonoTorrentEngine
         var check = new FileCheck(id, SelectedProgress(manager) / 100.0);
         lock (_idsLock)
         {
-            if (!_checkIds.Contains(id) || _holding > 0 || _closing)
+            if (!_checkIds.Contains(id) || _moveJobs.ContainsKey(id) || _holding > 0 || _closing)
             {
                 return;
             }
@@ -246,8 +258,4 @@ public sealed partial class MonoTorrentEngine
             }
         }
     }
-
-    /// <summary>For the holder of <see cref="_idsLock"/>.</summary>
-    private Recheck? RecheckOf(string id, bool thenRuns) =>
-        _checkIds.Contains(id) ? new Recheck(_check is { } check && check.Id == id ? check.Progress : null, thenRuns) : null;
 }

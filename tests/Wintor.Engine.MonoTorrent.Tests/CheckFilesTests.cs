@@ -35,9 +35,9 @@ public sealed class CheckFilesTests : IDisposable
         TorrentSnapshot meanwhile = engine.GetSnapshots().Single();
         Assert.Equal(TorrentStatus.Checking, meanwhile.Status);
         Assert.True(meanwhile.IsComplete);
-        Assert.Equal(before == TorrentStatus.Seeding, meanwhile.Recheck!.ThenRuns);
+        Assert.Equal(before == TorrentStatus.Seeding, meanwhile.FileWork!.ThenRuns);
         await checking;
-        await WaitUntilAsync(() => engine.GetSnapshots().Single() is { Progress: 1, Recheck: null } s && s.Status == before);
+        await WaitUntilAsync(() => engine.GetSnapshots().Single() is { Progress: 1, FileWork: null } s && s.Status == before);
 
         // One byte is.
         await using (FileStream file = File.Open(PathOf("a"), FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite))
@@ -68,7 +68,7 @@ public sealed class CheckFilesTests : IDisposable
         {
             IReadOnlyList<TorrentSnapshot> snapshots = engine.GetSnapshots();
             Assert.All(snapshots, s => Assert.True(s.IsComplete));
-            List<double> underway = snapshots.Where(s => s.Recheck?.Progress is not null).Select(s => s.Recheck!.Progress!.Value).ToList();
+            List<double> underway = snapshots.Where(s => s.FileWork?.Progress is not null).Select(s => s.FileWork!.Progress!.Value).ToList();
             Assert.True(underway.Count <= 1, "Several at once.");
             progress.AddRange(underway);
             await Task.Delay(10);
@@ -99,7 +99,7 @@ public sealed class CheckFilesTests : IDisposable
 
         await (pause ? engine.PauseAsync(id) : engine.CancelRecheckAsync([id]));
         await checking;
-        await WaitUntilAsync(() => engine.GetSnapshots().Single(s => s.Id == id) is { Progress: 1, Recheck: null } s
+        await WaitUntilAsync(() => engine.GetSnapshots().Single(s => s.Id == id) is { Progress: 1, FileWork: null } s
             && s.Status == (pause ? TorrentStatus.Paused : TorrentStatus.Seeding));
     }
 
@@ -121,7 +121,7 @@ public sealed class CheckFilesTests : IDisposable
         TorrentSnapshot snapshot = restarted.GetSnapshots().Single();
         Assert.Equal(TorrentStatus.Checking, snapshot.Status);
         Assert.True(snapshot.IsComplete);
-        await WaitUntilAsync(() => restarted.GetSnapshots().Single() is { Status: TorrentStatus.Paused, IsComplete: true, Recheck: null });
+        await WaitUntilAsync(() => restarted.GetSnapshots().Single() is { Status: TorrentStatus.Paused, IsComplete: true, FileWork: null });
     }
 
     [Fact]
@@ -178,7 +178,7 @@ public sealed class CheckFilesTests : IDisposable
             Assert.Equal(id, error.Failures.Single().Id);
         }
 
-        Assert.True(engine.GetSnapshots().Single() is { Status: TorrentStatus.Paused, IsComplete: true, Recheck: null });
+        Assert.True(engine.GetSnapshots().Single() is { Status: TorrentStatus.Paused, IsComplete: true, FileWork: null });
     }
 
     [Fact]
@@ -194,7 +194,7 @@ public sealed class CheckFilesTests : IDisposable
     }
 
     private static bool Underway(MonoTorrentEngine engine, string id) =>
-        engine.GetSnapshots().Single(s => s.Id == id).Recheck?.Progress > 0;
+        engine.GetSnapshots().Single(s => s.Id == id).FileWork?.Progress > 0;
 
     private static IEnumerable<TorrentStatus> StatusesOf(MonoTorrentEngine engine, string[] ids) =>
         ids.Select(id => engine.GetSnapshots().Single(s => s.Id == id).Status);

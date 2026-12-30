@@ -104,7 +104,7 @@ public sealed class EngineOnNetworkTests : IDisposable
         string other = await engine.AddMagnetAsync(OtherMagnet, swarm.Root);
 
         Task checking = engine.RecheckAsync([id]);
-        await WaitAsync(() => engine.GetSnapshots().Single(s => s.Id == id).Recheck?.Progress > 0);
+        await WaitAsync(() => engine.GetSnapshots().Single(s => s.Id == id).FileWork?.Progress > 0);
         _adapters.Set();
         await WaitAsync(() => StatusOf(engine, other) == TorrentStatus.WaitingForNetwork);
         Assert.Equal(TorrentStatus.Checking, StatusOf(engine, id));
