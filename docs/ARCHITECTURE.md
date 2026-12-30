@@ -25,6 +25,7 @@ You can work on one layer without knowing the others. A new engine feature is: a
 | `Core/TorrentDetails.cs` | Files, peers, trackers and piece maps for the details pane |
 | `Core/TorrentProblem.cs` | Failures the UI can explain (files missing, disk full, no access) |
 | `Core/SpeedSchedule.cs` | Which pair of speed limits applies now: the schedule, the choice made by hand, clock and time zone changes |
+| `Core/KeepAwakeWatch.cs` | When the PC must not go to sleep by itself; `App/Services/KeepAwakeService` asks Windows |
 | `Core/TorrentQuery.cs`, `Formatting.cs`, `TorrentInput.cs`, `RateMeter.cs` | Filtering/sorting, human-readable sizes and speeds, magnet/file detection, payload speed |
 | `Engine.MonoTorrent/MonoTorrentEngine.cs` | The adapter: state files, start/pause bookkeeping (many torrents side by side; `StartStopRooms` keeps starts and stops apart), mapping MonoTorrent types to Core records |
 | `Engine.MonoTorrent/Network` | `NetworkGate`: the only source of the engine's sockets and DNS answers, tied to the chosen adapter or not. `EngineNetwork` watches the adapter, closes the gate at once when it goes away and has the adapter hold and resume its torrents. Never create a `ClientEngine` without its `Factories` |

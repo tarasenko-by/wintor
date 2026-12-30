@@ -82,6 +82,12 @@ public sealed class AppSettings
     /// <summary>Closing the window keeps Wintor seeding in the notification area.</summary>
     public bool CloseToTray { get; set; } = true;
 
+    /// <summary>
+    /// The PC does not go to sleep by itself while torrents download, unless it runs on battery. On by default: people
+    /// leave a download running overnight and expect it to be there in the morning.
+    /// </summary>
+    public bool KeepAwake { get; set; } = true;
+
     public TrayIconStyle TrayIcon { get; set; } = TrayIconStyle.Color;
 
     public bool NotifyWhenComplete { get; set; } = true;

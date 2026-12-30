@@ -50,6 +50,12 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
   - By hand with a schedule: holds until the schedule itself next turns the limits on or off. Turned off during the
     period, they come back with the next period; turned on early, they run into the period and end with it.
   - Changing the schedule drops the choice made by hand.
+- **Keeping the PC awake** (Settings → Windows, on by default; `Core/KeepAwakeWatch`): while something downloads or
+  waits in the download queue, the PC does not go to sleep by itself. The screen may turn off, and on battery the PC sleeps
+  as always, which is why one switch is enough. Paused, stopped and failed torrents and seeding do not count, and after 30
+  minutes without a byte the PC is let go: a torrent without seeds must not keep it on for good. "When done" is not
+  disturbed: the PC also stays up while it still waits for seeding with traffic and during its countdown, and is let go
+  before Wintor puts it to sleep.
 - **Torrent list = table + details pane, no drill-in** (as in µTorrent / BitTorrent, Windows 11 look):
   - The table sits in a card. Column headers are quiet buttons: click sorts, again flips, the active one shows an
     arrow. Numbers are right-aligned, text left-aligned, one line per row (40 px, 32 in the compact density), names trimmed with a tooltip.

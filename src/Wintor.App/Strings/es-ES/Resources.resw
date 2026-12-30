@@ -418,4 +418,8 @@
   <data name="Schedule_DaysStart" xml:space="preserve"><value>Los días en que empieza el periodo.</value></data>
   <data name="Actions_AltLimitsTurnOn" xml:space="preserve"><value>Activar los límites de velocidad alternativos</value></data>
   <data name="Actions_AltLimitsTurnOff" xml:space="preserve"><value>Desactivar los límites de velocidad alternativos</value></data>
+  <data name="KeepAwakeCard.Header" xml:space="preserve"><value>Mantener el PC activo durante las descargas</value></data>
+  <data name="KeepAwakeCard.Description" xml:space="preserve"><value>La pantalla se apaga igualmente. Con batería, el PC se suspende como siempre.</value></data>
+  <data name="KeepAwakeSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Mantener el PC activo durante las descargas</value></data>
+  <data name="KeepAwake_Reason" xml:space="preserve"><value>Se están descargando torrents</value></data>
 </root>
