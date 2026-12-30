@@ -151,6 +151,11 @@
   <data name="BackdropCard.Description" xml:space="preserve"><value>単色、またはタイトル バーとサイド パネルの背後に Windows の Mica や Acrylic を表示します。透明効果を使うには、Windows の透明効果をオンにする必要があります。</value></data>
   <data name="BackdropBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ウィンドウの背景</value></data>
   <data name="BackdropSolid.Content" xml:space="preserve"><value>単色</value></data>
+  <data name="DensityCard.Header" xml:space="preserve"><value>表示の密度</value></data>
+  <data name="DensityCard.Description" xml:space="preserve"><value>コンパクトにすると、表の行、コマンド バー、torrent 一覧の余白が小さくなります。文字の大きさは変わりません。</value></data>
+  <data name="DensityBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>表示の密度</value></data>
+  <data name="DensityNormal.Content" xml:space="preserve"><value>標準</value></data>
+  <data name="DensityCompact.Content" xml:space="preserve"><value>コンパクト</value></data>
   <data name="NotifyCard.Header" xml:space="preserve"><value>ダウンロード完了時に通知</value></data>
   <data name="NotifyCard.Description" xml:space="preserve"><value>フォルダーを開くボタン付きの Windows 通知を表示します。</value></data>
   <data name="NotifySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ダウンロード完了時に通知</value></data>

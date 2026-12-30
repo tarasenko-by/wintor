@@ -151,6 +151,11 @@
   <data name="BackdropCard.Description" xml:space="preserve"><value>Düz renkler veya başlık çubuğunun ve yan bölmenin arkasında Windows’tan Mica ya da Acrylic. Saydamlık için Windows saydamlık efektlerinin açık olması gerekir.</value></data>
   <data name="BackdropBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pencere arka planı</value></data>
   <data name="BackdropSolid.Content" xml:space="preserve"><value>Düz</value></data>
+  <data name="DensityCard.Header" xml:space="preserve"><value>Yoğunluk</value></data>
+  <data name="DensityCard.Description" xml:space="preserve"><value>Sıkışık görünüm tablo satırlarını, komut çubuğunu ve torrent listesinin kenar boşluklarını küçültür. Yazı boyutu değişmez.</value></data>
+  <data name="DensityBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Yoğunluk</value></data>
+  <data name="DensityNormal.Content" xml:space="preserve"><value>Normal</value></data>
+  <data name="DensityCompact.Content" xml:space="preserve"><value>Sıkışık</value></data>
   <data name="NotifyCard.Header" xml:space="preserve"><value>İndirme bittiğinde bildir</value></data>
   <data name="NotifyCard.Description" xml:space="preserve"><value>Klasörü açan bir düğmeyle Windows bildirimi.</value></data>
   <data name="NotifySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>İndirme bittiğinde bildir</value></data>

@@ -151,6 +151,11 @@
   <data name="BackdropCard.Description" xml:space="preserve"><value>Сплошной цвет или Mica / Acrylic из Windows за заголовком и боковой панелью. Прозрачность работает, если в Windows включены эффекты прозрачности.</value></data>
   <data name="BackdropBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Фон окна</value></data>
   <data name="BackdropSolid.Content" xml:space="preserve"><value>Сплошной</value></data>
+  <data name="DensityCard.Header" xml:space="preserve"><value>Плотность</value></data>
+  <data name="DensityCard.Description" xml:space="preserve"><value>В компактном виде строки таблицы, панель команд и поля списка торрентов меньше. Размер текста не меняется.</value></data>
+  <data name="DensityBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Плотность</value></data>
+  <data name="DensityNormal.Content" xml:space="preserve"><value>Обычная</value></data>
+  <data name="DensityCompact.Content" xml:space="preserve"><value>Компактная</value></data>
   <data name="NotifyCard.Header" xml:space="preserve"><value>Уведомлять о завершении загрузки</value></data>
   <data name="NotifyCard.Description" xml:space="preserve"><value>Уведомление Windows с кнопкой «Открыть папку».</value></data>
   <data name="NotifySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Уведомлять о завершении загрузки</value></data>

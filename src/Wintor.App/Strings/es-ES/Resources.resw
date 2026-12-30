@@ -151,6 +151,11 @@
   <data name="BackdropCard.Description" xml:space="preserve"><value>Colores sólidos, o Mica o Acrylic de Windows detrás de la barra de título y el panel lateral. La transparencia requiere que los efectos de transparencia de Windows estén activados.</value></data>
   <data name="BackdropBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Fondo de la ventana</value></data>
   <data name="BackdropSolid.Content" xml:space="preserve"><value>Sólido</value></data>
+  <data name="DensityCard.Header" xml:space="preserve"><value>Densidad</value></data>
+  <data name="DensityCard.Description" xml:space="preserve"><value>El modo compacto reduce las filas de la tabla, la barra de comandos y los márgenes de la lista de torrents. El tamaño del texto no cambia.</value></data>
+  <data name="DensityBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Densidad</value></data>
+  <data name="DensityNormal.Content" xml:space="preserve"><value>Normal</value></data>
+  <data name="DensityCompact.Content" xml:space="preserve"><value>Compacta</value></data>
   <data name="NotifyCard.Header" xml:space="preserve"><value>Notificar al terminar una descarga</value></data>
   <data name="NotifyCard.Description" xml:space="preserve"><value>Una notificación de Windows con un botón que abre la carpeta.</value></data>
   <data name="NotifySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Notificar al terminar una descarga</value></data>

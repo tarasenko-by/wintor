@@ -43,7 +43,11 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
   the PC may be unattended. Quit, Restart and Shut down first stop the torrents as `wintor --quit` does.
 - **Torrent list = table + details pane, no drill-in** (as in µTorrent / BitTorrent, Windows 11 look):
   - The table sits in a card. Column headers are quiet buttons: click sorts, again flips, the active one shows an
-    arrow. Numbers are right-aligned, text left-aligned, one line per row (40 px), names trimmed with a tooltip.
+    arrow. Numbers are right-aligned, text left-aligned, one line per row (40 px, 32 in the compact density), names trimmed with a tooltip.
+  - **Density** (Settings → Appearance; `TorrentsPage.ApplyDensity`), Normal by default. Compact is for mouse and
+    keyboard and only takes away empty space on the torrents page: table rows 32 px instead of 40, command bar 40 px
+    with 48 px wide buttons instead of 48 and 68, page margins 12 instead of 24. Text and icon sizes, the columns, the
+    side pane, the details pane and dialogs are the same in both, and nothing clickable gets smaller than 24 px.
   - Columns: №, Name (+ label pill), Size, Progress, Status, Down, Up, Time left, Seeds, Peers. Up, Seeds and
     Peers are off by default: with Up on, the name no longer fits a typical torrent at the default window size. An
     update may turn a column on once (`Core/ColumnDefaults`), never again after the user hides it. Right-click the header (or its ⚙ button) to pick columns; **Name, Progress and Status are

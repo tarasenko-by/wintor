@@ -151,6 +151,11 @@
   <data name="BackdropCard.Description" xml:space="preserve"><value>Суцільний колір або Mica чи Acrylic з Windows за заголовком і бічною панеллю. Прозорість працює, якщо у Windows увімкнено ефекти прозорості.</value></data>
   <data name="BackdropBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Тло вікна</value></data>
   <data name="BackdropSolid.Content" xml:space="preserve"><value>Суцільне</value></data>
+  <data name="DensityCard.Header" xml:space="preserve"><value>Щільність</value></data>
+  <data name="DensityCard.Description" xml:space="preserve"><value>У компактному вигляді рядки таблиці, панель команд і поля списку торентів менші. Розмір тексту не змінюється.</value></data>
+  <data name="DensityBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Щільність</value></data>
+  <data name="DensityNormal.Content" xml:space="preserve"><value>Звичайна</value></data>
+  <data name="DensityCompact.Content" xml:space="preserve"><value>Компактна</value></data>
   <data name="NotifyCard.Header" xml:space="preserve"><value>Сповіщати про завершення завантаження</value></data>
   <data name="NotifyCard.Description" xml:space="preserve"><value>Сповіщення Windows із кнопкою «Відкрити папку».</value></data>
   <data name="NotifySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Сповіщати про завершення завантаження</value></data>
