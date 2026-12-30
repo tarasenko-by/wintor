@@ -476,4 +476,13 @@
   <data name="FilesMove_NotFound" xml:space="preserve"><value>Les fichiers de ce torrent ne sont pas dans « {0} »</value></data>
   <data name="FilesMove_Different" xml:space="preserve"><value>« {0} » est un autre fichier : sa taille ne correspond pas à ce torrent</value></data>
   <data name="Error_PlayWhileMoving" xml:space="preserve"><value>Les fichiers sont en cours de déplacement. Vous pourrez les lire ensuite.</value></data>
+  <data name="AddTrackersButton.Text" xml:space="preserve"><value>Ajouter des trackers…</value></data>
+  <data name="AskTrackersButton.Text" xml:space="preserve"><value>Demander des pairs maintenant</value></data>
+  <data name="PrivateTrackersHint.Text" xml:space="preserve"><value>Torrent privé : les pairs viennent uniquement de ses propres trackers, qui ne peuvent donc pas être modifiés.</value></data>
+  <data name="RemoveTrackerButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Supprimer le tracker</value></data>
+  <data name="RemoveTrackerButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Supprimer le tracker</value></data>
+  <data name="TrackersDialog_Title" xml:space="preserve"><value>Ajouter des trackers</value></data>
+  <data name="TrackersDialog_Header" xml:space="preserve"><value>Adresses, une par ligne</value></data>
+  <data name="TrackersDialog_Add" xml:space="preserve"><value>Ajouter</value></data>
+  <data name="RemoveTrackerDialog_Title" xml:space="preserve"><value>Supprimer ce tracker ?</value></data>
 </root>

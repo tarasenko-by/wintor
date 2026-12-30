@@ -65,7 +65,7 @@ public sealed record PeerRow(string Address, string Client, string ProgressText,
     internal static string Join(params string?[] parts) => string.Join(", ", parts.Where(p => !string.IsNullOrEmpty(p)));
 }
 
-public sealed record TrackerRow(string Url, string StatusText, string? Message, bool IsProblem)
+public sealed record TrackerRow(string Url, string StatusText, string? Message, bool IsProblem, bool CanRemove)
 {
     public bool HasMessage => !string.IsNullOrEmpty(Message);
 
@@ -79,10 +79,13 @@ public sealed record InfoRow(string Label, string Value);
 /// <summary>The details pane under the torrent table: whichever torrent is selected, refreshed every second.</summary>
 public partial class TorrentDetailsViewModel : ObservableObject
 {
+    private const int AskAgainAfter = 30_000;
+
     private readonly ITorrentEngine _engine;
     private readonly SpeedHistory _speedHistory;
     private readonly UiTimer _timer;
     private readonly Dictionary<int, FileItemViewModel> _files = [];
+    private readonly Dictionary<string, long> _askedTrackers = [];
     private bool _refreshing;
 
     public TorrentDetailsViewModel(ITorrentEngine engine, SpeedHistory speedHistory)
@@ -144,6 +147,16 @@ public partial class TorrentDetailsViewModel : ObservableObject
     [ObservableProperty]
     public partial bool NoTrackers { get; set; }
 
+    /// <summary>Peers of a private torrent come only from its own trackers.</summary>
+    [ObservableProperty]
+    public partial bool IsPrivate { get; set; }
+
+    [ObservableProperty]
+    public partial bool CanChangeTrackers { get; set; }
+
+    [ObservableProperty]
+    public partial bool CanAskTrackers { get; set; }
+
     [ObservableProperty]
     public partial string? ErrorMessage { get; set; }
 
@@ -195,6 +208,16 @@ public partial class TorrentDetailsViewModel : ObservableObject
             await Run(() => _engine.SetFilePriorityAsync(id, files.Select(f => f.Index).ToList(), priority));
             // The other files of the selection follow now, not on the next tick.
             await RefreshAsync();
+        }
+    }
+
+    /// <summary>The user has asked the trackers. They ban clients that ask all the time, so not again for a while.</summary>
+    public void NoteTrackersAsked()
+    {
+        if (Id is { } id)
+        {
+            _askedTrackers[id] = Environment.TickCount64;
+            CanAskTrackers = false;
         }
     }
 
@@ -254,12 +277,17 @@ public partial class TorrentDetailsViewModel : ObservableObject
 
             UpdateFiles(details.Files);
             Replace(Peers, details.Peers.OrderByDescending(p => p.DownloadRate + p.UploadRate).Select(ToRow).ToList());
-            Replace(Trackers, details.Trackers.Select(ToRow).ToList());
+            Replace(Trackers, details.Trackers.Select(t => ToRow(t, !details.IsPrivate)).ToList());
             Replace(Transfer, TransferRows(details));
             Replace(General, GeneralRows(details));
             NoFiles = Files.Count == 0;
             NoPeers = Peers.Count == 0;
             NoTrackers = Trackers.Count == 0;
+            IsPrivate = details.IsPrivate;
+            CanChangeTrackers = !details.IsPrivate;
+            CanAskTrackers = Trackers.Count > 0
+                && s.Status is (TorrentStatus.Downloading or TorrentStatus.Seeding or TorrentStatus.FetchingMetadata)
+                && !(_askedTrackers.TryGetValue(id, out long asked) && Environment.TickCount64 - asked < AskAgainAfter);
         }
         catch (Exception)
         {
@@ -325,11 +353,12 @@ public partial class TorrentDetailsViewModel : ObservableObject
             p.IsEncrypted ? Strings.Get("Peer_Encrypted") : null,
         }.Where(f => f is not null)));
 
-    private static TrackerRow ToRow(TrackerEntry t) => new(
+    private static TrackerRow ToRow(TrackerEntry t, bool canRemove) => new(
         t.Url,
         Strings.Get("Tracker_" + t.Status),
         t.Message,
-        t.Status is TrackerStatus.Offline or TrackerStatus.Error);
+        t.Status is TrackerStatus.Offline or TrackerStatus.Error,
+        canRemove);
 
     private static List<InfoRow> TransferRows(TorrentDetails d)
     {

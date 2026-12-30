@@ -366,14 +366,59 @@
             x:Name="TrackersView"
             Grid.Row="1"
             Visibility="Collapsed">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid Padding="8,4,16,4" ColumnSpacing="4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Button
+                    AutomationProperties.AutomationId="AddTrackersButton"
+                    AutomationProperties.LabeledBy="{x:Bind AddTrackersText, Mode=OneTime}"
+                    Click="AddTrackers_Click"
+                    Style="{StaticResource SubtleButtonStyle}"
+                    Visibility="{x:Bind ViewModel.CanChangeTrackers, Mode=OneWay}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ContentPresenter Content="{icons:Huge Kind=AddSquare}" />
+                        <TextBlock x:Name="AddTrackersText" x:Uid="AddTrackersButton" />
+                    </StackPanel>
+                </Button>
+                <Button
+                    Grid.Column="1"
+                    AutomationProperties.AutomationId="AskTrackersButton"
+                    AutomationProperties.LabeledBy="{x:Bind AskTrackersText, Mode=OneTime}"
+                    Click="AskTrackers_Click"
+                    IsEnabled="{x:Bind ViewModel.CanAskTrackers, Mode=OneWay}"
+                    Style="{StaticResource SubtleButtonStyle}">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <ContentPresenter Content="{icons:Huge Kind=Refresh01}" />
+                        <TextBlock x:Name="AskTrackersText" x:Uid="AskTrackersButton" />
+                    </StackPanel>
+                </Button>
+                <TextBlock
+                    x:Uid="PrivateTrackersHint"
+                    Grid.Column="2"
+                    Margin="8,0,0,0"
+                    VerticalAlignment="Center"
+                    AutomationProperties.AutomationId="PrivateTrackersHint"
+                    Style="{StaticResource SecondaryCaptionStyle}"
+                    TextWrapping="Wrap"
+                    Visibility="{x:Bind ViewModel.IsPrivate, Mode=OneWay}" />
+            </Grid>
             <TextBlock
                 x:Uid="NoTrackers"
+                Grid.Row="1"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Center"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                 Visibility="{x:Bind ViewModel.NoTrackers, Mode=OneWay}" />
             <ListView
                 x:Uid="TrackersList"
+                Grid.Row="1"
                 AutomationProperties.AutomationId="TrackersList"
                 ItemContainerStyle="{StaticResource PaneListItemStyle}"
                 ItemsSource="{x:Bind ViewModel.Trackers, Mode=OneTime}"
@@ -385,6 +430,7 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="140" />
                                 <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <TextBlock
                                 VerticalAlignment="Center"
@@ -402,6 +448,19 @@
                                 Style="{StaticResource TertiaryCaptionStyle}"
                                 Text="{x:Bind Message, Mode=OneTime}"
                                 TextTrimming="CharacterEllipsis" />
+                            <Button
+                                x:Uid="RemoveTrackerButton"
+                                Grid.Column="3"
+                                Width="32"
+                                Height="32"
+                                Padding="0"
+                                VerticalAlignment="Center"
+                                AutomationProperties.AutomationId="RemoveTrackerButton"
+                                Click="RemoveTracker_Click"
+                                Content="{icons:Huge Kind=Delete02}"
+                                Style="{StaticResource SubtleButtonStyle}"
+                                Tag="{x:Bind Url, Mode=OneTime}"
+                                Visibility="{x:Bind CanRemove, Mode=OneTime}" />
                         </Grid>
                     </DataTemplate>
                 </ListView.ItemTemplate>
