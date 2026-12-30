@@ -9,6 +9,9 @@ internal sealed record RunPlan(
     /// <summary>Puts complete files in place before the torrent is added.</summary>
     public Func<string, Task>? Prepare { get; init; }
 
+    /// <summary>The seeders' own record of the run, when they are ours.</summary>
+    public LocalSwarm? Swarm { get; init; }
+
     /// <summary>Checks what the client wrote.</summary>
     public Func<string, Task<bool>>? Verify { get; init; }
 }
@@ -116,9 +119,11 @@ internal sealed class Runner(Workspace workspace, ResultWriter results)
         await WatchAsync("empty", 5);
         result.EmptyPrivateMiB = Mib(samples[^1].Usage.PrivateBytes);
 
+        ProcessUsage start = probe.Read();
+        plan.Swarm?.ForgetSent();
         clock.Restart();
         nextSample = 0;
-        ProcessUsage start = probe.Read();
+        long started = Stopwatch.GetTimestamp();
         foreach (string torrent in plan.TorrentPaths)
         {
             await client.AddTorrentAsync(torrent, save);
@@ -149,6 +154,14 @@ internal sealed class Runner(Workspace workspace, ResultWriter results)
             }
 
             await Task.Delay(PollEvery);
+        }
+
+        // qBittorrent tells about its first data more than a second late; the seeders know better.
+        if (plan.Swarm is not null)
+        {
+            (long first, long last) = plan.Swarm.Sent;
+            result.FirstDataSeconds = first == 0 ? null : Stopwatch.GetElapsedTime(started, first).TotalSeconds;
+            result.LastDataSeconds = last == 0 ? null : Stopwatch.GetElapsedTime(started, last).TotalSeconds;
         }
 
         List<Sample> download = [.. samples.Where(s => s.Phase == "download")];

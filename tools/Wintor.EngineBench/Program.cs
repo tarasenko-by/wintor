@@ -106,6 +106,7 @@ static async Task<int> LocalAsync(Options options)
             await RunBlocksAsync(runner, clients, repeats, TimeSpan.FromSeconds(2), () => new RunPlan(
                 "local", scenario.Name, scenario.TotalSize, paths, scenario.IdleSeconds, timeout, Units.FreePort(), 0)
             {
+                Swarm = swarm,
                 Prepare = scenario.Preloaded
                     ? async save =>
                     {

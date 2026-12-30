@@ -35,7 +35,9 @@ internal static class Summary
             List<string> clients = [.. scenario.Select(r => r.Client).Distinct()];
             string first = reference is not null && clients.Contains(reference) ? reference : clients[0];
             text.AppendLine($"\n## {scenario.Key}\n");
-            text.AppendLine($"Reference: {first}\n");
+            text.AppendLine(reference is null || first == reference
+                ? $"Reference: {first}\n"
+                : $"Reference: {first}, because no run of {reference} counts here\n");
             text.AppendLine("| Metric | Client | Runs | Result | Ratio | p | Verdict |\n|---|---|---|---|---|---|---|");
             foreach (var metric in Metrics)
             {

@@ -18,6 +18,9 @@ internal sealed record RunResult
     public string Description { get; set; } = "";
     public long Bytes { get; set; }
     public double? FirstDataSeconds { get; set; }
+
+    /// <summary>Local runs: when the seeders sent the last block. Only hashing, writing and reporting come after it.</summary>
+    public double? LastDataSeconds { get; set; }
     public double? CompleteSeconds { get; set; }
     public double? MiBPerSecond { get; set; }
     public double? CpuSecondsPerGiB { get; set; }

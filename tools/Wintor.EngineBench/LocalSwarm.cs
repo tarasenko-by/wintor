@@ -20,6 +20,8 @@ internal sealed class LocalSwarm : IDisposable
     private readonly Scenario _scenario;
     private readonly int _port;
     private int _connections;
+    private long _firstSent;
+    private long _lastSent;
 
     private LocalSwarm(Scenario scenario)
     {
@@ -31,6 +33,18 @@ internal sealed class LocalSwarm : IDisposable
     public IReadOnlyList<SyntheticTorrent> Torrents => [.. _torrents.Values];
 
     public int OpenConnections => Volatile.Read(ref _connections);
+
+    /// <summary>
+    /// When the first and the latest block went out (<see cref="Stopwatch"/> timestamps; 0 = none yet). The same clock for
+    /// every client, unlike what each of them says about itself.
+    /// </summary>
+    public (long First, long Last) Sent => (Volatile.Read(ref _firstSent), Volatile.Read(ref _lastSent));
+
+    public void ForgetSent()
+    {
+        Volatile.Write(ref _firstSent, 0);
+        Volatile.Write(ref _lastSent, 0);
+    }
 
     public static LocalSwarm Start(Scenario scenario)
     {
@@ -266,6 +280,9 @@ internal sealed class LocalSwarm : IDisposable
 
                 await WaitUntilAsync(free, stop);
                 await stream.WriteAsync(buffer.AsMemory(0, used), stop);
+                long now = Stopwatch.GetTimestamp();
+                Interlocked.CompareExchange(ref _firstSent, now, 0);
+                Volatile.Write(ref _lastSent, now);
                 if (_scenario.SeederRate > 0)
                 {
                     free = Math.Max(free, Stopwatch.GetTimestamp() - Stopwatch.Frequency / 10) + used * Stopwatch.Frequency / _scenario.SeederRate;

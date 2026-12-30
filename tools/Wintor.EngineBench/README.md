@@ -19,6 +19,9 @@ dotnet build tools/Wintor.EngineBench -c Release
 - Once a second `samples.csv` gets speed, progress, peers, seeds, CPU time, memory and disk traffic; `runs.csv` has one line
   per run (time to first data, time to 100 %, ...), `summary.md` the medians and verdicts, `environment.json` the computer.
   Times are read four times a second; qBittorrent refreshes its own numbers every 0.5 s here (1.5 s by default).
+- In local runs the seeders record when the first and the last block went out: the same clock for both clients. qBittorrent
+  reports late (its first data by about a second, 100 % by up to 0.7 s in trials), so `CompleteSeconds` is slightly unfair to it
+  in short runs; `LastDataSeconds` shows by how much. CPU, memory and disk are read from Windows the same way for both.
 
 ### What it never does
 
@@ -26,7 +29,8 @@ dotnet build tools/Wintor.EngineBench -c Release
 - It does not accept qBittorrent's **legal notice**. `qbt-setup` opens the new profile, the user reads and answers the
   window, and the answer stays in that profile. Until then every command that needs qBittorrent stops with an error. The
   tool can only read the answer; it has no code to give it, and drops `QBT_*` variables that could.
-- It ends only processes it started, by their handle. Other clients are only looked for in the process list.
+- It ends only processes it started, by their handle, also when the tool itself is killed. Other clients are only looked for
+  in the process list. After a kill the folder of that run stays in the work folder and has to be deleted by hand.
 - No file or `magnet:` association, no autostart, no update check in the benchmark profile.
 - It deletes only folders it created in the same run. A local run stays on 127.0.0.0/8 without DHT, UPnP or discovery.
 
@@ -134,45 +138,54 @@ To ship other limits:
 
 ## Running the full measurement
 
-Before it: the network gate is connected to the engine and merged; no builds and no other sessions; the user has quit their
-own qBittorrent and Wintor; mains power, no sleep, no VPN change in between; the user agreed to the traffic.
+Before it:
+
+- no builds, no other sessions, no games or video; the user has quit their own qBittorrent and Wintor (the tool refuses to
+  start otherwise); mains power, sleep and pending Windows updates off; antivirus as usual; no VPN change in between;
+- 15 GiB free on the drive of the work folder (`%TEMP%` unless `--work`): at most 4 GiB are there at a time, 10 are reserve;
+- for step 3 nobody else uses the connection, the user agreed to the traffic, and Windows Firewall treats
+  `Wintor.EngineBench.exe` and `qbittorrent.exe` alike. It asks about the engine host the first time; the user decides. If
+  only one of them takes incoming connections, the comparison is not fair.
+- `selftest` passes, and `qbt-setup` was done once for the profile.
 
 ```powershell
-# 1. Once, with the user at the computer
-.\Wintor.EngineBench.exe selftest
-.\Wintor.EngineBench.exe qbt-setup --user-is-present
-.\Wintor.EngineBench.exe local --client wintor:default --client qbittorrent --repeats 1
+cd tools\Wintor.EngineBench\bin\Release\net10.0
 
-# 2. Wintor against qBittorrent
+# 1. Wintor against qBittorrent
 .\Wintor.EngineBench.exe local --scenario peak --scenario latency --scenario slowpeers --scenario parallel --scenario hundred --scenario hash --client wintor:default --client qbittorrent
 
-# 3. Limits
+# 2. Limits
 .\Wintor.EngineBench.exe local --scenario peak --scenario slowpeers --scenario parallel --scenario hundred --client wintor:default --client wintor:halfopen --client wintor:connections --client wintor:cache --client wintor:combined
 
-# 4. Internet, twice: in the evening and in the morning
-.\Wintor.EngineBench.exe internet --repeats 2 --client wintor:default --client wintor:combined --client qbittorrent
-.\Wintor.EngineBench.exe summary <evening folder> <morning folder>
+# 3. Internet: once in the evening, once in the morning with another folder; then both together
+.\Wintor.EngineBench.exe internet --repeats 2 --client wintor:default --client wintor:combined --client qbittorrent --out $env:TEMP\wintor-enginebench\results\evening
+.\Wintor.EngineBench.exe internet --repeats 2 --client wintor:default --client wintor:combined --client qbittorrent --out $env:TEMP\wintor-enginebench\results\morning
+.\Wintor.EngineBench.exe summary $env:TEMP\wintor-enginebench\results\evening $env:TEMP\wintor-enginebench\results\morning
 ```
 
-In step 4 replace `combined` with whichever variant won step 3. In internet runs the engine host listens on all addresses, so
-Windows Firewall asks about it the first time: the user decides, and the answer has to be the same as for qBittorrent, or one
-client takes incoming connections and the other does not.
+In step 3 replace `combined` with whichever variant won step 2.
 
-| Step | Runs | Internet | Written to disk | Time, roughly |
-|---|---|---|---|---|
-| 2 | 60 | none | 161 GiB | 1 h |
-| 3 | 100 | none | 253 GiB | 1.5–2 h |
-| 4 | 36 | 45 GiB down, up to 1 MiB/s up | 45 GiB | 1.2 h of pauses, plus 65 min at 100 Mbit/s or 20 min at 300 Mbit/s if the peers can deliver that |
+| Step | Runs | Down | Up | Written to disk | Time, roughly |
+|---|---|---|---|---|---|
+| 1 | 60 | none | none | 161 GiB | 1 h |
+| 2 | 100 | none | none | 253 GiB | 2 h |
+| 3 | 36 | 45 GiB | 4 GiB at most at 100 Mbit/s | 45 GiB | 2 × 70 min at 100 Mbit/s, 2 × 50 min at 300 Mbit/s |
 
-The times are estimates from the scenarios' own speed limits, not measured. `--dry-run` prints runs and traffic of any command.
+### Short version
 
-## Not checked with the real qBittorrent yet
+About 1 h 45 min, 22 GiB down, up to 2 GiB up, 113 GiB written. It answers "is the engine good enough" and "do higher limits
+help", but not which of the limits does it, and the internet part rests on one torrent and one time of day.
 
-`selftest` starts a stand-in the same way and is as strict about login and settings, but was written from the same reading of
-the 5.3.2 sources. The first real run has to show:
+```powershell
+.\Wintor.EngineBench.exe local --scenario slowpeers --scenario parallel --scenario hundred --client wintor:default --client wintor:combined --client qbittorrent
+.\Wintor.EngineBench.exe internet --torrent ubuntu-server --client wintor:default --client qbittorrent
+```
 
-- the window for the legal notice appears, and the answer lands in the benchmark profile;
-- the settings are understood (the tool compares them with `app/preferences` and stops if not);
-- the second instance leaves the user's own one alone;
-- it takes peers on 127.0.0.x and the local tracker while bound to 127.0.0.1;
-- it quits through the WebUI in time, and which libtorrent the installed build has (recorded with each run).
+The times are estimates: from the scenarios' own speed limits and small trials on a busy computer, and for the internet
+only if the peers fill the connection. `--dry-run` prints runs and traffic of any command.
+
+## Checked with the real qBittorrent
+
+5.3.2 with libtorrent 2.1.3, small local runs on 2026-12-30: it starts as a process of its own while the user's one keeps
+running, takes the settings, finds the seeders on 127.0.0.x, writes the right data, and is gone after every run and after the
+tool was killed. **Not checked:** an internet run, and the scenarios at full size.
