@@ -139,31 +139,29 @@ public sealed class DemoEngine : ITorrentEngine
     public Task<string> AddTorrentFileAsync(string torrentFilePath, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities = null, bool queued = false) =>
         throw new InvalidOperationException("The demo does not add torrents.");
 
-    public Task StartAsync(string id)
-    {
-        Item item = Get(id);
-        // A magnet link whose files are not known yet goes back to getting them.
-        item.Status = item.Progress >= 1 ? TorrentStatus.Seeding
+    // A magnet link whose files are not known yet goes back to getting them.
+    public Task StartAsync(IReadOnlyCollection<string> ids) =>
+        SetStatus(ids, item => item.Progress >= 1 ? TorrentStatus.Seeding
             : item.Size == 0 ? TorrentStatus.FetchingMetadata
-            : TorrentStatus.Downloading;
+            : TorrentStatus.Downloading);
+
+    public Task PauseAsync(IReadOnlyCollection<string> ids) => SetStatus(ids, _ => TorrentStatus.Paused);
+
+    public Task QueueAsync(IReadOnlyCollection<string> ids) => SetStatus(ids, _ => TorrentStatus.Queued);
+
+    public Task RemoveAsync(IReadOnlyCollection<string> ids, bool deleteFiles)
+    {
+        _items.RemoveAll(i => ids.Contains(i.Id));
         return Task.CompletedTask;
     }
 
-    public Task PauseAsync(string id)
+    private Task SetStatus(IReadOnlyCollection<string> ids, Func<Item, TorrentStatus> status)
     {
-        Get(id).Status = TorrentStatus.Paused;
-        return Task.CompletedTask;
-    }
+        foreach (string id in ids)
+        {
+            Get(id).Status = status(Get(id));
+        }
 
-    public Task QueueAsync(string id)
-    {
-        Get(id).Status = TorrentStatus.Queued;
-        return Task.CompletedTask;
-    }
-
-    public Task RemoveAsync(string id, bool deleteFiles)
-    {
-        _items.Remove(Get(id));
         return Task.CompletedTask;
     }
 

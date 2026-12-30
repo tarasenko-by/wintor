@@ -111,13 +111,13 @@ docs/
 Таблица:
 
 - [x] Колонка «Осталось» видна сразу.
-- [ ] Состояние торрента — иконкой и текстом ([PR](https://github.com/tarasenko-by/wintor/pull/22)).
-- [ ] Приоритеты: сразу нескольким файлам и в окне добавления, порядок торрентов перетаскиванием строк ([PR](https://github.com/tarasenko-by/wintor/pull/23)).
-- [ ] Компактный вид таблицы ([PR](https://github.com/tarasenko-by/wintor/pull/24)).
+- [x] Состояние торрента — иконкой и текстом ([PR](https://github.com/tarasenko-by/wintor/pull/22)).
+- [x] Приоритеты: сразу нескольким файлам и в окне добавления, порядок торрентов перетаскиванием строк ([PR](https://github.com/tarasenko-by/wintor/pull/23)).
+- [x] Компактный вид таблицы ([PR](https://github.com/tarasenko-by/wintor/pull/24)).
 
 Торренты:
 
-- [ ] Массовые пауза и запуск: все сразу, а не по одному ([PR](https://github.com/tarasenko-by/wintor/pull/26)).
+- [x] Массовые пауза и запуск: все сразу, а не по одному ([PR](https://github.com/tarasenko-by/wintor/pull/26)).
 - [ ] Лимит раздачи по рейтингу и времени.
 - [ ] Перепроверка файлов.
 - [ ] Перенос загруженного в другую папку.
