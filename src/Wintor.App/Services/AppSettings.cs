@@ -96,6 +96,9 @@ public sealed class AppSettings
     /// <summary>Torrents the user started by hand past the limit: they download until done and never wait in the queue.</summary>
     public List<string> ForcedDownloads { get; set; } = [];
 
+    /// <summary>The user was told once that the order does nothing without a download limit (Core/QueueOrder).</summary>
+    public bool OrderHintShown { get; set; }
+
     public TorrentSort Sort { get; set; } = TorrentSort.Queue;
 
     public bool SortDescending { get; set; }

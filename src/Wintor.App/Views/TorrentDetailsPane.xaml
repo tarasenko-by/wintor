@@ -215,12 +215,16 @@
                 VerticalAlignment="Center"
                 Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                 Visibility="{x:Bind ViewModel.NoFiles, Mode=OneWay}" />
+            <!--  Several files (Ctrl/Shift, Ctrl+A) get a priority at once: from the row menu, or any selected row's box.  -->
             <ListView
+                x:Name="FilesList"
                 x:Uid="FilesList"
                 AutomationProperties.AutomationId="FilesList"
+                ContainerContentChanging="FilesList_ContainerContentChanging"
                 ItemContainerStyle="{StaticResource PaneListItemStyle}"
                 ItemsSource="{x:Bind ViewModel.Files, Mode=OneTime}"
-                SelectionMode="None">
+                SelectionChanged="FilesList_SelectionChanged"
+                SelectionMode="Extended">
                 <ListView.ItemTemplate>
                     <DataTemplate x:DataType="vm:FileItemViewModel">
                         <Grid AutomationProperties.Name="{x:Bind Path, Mode=OneWay}" ColumnSpacing="12">
@@ -274,6 +278,7 @@
                                 Grid.Column="5"
                                 HorizontalAlignment="Stretch"
                                 VerticalAlignment="Center"
+                                AutomationProperties.AutomationId="FilePriorityBox"
                                 AutomationProperties.Name="{x:Bind Path, Mode=OneWay}"
                                 SelectedIndex="{x:Bind PriorityIndex, Mode=TwoWay}">
                                 <ComboBoxItem x:Uid="PrioritySkip" />

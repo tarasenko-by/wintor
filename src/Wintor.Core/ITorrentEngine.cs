@@ -23,10 +23,10 @@ public interface ITorrentEngine : IAsyncDisposable
 
     /// <summary>
     /// Adds a .torrent file and starts it (or with <paramref name="queued"/> holds it back as <see cref="QueueAsync"/>
-    /// does), skipping the files whose indexes are in <paramref name="skippedFiles"/>.
+    /// does). <paramref name="priorities"/> has the files that are not <see cref="FilePriority.Normal"/>, by index.
     /// Returns the torrent id; an already added torrent returns its existing id.
     /// </summary>
-    Task<string> AddTorrentFileAsync(string torrentFilePath, string saveDirectory, IReadOnlySet<int>? skippedFiles = null, bool queued = false);
+    Task<string> AddTorrentFileAsync(string torrentFilePath, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities = null, bool queued = false);
 
     /// <summary>Starts a paused, stopped, queued or failed torrent.</summary>
     Task StartAsync(string id);
@@ -42,7 +42,8 @@ public interface ITorrentEngine : IAsyncDisposable
     /// <summary>Stops and removes a torrent, optionally deleting the downloaded files.</summary>
     Task RemoveAsync(string id, bool deleteFiles);
 
-    Task SetFilePriorityAsync(string id, int fileIndex, FilePriority priority);
+    /// <summary>Gives one or several files of a torrent the same priority.</summary>
+    Task SetFilePriorityAsync(string id, IReadOnlyCollection<int> fileIndexes, FilePriority priority);
 
     /// <summary>Speed limits for one torrent, in bytes per second; 0 means no limit of its own (the global one still applies).</summary>
     Task SetSpeedLimitsAsync(string id, int maxDownloadRate, int maxUploadRate);

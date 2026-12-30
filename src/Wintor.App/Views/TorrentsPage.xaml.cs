@@ -23,6 +23,7 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
     private readonly AppSettings _settings = App.Services.GetRequiredService<AppSettings>();
     private readonly MenuFlyout _itemMenu = new();
     private bool _showingDialog;
+    private bool _draggingRows;
     private double _paneHeightAtDragStart;
 
     public TorrentsPage()
@@ -30,6 +31,9 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
         InitializeComponent();
         NavigationCacheMode = NavigationCacheMode.Required;
         _itemMenu.Opening += ItemMenu_Opening;
+        // Also when the table, which takes drops of its own rows, marks them handled: a .torrent dropped on it is an add.
+        AddHandler(DragOverEvent, new DragEventHandler(Page_DragOver), handledEventsToo: true);
+        AddHandler(DropEvent, new DragEventHandler(Page_Drop), handledEventsToo: true);
         ViewModel.AddRequested += () => UiThread.Post("add", () => _ = ShowPendingAddsAsync());
         ViewModel.PropertyChanged += ViewModel_PropertyChanged;
 
@@ -93,6 +97,14 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
         base.OnNavigatedTo(e);
         await ViewModel.InitializeAsync();
         await ShowPendingAddsAsync();
+    }
+
+    protected override void OnNavigatedFrom(NavigationEventArgs e)
+    {
+        base.OnNavigatedFrom(e);
+        DragTip.IsOpen = false;
+        LimitTip.IsOpen = false;
+        FinishDrag([]);
     }
 
     private void ViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -371,7 +383,7 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
             AddTorrentDialog dialog = Dialogs.Prepare(AddTorrentDialog.ForTorrentFile(ViewModel.DownloadDirectory, metadata), XamlRoot);
             if (await dialog.ShowQueuedAsync() == ContentDialogResult.Primary)
             {
-                await ViewModel.AddTorrentFileAsync(path, dialog.Folder, dialog.SkippedFiles);
+                await ViewModel.AddTorrentFileAsync(path, dialog.Folder, dialog.Priorities);
             }
         }
         finally
@@ -405,6 +417,11 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
     // RPC_S_SERVER_UNAVAILABLE. The drop is then ignored (and logged), never the end of Wintor.
     private void Page_DragOver(object sender, DragEventArgs e)
     {
+        if (_draggingRows)
+        {
+            return; // the table's own rows: the table handles them
+        }
+
         try
         {
             if (e.DataView.Contains(StandardDataFormats.StorageItems) || e.DataView.Contains(StandardDataFormats.Text))
@@ -421,6 +438,11 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
 
     private async void Page_Drop(object sender, DragEventArgs e)
     {
+        if (_draggingRows)
+        {
+            return;
+        }
+
         List<string> files = [];
         string? magnet = null;
         try
@@ -464,7 +486,8 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
     private void TorrentList_ContainerContentChanging(ListViewBase sender, ContainerContentChangingEventArgs args) =>
         args.ItemContainer.ContextFlyout ??= _itemMenu;
 
-    private void TorrentList_KeyDown(object sender, KeyRoutedEventArgs e)
+    // Before the list sees it: Alt+Shift+↑/↓ is its own reordering, which would bypass the № order.
+    private void TorrentList_PreviewKeyDown(object sender, KeyRoutedEventArgs e)
     {
         bool alt = Microsoft.UI.Input.InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Menu)
             .HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
@@ -473,7 +496,11 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
             Move(ViewModel.SelectedTorrents, e.Key == VirtualKey.Up ? -1 : 1);
             e.Handled = true;
         }
-        else if (e.Key == VirtualKey.Escape && TorrentList.SelectedItems.Count > 0)
+    }
+
+    private void TorrentList_KeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.Key == VirtualKey.Escape && TorrentList.SelectedItems.Count > 0)
         {
             TorrentList.SelectedItems.Clear();
             e.Handled = true;
@@ -522,6 +549,11 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
         List<TorrentItemViewModel> moving = items.ToList();
         List<TorrentItemViewModel> selected = ViewModel.SelectedTorrents.ToList();
         ViewModel.Move(moving, step);
+        RestoreAfterMove(moving, selected);
+        OfferLimit();
+    }
+
+    private void RestoreAfterMove(IReadOnlyList<TorrentItemViewModel> moving, IReadOnlyList<TorrentItemViewModel> selected) =>
         UiThread.Post("move", () =>
         {
             foreach (TorrentItemViewModel item in selected.Where(i => ViewModel.Torrents.Contains(i) && !TorrentList.SelectedItems.Contains(i)))
@@ -534,6 +566,84 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
                 TorrentList.ScrollIntoView(moving[0]);
             }
         }, Microsoft.UI.Dispatching.DispatcherQueuePriority.Low);
+
+    // --- Dragging rows into the № order ---
+
+    /// <summary>
+    /// Rows can be dragged only while the table shows the № order: in any other sort they would jump right back. There
+    /// a tip says so and offers the sort, instead of a drag that silently does nothing.
+    /// </summary>
+    private void TorrentList_DragItemsStarting(object sender, DragItemsStartingEventArgs e)
+    {
+        if (ViewModel.Sort != TorrentSort.Queue)
+        {
+            e.Cancel = true;
+            UiThread.Post("drag tip", ShowDragTip);
+            return;
+        }
+
+        e.Data.RequestedOperation = DataPackageOperation.Move;
+        _draggingRows = true;
+        ViewModel.BeginDrag();
+    }
+
+    private void TorrentList_DragItemsCompleted(ListViewBase sender, DragItemsCompletedEventArgs args) =>
+        FinishDrag(args.Items.OfType<TorrentItemViewModel>().ToList());
+
+    private void FinishDrag(IReadOnlyList<TorrentItemViewModel> dragged)
+    {
+        if (!_draggingRows)
+        {
+            return;
+        }
+
+        _draggingRows = false;
+        List<TorrentItemViewModel> selected = ViewModel.SelectedTorrents.ToList();
+        if (ViewModel.EndDrag(dragged))
+        {
+            RestoreAfterMove(dragged, selected);
+            OfferLimit();
+        }
+    }
+
+    private void ShowDragTip()
+    {
+        string column = Strings.Get("Column_Queue");
+        DragTip.Title = Strings.Format("DragTip_Title", column);
+        DragTip.Subtitle = Strings.Format("DragTip_Text", column);
+        DragTip.ActionButtonContent = Strings.Format("Column_SortBy", column);
+        // Points at the header that sorts by it, when that column is shown.
+        DragTip.Target = TableColumns.Current.IsShownNow("Queue") ? _headerButtons[TorrentSort.Queue] : null;
+        DragTip.IsOpen = true;
+    }
+
+    private void DragTip_ActionButtonClick(TeachingTip sender, object args)
+    {
+        sender.IsOpen = false;
+        ViewModel.Sort = TorrentSort.Queue;
+        ViewModel.SortDescending = false;
+    }
+
+    /// <summary>Right where the order was changed: without a download limit it does nothing (once, see TakeLimitOffer).</summary>
+    private void OfferLimit()
+    {
+        if (ViewModel.TakeLimitOffer() is not { } limit)
+        {
+            return;
+        }
+
+        LimitTip.Title = Strings.Get("LimitTip_Title");
+        LimitTip.Subtitle = Strings.Get("LimitTip_Text");
+        LimitTip.ActionButtonContent = Strings.Format("LimitTip_Action", limit);
+        LimitTip.CloseButtonContent = Strings.Get("LimitTip_Close");
+        LimitTip.Tag = limit;
+        LimitTip.IsOpen = true;
+    }
+
+    private void LimitTip_ActionButtonClick(TeachingTip sender, object args)
+    {
+        sender.IsOpen = false;
+        ViewModel.SetDownloadLimit((int)sender.Tag);
     }
 
     private async Task ConfirmRemoveAsync(IReadOnlyList<TorrentItemViewModel> items)
@@ -715,6 +825,14 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
         else
         {
             _itemMenu.Items.Add(Entry("Menu_Resume", HugeIconKind.Play, () => _ = ViewModel.ResumeAsync(targets)));
+        }
+
+        IReadOnlyList<TorrentItemViewModel> unfinished = TorrentsViewModel.Unfinished(targets);
+        if (unfinished.Count > 0)
+        {
+            MenuFlyoutItem first = Entry("Menu_DownloadFirst", HugeIconKind.ArrowUpToLine, () => Move(unfinished, int.MinValue));
+            first.IsEnabled = ViewModel.CanDownloadFirst(unfinished);
+            _itemMenu.Items.Add(first);
         }
 
         if (targets.Count == 1 && item.MediaFileIndex is int media)

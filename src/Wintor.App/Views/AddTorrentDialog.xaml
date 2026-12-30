@@ -63,7 +63,7 @@
                 Visibility="Collapsed" />
         </StackPanel>
 
-        <!--  .torrent: which files  -->
+        <!--  .torrent: which files, and which of them first  -->
         <StackPanel x:Name="FilesPanel" Spacing="6" Visibility="Collapsed">
             <Grid>
                 <CheckBox
@@ -91,21 +91,39 @@
                 <ListView.ItemTemplate>
                     <DataTemplate x:DataType="local:AddDialogFile">
                         <Grid
-                            Padding="0,6"
+                            Padding="0,2"
                             AutomationProperties.Name="{x:Bind Path, Mode=OneTime}"
                             ColumnSpacing="12">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="116" />
                             </Grid.ColumnDefinitions>
                             <TextBlock
+                                VerticalAlignment="Center"
                                 Text="{x:Bind Path, Mode=OneTime}"
                                 TextTrimming="CharacterEllipsis"
                                 ToolTipService.ToolTip="{x:Bind Path, Mode=OneTime}" />
                             <TextBlock
                                 Grid.Column="1"
+                                VerticalAlignment="Center"
                                 Style="{StaticResource TertiaryCaptionStyle}"
                                 Text="{x:Bind SizeText, Mode=OneTime}" />
+                            <!--  Quiet until pointed at: almost everyone leaves them all at Normal.  -->
+                            <ComboBox
+                                Grid.Column="2"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Center"
+                                AutomationProperties.AutomationId="AddDialogPriority"
+                                AutomationProperties.Name="{x:Bind PriorityName, Mode=OneTime}"
+                                Background="{ThemeResource ControlFillColorTransparentBrush}"
+                                BorderThickness="0"
+                                IsEnabled="{x:Bind IsChosen, Mode=OneWay}"
+                                SelectedIndex="{x:Bind PriorityIndex, Mode=TwoWay}">
+                                <ComboBoxItem x:Uid="AddDialogPriorityLow" />
+                                <ComboBoxItem x:Uid="PriorityNormal" />
+                                <ComboBoxItem x:Uid="AddDialogPriorityHigh" />
+                            </ComboBox>
                         </Grid>
                     </DataTemplate>
                 </ListView.ItemTemplate>

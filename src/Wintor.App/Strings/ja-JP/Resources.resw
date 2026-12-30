@@ -224,6 +224,16 @@
   <data name="Menu_NewLabel" xml:space="preserve"><value>新しいラベル…</value></data>
   <data name="Menu_NoLabel" xml:space="preserve"><value>ラベルを外す</value></data>
   <data name="Menu_Order" xml:space="preserve"><value>順序</value></data>
+  <data name="Menu_DownloadFirst" xml:space="preserve"><value>最初にダウンロード</value></data>
+  <data name="AddDialogPriorityLow.Content" xml:space="preserve"><value>低</value></data>
+  <data name="AddDialogPriorityHigh.Content" xml:space="preserve"><value>高</value></data>
+  <data name="AddDialog_PriorityOf" xml:space="preserve"><value>優先度: {0}</value></data>
+  <data name="DragTip_Title" xml:space="preserve"><value>ドラッグは {0} 順で使えます</value></data>
+  <data name="DragTip_Text" xml:space="preserve"><value>表は現在、別の列で並んでいます。{0} で並べ替えると、torrent を好きな順にドラッグできます。</value></data>
+  <data name="LimitTip_Title" xml:space="preserve"><value>順序はまだ効いていません</value></data>
+  <data name="LimitTip_Text" xml:space="preserve"><value>すべての torrent が同時にダウンロードされています。上限を設けると、先頭から順にダウンロードし、残りは順番を待ちます。設定で変更できます。</value></data>
+  <data name="LimitTip_Action" xml:space="preserve"><value>{0} 件に制限</value></data>
+  <data name="LimitTip_Close" xml:space="preserve"><value>今はしない</value></data>
   <data name="Menu_MoveTop" xml:space="preserve"><value>先頭へ移動</value></data>
   <data name="Menu_MoveUp" xml:space="preserve"><value>上へ移動</value></data>
   <data name="Menu_MoveDown" xml:space="preserve"><value>下へ移動</value></data>

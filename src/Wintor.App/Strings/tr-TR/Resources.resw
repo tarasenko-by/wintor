@@ -224,6 +224,16 @@
   <data name="Menu_NewLabel" xml:space="preserve"><value>Yeni etiket…</value></data>
   <data name="Menu_NoLabel" xml:space="preserve"><value>Etiketi kaldır</value></data>
   <data name="Menu_Order" xml:space="preserve"><value>Sıra</value></data>
+  <data name="Menu_DownloadFirst" xml:space="preserve"><value>Önce indir</value></data>
+  <data name="AddDialogPriorityLow.Content" xml:space="preserve"><value>Düşük</value></data>
+  <data name="AddDialogPriorityHigh.Content" xml:space="preserve"><value>Yüksek</value></data>
+  <data name="AddDialog_PriorityOf" xml:space="preserve"><value>Öncelik: {0}</value></data>
+  <data name="DragTip_Title" xml:space="preserve"><value>Sürükleme {0} sırasında çalışır</value></data>
+  <data name="DragTip_Text" xml:space="preserve"><value>Tablo şu anda başka bir sütuna göre sıralı. Torrentleri kendi sıranıza koymak için {0} sütununa göre sıralayın.</value></data>
+  <data name="LimitTip_Title" xml:space="preserve"><value>Sıranın henüz bir etkisi yok</value></data>
+  <data name="LimitTip_Text" xml:space="preserve"><value>Tüm torrentler aynı anda iniyor. Bir sınırla ilk sıradakiler iner, diğerleri sırasını bekler. Bunu Ayarlar’dan değiştirebilirsiniz.</value></data>
+  <data name="LimitTip_Action" xml:space="preserve"><value>{0} ile sınırla</value></data>
+  <data name="LimitTip_Close" xml:space="preserve"><value>Şimdi değil</value></data>
   <data name="Menu_MoveTop" xml:space="preserve"><value>En üste taşı</value></data>
   <data name="Menu_MoveUp" xml:space="preserve"><value>Yukarı taşı</value></data>
   <data name="Menu_MoveDown" xml:space="preserve"><value>Aşağı taşı</value></data>

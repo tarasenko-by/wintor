@@ -224,6 +224,16 @@
   <data name="Menu_NewLabel" xml:space="preserve"><value>Neues Label…</value></data>
   <data name="Menu_NoLabel" xml:space="preserve"><value>Label entfernen</value></data>
   <data name="Menu_Order" xml:space="preserve"><value>Reihenfolge</value></data>
+  <data name="Menu_DownloadFirst" xml:space="preserve"><value>Zuerst laden</value></data>
+  <data name="AddDialogPriorityLow.Content" xml:space="preserve"><value>Niedrig</value></data>
+  <data name="AddDialogPriorityHigh.Content" xml:space="preserve"><value>Hoch</value></data>
+  <data name="AddDialog_PriorityOf" xml:space="preserve"><value>Priorität: {0}</value></data>
+  <data name="DragTip_Title" xml:space="preserve"><value>Ziehen geht in der Reihenfolge {0}</value></data>
+  <data name="DragTip_Text" xml:space="preserve"><value>Die Tabelle ist gerade nach einer anderen Spalte sortiert. Sortieren Sie sie nach {0}, um Torrents in Ihre eigene Reihenfolge zu ziehen.</value></data>
+  <data name="LimitTip_Title" xml:space="preserve"><value>Die Reihenfolge wirkt noch nicht</value></data>
+  <data name="LimitTip_Text" xml:space="preserve"><value>Alle Torrents laden gleichzeitig. Mit einem Limit laden die ersten, die übrigen warten, bis sie an der Reihe sind. Sie können es in den Einstellungen ändern.</value></data>
+  <data name="LimitTip_Action" xml:space="preserve"><value>Auf {0} begrenzen</value></data>
+  <data name="LimitTip_Close" xml:space="preserve"><value>Nicht jetzt</value></data>
   <data name="Menu_MoveTop" xml:space="preserve"><value>An den Anfang</value></data>
   <data name="Menu_MoveUp" xml:space="preserve"><value>Nach oben</value></data>
   <data name="Menu_MoveDown" xml:space="preserve"><value>Nach unten</value></data>

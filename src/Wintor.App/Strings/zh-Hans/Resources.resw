@@ -224,6 +224,16 @@
   <data name="Menu_NewLabel" xml:space="preserve"><value>新建标签…</value></data>
   <data name="Menu_NoLabel" xml:space="preserve"><value>移除标签</value></data>
   <data name="Menu_Order" xml:space="preserve"><value>顺序</value></data>
+  <data name="Menu_DownloadFirst" xml:space="preserve"><value>优先下载</value></data>
+  <data name="AddDialogPriorityLow.Content" xml:space="preserve"><value>低</value></data>
+  <data name="AddDialogPriorityHigh.Content" xml:space="preserve"><value>高</value></data>
+  <data name="AddDialog_PriorityOf" xml:space="preserve"><value>优先级：{0}</value></data>
+  <data name="DragTip_Title" xml:space="preserve"><value>按 {0} 排序时才能拖动</value></data>
+  <data name="DragTip_Text" xml:space="preserve"><value>表格目前按其他列排序。按 {0} 排序后，即可将种子拖动成自己的顺序。</value></data>
+  <data name="LimitTip_Title" xml:space="preserve"><value>顺序目前不起作用</value></data>
+  <data name="LimitTip_Text" xml:space="preserve"><value>所有种子都在同时下载。设置上限后，排在前面的先下载，其余的排队等待。可以在“设置”中更改。</value></data>
+  <data name="LimitTip_Action" xml:space="preserve"><value>限制为 {0} 个</value></data>
+  <data name="LimitTip_Close" xml:space="preserve"><value>以后再说</value></data>
   <data name="Menu_MoveTop" xml:space="preserve"><value>移到顶部</value></data>
   <data name="Menu_MoveUp" xml:space="preserve"><value>上移</value></data>
   <data name="Menu_MoveDown" xml:space="preserve"><value>下移</value></data>
