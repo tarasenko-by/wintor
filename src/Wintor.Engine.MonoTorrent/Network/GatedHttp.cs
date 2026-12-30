@@ -19,6 +19,7 @@ internal sealed class GatedHttp(GateSession session) : IDisposable
 
     private readonly Lock _lock = new();
     private readonly Dictionary<(AddressFamily, bool), SocketsHttpHandler> _handlers = [];
+    private SocketsHttpHandler? _general;
     private bool _disposed;
 
     /// <summary>
@@ -47,11 +48,38 @@ internal sealed class GatedHttp(GateSession session) : IDisposable
         }
     }
 
+    /// <summary>
+    /// The client for feeds and other sites, or null when the session is closed. IPv4 and IPv6 in one; redirects are left
+    /// to the caller, who has rules for them; no cookies, which would link one feed to another. The filter does not apply,
+    /// as to trackers: it is a list of peers.
+    /// </summary>
+    public HttpClient? CreateGeneralClient()
+    {
+        lock (_lock)
+        {
+            if (_disposed)
+            {
+                return null;
+            }
+
+            if (_general is null)
+            {
+                _general = CreateHandler(AddressFamily.Unspecified, filtered: false);
+                _general.AllowAutoRedirect = false;
+                _general.UseCookies = false;
+            }
+
+            // Callers have time limits of their own, and name themselves: this is not the torrent engine talking.
+            return new HttpClient(_general, disposeHandler: false) { Timeout = Timeout.InfiniteTimeSpan };
+        }
+    }
+
     public void Dispose()
     {
         lock (_lock)
         {
             _disposed = true;
+            _general?.Dispose();
             foreach (SocketsHttpHandler handler in _handlers.Values)
             {
                 handler.Dispose();

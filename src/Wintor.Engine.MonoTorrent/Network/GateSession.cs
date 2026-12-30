@@ -14,6 +14,9 @@ internal sealed class GateSession
     // SIO_UDP_CONNRESET: without it an ICMP "port unreachable" from one DHT node fails the next receive from any.
     private const int UdpConnectionReset = unchecked((int)0x9800000C);
 
+    // Windows itself gives up after 21 seconds, and a broken IPv6 must not use up the time IPv4 would have needed.
+    private static readonly TimeSpan TimePerAddress = TimeSpan.FromSeconds(8);
+
     private readonly NetworkGate _gate;
     private readonly Lock _lock = new();
     private readonly HashSet<GatedSocket> _sockets = [];
@@ -48,6 +51,11 @@ internal sealed class GateSession
 
     /// <summary>An HTTP client for trackers (one family) or, with <paramref name="filtered"/>, for web seeds.</summary>
     public HttpClient CreateHttpClient(AddressFamily family, bool filtered) => _http.CreateClient(family, filtered);
+
+    /// <summary>
+    /// An HTTP client for everything else (<see cref="Wintor.Core.INetworkHttp"/>), or null when the session just closed.
+    /// </summary>
+    public HttpClient? CreateGeneralHttpClient() => _http.CreateGeneralClient();
 
     /// <summary>
     /// Connects to a peer, tracker or web seed; a host name is resolved first, and its addresses are tried in turn.
@@ -208,9 +216,16 @@ internal sealed class GateSession
         };
 
         Exception? failure = null;
-        foreach (IPAddress address in addresses)
+        for (int i = 0; i < addresses.Length; i++)
         {
+            IPAddress address = addresses[i];
             GatedSocket? socket = null;
+            using var attempt = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            if (i < addresses.Length - 1)
+            {
+                attempt.CancelAfter(TimePerAddress);
+            }
+
             try
             {
                 socket = Create(address.AddressFamily, SocketType.Stream, null);
@@ -219,7 +234,7 @@ internal sealed class GateSession
                     Admit(socket, address);
                 }
 
-                await socket.ConnectAsync(new IPEndPoint(address, port), cancellationToken).ConfigureAwait(false);
+                await socket.ConnectAsync(new IPEndPoint(address, port), attempt.Token).ConfigureAwait(false);
                 return socket;
             }
             catch (Exception ex)
