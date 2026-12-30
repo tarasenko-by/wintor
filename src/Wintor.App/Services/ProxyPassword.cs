@@ -4,7 +4,7 @@ namespace Wintor.App.Services;
 
 /// <summary>
 /// The proxy's password, in the store Windows has for passwords. It is never in settings.json: people send that file
-/// along with a bug report.
+/// along with a bug report. Uninstalling Wintor leaves it there, unlike the settings; an empty password removes it.
 /// </summary>
 public static class ProxyPassword
 {
