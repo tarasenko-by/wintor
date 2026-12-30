@@ -56,6 +56,11 @@ public partial class SettingsViewModel : ObservableObject
         UpdateConnection();
         MaxActiveDownloads = settings.MaxActiveDownloads ?? 0;
         ListenPort = settings.ListenPort;
+        ProxyIsOn = settings.ProxyIsOn;
+        ProxyHost = settings.ProxyHost;
+        ProxyPort = settings.ProxyPort;
+        ProxyUser = settings.ProxyUser;
+        ProxyPassword = settings.ProxyPassword;
         KeepAwake = settings.KeepAwake;
         CloseToTray = settings.CloseToTray;
         TrayIconIndex = (int)settings.TrayIcon;
@@ -170,6 +175,25 @@ public partial class SettingsViewModel : ObservableObject
     /// <summary>The list in use and how many of its lines make sense, or what the filter is for.</summary>
     [ObservableProperty]
     public partial string IpFilterText { get; set; } = "";
+
+    [ObservableProperty]
+    public partial bool ProxyIsOn { get; set; }
+
+    [ObservableProperty]
+    public partial string ProxyHost { get; set; } = "";
+
+    [ObservableProperty]
+    public partial double ProxyPort { get; set; }
+
+    [ObservableProperty]
+    public partial string ProxyUser { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string ProxyPassword { get; set; } = "";
+
+    /// <summary>What does not work through a proxy, or why it does not work itself.</summary>
+    [ObservableProperty]
+    public partial string ProxyText { get; set; } = "";
 
     /// <summary>What is wrong with the list.</summary>
     [ObservableProperty]
@@ -304,6 +328,27 @@ public partial class SettingsViewModel : ObservableObject
 
     partial void OnScheduleToChanged(TimeSpan value) => SaveSchedule();
 
+    partial void OnProxyIsOnChanged(bool value) => SaveProxy();
+
+    partial void OnProxyHostChanged(string value) => SaveProxy();
+
+    partial void OnProxyPortChanged(double value) => SaveProxy();
+
+    partial void OnProxyUserChanged(string value) => SaveProxy();
+
+    partial void OnProxyPasswordChanged(string value) => SaveProxy();
+
+    /// <summary>The boxes report when the user leaves them, so half an address does not count as a proxy.</summary>
+    private void SaveProxy()
+    {
+        if (!_loading)
+        {
+            // An empty port box is NaN.
+            int port = ProxyPort is >= 1 and <= 65535 ? (int)ProxyPort : 0;
+            _ = _connection.SetProxyAsync(ProxyIsOn, ProxyHost, port, ProxyUser, ProxyPassword);
+        }
+    }
+
     private void SaveSchedule()
     {
         if (_loading)
@@ -336,7 +381,9 @@ public partial class SettingsViewModel : ObservableObject
 
     private void UpdateConnection()
     {
-        NetworkText = _connection.Notice is { } notice && _connection.Status.State == NetworkState.WaitingForAdapter ? notice.Title
+        ConnectionNotice? notice = _connection.Notice;
+        ProxyText = notice?.Source == ConnectionSource.Proxy ? notice.Title : Strings.Get("Proxy_Description");
+        NetworkText = notice?.Source == ConnectionSource.Adapter ? notice.Title
             : Strings.Get(_connection.Binding is null ? "Network_Description" : "Network_BoundText");
 
         IpFilterIsOn = _ipFilter.IsOn;

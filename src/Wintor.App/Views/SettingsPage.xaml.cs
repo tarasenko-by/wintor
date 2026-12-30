@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Navigation;
 using Wintor.App.Services;
 using Wintor.App.ViewModels;
@@ -20,6 +21,7 @@ public sealed partial class SettingsPage : Page, ISearchablePage
     public SettingsPage()
     {
         InitializeComponent();
+        ProxyPasswordBox.Password = ViewModel.ProxyPassword;
     }
 
     public SettingsViewModel ViewModel { get; } = App.Services.GetRequiredService<SettingsViewModel>();
@@ -81,6 +83,7 @@ public sealed partial class SettingsPage : Page, ISearchablePage
     protected override void OnNavigatedFrom(NavigationEventArgs e)
     {
         base.OnNavigatedFrom(e);
+        ViewModel.ProxyPassword = ProxyPasswordBox.Password; // typed, and the page left without leaving the box
         ViewModel.AdaptersMayHaveChanged -= FillAdapters;
         ViewModel.Detach();
     }
@@ -238,6 +241,35 @@ public sealed partial class SettingsPage : Page, ISearchablePage
         }
 
         FillAdapters();
+    }
+
+    /// <summary>A proxy without an address stops torrents: the box for it must be on screen.</summary>
+    private void ProxySwitch_Toggled(object sender, RoutedEventArgs e)
+    {
+        if (ProxySwitch.IsOn && ViewModel.ProxyHost.Length == 0)
+        {
+            ProxyCard.IsExpanded = true;
+        }
+    }
+
+    private void ProxyBox_KeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.Key == Windows.System.VirtualKey.Enter)
+        {
+            ViewModel.ProxyHost = ProxyHostBox.Text;
+            ViewModel.ProxyUser = ProxyUserBox.Text;
+        }
+    }
+
+    // Not a binding: PasswordBox reports every letter, and each one would be a try with a wrong password.
+    private void ProxyPasswordBox_LostFocus(object sender, RoutedEventArgs e) => ViewModel.ProxyPassword = ProxyPasswordBox.Password;
+
+    private void ProxyPasswordBox_KeyDown(object sender, KeyRoutedEventArgs e)
+    {
+        if (e.Key == Windows.System.VirtualKey.Enter)
+        {
+            ViewModel.ProxyPassword = ProxyPasswordBox.Password;
+        }
     }
 
     private async void IpFilterSwitch_Toggled(object sender, RoutedEventArgs e)

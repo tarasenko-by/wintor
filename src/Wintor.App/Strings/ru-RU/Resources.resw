@@ -194,6 +194,28 @@
   <data name="Network_LeaveText" xml:space="preserve"><value>Торренты пойдут через «{0}», и другие увидят IP-адрес этого подключения.</value></data>
   <data name="Network_Leave" xml:space="preserve"><value>Переключить</value></data>
   <data name="ConnectionBarButton.Content" xml:space="preserve"><value>Открыть параметры</value></data>
+  <data name="ProxyCard.Header" xml:space="preserve"><value>Прокси SOCKS5</value></data>
+  <data name="ProxySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Прокси SOCKS5</value></data>
+  <data name="Proxy_Description" xml:space="preserve"><value>Торренты работают только через прокси. DHT, UDP-трекеры и входящие соединения с ним выключены, поэтому пиров может быть меньше.</value></data>
+  <data name="ProxyHostCard.Header" xml:space="preserve"><value>Адрес</value></data>
+  <data name="ProxyHostBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Адрес прокси</value></data>
+  <data name="ProxyPortCard.Header" xml:space="preserve"><value>Порт</value></data>
+  <data name="ProxyPortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Порт прокси</value></data>
+  <data name="ProxyUserCard.Header" xml:space="preserve"><value>Имя пользователя</value></data>
+  <data name="ProxyUserCard.Description" xml:space="preserve"><value>Оставьте пустым, если прокси его не требует.</value></data>
+  <data name="ProxyUserBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Имя пользователя для прокси</value></data>
+  <data name="ProxyPasswordCard.Header" xml:space="preserve"><value>Пароль</value></data>
+  <data name="ProxyPasswordCard.Description" xml:space="preserve"><value>Хранится в Windows вместе с другими паролями, а не в Wintor.</value></data>
+  <data name="ProxyPasswordBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Пароль для прокси</value></data>
+  <data name="Proxy_ConnectingTitle" xml:space="preserve"><value>Подключение к прокси {0}…</value></data>
+  <data name="Proxy_IncompleteTitle" xml:space="preserve"><value>Адрес прокси не указан или неверен</value></data>
+  <data name="Proxy_IncompleteText" xml:space="preserve"><value>Без него торренты ни с кем не соединяются. Укажите адрес и порт в параметрах или выключите прокси.</value></data>
+  <data name="Proxy_UnreachableTitle" xml:space="preserve"><value>Прокси {0} не отвечает</value></data>
+  <data name="Proxy_WaitText" xml:space="preserve"><value>Торренты остановлены и продолжат сами, когда он ответит. Без прокси Wintor не соединяется.</value></data>
+  <data name="Proxy_LoginTitle" xml:space="preserve"><value>Прокси {0} не принял имя пользователя или пароль</value></data>
+  <data name="Proxy_LoginText" xml:space="preserve"><value>Торренты остановлены. Проверьте имя пользователя и пароль в параметрах.</value></data>
+  <data name="Proxy_NotSocksTitle" xml:space="preserve"><value>По адресу {0} нет прокси SOCKS5</value></data>
+  <data name="Proxy_NotSocksText" xml:space="preserve"><value>Торренты остановлены. Проверьте адрес и порт в параметрах; HTTP-прокси здесь не подходит.</value></data>
   <data name="IpFilterCard.Header" xml:space="preserve"><value>IP-фильтр</value></data>
   <data name="IpFilterSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>IP-фильтр</value></data>
   <data name="IpFilterChooseButton.Content" xml:space="preserve"><value>Выбрать файл…</value></data>

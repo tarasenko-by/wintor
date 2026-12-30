@@ -194,6 +194,28 @@
   <data name="Network_LeaveText" xml:space="preserve"><value>种子将通过“{0}”传输，其他人会看到该连接的 IP 地址。</value></data>
   <data name="Network_Leave" xml:space="preserve"><value>切换</value></data>
   <data name="ConnectionBarButton.Content" xml:space="preserve"><value>打开设置</value></data>
+  <data name="ProxyCard.Header" xml:space="preserve"><value>SOCKS5 代理</value></data>
+  <data name="ProxySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>SOCKS5 代理</value></data>
+  <data name="Proxy_Description" xml:space="preserve"><value>种子只通过代理连接。使用代理时，DHT、UDP Tracker 和传入连接不可用，因此用户可能会减少。</value></data>
+  <data name="ProxyHostCard.Header" xml:space="preserve"><value>地址</value></data>
+  <data name="ProxyHostBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>代理地址</value></data>
+  <data name="ProxyPortCard.Header" xml:space="preserve"><value>端口</value></data>
+  <data name="ProxyPortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>代理端口</value></data>
+  <data name="ProxyUserCard.Header" xml:space="preserve"><value>用户名</value></data>
+  <data name="ProxyUserCard.Description" xml:space="preserve"><value>如果代理不需要，请留空。</value></data>
+  <data name="ProxyUserBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>代理用户名</value></data>
+  <data name="ProxyPasswordCard.Header" xml:space="preserve"><value>密码</value></data>
+  <data name="ProxyPasswordCard.Description" xml:space="preserve"><value>由 Windows 与您的其他密码一起保存，而不是由 Wintor 保存。</value></data>
+  <data name="ProxyPasswordBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>代理密码</value></data>
+  <data name="Proxy_ConnectingTitle" xml:space="preserve"><value>正在连接代理 {0}…</value></data>
+  <data name="Proxy_IncompleteTitle" xml:space="preserve"><value>代理地址缺失或无效</value></data>
+  <data name="Proxy_IncompleteText" xml:space="preserve"><value>没有它，种子不会连接。请在设置中输入地址和端口，或关闭代理。</value></data>
+  <data name="Proxy_UnreachableTitle" xml:space="preserve"><value>代理 {0} 没有响应</value></data>
+  <data name="Proxy_WaitText" xml:space="preserve"><value>种子已停止，代理响应后会自动继续。没有代理时 Wintor 不会连接。</value></data>
+  <data name="Proxy_LoginTitle" xml:space="preserve"><value>代理 {0} 不接受用户名或密码</value></data>
+  <data name="Proxy_LoginText" xml:space="preserve"><value>种子已停止。请在设置中检查用户名和密码。</value></data>
+  <data name="Proxy_NotSocksTitle" xml:space="preserve"><value>{0} 上没有 SOCKS5 代理</value></data>
+  <data name="Proxy_NotSocksText" xml:space="preserve"><value>种子已停止。请在设置中检查地址和端口；此处不支持 HTTP 代理。</value></data>
   <data name="IpFilterCard.Header" xml:space="preserve"><value>IP 过滤器</value></data>
   <data name="IpFilterSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>IP 过滤器</value></data>
   <data name="IpFilterChooseButton.Content" xml:space="preserve"><value>选择文件…</value></data>

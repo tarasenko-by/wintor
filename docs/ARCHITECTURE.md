@@ -31,10 +31,10 @@ You can work on one layer without knowing the others. A new engine feature is: a
 | `Core/TorrentQuery.cs`, `Formatting.cs`, `TorrentInput.cs`, `RateMeter.cs` | Filtering/sorting, human-readable sizes and speeds, magnet/file detection, payload speed |
 | `Engine.MonoTorrent/MonoTorrentEngine.cs` | The adapter: state files, start/pause bookkeeping (many torrents side by side; `StartStopRooms` keeps starts and stops apart), mapping MonoTorrent types to Core records |
 | `Engine.MonoTorrent/MonoTorrentEngine.Checking.cs` | "Check files": one torrent at a time, back to its earlier state afterwards |
-| `Engine.MonoTorrent/Network` | `NetworkGate`: the only source of the engine's sockets and DNS answers, tied to the chosen adapter or not. `EngineNetwork` watches the adapter, closes the gate at once when it goes away and has the adapter hold and resume its torrents. Never create a `ClientEngine` without its `Factories` |
+| `Engine.MonoTorrent/Network` | `NetworkGate`: the only source of the engine's sockets and DNS answers, tied to the chosen adapter or not. `EngineNetwork` watches the adapter, closes the gate at once when it goes away and has the adapter hold and resume its torrents. `Socks5Tunnel` is the way through a proxy: the gate opens only once the proxy has accepted Wintor, closes when it stops answering, and gives out no UDP, listening sockets or DNS answers meanwhile. Never create a `ClientEngine` without its `Factories` |
 | `Core/Network/INetworkHttp.cs` | The app's own HTTP requests (feeds, .torrent files) through the torrents' network: `GetClient()` is null while that network is closed, `Restored` says when to try again. Never use a plain `HttpClient` for them. Implemented by `Engine.MonoTorrent/Network/EngineHttp.cs` |
 | `Core/Network/IpFilterFile.cs`, `App/Services/IpFilterService.cs` | The list of blocked addresses: Wintor's own copy of the chosen file, read off the UI thread; until it is read, `AppSettings.ToEngineOptions` blocks everyone |
-| `App/Services/ConnectionService.cs` | The chosen network adapter, and why torrents have no network, in words; `MainWindow` shows it above every page |
+| `App/Services/ConnectionService.cs`, `ProxyPassword.cs` | The chosen network adapter and proxy (its password is in Windows' `PasswordVault`, never in `settings.json` or the log), and why torrents have no network, in words; `MainWindow` shows it above every page |
 | `App/ViewModels` | `TorrentsViewModel` (the table, filters, labels, queue), `TorrentDetailsViewModel`, `SettingsViewModel` |
 | `App/Views` | Pages and dialogs; dialogs and pickers live in code-behind |
 | `App/Services` | Settings, strings, dialogs, tray icon, notifications, theme/backdrop, shell helpers |
@@ -57,7 +57,7 @@ All under the app's local data folder (`AppSettings` knows the path):
 
 | File | Owner | Holds |
 |---|---|---|
-| `settings.json` | `AppSettings` | Preferences, labels and their colors, queue order and download limit, column layout, network adapter, IP filter, files already seen in the watched folder |
+| `settings.json` | `AppSettings` | Preferences, labels and their colors, queue order and download limit, column layout, network adapter, proxy without its password, IP filter, files already seen in the watched folder |
 | `settings.json.bak` | `AppSettings` | The settings before the last save (`Core/SafeFile`), used when `settings.json` cannot be read: losing it would lose the VPN choice too |
 | `ipfilter.txt` | `IpFilterService` | Wintor's copy of the IP filter list; the original may be moved or deleted |
 | `engine.state` | MonoTorrent | The torrents themselves (restored on launch) |

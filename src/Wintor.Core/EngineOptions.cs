@@ -17,6 +17,12 @@ public sealed class EngineOptions
     /// <summary>The only network adapter torrents may use; null lets Windows choose, as for any other app.</summary>
     public NetworkBinding? Binding { get; init; }
 
+    /// <summary>
+    /// The proxy all torrent traffic goes through; null for none. With one there is no DHT, no UDP tracker and no
+    /// incoming connection, and never a direct connection instead.
+    /// </summary>
+    public ProxyOptions? Proxy { get; init; }
+
     /// <summary>Addresses torrents do not talk to. Trackers are not filtered.</summary>
     public IpFilter IpFilter { get; init; } = IpFilter.Empty;
 }

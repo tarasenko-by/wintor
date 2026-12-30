@@ -194,6 +194,28 @@
   <data name="Network_LeaveText" xml:space="preserve"><value>Les torrents passeront par « {0} », et d’autres verront l’adresse IP de cette connexion.</value></data>
   <data name="Network_Leave" xml:space="preserve"><value>Changer</value></data>
   <data name="ConnectionBarButton.Content" xml:space="preserve"><value>Ouvrir les paramètres</value></data>
+  <data name="ProxyCard.Header" xml:space="preserve"><value>Proxy SOCKS5</value></data>
+  <data name="ProxySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Proxy SOCKS5</value></data>
+  <data name="Proxy_Description" xml:space="preserve"><value>Les torrents passent uniquement par le proxy. DHT, trackers UDP et connexions entrantes ne fonctionnent pas avec lui : il peut y avoir moins de pairs.</value></data>
+  <data name="ProxyHostCard.Header" xml:space="preserve"><value>Adresse</value></data>
+  <data name="ProxyHostBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Adresse du proxy</value></data>
+  <data name="ProxyPortCard.Header" xml:space="preserve"><value>Port</value></data>
+  <data name="ProxyPortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Port du proxy</value></data>
+  <data name="ProxyUserCard.Header" xml:space="preserve"><value>Nom d’utilisateur</value></data>
+  <data name="ProxyUserCard.Description" xml:space="preserve"><value>Laissez vide si le proxy n’en demande pas.</value></data>
+  <data name="ProxyUserBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Nom d’utilisateur du proxy</value></data>
+  <data name="ProxyPasswordCard.Header" xml:space="preserve"><value>Mot de passe</value></data>
+  <data name="ProxyPasswordCard.Description" xml:space="preserve"><value>Conservé par Windows avec vos autres mots de passe, pas par Wintor.</value></data>
+  <data name="ProxyPasswordBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Mot de passe du proxy</value></data>
+  <data name="Proxy_ConnectingTitle" xml:space="preserve"><value>Connexion au proxy {0}…</value></data>
+  <data name="Proxy_IncompleteTitle" xml:space="preserve"><value>L’adresse du proxy est absente ou incorrecte</value></data>
+  <data name="Proxy_IncompleteText" xml:space="preserve"><value>Sans elle, les torrents ne se connectent pas. Saisissez l’adresse et le port dans les paramètres, ou désactivez le proxy.</value></data>
+  <data name="Proxy_UnreachableTitle" xml:space="preserve"><value>Le proxy {0} ne répond pas</value></data>
+  <data name="Proxy_WaitText" xml:space="preserve"><value>Les torrents sont arrêtés et reprendront d’eux-mêmes dès qu’il répondra. Wintor ne se connecte pas sans le proxy.</value></data>
+  <data name="Proxy_LoginTitle" xml:space="preserve"><value>Le proxy {0} a refusé le nom d’utilisateur ou le mot de passe</value></data>
+  <data name="Proxy_LoginText" xml:space="preserve"><value>Les torrents sont arrêtés. Vérifiez le nom d’utilisateur et le mot de passe dans les paramètres.</value></data>
+  <data name="Proxy_NotSocksTitle" xml:space="preserve"><value>Aucun proxy SOCKS5 à l’adresse {0}</value></data>
+  <data name="Proxy_NotSocksText" xml:space="preserve"><value>Les torrents sont arrêtés. Vérifiez l’adresse et le port dans les paramètres ; les proxys HTTP ne fonctionnent pas ici.</value></data>
   <data name="IpFilterCard.Header" xml:space="preserve"><value>Filtre IP</value></data>
   <data name="IpFilterSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Filtre IP</value></data>
   <data name="IpFilterChooseButton.Content" xml:space="preserve"><value>Choisir un fichier…</value></data>
