@@ -434,4 +434,30 @@
   <data name="WatchFolder_AskText" xml:space="preserve"><value>此文件夹中的 .torrent 文件：{0}。现在添加，还是只添加之后出现的？</value></data>
   <data name="WatchFolder_AddAll" xml:space="preserve"><value>添加</value></data>
   <data name="WatchFolder_OnlyNew" xml:space="preserve"><value>仅添加新的</value></data>
+  <data name="CreateTorrentButton.Label" xml:space="preserve"><value>创建种子…</value></data>
+  <data name="CreateDialog.Title" xml:space="preserve"><value>创建种子</value></data>
+  <data name="CreateDialog.PrimaryButtonText" xml:space="preserve"><value>创建</value></data>
+  <data name="CreateDialog.CloseButtonText" xml:space="preserve"><value>取消</value></data>
+  <data name="CreateDialogSource.Header" xml:space="preserve"><value>要分享的内容</value></data>
+  <data name="CreateDialogSource.PlaceholderText" xml:space="preserve"><value>文件或文件夹的路径</value></data>
+  <data name="CreateDialogFile.Content" xml:space="preserve"><value>文件…</value></data>
+  <data name="CreateDialogFolder.Content" xml:space="preserve"><value>文件夹…</value></data>
+  <data name="CreateDialogTrackers.Header" xml:space="preserve"><value>Tracker 服务器</value></data>
+  <data name="CreateDialogTrackersHint.Text" xml:space="preserve"><value>每行一个地址。没有 Tracker 时，用户通过 DHT 相互发现。</value></data>
+  <data name="CreateDialogPrivate.Content" xml:space="preserve"><value>私有：仅从这些 Tracker 获取用户</value></data>
+  <data name="CreateDialogComment.Header" xml:space="preserve"><value>备注（所有人可见）</value></data>
+  <data name="CreateDialogSaveHeader.Text" xml:space="preserve"><value>.torrent 文件保存到</value></data>
+  <data name="CreateDialogChangeSave.Content" xml:space="preserve"><value>更改…</value></data>
+  <data name="CreateDialogSeed.Content" xml:space="preserve"><value>立即开始做种</value></data>
+  <data name="CreateDialogProgress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>进度</value></data>
+  <data name="CreateDialog_Working" xml:space="preserve"><value>正在读取文件：{0}</value></data>
+  <data name="CreateDialog_BadTracker" xml:space="preserve"><value>不是 Tracker 地址：{0}</value></data>
+  <data name="CreateDialog_PrivateNeedsTracker" xml:space="preserve"><value>私有种子至少需要一个 Tracker，否则没有人能找到它。</value></data>
+  <data name="CreateDialog_NoSource" xml:space="preserve"><value>请选择现有的文件或文件夹，而不是整个驱动器。</value></data>
+  <data name="CreateDialog_NothingToShare" xml:space="preserve"><value>没有可分享的内容：没有文件，或文件都是空的。</value></data>
+  <data name="CreateDialog_SavedInsideSource" xml:space="preserve"><value>请将 .torrent 文件保存在所分享的文件夹之外。</value></data>
+  <data name="CreateDialog_Failed" xml:space="preserve"><value>未创建种子：{0}</value></data>
+  <data name="CreateDialog_Done" xml:space="preserve"><value>种子已创建</value></data>
+  <data name="CreateDialog_Seeding" xml:space="preserve"><value>Wintor 会先校验文件，然后开始做种。请不要移动文件。</value></data>
+  <data name="CreateDialog_SeedFailed" xml:space="preserve"><value>做种未开始：{0}</value></data>
 </root>

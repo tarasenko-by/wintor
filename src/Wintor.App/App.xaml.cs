@@ -165,6 +165,7 @@ public partial class App : Application
             {
                 Log = (message, exception) => Log.Write("network", message, exception),
             })
+            .AddSingleton<ITorrentCreator, MonoTorrentCreator>()
             .AddSingleton<NotificationService>()
             .AddSingleton<StoreReview>()
             .AddSingleton(history)

@@ -72,6 +72,44 @@ public static class Shell
         }
     }
 
+    /// <summary>Any one file, to make a torrent of.</summary>
+    public static async Task<string?> PickFileAsync()
+    {
+        Log.Action("file picker");
+        try
+        {
+            var picker = new Microsoft.Windows.Storage.Pickers.FileOpenPicker(App.Window.AppWindow.Id);
+            picker.FileTypeFilter.Add("*");
+            return (await picker.PickSingleFileAsync())?.Path;
+        }
+        catch (Exception ex) when (RemoteFailure.IsPeerGone(ex))
+        {
+            Log.Write("picker", "The file picker stopped answering", ex);
+            return null;
+        }
+    }
+
+    /// <summary>Where to save a .torrent; Windows asks before a file is replaced.</summary>
+    public static async Task<string?> PickTorrentToSaveAsync(string suggestedPath)
+    {
+        Log.Action("save picker");
+        try
+        {
+            var picker = new Microsoft.Windows.Storage.Pickers.FileSavePicker(App.Window.AppWindow.Id)
+            {
+                SuggestedFileName = Path.GetFileNameWithoutExtension(suggestedPath),
+                DefaultFileExtension = ".torrent",
+            };
+            picker.FileTypeChoices.Add("Torrent", [".torrent"]);
+            return (await picker.PickSaveFileAsync())?.Path;
+        }
+        catch (Exception ex) when (RemoteFailure.IsPeerGone(ex))
+        {
+            Log.Write("picker", "The save picker stopped answering", ex);
+            return null;
+        }
+    }
+
     /// <summary>Puts text on the clipboard; false while another app holds it open or its owner stopped answering.</summary>
     public static bool CopyText(string text)
     {

@@ -412,6 +412,9 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
         }
     }
 
+    private async void CreateTorrent_Click(object sender, RoutedEventArgs e) =>
+        await Dialogs.Prepare(new CreateTorrentDialog(), XamlRoot).ShowQueuedAsync();
+
     private async Task AddMagnetWithDialogAsync(string? magnetLink)
     {
         if (_showingDialog)

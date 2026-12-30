@@ -68,6 +68,15 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
     then named once on the torrents page and in Settings until it is replaced or gone.
   - The folder gone, or its network: a warning under the card, nothing is forgotten, and Wintor keeps looking.
   - What a torrent itself downloads into the folder is never added.
+- **Creating a torrent** (torrents page → … → Create torrent…; `Core/ITorrentCreator`): one dialog from the choice of a
+  file or folder to the finished .torrent. It asks only what Wintor cannot know; the piece size is chosen by itself.
+  - Trackers: one per line, a blank line starts the next tier. None is suggested: Wintor favors no one's tracker. A private
+    torrent without one is refused, since nobody could find it.
+  - The .torrent goes next to its files unless changed, never over an existing file without Windows asking, and not into
+    the folder being shared.
+  - Cancel while the files are read comes back to the form with everything still typed; no half-written file stays.
+  - "Start seeding right away" is on. Wintor checks the files where they lie, past the download queue, and downloads
+    nothing; no "Download finished" notification follows. Hidden files of a folder are left out.
 - **Torrent list = table + details pane, no drill-in** (as in µTorrent / BitTorrent, Windows 11 look):
   - The table sits in a card. Column headers are quiet buttons: click sorts, again flips, the active one shows an
     arrow. Numbers are right-aligned, text left-aligned, one line per row (40 px, 32 in the compact density), names trimmed with a tooltip.

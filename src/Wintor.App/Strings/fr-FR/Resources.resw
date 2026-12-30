@@ -434,4 +434,30 @@
   <data name="WatchFolder_AskText" xml:space="preserve"><value>Fichiers .torrent dans ce dossier : {0}. Les ajouter maintenant, ou seulement ceux qui arriveront ensuite ?</value></data>
   <data name="WatchFolder_AddAll" xml:space="preserve"><value>Les ajouter</value></data>
   <data name="WatchFolder_OnlyNew" xml:space="preserve"><value>Seulement les nouveaux</value></data>
+  <data name="CreateTorrentButton.Label" xml:space="preserve"><value>Créer un torrent…</value></data>
+  <data name="CreateDialog.Title" xml:space="preserve"><value>Créer un torrent</value></data>
+  <data name="CreateDialog.PrimaryButtonText" xml:space="preserve"><value>Créer</value></data>
+  <data name="CreateDialog.CloseButtonText" xml:space="preserve"><value>Annuler</value></data>
+  <data name="CreateDialogSource.Header" xml:space="preserve"><value>Contenu à partager</value></data>
+  <data name="CreateDialogSource.PlaceholderText" xml:space="preserve"><value>Chemin d’un fichier ou d’un dossier</value></data>
+  <data name="CreateDialogFile.Content" xml:space="preserve"><value>Fichier…</value></data>
+  <data name="CreateDialogFolder.Content" xml:space="preserve"><value>Dossier…</value></data>
+  <data name="CreateDialogTrackers.Header" xml:space="preserve"><value>Trackers</value></data>
+  <data name="CreateDialogTrackersHint.Text" xml:space="preserve"><value>Une adresse par ligne. Sans tracker, les pairs se trouvent via DHT.</value></data>
+  <data name="CreateDialogPrivate.Content" xml:space="preserve"><value>Privé : pairs fournis uniquement par ces trackers</value></data>
+  <data name="CreateDialogComment.Header" xml:space="preserve"><value>Commentaire (visible par tous)</value></data>
+  <data name="CreateDialogSaveHeader.Text" xml:space="preserve"><value>Enregistrer le fichier .torrent sous</value></data>
+  <data name="CreateDialogChangeSave.Content" xml:space="preserve"><value>Modifier…</value></data>
+  <data name="CreateDialogSeed.Content" xml:space="preserve"><value>Commencer le partage aussitôt</value></data>
+  <data name="CreateDialogProgress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Progression</value></data>
+  <data name="CreateDialog_Working" xml:space="preserve"><value>Lecture des fichiers : {0}</value></data>
+  <data name="CreateDialog_BadTracker" xml:space="preserve"><value>Ce n’est pas une adresse de tracker : {0}</value></data>
+  <data name="CreateDialog_PrivateNeedsTracker" xml:space="preserve"><value>Un torrent privé a besoin d’au moins un tracker, sinon personne ne le trouvera.</value></data>
+  <data name="CreateDialog_NoSource" xml:space="preserve"><value>Choisissez un fichier ou un dossier existant, pas un lecteur entier.</value></data>
+  <data name="CreateDialog_NothingToShare" xml:space="preserve"><value>Rien à partager : aucun fichier, ou seulement des fichiers vides.</value></data>
+  <data name="CreateDialog_SavedInsideSource" xml:space="preserve"><value>Enregistrez le fichier .torrent hors du dossier partagé.</value></data>
+  <data name="CreateDialog_Failed" xml:space="preserve"><value>Le torrent n’a pas été créé : {0}</value></data>
+  <data name="CreateDialog_Done" xml:space="preserve"><value>Torrent créé</value></data>
+  <data name="CreateDialog_Seeding" xml:space="preserve"><value>Wintor vérifie les fichiers, puis les partage. Laissez-les à leur place.</value></data>
+  <data name="CreateDialog_SeedFailed" xml:space="preserve"><value>Le partage n’a pas commencé : {0}</value></data>
 </root>

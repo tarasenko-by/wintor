@@ -434,4 +434,30 @@
   <data name="WatchFolder_AskText" xml:space="preserve"><value>.torrent-файлов в этой папке: {0}. Добавить их сейчас или только те, что появятся потом?</value></data>
   <data name="WatchFolder_AddAll" xml:space="preserve"><value>Добавить</value></data>
   <data name="WatchFolder_OnlyNew" xml:space="preserve"><value>Только новые</value></data>
+  <data name="CreateTorrentButton.Label" xml:space="preserve"><value>Создать торрент…</value></data>
+  <data name="CreateDialog.Title" xml:space="preserve"><value>Создание торрента</value></data>
+  <data name="CreateDialog.PrimaryButtonText" xml:space="preserve"><value>Создать</value></data>
+  <data name="CreateDialog.CloseButtonText" xml:space="preserve"><value>Отмена</value></data>
+  <data name="CreateDialogSource.Header" xml:space="preserve"><value>Что раздавать</value></data>
+  <data name="CreateDialogSource.PlaceholderText" xml:space="preserve"><value>Путь к файлу или папке</value></data>
+  <data name="CreateDialogFile.Content" xml:space="preserve"><value>Файл…</value></data>
+  <data name="CreateDialogFolder.Content" xml:space="preserve"><value>Папка…</value></data>
+  <data name="CreateDialogTrackers.Header" xml:space="preserve"><value>Трекеры</value></data>
+  <data name="CreateDialogTrackersHint.Text" xml:space="preserve"><value>По одному адресу в строке. Без трекеров участники находят друг друга через DHT.</value></data>
+  <data name="CreateDialogPrivate.Content" xml:space="preserve"><value>Приватный: участники только с этих трекеров</value></data>
+  <data name="CreateDialogComment.Header" xml:space="preserve"><value>Комментарий (виден всем)</value></data>
+  <data name="CreateDialogSaveHeader.Text" xml:space="preserve"><value>Куда сохранить .torrent-файл</value></data>
+  <data name="CreateDialogChangeSave.Content" xml:space="preserve"><value>Изменить…</value></data>
+  <data name="CreateDialogSeed.Content" xml:space="preserve"><value>Сразу начать раздачу</value></data>
+  <data name="CreateDialogProgress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ход создания</value></data>
+  <data name="CreateDialog_Working" xml:space="preserve"><value>Чтение файлов: {0}</value></data>
+  <data name="CreateDialog_BadTracker" xml:space="preserve"><value>Это не адрес трекера: {0}</value></data>
+  <data name="CreateDialog_PrivateNeedsTracker" xml:space="preserve"><value>Приватному торренту нужен хотя бы один трекер, иначе его никто не найдёт.</value></data>
+  <data name="CreateDialog_NoSource" xml:space="preserve"><value>Выберите существующий файл или папку, но не весь диск.</value></data>
+  <data name="CreateDialog_NothingToShare" xml:space="preserve"><value>Раздавать нечего: файлов нет или они пустые.</value></data>
+  <data name="CreateDialog_SavedInsideSource" xml:space="preserve"><value>Сохраните .torrent-файл вне папки, которую раздаёте.</value></data>
+  <data name="CreateDialog_Failed" xml:space="preserve"><value>Торрент не создан: {0}</value></data>
+  <data name="CreateDialog_Done" xml:space="preserve"><value>Торрент создан</value></data>
+  <data name="CreateDialog_Seeding" xml:space="preserve"><value>Wintor проверит файлы и начнёт раздачу. Не перемещайте их.</value></data>
+  <data name="CreateDialog_SeedFailed" xml:space="preserve"><value>Раздача не началась: {0}</value></data>
 </root>

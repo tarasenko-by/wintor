@@ -157,6 +157,12 @@
                 <!--  Sorting is done from the column headers.  -->
                 <CommandBar.SecondaryCommands>
                     <AppBarButton
+                        x:Uid="CreateTorrentButton"
+                        AutomationProperties.AutomationId="CreateTorrentButton"
+                        Click="CreateTorrent_Click"
+                        Icon="{icons:Huge Kind=FileAdd}" />
+                    <AppBarSeparator />
+                    <AppBarButton
                         x:Uid="CopyMagnetButton"
                         AutomationProperties.AutomationId="CopyMagnetButton"
                         Click="CopyMagnet_Click"

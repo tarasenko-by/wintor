@@ -350,6 +350,32 @@ try {
         }
     }
 
+    # --- Create a torrent (of a small file of our own, without seeding: the list stays as it is) ---
+    $shared = Join-Path $ArtifactDirectory 'create-torrent'
+    Test-UI 'Create a torrent of a file' {
+        Remove-Item $shared -Recurse -Force -ErrorAction SilentlyContinue
+        New-Item -ItemType Directory $shared | Out-Null
+        Set-Content (Join-Path $shared 'notes.txt') 'Wintor UI test'
+        $menu = Open-Popup @('invoke', 'MoreButton')
+        Invoke-Ui @('invoke', 'CreateTorrentButton') -Window $menu | Out-Null
+        Invoke-Ui @('wait-for', 'CreateDialogSource', '-t', '3000') | Out-Null
+        Invoke-Ui @('wait-for', 'PrimaryButton', '-p', 'IsEnabled', '--value', 'False', '-t', '2000') | Out-Null
+        Invoke-Ui @('set-value', 'CreateDialogSource', (Join-Path $shared 'notes.txt')) | Out-Null
+        Invoke-Ui @('wait-for', 'PrimaryButton', '-p', 'IsEnabled', '--value', 'True', '-t', '2000') | Out-Null
+        Invoke-Ui @('set-value', 'CreateDialogTrackers', 'not a tracker') | Out-Null
+        Invoke-Ui @('invoke', 'PrimaryButton') | Out-Null
+        Invoke-Ui @('wait-for', 'CreateDialogProblem', '-t', '3000') | Out-Null
+        Invoke-Ui @('set-value', 'CreateDialogTrackers', 'udp://tracker.example:1337/announce') | Out-Null
+        Invoke-Ui @('invoke', 'CreateDialogSeed') | Out-Null
+        Save-Screenshot '02-create-torrent.png'
+        Invoke-Ui @('invoke', 'PrimaryButton') | Out-Null
+        Invoke-Ui @('wait-for', 'CreateDialogDonePath', '-t', '10000') | Out-Null
+        Close-Dialog
+        $made = Get-Content (Join-Path $shared 'notes.txt.torrent') -Raw
+        if ($made -notmatch 'udp://tracker\.example:1337/announce' -or $made -notmatch '4:name9:notes\.txt') { throw 'The .torrent is not what was asked for.' }
+    }
+    Remove-Item $shared -Recurse -Force -ErrorAction SilentlyContinue
+
     # --- Add magnet dialog (validation only, nothing is added) ---------------------------
     Test-UI 'Magnet dialog opens' {
         Invoke-Ui @('invoke', 'AddMagnetButton')
@@ -481,9 +507,14 @@ try {
 
     # --- Accessibility -------------------------------------------------------------------
     Test-UI 'App controls have AutomationIds' {
-        # The table changes every second; an element that goes while the tree is read fails the whole read.
+        # The table changes every second; an element that goes while the tree is read fails the whole read. Right after
+        # the page changed the tree can also come back empty.
         foreach ($attempt in 1..3) {
-            try { $inspection = Invoke-Ui @('inspect', '--interactive', '--json') -Window $hwnd | ConvertFrom-Json; break }
+            try {
+                $inspection = Invoke-Ui @('inspect', '--interactive', '--json') -Window $hwnd | ConvertFrom-Json
+                if (@($inspection.windows | ForEach-Object { $_.elements }).Count) { break }
+                Start-Sleep -Milliseconds 500
+            }
             catch { if ($attempt -eq 3 -or "$_" -notmatch 'stale') { throw } }
         }
         function Get-Elements($nodes) {
