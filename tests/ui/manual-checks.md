@@ -150,6 +150,8 @@ while testing; tick them off after a look by hand. Newest on top.
 - [ ] **Download order** — right-click a downloading torrent → Download order → From start to end: the menu shows it
       ticked next time, the Downloaded bar fills from the left; it survives a restart. Several selected with mixed
       settings: unticked, clicking turns it on for all.
+- [ ] **Create torrent, pickers** — … → Create torrent…: File…, Folder… and Change… open the Windows pickers, and
+      Change… asks before it replaces a file. The new torrent opened in another client seeds from Wintor.
 - [ ] **Play, finished file** — right-click a finished torrent with a video → Play: it opens in the default player.
 - [ ] **Play while downloading, VLC** — with VLC installed (default or not), Play on a torrent at a few percent: VLC
       opens a 127.0.0.1 link and starts once the first pieces arrive; seeking forward waits a moment, then plays.

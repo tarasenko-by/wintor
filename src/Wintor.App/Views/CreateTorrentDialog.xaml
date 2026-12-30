@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog
+    x:Class="Wintor.App.Views.CreateTorrentDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    x:Uid="CreateDialog"
+    AutomationProperties.AutomationId="CreateTorrentDialog"
+    Closing="Dialog_Closing"
+    DefaultButton="Primary"
+    IsPrimaryButtonEnabled="False"
+    PrimaryButtonClick="Create_Click"
+    Style="{StaticResource DefaultContentDialogStyle}">
+
+    <ScrollViewer>
+        <Grid MinWidth="440">
+            <StackPanel x:Name="Form" Spacing="16">
+                <!--  What  -->
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox
+                        x:Name="SourceBox"
+                        x:Uid="CreateDialogSource"
+                        AutomationProperties.AutomationId="CreateDialogSource"
+                        TextChanged="SourceBox_TextChanged" />
+                    <Button
+                        x:Uid="CreateDialogFile"
+                        Grid.Column="1"
+                        VerticalAlignment="Bottom"
+                        AutomationProperties.AutomationId="CreateDialogFile"
+                        Click="PickFile_Click" />
+                    <Button
+                        x:Uid="CreateDialogFolder"
+                        Grid.Column="2"
+                        VerticalAlignment="Bottom"
+                        AutomationProperties.AutomationId="CreateDialogFolder"
+                        Click="PickFolder_Click" />
+                </Grid>
+
+                <!--  Who finds it  -->
+                <StackPanel Spacing="4">
+                    <TextBox
+                        x:Name="TrackersBox"
+                        x:Uid="CreateDialogTrackers"
+                        MinHeight="88"
+                        MaxHeight="120"
+                        AcceptsReturn="True"
+                        AutomationProperties.AutomationId="CreateDialogTrackers"
+                        IsSpellCheckEnabled="False"
+                        TextChanged="Trackers_Changed" />
+                    <TextBlock x:Uid="CreateDialogTrackersHint" Style="{StaticResource SecondaryCaptionStyle}" TextWrapping="Wrap" />
+                    <CheckBox
+                        x:Name="PrivateBox"
+                        x:Uid="CreateDialogPrivate"
+                        AutomationProperties.AutomationId="CreateDialogPrivate"
+                        Click="Trackers_Changed" />
+                </StackPanel>
+
+                <TextBox
+                    x:Name="CommentBox"
+                    x:Uid="CreateDialogComment"
+                    AutomationProperties.AutomationId="CreateDialogComment"
+                    MaxLength="1000" />
+
+                <!--  Where to save  -->
+                <StackPanel Spacing="6">
+                    <TextBlock x:Uid="CreateDialogSaveHeader" Style="{StaticResource BodyTextBlockStyle}" />
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Border
+                            Padding="10,6"
+                            Background="{ThemeResource ControlAltFillColorTertiaryBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="{StaticResource ControlCornerRadius}">
+                            <TextBlock
+                                x:Name="SaveText"
+                                VerticalAlignment="Center"
+                                AutomationProperties.AutomationId="CreateDialogSavePath"
+                                Text="—"
+                                TextTrimming="CharacterEllipsis" />
+                        </Border>
+                        <Button
+                            x:Name="ChangeSaveButton"
+                            x:Uid="CreateDialogChangeSave"
+                            Grid.Column="1"
+                            AutomationProperties.AutomationId="CreateDialogChangeSave"
+                            Click="ChangeSave_Click"
+                            IsEnabled="False" />
+                    </Grid>
+                </StackPanel>
+
+                <CheckBox
+                    x:Name="SeedBox"
+                    x:Uid="CreateDialogSeed"
+                    AutomationProperties.AutomationId="CreateDialogSeed"
+                    IsChecked="True" />
+
+                <InfoBar
+                    x:Name="Problem"
+                    AutomationProperties.AutomationId="CreateDialogProblem"
+                    AutomationProperties.LiveSetting="Polite"
+                    IsClosable="False"
+                    Severity="Error"
+                    Visibility="Collapsed" />
+            </StackPanel>
+
+            <!--  While the files are read  -->
+            <StackPanel
+                x:Name="Working"
+                Spacing="12"
+                Visibility="Collapsed">
+                <TextBlock
+                    x:Name="WorkingName"
+                    Style="{StaticResource BodyStrongTextBlockStyle}"
+                    TextTrimming="CharacterEllipsis" />
+                <ProgressBar
+                    x:Name="Progress"
+                    x:Uid="CreateDialogProgress"
+                    AutomationProperties.AutomationId="CreateDialogProgress"
+                    Maximum="1" />
+                <TextBlock x:Name="ProgressText" Style="{StaticResource SecondaryCaptionStyle}" />
+            </StackPanel>
+
+            <!--  Done  -->
+            <StackPanel
+                x:Name="Done"
+                Spacing="8"
+                Visibility="Collapsed">
+                <TextBlock
+                    x:Name="DonePath"
+                    AutomationProperties.AutomationId="CreateDialogDonePath"
+                    IsTextSelectionEnabled="True"
+                    TextWrapping="Wrap" />
+                <TextBlock
+                    x:Name="DoneNote"
+                    AutomationProperties.AutomationId="CreateDialogDoneNote"
+                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                    TextWrapping="Wrap"
+                    Visibility="Collapsed" />
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</ContentDialog>

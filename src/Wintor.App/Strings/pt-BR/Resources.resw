@@ -434,4 +434,30 @@
   <data name="WatchFolder_AskText" xml:space="preserve"><value>Arquivos .torrent nesta pasta: {0}. Adicioná-los agora ou só os que aparecerem depois?</value></data>
   <data name="WatchFolder_AddAll" xml:space="preserve"><value>Adicionar</value></data>
   <data name="WatchFolder_OnlyNew" xml:space="preserve"><value>Só os novos</value></data>
+  <data name="CreateTorrentButton.Label" xml:space="preserve"><value>Criar torrent…</value></data>
+  <data name="CreateDialog.Title" xml:space="preserve"><value>Criar um torrent</value></data>
+  <data name="CreateDialog.PrimaryButtonText" xml:space="preserve"><value>Criar</value></data>
+  <data name="CreateDialog.CloseButtonText" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="CreateDialogSource.Header" xml:space="preserve"><value>O que compartilhar</value></data>
+  <data name="CreateDialogSource.PlaceholderText" xml:space="preserve"><value>Caminho de um arquivo ou pasta</value></data>
+  <data name="CreateDialogFile.Content" xml:space="preserve"><value>Arquivo…</value></data>
+  <data name="CreateDialogFolder.Content" xml:space="preserve"><value>Pasta…</value></data>
+  <data name="CreateDialogTrackers.Header" xml:space="preserve"><value>Rastreadores</value></data>
+  <data name="CreateDialogTrackersHint.Text" xml:space="preserve"><value>Um endereço por linha. Sem rastreadores, os pares se encontram pela DHT.</value></data>
+  <data name="CreateDialogPrivate.Content" xml:space="preserve"><value>Privado: pares só destes rastreadores</value></data>
+  <data name="CreateDialogComment.Header" xml:space="preserve"><value>Comentário (visível para todos)</value></data>
+  <data name="CreateDialogSaveHeader.Text" xml:space="preserve"><value>Salvar o arquivo .torrent em</value></data>
+  <data name="CreateDialogChangeSave.Content" xml:space="preserve"><value>Alterar…</value></data>
+  <data name="CreateDialogSeed.Content" xml:space="preserve"><value>Começar a semear em seguida</value></data>
+  <data name="CreateDialogProgress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Progresso</value></data>
+  <data name="CreateDialog_Working" xml:space="preserve"><value>Lendo os arquivos: {0}</value></data>
+  <data name="CreateDialog_BadTracker" xml:space="preserve"><value>Não é um endereço de rastreador: {0}</value></data>
+  <data name="CreateDialog_PrivateNeedsTracker" xml:space="preserve"><value>Um torrent privado precisa de pelo menos um rastreador, senão ninguém o encontrará.</value></data>
+  <data name="CreateDialog_NoSource" xml:space="preserve"><value>Escolha um arquivo ou uma pasta existente, não uma unidade inteira.</value></data>
+  <data name="CreateDialog_NothingToShare" xml:space="preserve"><value>Não há nada para compartilhar: nenhum arquivo, ou só arquivos vazios.</value></data>
+  <data name="CreateDialog_SavedInsideSource" xml:space="preserve"><value>Salve o arquivo .torrent fora da pasta compartilhada.</value></data>
+  <data name="CreateDialog_Failed" xml:space="preserve"><value>O torrent não foi criado: {0}</value></data>
+  <data name="CreateDialog_Done" xml:space="preserve"><value>Torrent criado</value></data>
+  <data name="CreateDialog_Seeding" xml:space="preserve"><value>O Wintor verifica os arquivos e depois os semeia. Deixe-os onde estão.</value></data>
+  <data name="CreateDialog_SeedFailed" xml:space="preserve"><value>A semeadura não começou: {0}</value></data>
 </root>

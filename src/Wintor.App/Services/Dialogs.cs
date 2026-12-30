@@ -140,7 +140,7 @@ public static class Dialogs
 
             if (dialog.Content is ScrollViewer { Content: FrameworkElement inner }
                 && FindDescendant<ContentPresenter>(dialog, p => p.Name == "Content") is { } presenter
-                && VisualTreeHelper.GetParent(presenter) is Grid padded)
+                && VisualTreeHelper.GetParent(presenter) is Grid { Padding.Bottom: > 0 } padded) // once: Apply runs twice
             {
                 Thickness gap = padded.Padding;
                 padded.Padding = new Thickness(gap.Left, gap.Top, gap.Right, 0);

@@ -20,6 +20,9 @@ public partial class TorrentsViewModel : ObservableObject
     private Task? _initialization;
     private bool _refreshedOnce;
 
+    // Being checked before they are seeded for the first time (SeedAsync): the end of that is no finished download.
+    private readonly HashSet<string> _made = [];
+
     // The queue runs after a refresh and changes torrents the user may be changing at the same moment; a user action
     // bumps this, and a queue run that sees it change stops instead of undoing what the user just did.
     private int _userActions;
@@ -190,6 +193,26 @@ public partial class TorrentsViewModel : ObservableObject
 
     /// <summary>From the watched folder: no user is waiting for it, so the view stays as it is. Throws when it fails.</summary>
     public Task AddQuietlyAsync(string path) => _engine.AddTorrentFileAsync(path, _settings.DownloadDirectory, null, HasQueueLimit);
+
+    /// <summary>
+    /// Seeds a torrent made of files on this PC (<see cref="ITorrentCreator"/>). It checks them first, which looks like a
+    /// download to the queue: it must not wait there. Throws when it fails.
+    /// </summary>
+    public async Task SeedAsync(string path, string folder)
+    {
+        string id = await _engine.AddTorrentFileAsync(path, folder);
+        _made.Add(id);
+        _userActions++; // a plan of the queue made before this no longer fits
+        Force(id, isComplete: false);
+        _settings.Save();
+        if (_engine.GetSnapshots().Any(t => t.Id == id && t.Status is (TorrentStatus.Queued or TorrentStatus.Paused or TorrentStatus.Stopped)))
+        {
+            await _engine.StartAsync([id]);
+        }
+
+        Reveal(id);
+        Refresh();
+    }
 
     // --- Actions ---
 
@@ -683,7 +706,7 @@ public partial class TorrentsViewModel : ObservableObject
                 item = new TorrentItemViewModel(snapshot.Id);
                 _items[snapshot.Id] = item;
             }
-            else if (_refreshedOnce && !item.IsComplete && snapshot.IsComplete)
+            else if (_refreshedOnce && !item.IsComplete && snapshot.IsComplete && !_made.Remove(snapshot.Id))
             {
                 Completed?.Invoke(snapshot);
             }

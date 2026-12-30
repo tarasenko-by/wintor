@@ -103,6 +103,19 @@ public sealed class WatchFolderService
         _timer.Start();
     }
 
+    /// <summary>
+    /// A .torrent Wintor itself has just written: in the watched folder it would be added, and its files downloaded.
+    /// </summary>
+    public void Leave(string path)
+    {
+        if (IsOn && IsSameFolder(Path.GetDirectoryName(path) ?? "") && HashOf(path) is { } hash)
+        {
+            var file = new FileInfo(path);
+            _inbox.Done(new FolderFile(file.Name, file.Length, file.LastWriteTimeUtc), hash);
+            _settings.Save();
+        }
+    }
+
     public void TurnOff()
     {
         _settings.WatchFolderIsOn = false;

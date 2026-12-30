@@ -434,4 +434,30 @@
   <data name="WatchFolder_AskText" xml:space="preserve"><value>.torrent files in this folder: {0}. Add them now, or only the ones that appear later?</value></data>
   <data name="WatchFolder_AddAll" xml:space="preserve"><value>Add them</value></data>
   <data name="WatchFolder_OnlyNew" xml:space="preserve"><value>Only new ones</value></data>
+  <data name="CreateTorrentButton.Label" xml:space="preserve"><value>Create torrent…</value></data>
+  <data name="CreateDialog.Title" xml:space="preserve"><value>Create a torrent</value></data>
+  <data name="CreateDialog.PrimaryButtonText" xml:space="preserve"><value>Create</value></data>
+  <data name="CreateDialog.CloseButtonText" xml:space="preserve"><value>Cancel</value></data>
+  <data name="CreateDialogSource.Header" xml:space="preserve"><value>What to share</value></data>
+  <data name="CreateDialogSource.PlaceholderText" xml:space="preserve"><value>Path of a file or folder</value></data>
+  <data name="CreateDialogFile.Content" xml:space="preserve"><value>File…</value></data>
+  <data name="CreateDialogFolder.Content" xml:space="preserve"><value>Folder…</value></data>
+  <data name="CreateDialogTrackers.Header" xml:space="preserve"><value>Trackers</value></data>
+  <data name="CreateDialogTrackersHint.Text" xml:space="preserve"><value>One address per line. Without trackers, peers find each other through DHT.</value></data>
+  <data name="CreateDialogPrivate.Content" xml:space="preserve"><value>Private: peers only from these trackers</value></data>
+  <data name="CreateDialogComment.Header" xml:space="preserve"><value>Comment (visible to everyone)</value></data>
+  <data name="CreateDialogSaveHeader.Text" xml:space="preserve"><value>Save the .torrent file to</value></data>
+  <data name="CreateDialogChangeSave.Content" xml:space="preserve"><value>Change…</value></data>
+  <data name="CreateDialogSeed.Content" xml:space="preserve"><value>Start seeding right away</value></data>
+  <data name="CreateDialogProgress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Progress</value></data>
+  <data name="CreateDialog_Working" xml:space="preserve"><value>Reading the files: {0}</value></data>
+  <data name="CreateDialog_BadTracker" xml:space="preserve"><value>Not a tracker address: {0}</value></data>
+  <data name="CreateDialog_PrivateNeedsTracker" xml:space="preserve"><value>A private torrent needs at least one tracker, or nobody will find it.</value></data>
+  <data name="CreateDialog_NoSource" xml:space="preserve"><value>Choose an existing file or folder, not a whole drive.</value></data>
+  <data name="CreateDialog_NothingToShare" xml:space="preserve"><value>There is nothing to share in it: no files, or only empty ones.</value></data>
+  <data name="CreateDialog_SavedInsideSource" xml:space="preserve"><value>Save the .torrent file outside the folder you are sharing.</value></data>
+  <data name="CreateDialog_Failed" xml:space="preserve"><value>The torrent was not created: {0}</value></data>
+  <data name="CreateDialog_Done" xml:space="preserve"><value>Torrent created</value></data>
+  <data name="CreateDialog_Seeding" xml:space="preserve"><value>Wintor checks the files and then seeds them. Leave them where they are.</value></data>
+  <data name="CreateDialog_SeedFailed" xml:space="preserve"><value>Seeding did not start: {0}</value></data>
 </root>
