@@ -675,7 +675,7 @@ try {
             Invoke-Ui @('invoke', @(Get-Slugs 'FeedsList' 'ListItem')[0]) -Window $hwnd | Out-Null
             Wait-Tree 'FeedItems' 'Debian'
             $before = ([regex]::Matches((Get-Tree 'FeedItems' 5), '"Added"')).Count
-            Invoke-Ui @('invoke', @(Get-Slugs 'FeedItems' 'Button' 4 | Where-Object { $_ -match 'download' })[0]) -Window $hwnd | Out-Null
+            Invoke-Ui @('invoke', 'FeedItemDownload') -Window $hwnd | Out-Null
             Start-Sleep -Milliseconds 1000
             $after = ([regex]::Matches((Get-Tree 'FeedItems' 5), '"Added"')).Count
             if ($after -ne $before + 1) { throw "Added items: $before before, $after after." }

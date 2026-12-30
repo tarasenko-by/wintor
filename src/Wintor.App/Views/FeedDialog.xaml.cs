@@ -127,6 +127,10 @@ public sealed partial class FeedDialog : ContentDialog
     {
         ErrorBar.Message = text;
         ErrorBar.IsOpen = true;
+
+        // Disabled controls lose the focus to Cancel, and the next Enter would close the dialog instead of trying again.
+        AddressBox.IsEnabled = true;
+        AddressBox.Focus(FocusState.Programmatic);
     }
 
     private void Dialog_Closed(ContentDialog sender, ContentDialogClosedEventArgs args) => _closed.Cancel();

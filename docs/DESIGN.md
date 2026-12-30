@@ -95,6 +95,20 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
   - Cancel while the files are read comes back to the form with everything still typed; no half-written file stays.
   - "Start seeding right away" is on. Wintor checks the files where they lie, past the download queue, and downloads
     nothing; no "Download finished" notification follows. Hidden files of a folder are left out.
+- **Feeds** (side pane → Feeds; `Core/Feeds`): written for someone who does not know the word RSS. No feed is suggested
+  and nothing is searched: only addresses the user adds.
+  - Two tabs: "Feeds" (feeds on the left, the chosen one's items on the right; one below the other in a narrow window)
+    and "Automatic downloads", the rules. The empty page says what a feed is and where to find one.
+  - A new address is tried before the dialog closes; the reason it does not work stands under the box, never with the
+    address, which may hold a personal key. It is shown only in that box.
+  - A feed that fails keeps its items and says why and when Wintor tries again. A closed network is not an error of the
+    feed: "Waiting for the network", in a neutral bar.
+  - A rule is words that must and must not be in the name; the list of what fits now changes while they are typed and says
+    why the others do not. Name, sizes, episodes and regular expressions are under "More options".
+  - A rule never downloads old items without asking. When it is created, changed or turned on and items fit already, Wintor
+    asks "Download (N) / Only new ones / Cancel". "Only new ones" is the default; Cancel leaves everything as it was.
+  - One torrent in two feeds is added once, and one the user removed comes back only by hand ("Download again").
+  - One notification for all that a check added, not one for each.
 - **Torrent list = table + details pane, no drill-in** (as in µTorrent / BitTorrent, Windows 11 look):
   - The table sits in a card. Column headers are quiet buttons: click sorts, again flips, the active one shows an
     arrow. Numbers are right-aligned, text left-aligned, one line per row (40 px, 32 in the compact density), names trimmed with a tooltip.

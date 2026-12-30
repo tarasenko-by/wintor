@@ -142,7 +142,7 @@
                     SelectionMode="Single">
                         <ListView.ItemTemplate>
                             <DataTemplate x:DataType="vm:FeedRow">
-                                <StackPanel Padding="0,8" AutomationProperties.Name="{x:Bind Name, Mode=OneWay}">
+                                <StackPanel Padding="0,8" AutomationProperties.Name="{x:Bind FullText, Mode=OneWay}">
                                     <TextBlock
                                         Text="{x:Bind Name, Mode=OneWay}"
                                         TextTrimming="CharacterEllipsis"
@@ -255,7 +255,7 @@
                                 <DataTemplate x:DataType="vm:FeedItemRow">
                                     <Grid
                                         Padding="0,8"
-                                        AutomationProperties.Name="{x:Bind Title, Mode=OneWay}"
+                                        AutomationProperties.Name="{x:Bind FullText, Mode=OneWay}"
                                         ColumnSpacing="4">
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="*" />
@@ -386,7 +386,7 @@
                             <DataTemplate x:DataType="vm:FeedRuleRow">
                                 <Grid
                                     Padding="0,8"
-                                    AutomationProperties.Name="{x:Bind Name, Mode=OneWay}"
+                                    AutomationProperties.Name="{x:Bind FullText, Mode=OneWay}"
                                     ColumnSpacing="8">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="*" />

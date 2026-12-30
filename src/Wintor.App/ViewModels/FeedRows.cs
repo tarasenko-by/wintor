@@ -51,6 +51,10 @@ public sealed partial class FeedRow(string id) : ObservableObject
     [ObservableProperty]
     public partial string ProblemText { get; set; } = "";
 
+    /// <summary>For screen readers: all the row says.</summary>
+    [ObservableProperty]
+    public partial string FullText { get; set; } = "";
+
     public void Update(FeedSubscription feed, FeedStatus status)
     {
         Feed = feed;
@@ -66,9 +70,10 @@ public sealed partial class FeedRow(string id) : ObservableObject
             : HasProblem ? Strings.Get("Feeds_NotChecked")
             : status.LastSuccess is { } time ? Strings.Format("Feeds_CheckedAt", FeedTexts.Time(time))
             : Strings.Get("Feeds_NotYetChecked");
+        FullText = $"{Name}, {StatusText}";
     }
 
-    public override string ToString() => $"{Name}, {StatusText}";
+    public override string ToString() => FullText;
 }
 
 /// <summary>Something a feed offers, and what became of it.</summary>
@@ -111,6 +116,10 @@ public sealed partial class FeedItemRow(string key) : ObservableObject
     [ObservableProperty]
     public partial string MoreName { get; set; } = "";
 
+    /// <summary>For screen readers: all the row says.</summary>
+    [ObservableProperty]
+    public partial string FullText { get; set; } = "";
+
     public void Update(string feedId, FeedEntry entry)
     {
         FeedId = feedId;
@@ -138,9 +147,10 @@ public sealed partial class FeedItemRow(string key) : ObservableObject
         OffersDownload = entry.Item.CanDownload && entry.State is (FeedItemState.None or FeedItemState.Failed);
         DownloadName = Strings.Format("Feeds_DownloadOf", Title);
         MoreName = Strings.Format("Feeds_MoreOf", Title);
+        FullText = HasState ? $"{Title}, {StateText}" : Title;
     }
 
-    public override string ToString() => HasState ? $"{Title}, {StateText}" : Title;
+    public override string ToString() => FullText;
 }
 
 /// <summary>A rule of the automatic downloads.</summary>
@@ -163,6 +173,10 @@ public sealed partial class FeedRuleRow(string id, Action<FeedRuleRow, bool> tog
     [ObservableProperty]
     public partial bool IsOn { get; set; }
 
+    /// <summary>For screen readers: all the row says.</summary>
+    [ObservableProperty]
+    public partial string FullText { get; set; } = "";
+
     public void Update(FeedRule rule, IReadOnlyList<FeedSubscription> feeds)
     {
         Rule = rule;
@@ -180,12 +194,13 @@ public sealed partial class FeedRuleRow(string id, Action<FeedRuleRow, bool> tog
             rule.AddPaused ? Strings.Get("Feeds_RulePaused") : "",
         }.Where(t => t.Length > 0));
         IsOn = rule.IsEnabled;
+        FullText = $"{Name}, {Summary}";
     }
 
     /// <summary>The user said no after all.</summary>
     public void ResetSwitch() => IsOn = Rule.IsEnabled;
 
-    public override string ToString() => $"{Name}, {Summary}";
+    public override string ToString() => FullText;
 
     partial void OnIsOnChanged(bool value)
     {

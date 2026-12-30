@@ -146,7 +146,7 @@
                 x:Uid="FeedRuleMore"
                 HorizontalAlignment="Stretch"
                 HorizontalContentAlignment="Stretch"
-                AutomationProperties.AutomationId="FeedRuleMore">
+                AutomationProperties.AutomationId="FeedRuleOptions">
                 <StackPanel Spacing="12">
                     <TextBox
                         x:Name="NameBox"
