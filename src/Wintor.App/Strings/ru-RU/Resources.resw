@@ -422,4 +422,16 @@
   <data name="KeepAwakeCard.Description" xml:space="preserve"><value>Экран всё равно гаснет. При работе от батареи компьютер засыпает как обычно.</value></data>
   <data name="KeepAwakeSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Не давать компьютеру уснуть во время загрузки</value></data>
   <data name="KeepAwake_Reason" xml:space="preserve"><value>Идёт загрузка торрентов</value></data>
+  <data name="WatchFolderCard.Header" xml:space="preserve"><value>Добавлять торренты из папки</value></data>
+  <data name="WatchFolder_Description" xml:space="preserve"><value>Новые .torrent-файлы из выбранной папки добавляются сами. Файлы остаются на месте.</value></data>
+  <data name="WatchFolderSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Добавлять торренты из папки</value></data>
+  <data name="ChangeWatchFolderButton.Content" xml:space="preserve"><value>Изменить…</value></data>
+  <data name="ChangeWatchFolderButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Изменить папку, из которой добавляются торренты</value></data>
+  <data name="WatchFolder_Missing" xml:space="preserve"><value>Папка не найдена. Когда она снова появится, Wintor продолжит добавлять из неё торренты.</value></data>
+  <data name="WatchFolder_Bad" xml:space="preserve"><value>Повреждены или не торренты: {0}</value></data>
+  <data name="WatchFolder_AddFailed" xml:space="preserve"><value>{0} пока не добавлен, Wintor попробует ещё раз: {1}</value></data>
+  <data name="WatchFolder_AskTitle" xml:space="preserve"><value>Добавить торренты, которые уже там лежат?</value></data>
+  <data name="WatchFolder_AskText" xml:space="preserve"><value>.torrent-файлов в этой папке: {0}. Добавить их сейчас или только те, что появятся потом?</value></data>
+  <data name="WatchFolder_AddAll" xml:space="preserve"><value>Добавить</value></data>
+  <data name="WatchFolder_OnlyNew" xml:space="preserve"><value>Только новые</value></data>
 </root>

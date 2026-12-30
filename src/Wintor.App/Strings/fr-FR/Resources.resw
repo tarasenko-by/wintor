@@ -422,4 +422,16 @@
   <data name="KeepAwakeCard.Description" xml:space="preserve"><value>L’écran s’éteint quand même. Sur batterie, le PC se met en veille comme d’habitude.</value></data>
   <data name="KeepAwakeSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Garder le PC éveillé pendant les téléchargements</value></data>
   <data name="KeepAwake_Reason" xml:space="preserve"><value>Des torrents sont en cours de téléchargement</value></data>
+  <data name="WatchFolderCard.Header" xml:space="preserve"><value>Ajouter les torrents d’un dossier</value></data>
+  <data name="WatchFolder_Description" xml:space="preserve"><value>Les nouveaux fichiers .torrent du dossier choisi sont ajoutés automatiquement. Les fichiers restent où ils sont.</value></data>
+  <data name="WatchFolderSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ajouter les torrents d’un dossier</value></data>
+  <data name="ChangeWatchFolderButton.Content" xml:space="preserve"><value>Modifier…</value></data>
+  <data name="ChangeWatchFolderButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Modifier le dossier d’où les torrents sont ajoutés</value></data>
+  <data name="WatchFolder_Missing" xml:space="preserve"><value>Dossier introuvable. Wintor recommencera à en ajouter les torrents dès son retour.</value></data>
+  <data name="WatchFolder_Bad" xml:space="preserve"><value>Endommagé ou pas un torrent : {0}</value></data>
+  <data name="WatchFolder_AddFailed" xml:space="preserve"><value>{0} n’est pas encore ajouté, Wintor va réessayer : {1}</value></data>
+  <data name="WatchFolder_AskTitle" xml:space="preserve"><value>Ajouter les torrents déjà présents ?</value></data>
+  <data name="WatchFolder_AskText" xml:space="preserve"><value>Fichiers .torrent dans ce dossier : {0}. Les ajouter maintenant, ou seulement ceux qui arriveront ensuite ?</value></data>
+  <data name="WatchFolder_AddAll" xml:space="preserve"><value>Les ajouter</value></data>
+  <data name="WatchFolder_OnlyNew" xml:space="preserve"><value>Seulement les nouveaux</value></data>
 </root>

@@ -422,4 +422,16 @@
   <data name="KeepAwakeCard.Description" xml:space="preserve"><value>画面は通常どおり消えます。バッテリー使用時は PC も通常どおりスリープします。</value></data>
   <data name="KeepAwakeSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>ダウンロード中は PC をスリープさせない</value></data>
   <data name="KeepAwake_Reason" xml:space="preserve"><value>トレントをダウンロード中</value></data>
+  <data name="WatchFolderCard.Header" xml:space="preserve"><value>フォルダーからトレントを追加</value></data>
+  <data name="WatchFolder_Description" xml:space="preserve"><value>選択したフォルダーに新しく入った .torrent ファイルを自動で追加します。ファイルは元の場所に残ります。</value></data>
+  <data name="WatchFolderSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>フォルダーからトレントを追加</value></data>
+  <data name="ChangeWatchFolderButton.Content" xml:space="preserve"><value>変更…</value></data>
+  <data name="ChangeWatchFolderButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>トレントを追加するフォルダーを変更</value></data>
+  <data name="WatchFolder_Missing" xml:space="preserve"><value>フォルダーが見つかりません。再び使えるようになると、Wintor はトレントの追加を再開します。</value></data>
+  <data name="WatchFolder_Bad" xml:space="preserve"><value>破損しているか、トレントではありません: {0}</value></data>
+  <data name="WatchFolder_AddFailed" xml:space="preserve"><value>{0} はまだ追加されていません。Wintor が再試行します: {1}</value></data>
+  <data name="WatchFolder_AskTitle" xml:space="preserve"><value>すでにあるトレントを追加しますか?</value></data>
+  <data name="WatchFolder_AskText" xml:space="preserve"><value>このフォルダーの .torrent ファイル: {0}。今すぐ追加しますか? それとも、これから入るものだけ追加しますか?</value></data>
+  <data name="WatchFolder_AddAll" xml:space="preserve"><value>追加</value></data>
+  <data name="WatchFolder_OnlyNew" xml:space="preserve"><value>新しいものだけ</value></data>
 </root>

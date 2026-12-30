@@ -48,6 +48,14 @@ public sealed class AppSettings
     public string DownloadDirectory { get; set; } =
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
 
+    /// <summary>.torrent files that appear in this folder are added by themselves; empty until the user picks one.</summary>
+    public string WatchFolder { get; set; } = "";
+
+    public bool WatchFolderIsOn { get; set; }
+
+    /// <summary>The files in <see cref="WatchFolder"/> that are dealt with (Core/FolderInbox).</summary>
+    public List<HandledFile> WatchedFiles { get; set; } = [];
+
     public ElementTheme Theme { get; set; } = ElementTheme.Default;
 
     public WindowBackdrop Backdrop { get; set; } = WindowBackdrop.None;

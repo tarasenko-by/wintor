@@ -56,6 +56,18 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
   minutes without a byte the PC is let go: a torrent without seeds must not keep it on for good. "When done" is not
   disturbed: the PC also stays up while it still waits for seeding with traffic and during its countdown, and is let go
   before Wintor puts it to sleep.
+- **Adding torrents from a folder** (Settings → Downloads, off by default; `Core/FolderInbox`): a .torrent file that
+  appears in the chosen folder is added without a dialog to the download folder, by the rules of the queue; the view the
+  user is in stays. Subfolders are not looked at.
+  - The files are never moved, renamed or deleted: the folder is the user's, often the browser's Downloads. Wintor
+    remembers the ones it has seen instead (name, size, time and content) for as long as they lie there. So a torrent the
+    user removed does not come back, a copy under another name is not added twice, and a file taken away and put back is.
+  - Files already there when the folder is chosen: Wintor asks, "Add them" or "Only new ones". Files that came while Wintor
+    was closed are added at the next start.
+  - A file still being written is left until it stays the same for 2 seconds; one that is no torrent is tried for 30 seconds,
+    then named once on the torrents page and in Settings until it is replaced or gone.
+  - The folder gone, or its network: a warning under the card, nothing is forgotten, and Wintor keeps looking.
+  - What a torrent itself downloads into the folder is never added.
 - **Torrent list = table + details pane, no drill-in** (as in µTorrent / BitTorrent, Windows 11 look):
   - The table sits in a card. Column headers are quiet buttons: click sorts, again flips, the active one shows an
     arrow. Numbers are right-aligned, text left-aligned, one line per row (40 px, 32 in the compact density), names trimmed with a tooltip.

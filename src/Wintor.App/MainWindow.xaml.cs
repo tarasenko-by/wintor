@@ -706,6 +706,7 @@ public sealed partial class MainWindow : Window
         AppWindow.Hide();
         try
         {
+            await App.Services.GetRequiredService<WatchFolderService>().StopAsync();
             await App.Services.GetRequiredService<ITorrentEngine>().DisposeAsync();
         }
         finally
