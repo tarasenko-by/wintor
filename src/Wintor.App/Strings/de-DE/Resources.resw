@@ -652,4 +652,17 @@
   <data name="Feeds_AskText" xml:space="preserve"><value>Einträge, die jetzt zur Regel passen: {0}. Diese herunterladen oder nur die, die später dazukommen?</value></data>
   <data name="Feeds_AskAll" xml:space="preserve"><value>Herunterladen ({0})</value></data>
   <data name="Feeds_AskOnlyNew" xml:space="preserve"><value>Nur neue</value></data>
+  <data name="Menu_Files" xml:space="preserve"><value>Dateien</value></data>
+  <data name="Menu_MoveFiles" xml:space="preserve"><value>In anderen Ordner verschieben…</value></data>
+  <data name="Menu_LocateFiles" xml:space="preserve"><value>Verschobene Dateien suchen…</value></data>
+  <data name="Menu_StopMoving" xml:space="preserve"><value>Verschieben beenden</value></data>
+  <data name="Status_Moving" xml:space="preserve"><value>Dateien werden verschoben…</value></data>
+  <data name="Status_MoveWaiting" xml:space="preserve"><value>Wartet auf Verschieben</value></data>
+  <data name="FilesMove_AlreadyThere" xml:space="preserve"><value>„{0}“ gibt es schon, und Wintor ersetzt keine Dateien. Gehört die Datei zu diesem Torrent, wählen Sie Dateien → Verschobene Dateien suchen.</value></data>
+  <data name="FilesMove_DiskFull" xml:space="preserve"><value>Das Laufwerk ist voll. Die Dateien bleiben, wo sie waren.</value></data>
+  <data name="FilesMove_InUse" xml:space="preserve"><value>„{0}“ ist in einem anderen Programm geöffnet. Schließen Sie die Datei dort und versuchen Sie es erneut.</value></data>
+  <data name="FilesMove_NoAccess" xml:space="preserve"><value>Kein Zugriff auf „{0}“</value></data>
+  <data name="FilesMove_NotFound" xml:space="preserve"><value>Die Dateien dieses Torrents sind nicht in „{0}“</value></data>
+  <data name="FilesMove_Different" xml:space="preserve"><value>„{0}“ ist eine andere Datei: Die Größe passt nicht zu diesem Torrent</value></data>
+  <data name="Error_PlayWhileMoving" xml:space="preserve"><value>Die Dateien werden gerade verschoben. Danach können Sie sie abspielen.</value></data>
 </root>

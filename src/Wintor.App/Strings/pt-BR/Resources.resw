@@ -652,4 +652,17 @@
   <data name="Feeds_AskText" xml:space="preserve"><value>Itens que correspondem à regra agora: {0}. Baixá-los ou só os que aparecerem depois?</value></data>
   <data name="Feeds_AskAll" xml:space="preserve"><value>Baixar ({0})</value></data>
   <data name="Feeds_AskOnlyNew" xml:space="preserve"><value>Só os novos</value></data>
+  <data name="Menu_Files" xml:space="preserve"><value>Arquivos</value></data>
+  <data name="Menu_MoveFiles" xml:space="preserve"><value>Mover para outra pasta…</value></data>
+  <data name="Menu_LocateFiles" xml:space="preserve"><value>Localizar arquivos movidos…</value></data>
+  <data name="Menu_StopMoving" xml:space="preserve"><value>Parar de mover</value></data>
+  <data name="Status_Moving" xml:space="preserve"><value>Movendo arquivos…</value></data>
+  <data name="Status_MoveWaiting" xml:space="preserve"><value>Aguardando para mover</value></data>
+  <data name="FilesMove_AlreadyThere" xml:space="preserve"><value>“{0}” já existe, e o Wintor não substitui arquivos. Se for deste torrent, escolha Arquivos → Localizar arquivos movidos.</value></data>
+  <data name="FilesMove_DiskFull" xml:space="preserve"><value>A unidade está cheia. Os arquivos ficam onde estavam.</value></data>
+  <data name="FilesMove_InUse" xml:space="preserve"><value>“{0}” está aberto em outro programa. Feche-o e tente novamente.</value></data>
+  <data name="FilesMove_NoAccess" xml:space="preserve"><value>Sem acesso a “{0}”</value></data>
+  <data name="FilesMove_NotFound" xml:space="preserve"><value>Os arquivos deste torrent não estão em “{0}”</value></data>
+  <data name="FilesMove_Different" xml:space="preserve"><value>“{0}” é outro arquivo: o tamanho não corresponde a este torrent</value></data>
+  <data name="Error_PlayWhileMoving" xml:space="preserve"><value>Os arquivos estão sendo movidos. Reproduza-os quando terminar.</value></data>
 </root>

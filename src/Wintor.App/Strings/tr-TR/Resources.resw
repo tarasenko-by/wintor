@@ -652,4 +652,17 @@
   <data name="Feeds_AskText" xml:space="preserve"><value>Şu anda kurala uyan öğeler: {0}. Bunlar mı indirilsin, yoksa yalnızca sonradan gelenler mi?</value></data>
   <data name="Feeds_AskAll" xml:space="preserve"><value>İndir ({0})</value></data>
   <data name="Feeds_AskOnlyNew" xml:space="preserve"><value>Yalnızca yeniler</value></data>
+  <data name="Menu_Files" xml:space="preserve"><value>Dosyalar</value></data>
+  <data name="Menu_MoveFiles" xml:space="preserve"><value>Başka klasöre taşı…</value></data>
+  <data name="Menu_LocateFiles" xml:space="preserve"><value>Taşınan dosyaları göster…</value></data>
+  <data name="Menu_StopMoving" xml:space="preserve"><value>Dosya taşımayı durdur</value></data>
+  <data name="Status_Moving" xml:space="preserve"><value>Dosyalar taşınıyor…</value></data>
+  <data name="Status_MoveWaiting" xml:space="preserve"><value>Dosya taşıma bekleniyor</value></data>
+  <data name="FilesMove_AlreadyThere" xml:space="preserve"><value>“{0}” zaten var ve Wintor dosyaların yerine yazmaz. Bu torrente aitse Dosyalar → Taşınan dosyaları göster’i seçin.</value></data>
+  <data name="FilesMove_DiskFull" xml:space="preserve"><value>Sürücü dolu. Dosyalar oldukları yerde kaldı.</value></data>
+  <data name="FilesMove_InUse" xml:space="preserve"><value>“{0}” başka bir programda açık. Orada kapatıp yeniden deneyin.</value></data>
+  <data name="FilesMove_NoAccess" xml:space="preserve"><value>“{0}” için erişim yok</value></data>
+  <data name="FilesMove_NotFound" xml:space="preserve"><value>Bu torrentin dosyaları “{0}” içinde değil</value></data>
+  <data name="FilesMove_Different" xml:space="preserve"><value>“{0}” başka bir dosya: boyutu bu torrentle uyuşmuyor</value></data>
+  <data name="Error_PlayWhileMoving" xml:space="preserve"><value>Dosyalar taşınıyor. Bitince oynatabilirsiniz.</value></data>
 </root>

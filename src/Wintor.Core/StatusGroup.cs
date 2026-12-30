@@ -10,7 +10,7 @@ public enum StatusGroup
     Queued,
     WaitingForNetwork,
 
-    /// <summary>Starting, getting the file list or checking files: busy, but not downloading yet.</summary>
+    /// <summary>Starting, getting the file list, checking or moving files: busy, but not downloading yet.</summary>
     Preparing,
     Paused,
     Stopped,
@@ -28,7 +28,7 @@ public static class StatusGroups
         TorrentStatus.Seeding => StatusGroup.Seeding,
         TorrentStatus.Queued => StatusGroup.Queued,
         TorrentStatus.WaitingForNetwork => StatusGroup.WaitingForNetwork,
-        TorrentStatus.Starting or TorrentStatus.FetchingMetadata or TorrentStatus.Checking => StatusGroup.Preparing,
+        TorrentStatus.Starting or TorrentStatus.FetchingMetadata or TorrentStatus.Checking or TorrentStatus.Moving => StatusGroup.Preparing,
         TorrentStatus.Paused or TorrentStatus.Stopped when torrent.IsComplete => StatusGroup.Done,
         TorrentStatus.Paused => StatusGroup.Paused,
         TorrentStatus.Stopped or TorrentStatus.Stopping => StatusGroup.Stopped,

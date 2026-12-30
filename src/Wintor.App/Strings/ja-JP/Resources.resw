@@ -652,4 +652,17 @@
   <data name="Feeds_AskText" xml:space="preserve"><value>現在ルールに当てはまる項目: {0}。これらをダウンロードしますか? それとも、これから現れるものだけにしますか?</value></data>
   <data name="Feeds_AskAll" xml:space="preserve"><value>ダウンロード ({0})</value></data>
   <data name="Feeds_AskOnlyNew" xml:space="preserve"><value>新しいものだけ</value></data>
+  <data name="Menu_Files" xml:space="preserve"><value>ファイル</value></data>
+  <data name="Menu_MoveFiles" xml:space="preserve"><value>別のフォルダーに移動…</value></data>
+  <data name="Menu_LocateFiles" xml:space="preserve"><value>移動したファイルを指定…</value></data>
+  <data name="Menu_StopMoving" xml:space="preserve"><value>移動を中止</value></data>
+  <data name="Status_Moving" xml:space="preserve"><value>ファイルを移動中…</value></data>
+  <data name="Status_MoveWaiting" xml:space="preserve"><value>ファイルの移動待ち</value></data>
+  <data name="FilesMove_AlreadyThere" xml:space="preserve"><value>「{0}」は既に存在します。Wintor はファイルを置き換えません。このトレントのファイルなら、［ファイル］→［移動したファイルを指定］を選んでください。</value></data>
+  <data name="FilesMove_DiskFull" xml:space="preserve"><value>ドライブがいっぱいです。ファイルは元の場所に残ります。</value></data>
+  <data name="FilesMove_InUse" xml:space="preserve"><value>「{0}」は別のプログラムで開かれています。閉じてからもう一度お試しください。</value></data>
+  <data name="FilesMove_NoAccess" xml:space="preserve"><value>「{0}」にアクセスできません</value></data>
+  <data name="FilesMove_NotFound" xml:space="preserve"><value>このトレントのファイルは「{0}」にありません</value></data>
+  <data name="FilesMove_Different" xml:space="preserve"><value>「{0}」は別のファイルです。サイズがこのトレントと一致しません</value></data>
+  <data name="Error_PlayWhileMoving" xml:space="preserve"><value>ファイルを移動中です。完了後に再生できます。</value></data>
 </root>

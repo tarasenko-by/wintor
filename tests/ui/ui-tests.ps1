@@ -106,10 +106,29 @@ function Open-RowMenu {
     throw "The menu of $Name did not open."
 }
 
+# Chooses an entry of the row menu's "Files" submenu, which is a window of its own.
+function Invoke-FilesEntry {
+    param([string]$Name, [string]$Entry)
+    $menu = Open-RowMenu $Name
+    Invoke-Ui @('invoke', 'Menu_Files', '--action', 'expand') -Window $menu | Out-Null
+    Start-Sleep -Milliseconds 600
+    $popups = @(Invoke-Ui @('list-windows', '--json') | ConvertFrom-Json | ForEach-Object { $_ } |
+        Where-Object { $_.title -eq 'PopupHost' -and [string]$_.hwnd -ne $menu })
+    foreach ($popup in $popups) {
+        if ("$(Invoke-Ui @('inspect', '--depth', '6') -Window ([string]$popup.hwnd))" -match $Entry) {
+            return Invoke-Ui @('invoke', $Entry) -Window ([string]$popup.hwnd)
+        }
+    }
+    throw "No $Entry in the Files menu of $Name."
+}
+
 # The row of the torrent whose name starts so, as screen readers get it.
 function Get-Row {
     param([string]$Name)
-    "$(Invoke-Ui @('inspect', 'TorrentList', '--depth', '1') -Window $hwnd | Select-String "ListItem .*$Name" | Select-Object -First 1)"
+    # winapp breaks long lines, so a row may take several, with color codes in between.
+    $text = (Invoke-Ui @('inspect', 'TorrentList', '--depth', '1') -Window $hwnd) -join ' ' -replace "$([char]27)\[[0-9;]*m", '' -replace '\s+', ' '
+    $row = '^ ListItem "' + $Name
+    [string]($text -split '(?= ListItem )' | Where-Object { $_ -match $row } | Select-Object -First 1)
 }
 
 # Slugs of the elements of a type inside another one, top to bottom.
@@ -354,7 +373,7 @@ try {
                     Start-Sleep -Milliseconds 1500
                 }
                 $before = Get-Row 'Sintel'
-                Invoke-Ui @('invoke', 'Menu_CheckFiles') -Window (Open-RowMenu 'Sintel') | Out-Null
+                Invoke-FilesEntry 'Sintel' 'Menu_CheckFiles' | Out-Null
                 Start-Sleep -Milliseconds 2500
                 if ((Get-Row 'Sintel') -notmatch 'Checking files') { throw "Not checking: $(Get-Row 'Sintel')" }
                 Save-Screenshot "11-check-files-$([guid]::NewGuid().ToString('N').Substring(0, 4)).png"
@@ -362,6 +381,25 @@ try {
                 Start-Sleep -Milliseconds 1500
                 $status = 'Downloading', 'Seeding', 'Paused', 'Queued' | Where-Object { $before -match $_ } | Select-Object -First 1
                 if (-not $status -or (Get-Row 'Sintel') -notmatch $status) { throw "Before: $before After: $(Get-Row 'Sintel')" }
+            } -Attempts 3
+            Test-UI 'Files move to another folder with progress, one after the other, and can be stopped' {
+                foreach ($name in 'Sintel', 'ubuntu') {
+                    if ((Get-Row $name) -match 'Moving|to move') {
+                        Invoke-Ui @('invoke', 'Menu_StopMoving') -Window (Open-RowMenu $name) | Out-Null
+                        Start-Sleep -Milliseconds 1500
+                    }
+                }
+                Invoke-FilesEntry 'Sintel' 'Menu_MoveFiles' | Out-Null
+                Invoke-FilesEntry 'ubuntu' 'Menu_MoveFiles' | Out-Null
+                Start-Sleep -Milliseconds 1500
+                if ((Get-Row 'Sintel') -notmatch 'Moving files') { throw "Not moving: $(Get-Row 'Sintel')" }
+                if ((Get-Row 'ubuntu') -notmatch 'Waiting to move files') { throw "Not waiting: $(Get-Row 'ubuntu')" }
+                Save-Screenshot "12-move-files-$([guid]::NewGuid().ToString('N').Substring(0, 4)).png"
+                foreach ($name in 'ubuntu', 'Sintel') {
+                    Invoke-Ui @('invoke', 'Menu_StopMoving') -Window (Open-RowMenu $name) | Out-Null
+                    Start-Sleep -Milliseconds 1500
+                    if ((Get-Row $name) -match 'Moving|to move') { throw "Still moving: $(Get-Row $name)" }
+                }
             } -Attempts 3
             Test-UI 'Compact density makes the command bar and the rows lower, and Normal brings them back' {
                 function Set-Density([string]$Name) {

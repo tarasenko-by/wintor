@@ -652,4 +652,17 @@
   <data name="Feeds_AskText" xml:space="preserve"><value>Pozycje pasujące teraz do reguły: {0}. Pobrać je czy tylko te, które pojawią się później?</value></data>
   <data name="Feeds_AskAll" xml:space="preserve"><value>Pobierz ({0})</value></data>
   <data name="Feeds_AskOnlyNew" xml:space="preserve"><value>Tylko nowe</value></data>
+  <data name="Menu_Files" xml:space="preserve"><value>Pliki</value></data>
+  <data name="Menu_MoveFiles" xml:space="preserve"><value>Przenieś do innego folderu…</value></data>
+  <data name="Menu_LocateFiles" xml:space="preserve"><value>Wskaż przeniesione pliki…</value></data>
+  <data name="Menu_StopMoving" xml:space="preserve"><value>Przerwij przenoszenie</value></data>
+  <data name="Status_Moving" xml:space="preserve"><value>Przenoszenie plików…</value></data>
+  <data name="Status_MoveWaiting" xml:space="preserve"><value>Czeka na przeniesienie plików</value></data>
+  <data name="FilesMove_AlreadyThere" xml:space="preserve"><value>„{0}” już istnieje, a Wintor nie zastępuje plików. Jeśli należy do tego torrenta, wybierz Pliki → Wskaż przeniesione pliki.</value></data>
+  <data name="FilesMove_DiskFull" xml:space="preserve"><value>Dysk jest pełny. Pliki zostają tam, gdzie były.</value></data>
+  <data name="FilesMove_InUse" xml:space="preserve"><value>„{0}” jest otwarty w innym programie. Zamknij go tam i spróbuj ponownie.</value></data>
+  <data name="FilesMove_NoAccess" xml:space="preserve"><value>Brak dostępu do „{0}”</value></data>
+  <data name="FilesMove_NotFound" xml:space="preserve"><value>Plików tego torrenta nie ma w „{0}”</value></data>
+  <data name="FilesMove_Different" xml:space="preserve"><value>„{0}” to inny plik: jego rozmiar nie pasuje do tego torrenta</value></data>
+  <data name="Error_PlayWhileMoving" xml:space="preserve"><value>Pliki są przenoszone. Odtworzysz je, gdy to się skończy.</value></data>
 </root>

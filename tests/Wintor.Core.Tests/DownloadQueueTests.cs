@@ -29,10 +29,10 @@ public class DownloadQueueTests
     [Fact]
     public void PausedTorrentWhoseFilesAreChecked_TakesNoSlot()
     {
-        TorrentSnapshot check = Torrent("b", TorrentStatus.Checking, 0.5) with { Recheck = new Recheck(0.1, ThenRuns: false) };
+        TorrentSnapshot check = Torrent("b", TorrentStatus.Checking, 0.5) with { FileWork = new FileWork(FileWorkKind.Check, 0.1, ThenRuns: false) };
 
         Assert.False(DownloadQueue.IsActive(check));
-        Assert.True(DownloadQueue.IsActive(check with { Recheck = new Recheck(null, ThenRuns: true) }));
+        Assert.True(DownloadQueue.IsActive(check with { FileWork = new FileWork(FileWorkKind.Check, null, ThenRuns: true) }));
 
         // It must not push out the running one.
         Assert.True(Plan([Torrent("a", TorrentStatus.Downloading, 0.5), check], 1).IsEmpty);

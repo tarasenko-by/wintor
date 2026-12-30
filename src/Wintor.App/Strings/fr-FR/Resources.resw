@@ -652,4 +652,17 @@
   <data name="Feeds_AskText" xml:space="preserve"><value>Éléments qui correspondent maintenant à la règle : {0}. Les télécharger, ou seulement ceux qui apparaîtront plus tard ?</value></data>
   <data name="Feeds_AskAll" xml:space="preserve"><value>Télécharger ({0})</value></data>
   <data name="Feeds_AskOnlyNew" xml:space="preserve"><value>Seulement les nouveaux</value></data>
+  <data name="Menu_Files" xml:space="preserve"><value>Fichiers</value></data>
+  <data name="Menu_MoveFiles" xml:space="preserve"><value>Déplacer vers un autre dossier…</value></data>
+  <data name="Menu_LocateFiles" xml:space="preserve"><value>Retrouver les fichiers déplacés…</value></data>
+  <data name="Menu_StopMoving" xml:space="preserve"><value>Arrêter le déplacement</value></data>
+  <data name="Status_Moving" xml:space="preserve"><value>Déplacement des fichiers…</value></data>
+  <data name="Status_MoveWaiting" xml:space="preserve"><value>En attente de déplacement</value></data>
+  <data name="FilesMove_AlreadyThere" xml:space="preserve"><value>« {0} » existe déjà et Wintor ne remplace pas de fichiers. S’il appartient à ce torrent, choisissez Fichiers → Retrouver les fichiers déplacés.</value></data>
+  <data name="FilesMove_DiskFull" xml:space="preserve"><value>Le lecteur est plein. Les fichiers restent où ils étaient.</value></data>
+  <data name="FilesMove_InUse" xml:space="preserve"><value>« {0} » est ouvert dans un autre programme. Fermez-le puis réessayez.</value></data>
+  <data name="FilesMove_NoAccess" xml:space="preserve"><value>Pas d’accès à « {0} »</value></data>
+  <data name="FilesMove_NotFound" xml:space="preserve"><value>Les fichiers de ce torrent ne sont pas dans « {0} »</value></data>
+  <data name="FilesMove_Different" xml:space="preserve"><value>« {0} » est un autre fichier : sa taille ne correspond pas à ce torrent</value></data>
+  <data name="Error_PlayWhileMoving" xml:space="preserve"><value>Les fichiers sont en cours de déplacement. Vous pourrez les lire ensuite.</value></data>
 </root>

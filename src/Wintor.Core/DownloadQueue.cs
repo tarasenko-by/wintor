@@ -31,12 +31,12 @@ public static class DownloadQueue
     /// <summary>
     /// Downloading now, so it takes a slot. A queued torrent does not: it is waiting for one. One that waits for the
     /// network keeps its slot, or the queue would start everything while nothing can download. A paused or queued one whose
-    /// files are only checked (<see cref="Recheck"/>) will not download afterwards.
+    /// files are only checked or moved (<see cref="FileWork"/>) will not download afterwards.
     /// </summary>
     public static bool IsActive(TorrentSnapshot t) =>
         t.Status is TorrentStatus.Downloading or TorrentStatus.FetchingMetadata
-        || (t.Status is TorrentStatus.Starting or TorrentStatus.Checking or TorrentStatus.WaitingForNetwork
-            && !t.IsComplete && t.Recheck is not { ThenRuns: false });
+        || (t.Status is TorrentStatus.Starting or TorrentStatus.Checking or TorrentStatus.Moving or TorrentStatus.WaitingForNetwork
+            && !t.IsComplete && t.FileWork is not { ThenRuns: false });
 
     /// <summary>
     /// What to start and what to hold back so that at most <paramref name="limit"/> torrents download; 0 or less

@@ -36,7 +36,13 @@ while testing; tick them off after a look by hand. Newest on top.
       a warning, the numbers stay. Restart: still on.
 - [ ] **Connection cards in high contrast** — a contrast theme with a disconnected adapter chosen: the warning above the page
       and the marked adapter are readable; Narrator reads the warning when it appears.
-- [ ] **Check files** — a finished legal torrent and a half-done one, both selected, right-click → Check files: one shows
+- [ ] **Move files** — a seeding legal torrent with several files, right-click → Files → Move to another folder…: Cancel in
+      the picker changes nothing. To a USB stick: a percentage, then seeding from there, the old folder is gone. Pull the
+      stick out on the way: a message, the torrent goes on from the old folder. Play a video of it in VLC and move it on the
+      same drive (the message names the file) and to another one (it works; the old file goes after VLC is closed).
+- [ ] **Find moved files** — move a torrent's folder in Explorer while Wintor is closed: "Files not found"; right-click →
+      Find moved files… and pick the new folder: it checks them and seeds.
+- [ ] **Check files** — a finished legal torrent and a half-done one, both selected, right-click → Files → Check files: one shows
       a moving percentage, the other waits. Change a few bytes in a file first: its torrent ends below 100 % and gets the
       bad part again. A paused one stays paused. Close Wintor on the way (`wintor --quit`): the check goes on after a start.
 - [ ] **Torrents from a folder** — Settings → Downloads → Add torrents from a folder: the picker opens, Cancel leaves it

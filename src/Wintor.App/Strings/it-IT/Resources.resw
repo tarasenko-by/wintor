@@ -652,4 +652,17 @@
   <data name="Feeds_AskText" xml:space="preserve"><value>Elementi che ora corrispondono alla regola: {0}. Scaricarli o solo quelli che appariranno dopo?</value></data>
   <data name="Feeds_AskAll" xml:space="preserve"><value>Scarica ({0})</value></data>
   <data name="Feeds_AskOnlyNew" xml:space="preserve"><value>Solo i nuovi</value></data>
+  <data name="Menu_Files" xml:space="preserve"><value>File</value></data>
+  <data name="Menu_MoveFiles" xml:space="preserve"><value>Sposta in un’altra cartella…</value></data>
+  <data name="Menu_LocateFiles" xml:space="preserve"><value>Trova file spostati…</value></data>
+  <data name="Menu_StopMoving" xml:space="preserve"><value>Interrompi spostamento</value></data>
+  <data name="Status_Moving" xml:space="preserve"><value>Spostamento file…</value></data>
+  <data name="Status_MoveWaiting" xml:space="preserve"><value>In attesa di spostamento</value></data>
+  <data name="FilesMove_AlreadyThere" xml:space="preserve"><value>“{0}” esiste già e Wintor non sostituisce i file. Se appartiene a questo torrent, scegli File → Trova file spostati.</value></data>
+  <data name="FilesMove_DiskFull" xml:space="preserve"><value>L’unità è piena. I file restano dov’erano.</value></data>
+  <data name="FilesMove_InUse" xml:space="preserve"><value>“{0}” è aperto in un altro programma. Chiudilo e riprova.</value></data>
+  <data name="FilesMove_NoAccess" xml:space="preserve"><value>Accesso negato a “{0}”</value></data>
+  <data name="FilesMove_NotFound" xml:space="preserve"><value>I file di questo torrent non sono in “{0}”</value></data>
+  <data name="FilesMove_Different" xml:space="preserve"><value>“{0}” è un altro file: la dimensione non corrisponde a questo torrent</value></data>
+  <data name="Error_PlayWhileMoving" xml:space="preserve"><value>I file sono in fase di spostamento. Potrai riprodurli al termine.</value></data>
 </root>

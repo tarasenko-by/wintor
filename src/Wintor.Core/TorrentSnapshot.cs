@@ -16,16 +16,28 @@ public enum TorrentStatus
     Starting,
     FetchingMetadata,
     Checking,
+
+    /// <summary>The files are on their way to another folder.</summary>
+    Moving,
     Downloading,
     Seeding,
     Stopping,
     Error,
 }
 
-/// <summary>A check of the files the user asked for (<see cref="ITorrentEngine.RecheckAsync"/>).</summary>
-/// <param name="Progress">0.0 to 1.0; null while other torrents are checked first.</param>
+public enum FileWorkKind
+{
+    /// <summary><see cref="ITorrentEngine.RecheckAsync"/></summary>
+    Check,
+
+    /// <summary><see cref="ITorrentEngine.MoveAsync"/></summary>
+    Move,
+}
+
+/// <summary>Something the user asked to be done with a torrent's files. The torrent stands still meanwhile.</summary>
+/// <param name="Progress">0.0 to 1.0; null while it is the turn of other torrents.</param>
 /// <param name="ThenRuns">Whether the torrent runs afterwards; otherwise it goes back to paused or queued.</param>
-public sealed record Recheck(double? Progress, bool ThenRuns);
+public sealed record FileWork(FileWorkKind Kind, double? Progress, bool ThenRuns);
 
 /// <summary>
 /// Immutable point-in-time view of a torrent.
@@ -71,13 +83,13 @@ public sealed record TorrentSnapshot(
     public bool HasMetadata { get; init; } = true;
 
     /// <summary>
-    /// Set while the files are checked because the user asked. <see cref="Progress"/> is then still what the torrent had
-    /// before.
+    /// Set while the files are checked or moved because the user asked. <see cref="Progress"/> is then still what the
+    /// torrent had before.
     /// </summary>
-    public Recheck? Recheck { get; init; }
+    public FileWork? FileWork { get; init; }
 
-    /// <summary>What a progress bar shows: how far the check is while there is one.</summary>
-    public double ShownProgress => Recheck is { } check ? check.Progress ?? 0 : Progress;
+    /// <summary>What a progress bar shows: how far the work on the files is while there is some.</summary>
+    public double ShownProgress => FileWork is { } work ? work.Progress ?? 0 : Progress;
 
     public bool IsComplete => Progress >= 1 && TotalSize > 0;
 
