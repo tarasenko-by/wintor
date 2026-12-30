@@ -66,6 +66,12 @@ public sealed class NotificationService
             .AddArgument("action", ActionOpenFolder)
             .AddArgument("path", folder)));
 
+    /// <summary>One for everything the feeds have added at once; the names are other people's text, so they are cut.</summary>
+    public void ShowAddedFromFeeds(IReadOnlyList<string> titles) => Show(new AppNotificationBuilder()
+        .AddArgument("action", ActionShow)
+        .AddText(Strings.Format("Notification_FromFeeds", titles.Count))
+        .AddText(string.Join('\n', titles.Take(3).Select(t => t.Length > 100 ? t[..99] + "…" : t))));
+
     public void ShowStillRunning() => Show(new AppNotificationBuilder()
         .AddArgument("action", ActionShow)
         .AddText(Strings.Get("Notification_StillRunningTitle"))

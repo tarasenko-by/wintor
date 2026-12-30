@@ -17,6 +17,9 @@ public sealed record FeedTorrent
 
     public bool AddPaused { get; init; }
 
+    /// <summary>The user has just asked for this one, so there is no need to tell them about it.</summary>
+    public bool IsByHand { get; init; }
+
     /// <summary>
     /// Torrents in the app with an earlier release of the same episode, which this PROPER or REPACK is meant to
     /// replace. What to do with them is the app's decision; nothing here removes a torrent or a file.

@@ -34,8 +34,14 @@ You can work on one layer without knowing the others. A new engine feature is: a
 | `Core/FilesMove.cs`, `Engine.MonoTorrent/MonoTorrentEngine.Moving.cs`, `TorrentPaths.cs` | "Move to another folder": what happens to the files, the order of steps with the torrent, and MonoTorrent's paths (set by reflection: its own `MoveFilesAsync` loses the folder and hides errors) |
 | `Engine.MonoTorrent/MonoTorrentEngine.Trackers.cs` | Trackers the user added or removed, made again at every launch. Addresses may hold personal keys and never go into the log |
 | `Core/SeedingLimit.cs`, `Engine.MonoTorrent/MonoTorrentEngine.Seeding.cs` | Counts what torrents seeded over all sessions and pauses them at their limit |
-| `Engine.MonoTorrent/Network` | `NetworkGate`: the only source of the engine's sockets and DNS answers, tied to the chosen adapter or not. `EngineNetwork` watches the adapter, closes the gate at once when it goes away and has the adapter hold and resume its torrents. Never create a `ClientEngine` without its `Factories` |
-| `App/ViewModels` | `TorrentsViewModel` (the table, filters, labels, queue), `TorrentDetailsViewModel`, `SettingsViewModel` |
+| `App/Services/SeedingLimitService.cs` | The general seeding limit from Settings: tells the engine once the user has stopped changing it |
+| `Engine.MonoTorrent/Network` | `NetworkGate`: the only source of the engine's sockets and DNS answers, tied to the chosen adapter or not. `EngineNetwork` watches the adapter, closes the gate at once when it goes away and has the adapter hold and resume its torrents. `Socks5Tunnel` is the way through a proxy: the gate opens only once the proxy has accepted Wintor, closes when it stops answering, and gives out no UDP, listening sockets or DNS answers meanwhile. Never create a `ClientEngine` without its `Factories` |
+| `Core/Network/INetworkHttp.cs` | The app's own HTTP requests (feeds, .torrent files) through the torrents' network: `GetClient()` is null while that network is closed, `Restored` says when to try again. Never use a plain `HttpClient` for them. Implemented by `Engine.MonoTorrent/Network/EngineHttp.cs` |
+| `Core/Feeds` | `FeedService` owns the feeds, rules and history, and decides what is due and what a rule may add: never the same torrent twice, nor one the user removed. `FeedParser` reads untrusted XML (no DTDs, no external entities), `FeedDownloader` limits size and redirects and allows only http and https. It adds torrents through `IFeedTarget` |
+| `App/Services/FeedHost.cs`, `FeedTarget.cs`, `DemoFeeds.cs` | When feeds are checked (a timer, the network coming back); how a torrent from a feed is added (folder, label, paused, queue) with one notification per batch; the feeds of `--demo`, without a network |
+| `Core/Network/IpFilterFile.cs`, `App/Services/IpFilterService.cs` | The list of blocked addresses: Wintor's own copy of the chosen file, read off the UI thread; until it is read, `AppSettings.ToEngineOptions` blocks everyone |
+| `App/Services/ConnectionService.cs`, `ProxyPassword.cs` | The chosen network adapter and proxy (its password is in Windows' `PasswordVault`, never in `settings.json` or the log), and why torrents have no network, in words; `MainWindow` shows it above every page |
+| `App/ViewModels` | `TorrentsViewModel` (the table, filters, labels, queue), `TorrentDetailsViewModel`, `SettingsViewModel`, `FeedsViewModel` |
 | `App/Views` | Pages and dialogs; dialogs and pickers live in code-behind |
 | `App/Services` | Settings, strings, dialogs, tray icon, notifications, theme/backdrop, shell helpers |
 | `App/Controls` | Small custom controls: piece bar, speed graph, splitter, column resizer |
@@ -57,7 +63,11 @@ All under the app's local data folder (`AppSettings` knows the path):
 
 | File | Owner | Holds |
 |---|---|---|
-| `settings.json` | `AppSettings` | Preferences, labels and their colors, queue order and download limit, column layout, files already seen in the watched folder |
+| `settings.json` | `AppSettings` | Preferences, labels and their colors, queue order and download limit, column layout, network adapter, proxy without its password, IP filter, files already seen in the watched folder |
+| `settings.json.bak` | `AppSettings` | The settings before the last save (`Core/SafeFile`), used when `settings.json` cannot be read: losing it would lose the VPN choice too |
+| `ipfilter.txt` | `IpFilterService` | Wintor's copy of the IP filter list; the original may be moved or deleted |
+| `feeds/feeds.json`, `items-*.json` | `Core/Feeds/FeedStore` | Feeds and rules; the last items of each feed |
+| `feeds/history.json` | `Core/Feeds/FeedStore` | What was added from feeds, so that nothing comes twice |
 | `engine.state` | MonoTorrent | The torrents themselves (restored on launch) |
 | `cache/` | MonoTorrent | Fast-resume data, magnet metadata, DHT nodes |
 | `paused.txt` | engine adapter | Ids the user paused — MonoTorrent restores everything as stopped |

@@ -175,6 +175,60 @@
   <data name="PortCard.Header" xml:space="preserve"><value>Порт для вхідних з’єднань</value></data>
   <data name="PortCard.Description" xml:space="preserve"><value>Через цей порт до вас підключаються інші піри. Wintor сам просить маршрутизатор відкрити його (UPnP).</value></data>
   <data name="PortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Порт для вхідних з’єднань</value></data>
+  <data name="NetworkCard.Header" xml:space="preserve"><value>Мережевий адаптер</value></data>
+  <data name="NetworkBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Мережевий адаптер</value></data>
+  <data name="Network_Any" xml:space="preserve"><value>Будь-який</value></data>
+  <data name="Network_ItemOff" xml:space="preserve"><value>{0} — не підключено</value></data>
+  <data name="Network_Description" xml:space="preserve"><value>Виберіть тут VPN, і торенти працюватимуть лише через нього. Якщо він відключиться, вони зупиняться.</value></data>
+  <data name="Network_BoundText" xml:space="preserve"><value>Торенти працюють лише через цей адаптер. Відкриття порту на роутері (UPnP) і пошук пірів у локальній мережі вимкнено: вони йдуть повз нього.</value></data>
+  <data name="Network_OffTitle" xml:space="preserve"><value>«{0}» не підключено</value></data>
+  <data name="Network_NoAddressTitle" xml:space="preserve"><value>«{0}» ще не отримав мережеву адресу</value></data>
+  <data name="Network_SettlingTitle" xml:space="preserve"><value>Підключаємося через «{0}»…</value></data>
+  <data name="Network_WaitText" xml:space="preserve"><value>Торенти зупинено; вони продовжать самі, коли він буде готовий. На іншу мережу Wintor не перемкнеться.</value></data>
+  <data name="Network_SameAddressTitle" xml:space="preserve"><value>«{0}» має ту саму адресу, що й інший адаптер</value></data>
+  <data name="Network_SameAddressText" xml:space="preserve"><value>Wintor не може їх розрізнити, тому торенти зупинено. Вони продовжать, коли інший адаптер вимкнеться або змінить адресу.</value></data>
+  <data name="Network_WeakHostTitle" xml:space="preserve"><value>Windows може надіслати трафік «{0}» через інший адаптер</value></data>
+  <data name="Network_WeakHostText" xml:space="preserve"><value>Тому торенти зупинено. Вимкніть для цього адаптера спільний доступ до інтернету (або параметр «weak host send»), і вони продовжать.</value></data>
+  <data name="Network_LeaveTitle" xml:space="preserve"><value>Більше не обмежуватися «{0}»?</value></data>
+  <data name="Network_LeaveForAnyText" xml:space="preserve"><value>Торенти підуть через ту мережу, яку вибере Windows, і інші зможуть побачити вашу справжню IP-адресу.</value></data>
+  <data name="Network_LeaveText" xml:space="preserve"><value>Торенти підуть через «{0}», і інші побачать IP-адресу цього підключення.</value></data>
+  <data name="Network_Leave" xml:space="preserve"><value>Перемкнути</value></data>
+  <data name="ConnectionBarButton.Content" xml:space="preserve"><value>Відкрити параметри</value></data>
+  <data name="ProxyCard.Header" xml:space="preserve"><value>Проксі SOCKS5</value></data>
+  <data name="ProxySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Проксі SOCKS5</value></data>
+  <data name="Proxy_Description" xml:space="preserve"><value>Торенти працюють лише через проксі. DHT, UDP-трекери та вхідні з’єднання з ним вимкнено, тому пірів може бути менше.</value></data>
+  <data name="ProxyHostCard.Header" xml:space="preserve"><value>Адреса</value></data>
+  <data name="ProxyHostBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Адреса проксі</value></data>
+  <data name="ProxyPortCard.Header" xml:space="preserve"><value>Порт</value></data>
+  <data name="ProxyPortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Порт проксі</value></data>
+  <data name="ProxyUserCard.Header" xml:space="preserve"><value>Ім’я користувача</value></data>
+  <data name="ProxyUserCard.Description" xml:space="preserve"><value>Залиште порожнім, якщо проксі його не вимагає.</value></data>
+  <data name="ProxyUserBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ім’я користувача для проксі</value></data>
+  <data name="ProxyPasswordCard.Header" xml:space="preserve"><value>Пароль</value></data>
+  <data name="ProxyPasswordCard.Description" xml:space="preserve"><value>Зберігається у Windows разом з іншими паролями, а не у Wintor.</value></data>
+  <data name="ProxyPasswordBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Пароль для проксі</value></data>
+  <data name="Proxy_ConnectingTitle" xml:space="preserve"><value>Підключення до проксі {0}…</value></data>
+  <data name="Proxy_IncompleteTitle" xml:space="preserve"><value>Адресу проксі не вказано або вона неправильна</value></data>
+  <data name="Proxy_IncompleteText" xml:space="preserve"><value>Без неї торенти ні з ким не з’єднуються. Вкажіть адресу й порт у параметрах або вимкніть проксі.</value></data>
+  <data name="Proxy_UnreachableTitle" xml:space="preserve"><value>Проксі {0} не відповідає</value></data>
+  <data name="Proxy_WaitText" xml:space="preserve"><value>Торенти зупинено; вони продовжать самі, коли він відповість. Без проксі Wintor не з’єднується.</value></data>
+  <data name="Proxy_LoginTitle" xml:space="preserve"><value>Проксі {0} не прийняв ім’я користувача або пароль</value></data>
+  <data name="Proxy_LoginText" xml:space="preserve"><value>Торенти зупинено. Перевірте ім’я користувача й пароль у параметрах.</value></data>
+  <data name="Proxy_NotSocksTitle" xml:space="preserve"><value>За адресою {0} немає проксі SOCKS5</value></data>
+  <data name="Proxy_NotSocksText" xml:space="preserve"><value>Торенти зупинено. Перевірте адресу й порт у параметрах; HTTP-проксі тут не підходить.</value></data>
+  <data name="IpFilterCard.Header" xml:space="preserve"><value>IP-фільтр</value></data>
+  <data name="IpFilterSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>IP-фільтр</value></data>
+  <data name="IpFilterChooseButton.Content" xml:space="preserve"><value>Вибрати файл…</value></data>
+  <data name="IpFilterChooseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Вибрати інший файл IP-фільтра</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Прочитати файл фільтра знову</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Прочитати файл фільтра знову</value></data>
+  <data name="IpFilter_Description" xml:space="preserve"><value>Торенти не з’єднуються з адресами з вибраного списку: .dat, .p2p або CIDR. На трекери фільтр не діє.</value></data>
+  <data name="IpFilter_Loading" xml:space="preserve"><value>Читаємо список…</value></data>
+  <data name="IpFilter_Lines" xml:space="preserve"><value>{0} · завантажено рядків: {1:N0}, пропущено: {2:N0}</value></data>
+  <data name="IpFilter_NotTurnedOn" xml:space="preserve"><value>Файл не читається, або в ньому немає адрес. Фільтр вимкнено.</value></data>
+  <data name="IpFilter_NotUpdated" xml:space="preserve"><value>Файл не читається, або в ньому немає адрес. Діє попередній список.</value></data>
+  <data name="IpFilter_NotLoadedTitle" xml:space="preserve"><value>Не вдалося прочитати список IP-фільтра</value></data>
+  <data name="IpFilter_NotLoadedText" xml:space="preserve"><value>Без нього торенти ні з ким не з’єднуються. Виберіть файл знову або вимкніть фільтр.</value></data>
   <data name="SettingsWindowsHeader.Text" xml:space="preserve"><value>Windows</value></data>
   <data name="StartupCard.Header" xml:space="preserve"><value>Запускати разом із Windows</value></data>
   <data name="StartupCard.Description" xml:space="preserve"><value>Під час входу в систему Wintor запускається в області сповіщень.</value></data>
@@ -463,6 +517,141 @@
   <data name="Menu_CheckFiles" xml:space="preserve"><value>Перевірити файли</value></data>
   <data name="Menu_StopChecking" xml:space="preserve"><value>Зупинити перевірку файлів</value></data>
   <data name="Status_CheckWaiting" xml:space="preserve"><value>Очікування перевірки файлів</value></data>
+  <data name="NavFeedsItem.Content" xml:space="preserve"><value>Стрічки</value></data>
+  <data name="Search_Feeds" xml:space="preserve"><value>Пошук у стрічках</value></data>
+  <data name="Notification_FromFeeds" xml:space="preserve"><value>Додано зі стрічок: {0}</value></data>
+  <data name="FeedsTab.Text" xml:space="preserve"><value>Стрічки</value></data>
+  <data name="FeedsRulesTab.Text" xml:space="preserve"><value>Автозавантаження</value></data>
+  <data name="FeedsCheckAll.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Оновити всі стрічки</value></data>
+  <data name="FeedsCheckAll.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Оновити всі стрічки</value></data>
+  <data name="FeedCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Оновити зараз</value></data>
+  <data name="FeedCheck.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Оновити зараз</value></data>
+  <data name="FeedMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Більше</value></data>
+  <data name="FeedMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Більше</value></data>
+  <data name="FeedItemDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Завантажити</value></data>
+  <data name="FeedsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Стрічки</value></data>
+  <data name="FeedItems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Записи цієї стрічки</value></data>
+  <data name="FeedsRuleList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Правила</value></data>
+  <data name="FeedsNothingFound.Text" xml:space="preserve"><value>У цій стрічці нічого не знайдено.</value></data>
+  <data name="FeedsEmptyTitle.Text" xml:space="preserve"><value>Стежте за сайтами з торентами</value></data>
+  <data name="FeedsEmptyHint.Text" xml:space="preserve"><value>Багато сайтів мають стрічку: список новинок, її ще називають RSS. Знайдіть на сайті посилання «RSS», скопіюйте його адресу й додайте сюди. Нові записи з’являтимуться самі, а Wintor зможе завантажувати ті, що ви виберете.</value></data>
+  <data name="FeedsEmptyAdd.Content" xml:space="preserve"><value>Додати стрічку</value></data>
+  <data name="FeedProblemBar.Title" xml:space="preserve"><value>Не вдалося оновити стрічку</value></data>
+  <data name="FeedWaitingBar.Title" xml:space="preserve"><value>Очікування мережі</value></data>
+  <data name="FeedsRuleOrder.Text" xml:space="preserve"><value>Якщо запису підходять кілька правил, вирішує те, що вище у списку.</value></data>
+  <data name="FeedsRulesEmptyTitle.Text" xml:space="preserve"><value>Нехай Wintor сам завантажує новинки</value></data>
+  <data name="FeedsRulesEmptyHint.Text" xml:space="preserve"><value>Створіть правило зі словами, які ви шукаєте, наприклад «ubuntu desktop». Коли у стрічці з’явиться запис із цими словами, Wintor сам його завантажить.</value></data>
+  <data name="FeedNameBox.Header" xml:space="preserve"><value>Назва</value></data>
+  <data name="FeedAddressBox.Header" xml:space="preserve"><value>Адреса стрічки</value></data>
+  <data name="FeedAddressHint.Text" xml:space="preserve"><value>Шукайте на сайті посилання «RSS» або «Стрічка». Якщо в адресі є ваш особистий ключ, Wintor показує його лише тут.</value></data>
+  <data name="FeedIntervalBox.Header" xml:space="preserve"><value>Перевіряти нові записи</value></data>
+  <data name="FeedDialogChecking.Text" xml:space="preserve"><value>Перевіряємо адресу…</value></data>
+  <data name="FeedDialog_AddTitle" xml:space="preserve"><value>Додати стрічку</value></data>
+  <data name="FeedDialog_EditTitle" xml:space="preserve"><value>Змінити стрічку</value></data>
+  <data name="FeedDialog_Add" xml:space="preserve"><value>Додати</value></data>
+  <data name="FeedDialog_Save" xml:space="preserve"><value>Зберегти</value></data>
+  <data name="FeedDialog_NotAnAddress" xml:space="preserve"><value>Це не адреса сайту. Вона має починатися з https:// або http://.</value></data>
+  <data name="FeedInterval_Auto" xml:space="preserve"><value>Автоматично</value></data>
+  <data name="FeedInterval_10" xml:space="preserve"><value>Кожні 10 хвилин</value></data>
+  <data name="FeedInterval_30" xml:space="preserve"><value>Кожні 30 хвилин</value></data>
+  <data name="FeedInterval_60" xml:space="preserve"><value>Щогодини</value></data>
+  <data name="FeedInterval_180" xml:space="preserve"><value>Кожні 3 години</value></data>
+  <data name="FeedInterval_360" xml:space="preserve"><value>Кожні 6 годин</value></data>
+  <data name="FeedInterval_720" xml:space="preserve"><value>Кожні 12 годин</value></data>
+  <data name="FeedInterval_1440" xml:space="preserve"><value>Раз на день</value></data>
+  <data name="FeedRuleContains.Header" xml:space="preserve"><value>Слова, які мають бути в назві</value></data>
+  <data name="FeedRuleContains.PlaceholderText" xml:space="preserve"><value>Наприклад: ubuntu desktop</value></data>
+  <data name="FeedRuleExcludes.Header" xml:space="preserve"><value>Слова, яких бути не повинно</value></data>
+  <data name="FeedRuleExcludes.PlaceholderText" xml:space="preserve"><value>Наприклад: beta</value></data>
+  <data name="FeedRulePatternError.Text" xml:space="preserve"><value>У регулярному виразі помилка.</value></data>
+  <data name="FeedRuleFeed.Header" xml:space="preserve"><value>Шукати в</value></data>
+  <data name="FeedRuleFeed.PlaceholderText" xml:space="preserve"><value>Виберіть стрічку</value></data>
+  <data name="FeedRulePreview.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Що правило знаходить зараз</value></data>
+  <data name="FeedRuleDefaultFolder.Content" xml:space="preserve"><value>За замовчуванням</value></data>
+  <data name="FeedRuleLabel.Header" xml:space="preserve"><value>Мітка</value></data>
+  <data name="FeedRuleLabel.PlaceholderText" xml:space="preserve"><value>Без мітки</value></data>
+  <data name="FeedRulePaused.Content" xml:space="preserve"><value>Додавати на паузі, запущу власноруч</value></data>
+  <data name="FeedRuleMore.Header" xml:space="preserve"><value>Додатково</value></data>
+  <data name="FeedRuleName.Header" xml:space="preserve"><value>Назва правила</value></data>
+  <data name="FeedRuleMinSize.Header" xml:space="preserve"><value>Не менше, ГБ</value></data>
+  <data name="FeedRuleMaxSize.Header" xml:space="preserve"><value>Не більше, ГБ</value></data>
+  <data name="FeedRuleOncePerEpisode.Content" xml:space="preserve"><value>Кожну серію серіалу лише один раз</value></data>
+  <data name="FeedRuleProper.Content" xml:space="preserve"><value>Замінювати серію виправленим випуском (PROPER, REPACK)</value></data>
+  <data name="FeedRuleRegex.Content" xml:space="preserve"><value>Слова є регулярними виразами</value></data>
+  <data name="FeedRule_NewTitle" xml:space="preserve"><value>Завантажувати новинки автоматично</value></data>
+  <data name="FeedRule_EditTitle" xml:space="preserve"><value>Змінити правило</value></data>
+  <data name="FeedRule_Create" xml:space="preserve"><value>Створити</value></data>
+  <data name="FeedRule_ChooseFeed" xml:space="preserve"><value>Виберіть стрічку, щоб побачити, що знайде правило.</value></data>
+  <data name="FeedRule_PreviewNoItems" xml:space="preserve"><value>Поки немає записів, щоб перевірити правило.</value></data>
+  <data name="FeedRule_PreviewNone" xml:space="preserve"><value>Зараз нічого не підходить. Нові записи теж перевірятимуться.</value></data>
+  <data name="FeedRule_Preview" xml:space="preserve"><value>Підходить зараз: {0} з {1}</value></data>
+  <data name="FeedMatch_Matches" xml:space="preserve"><value>буде завантажено</value></data>
+  <data name="FeedMatch_MissingWord" xml:space="preserve"><value>Немає потрібних слів</value></data>
+  <data name="FeedMatch_HasExcludedWord" xml:space="preserve"><value>Є зайве слово</value></data>
+  <data name="FeedMatch_TooSmall" xml:space="preserve"><value>Замалий</value></data>
+  <data name="FeedMatch_TooLarge" xml:space="preserve"><value>Завеликий</value></data>
+  <data name="FeedMatch_SizeUnknown" xml:space="preserve"><value>Розмір невідомий</value></data>
+  <data name="FeedMatch_NothingToDownload" xml:space="preserve"><value>Немає торента</value></data>
+  <data name="FeedMatch_InvalidPattern" xml:space="preserve"><value>Помилка у виразі</value></data>
+  <data name="FeedMatch_PatternTooSlow" xml:space="preserve"><value>Вираз надто повільний</value></data>
+  <data name="FeedMatch_AlreadyAdded" xml:space="preserve"><value>Уже додано</value></data>
+  <data name="FeedMatch_EpisodeAlreadyAdded" xml:space="preserve"><value>Серія вже є</value></data>
+  <data name="FeedMatch_SameTorrent" xml:space="preserve"><value>Той самий торент</value></data>
+  <data name="FeedMatch_TakenByAnotherRule" xml:space="preserve"><value>Візьме інше правило</value></data>
+  <data name="FeedProblem_NetworkClosed" xml:space="preserve"><value>Мережу для торентів (VPN або проксі) не підключено. Коли вона повернеться, стрічки оновлюватимуться далі самі.</value></data>
+  <data name="FeedProblem_Unreachable" xml:space="preserve"><value>Сайт не відповідає. Перевірте адресу й підключення до інтернету.</value></data>
+  <data name="FeedProblem_InsecureConnection" xml:space="preserve"><value>Безпечне з’єднання із сайтом неможливе: його сертифікат недійсний.</value></data>
+  <data name="FeedProblem_Timeout" xml:space="preserve"><value>Сайт надто довго не відповідає.</value></data>
+  <data name="FeedProblem_AccessDenied" xml:space="preserve"><value>Сайт не пускає. Можливо, в адресі потрібен новий особистий ключ.</value></data>
+  <data name="FeedProblem_NotFound" xml:space="preserve"><value>За цією адресою на сайті нічого немає.</value></data>
+  <data name="FeedProblem_TooManyRequests" xml:space="preserve"><value>Сайт просить зайти пізніше.</value></data>
+  <data name="FeedProblem_ServerError" xml:space="preserve"><value>На сайті зараз збій.</value></data>
+  <data name="FeedProblem_BadRedirect" xml:space="preserve"><value>Сайт веде на адресу, яку Wintor не відкриває.</value></data>
+  <data name="FeedProblem_TooLarge" xml:space="preserve"><value>Сайт надіслав більше даних, ніж Wintor приймає.</value></data>
+  <data name="FeedProblem_NotAFeed" xml:space="preserve"><value>За цією адресою не стрічка, можливо, звичайна сторінка. Пошукайте на ній посилання «RSS».</value></data>
+  <data name="FeedProblem_NotATorrent" xml:space="preserve"><value>Посилання веде не на торент.</value></data>
+  <data name="FeedProblem_AddFailed" xml:space="preserve"><value>Не вдалося додати торент.</value></data>
+  <data name="Feeds_NextTry" xml:space="preserve"><value>Наступна спроба: {0}.</value></data>
+  <data name="Feeds_Checking" xml:space="preserve"><value>Оновлюється…</value></data>
+  <data name="Feeds_Waiting" xml:space="preserve"><value>Чекає на мережу</value></data>
+  <data name="Feeds_NotChecked" xml:space="preserve"><value>Не вдалося оновити</value></data>
+  <data name="Feeds_CheckedAt" xml:space="preserve"><value>Оновлено: {0}</value></data>
+  <data name="Feeds_NotYetChecked" xml:space="preserve"><value>Ще не оновлювалася</value></data>
+  <data name="Feeds_NoItems" xml:space="preserve"><value>Зараз у цій стрічці нічого немає.</value></data>
+  <data name="Feeds_NoTorrent" xml:space="preserve"><value>Немає торента для завантаження</value></data>
+  <data name="Feeds_ItemAdded" xml:space="preserve"><value>Додано</value></data>
+  <data name="Feeds_ItemWaiting" xml:space="preserve"><value>Очікує</value></data>
+  <data name="Feeds_ItemFailed" xml:space="preserve"><value>Не додано</value></data>
+  <data name="Feeds_DownloadOf" xml:space="preserve"><value>Завантажити {0}</value></data>
+  <data name="Feeds_MoreOf" xml:space="preserve"><value>Більше: {0}</value></data>
+  <data name="Feeds_Add" xml:space="preserve"><value>Додати стрічку</value></data>
+  <data name="Feeds_NewRule" xml:space="preserve"><value>Нове правило</value></data>
+  <data name="Feeds_CheckNow" xml:space="preserve"><value>Оновити зараз</value></data>
+  <data name="Feeds_Edit" xml:space="preserve"><value>Змінити…</value></data>
+  <data name="Feeds_Remove" xml:space="preserve"><value>Видалити</value></data>
+  <data name="Feeds_RemoveTitle" xml:space="preserve"><value>Видалити стрічку?</value></data>
+  <data name="Feeds_RemoveText" xml:space="preserve"><value>«{0}» більше не оновлюватиметься. Уже додані з неї торенти залишаться.</value></data>
+  <data name="Feeds_RemoveRuleTitle" xml:space="preserve"><value>Видалити правило?</value></data>
+  <data name="Feeds_RemoveRuleText" xml:space="preserve"><value>Правило «{0}» більше нічого не завантажить. Уже додані торенти залишаться.</value></data>
+  <data name="Feeds_Download" xml:space="preserve"><value>Завантажити</value></data>
+  <data name="Feeds_DownloadAgain" xml:space="preserve"><value>Завантажити знову</value></data>
+  <data name="Feeds_Similar" xml:space="preserve"><value>Завантажувати схожі автоматично…</value></data>
+  <data name="Feeds_OpenPage" xml:space="preserve"><value>Відкрити сторінку в браузері</value></data>
+  <data name="Feeds_MoveUp" xml:space="preserve"><value>Вище</value></data>
+  <data name="Feeds_MoveDown" xml:space="preserve"><value>Нижче</value></data>
+  <data name="Feeds_AllFeeds" xml:space="preserve"><value>Усі стрічки</value></data>
+  <data name="Feeds_RuleAnything" xml:space="preserve"><value>Усе нове</value></data>
+  <data name="Feeds_RuleNoFeed" xml:space="preserve"><value>Немає стрічки: її видалено</value></data>
+  <data name="Feeds_RuleWithout" xml:space="preserve"><value>без: {0}</value></data>
+  <data name="Feeds_RulePaused" xml:space="preserve"><value>додавати на паузі</value></data>
+  <data name="Feeds_SaveFailed" xml:space="preserve"><value>Не вдалося зберегти зміну. Перевірте, чи є місце на диску.</value></data>
+  <data name="Feeds_LoadRestored" xml:space="preserve"><value>Збережені стрічки було пошкоджено, Wintor узяв їхню останню копію. Перевірте, чи все на місці.</value></data>
+  <data name="Feeds_LoadLost" xml:space="preserve"><value>Збережені стрічки пошкоджено, відновити їх не вдалося. Додайте їх знову.</value></data>
+  <data name="Feeds_LoadUnavailable" xml:space="preserve"><value>Зараз не вдається прочитати збережені стрічки. Перезапустіть Wintor, щоб спробувати знову.</value></data>
+  <data name="Feeds_AskTitle" xml:space="preserve"><value>Завантажити й те, що вже є у стрічках?</value></data>
+  <data name="Feeds_AskText" xml:space="preserve"><value>Записів, які підходять під правило зараз: {0}. Завантажити їх чи лише ті, що з’являться потім?</value></data>
+  <data name="Feeds_AskAll" xml:space="preserve"><value>Завантажити ({0})</value></data>
+  <data name="Feeds_AskOnlyNew" xml:space="preserve"><value>Лише нові</value></data>
   <data name="Menu_Files" xml:space="preserve"><value>Файли</value></data>
   <data name="Menu_MoveFiles" xml:space="preserve"><value>Перенести в іншу папку…</value></data>
   <data name="Menu_LocateFiles" xml:space="preserve"><value>Вказати, де тепер файли…</value></data>
@@ -496,4 +685,17 @@
   <data name="Info_LimitRatio" xml:space="preserve"><value>рейтинг {0}</value></data>
   <data name="Info_LimitEither" xml:space="preserve"><value>{0} або {1}</value></data>
   <data name="Info_LimitReached" xml:space="preserve"><value>Зупинено: {0}</value></data>
+  <data name="SeedingLimit_Off" xml:space="preserve"><value>Вимкнено: готові торенти роздаються, доки ви їх не зупините. Ліміт зупинить і ті, що його вже перевищили.</value></data>
+  <data name="SeedingLimit_On" xml:space="preserve"><value>Готові торенти зупиняються за лімітом: {0}. Файли залишаються. Власний ліміт торента важливіший.</value></data>
+  <data name="SeedingRatioCard.Description" xml:space="preserve"><value>1 — віддано стільки, скільки важить торент; 0 — без ліміту.</value></data>
+  <data name="SeedingHoursCard.Description" xml:space="preserve"><value>0 — без ліміту. Якщо задано обидва, торент зупиниться за тим, що настане раніше.</value></data>
+  <data name="SeedingDialog_AsSettings" xml:space="preserve"><value>Як у налаштуваннях: {0}</value></data>
+  <data name="SeedingDialog_NoneInSettings" xml:space="preserve"><value>без ліміту</value></data>
+  <data name="SeedingDialog_NoLimit" xml:space="preserve"><value>Без ліміту</value></data>
+  <data name="SeedingDialog_Own" xml:space="preserve"><value>Власний ліміт</value></data>
+  <data name="SeedingRatioCard.Header" xml:space="preserve"><value>Рейтинг</value></data>
+  <data name="SeedingLimitCard.Header" xml:space="preserve"><value>Ліміт роздачі</value></data>
+  <data name="SeedingHoursCard.Header" xml:space="preserve"><value>Час роздачі, годин</value></data>
+  <data name="SeedingRatioBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Рейтинг</value></data>
+  <data name="SeedingHoursBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Час роздачі, годин</value></data>
 </root>

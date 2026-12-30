@@ -14,6 +14,9 @@ internal sealed class GateSession
     // SIO_UDP_CONNRESET: without it an ICMP "port unreachable" from one DHT node fails the next receive from any.
     private const int UdpConnectionReset = unchecked((int)0x9800000C);
 
+    // Windows itself gives up after 21 seconds, and a broken IPv6 must not use up the time IPv4 would have needed.
+    private static readonly TimeSpan TimePerAddress = TimeSpan.FromSeconds(8);
+
     private readonly NetworkGate _gate;
     private readonly Lock _lock = new();
     private readonly HashSet<GatedSocket> _sockets = [];
@@ -50,6 +53,11 @@ internal sealed class GateSession
     public HttpClient CreateHttpClient(AddressFamily family, bool filtered) => _http.CreateClient(family, filtered);
 
     /// <summary>
+    /// An HTTP client for everything else (<see cref="Wintor.Core.INetworkHttp"/>), or null when the session just closed.
+    /// </summary>
+    public HttpClient? CreateGeneralHttpClient() => _http.CreateGeneralClient();
+
+    /// <summary>
     /// Connects to a peer, tracker or web seed; a host name is resolved first, and its addresses are tried in turn.
     /// </summary>
     /// <param name="destination">An address, or a name with the family to look for.</param>
@@ -63,7 +71,19 @@ internal sealed class GateSession
             return await ConnectDirectAsync(destination, filtered, linked.Token).ConfigureAwait(false);
         }
 
-        GatedSocket socket = await ConnectDirectAsync(tunnel.Server, filtered: false, linked.Token).ConfigureAwait(false);
+        RefuseOtherFamily(destination);
+        GatedSocket socket;
+        try
+        {
+            socket = await ConnectDirectAsync(tunnel.Server, filtered: false, linked.Token).ConfigureAwait(false);
+        }
+        catch
+        {
+            // Also when the caller lost patience: a proxy that is gone often just does not answer.
+            _gate.ReportTunnelTrouble();
+            throw;
+        }
+
         try
         {
             IPAddress? remote = (destination as IPEndPoint)?.Address;
@@ -75,11 +95,26 @@ internal sealed class GateSession
             await tunnel.OpenAsync(socket, destination, linked.Token).ConfigureAwait(false);
             return socket;
         }
-        catch
+        catch (Exception ex)
         {
             socket.Dispose();
+            if (ex is ProxyException)
+            {
+                _gate.ReportTunnelTrouble();
+            }
+
             throw;
         }
+    }
+
+    /// <summary>Whether the tunnel's server answers and accepts us, over a connection of its own.</summary>
+    /// <exception cref="ProxyException">It does not.</exception>
+    public async Task CheckTunnelAsync(CancellationToken cancellationToken)
+    {
+        ITcpTunnel tunnel = Route.Tunnel ?? throw new InvalidOperationException();
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken, Closing);
+        using GatedSocket socket = await ConnectDirectAsync(tunnel.Server, filtered: false, linked.Token).ConfigureAwait(false);
+        await tunnel.CheckAsync(socket, linked.Token).ConfigureAwait(false);
     }
 
     /// <summary>A socket that accepts peers. In a bound session only the port of <paramref name="local"/> counts.</summary>
@@ -208,9 +243,16 @@ internal sealed class GateSession
         };
 
         Exception? failure = null;
-        foreach (IPAddress address in addresses)
+        for (int i = 0; i < addresses.Length; i++)
         {
+            IPAddress address = addresses[i];
             GatedSocket? socket = null;
+            using var attempt = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            if (i < addresses.Length - 1)
+            {
+                attempt.CancelAfter(TimePerAddress);
+            }
+
             try
             {
                 socket = Create(address.AddressFamily, SocketType.Stream, null);
@@ -219,7 +261,7 @@ internal sealed class GateSession
                     Admit(socket, address);
                 }
 
-                await socket.ConnectAsync(new IPEndPoint(address, port), cancellationToken).ConfigureAwait(false);
+                await socket.ConnectAsync(new IPEndPoint(address, port), attempt.Token).ConfigureAwait(false);
                 return socket;
             }
             catch (Exception ex)
@@ -346,6 +388,19 @@ internal sealed class GateSession
         if (IsBlocked(remote))
         {
             throw new SocketException((int)SocketError.AccessDenied);
+        }
+    }
+
+    /// <summary>
+    /// MonoTorrent asks every tracker twice, over IPv4 and IPv6, and leaves it to DNS which of them exist. The proxy picks
+    /// the family itself, so a name goes to it once; otherwise trackers would count us twice.
+    /// </summary>
+    private static void RefuseOtherFamily(EndPoint destination)
+    {
+        if (destination is DnsEndPoint { AddressFamily: not AddressFamily.Unspecified } name
+            && name.AddressFamily != (IPAddress.TryParse(name.Host, out IPAddress? literal) ? literal.AddressFamily : AddressFamily.InterNetwork))
+        {
+            throw new SocketException((int)SocketError.HostNotFound);
         }
     }
 

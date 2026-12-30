@@ -263,6 +263,7 @@ public class FeedAddressTests
     [InlineData("feed:")]
     [InlineData("file:///C:/feed.xml")]
     [InlineData("ftp://example.org/rss")]
+    [InlineData("magnet:?xt=urn:btih:0000000000000000000000000000000000000000")]
     [InlineData("two words")]
     public void TryParse_RefusesTheRest(string? text) => Assert.False(FeedAddress.TryParse(text, out _));
 

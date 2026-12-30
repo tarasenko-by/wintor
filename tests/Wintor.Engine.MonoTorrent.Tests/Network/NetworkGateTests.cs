@@ -356,6 +356,8 @@ public sealed class NetworkGateTests : IDisposable
 
         public EndPoint Server => server;
 
+        public Task CheckAsync(Socket socket, CancellationToken cancellationToken) => Task.CompletedTask;
+
         public Task OpenAsync(Socket socket, EndPoint destination, CancellationToken cancellationToken)
         {
             Destinations.Add(destination);

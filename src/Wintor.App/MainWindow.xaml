@@ -135,6 +135,12 @@
                             Text="{x:Bind Torrents.PausedCount, Mode=OneWay}" />
                     </Grid>
                 </NavigationViewItem>
+                <NavigationViewItem
+                    x:Name="NavFeeds"
+                    x:Uid="NavFeedsItem"
+                    AutomationProperties.AutomationId="NavFeeds"
+                    Icon="{icons:Huge Kind=Rss}"
+                    Tag="page:feeds" />
                 <NavigationViewItemHeader x:Name="LabelsHeader" x:Uid="NavLabelsHeader" />
                 <!--  Label items follow, added from Torrents.Labels (SyncLabelItems).  -->
             </NavigationView.MenuItems>
@@ -152,7 +158,34 @@
                     Tag="{ThemeResource NavigationViewItemBackgroundPointerOver}" />
             </NavigationView.FooterMenuItems>
 
-            <Frame x:Name="ContentFrame" Navigated="ContentFrame_Navigated" />
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <!--  Above every page: whatever the user looks at, torrents without a network must not just seem stuck.  -->
+                <Border
+                    x:Name="ConnectionBarHost"
+                    Padding="24,12,24,8"
+                    Background="{ThemeResource ContentLayerBrush}"
+                    Visibility="Collapsed">
+                    <InfoBar
+                        x:Name="ConnectionBar"
+                        AutomationProperties.AutomationId="ConnectionBar"
+                        IsClosable="False"
+                        IsOpen="True"
+                        Severity="Warning">
+                        <InfoBar.ActionButton>
+                            <Button
+                                x:Name="ConnectionBarButton"
+                                x:Uid="ConnectionBarButton"
+                                AutomationProperties.AutomationId="ConnectionBarButton"
+                                Click="ConnectionBarButton_Click" />
+                        </InfoBar.ActionButton>
+                    </InfoBar>
+                </Border>
+                <Frame x:Name="ContentFrame" Grid.Row="1" Navigated="ContentFrame_Navigated" />
+            </Grid>
         </NavigationView>
     </Grid>
 </Window>

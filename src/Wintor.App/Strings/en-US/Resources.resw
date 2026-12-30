@@ -175,6 +175,60 @@
   <data name="PortCard.Header" xml:space="preserve"><value>Listening port</value></data>
   <data name="PortCard.Description" xml:space="preserve"><value>Other peers connect to you on this port. Wintor asks your router to open it (UPnP).</value></data>
   <data name="PortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Listening port</value></data>
+  <data name="NetworkCard.Header" xml:space="preserve"><value>Network adapter</value></data>
+  <data name="NetworkBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Network adapter</value></data>
+  <data name="Network_Any" xml:space="preserve"><value>Any</value></data>
+  <data name="Network_ItemOff" xml:space="preserve"><value>{0} — not connected</value></data>
+  <data name="Network_Description" xml:space="preserve"><value>Choose a VPN here, and torrents use only it. When it disconnects, they stop.</value></data>
+  <data name="Network_BoundText" xml:space="preserve"><value>Torrents use only this adapter. Opening a port on the router (UPnP) and local peer discovery are off: they would go past it.</value></data>
+  <data name="Network_OffTitle" xml:space="preserve"><value>“{0}” is not connected</value></data>
+  <data name="Network_NoAddressTitle" xml:space="preserve"><value>“{0}” has no network address yet</value></data>
+  <data name="Network_SettlingTitle" xml:space="preserve"><value>Connecting through “{0}”…</value></data>
+  <data name="Network_WaitText" xml:space="preserve"><value>Torrents have stopped and will continue by themselves when it is ready. Wintor does not switch to another network.</value></data>
+  <data name="Network_SameAddressTitle" xml:space="preserve"><value>“{0}” has the same address as another adapter</value></data>
+  <data name="Network_SameAddressText" xml:space="preserve"><value>Wintor cannot tell them apart, so torrents have stopped. They will continue when the other adapter is off or has another address.</value></data>
+  <data name="Network_WeakHostTitle" xml:space="preserve"><value>Windows may send the traffic of “{0}” through another adapter</value></data>
+  <data name="Network_WeakHostText" xml:space="preserve"><value>That is why torrents have stopped. Turn off internet sharing for this adapter (or its “weak host send” option), and they will continue.</value></data>
+  <data name="Network_LeaveTitle" xml:space="preserve"><value>Stop using only “{0}”?</value></data>
+  <data name="Network_LeaveForAnyText" xml:space="preserve"><value>Torrents will use whatever network Windows chooses, and others may see your real IP address.</value></data>
+  <data name="Network_LeaveText" xml:space="preserve"><value>Torrents will go through “{0}”, and others will see the IP address of that connection.</value></data>
+  <data name="Network_Leave" xml:space="preserve"><value>Switch</value></data>
+  <data name="ConnectionBarButton.Content" xml:space="preserve"><value>Open settings</value></data>
+  <data name="ProxyCard.Header" xml:space="preserve"><value>SOCKS5 proxy</value></data>
+  <data name="ProxySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>SOCKS5 proxy</value></data>
+  <data name="Proxy_Description" xml:space="preserve"><value>Torrents go only through the proxy. DHT, UDP trackers and incoming connections do not work with it, so there may be fewer peers.</value></data>
+  <data name="ProxyHostCard.Header" xml:space="preserve"><value>Address</value></data>
+  <data name="ProxyHostBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Proxy address</value></data>
+  <data name="ProxyPortCard.Header" xml:space="preserve"><value>Port</value></data>
+  <data name="ProxyPortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Proxy port</value></data>
+  <data name="ProxyUserCard.Header" xml:space="preserve"><value>User name</value></data>
+  <data name="ProxyUserCard.Description" xml:space="preserve"><value>Leave it empty if the proxy does not ask for one.</value></data>
+  <data name="ProxyUserBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Proxy user name</value></data>
+  <data name="ProxyPasswordCard.Header" xml:space="preserve"><value>Password</value></data>
+  <data name="ProxyPasswordCard.Description" xml:space="preserve"><value>Windows keeps it with your other passwords, not Wintor.</value></data>
+  <data name="ProxyPasswordBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Proxy password</value></data>
+  <data name="Proxy_ConnectingTitle" xml:space="preserve"><value>Connecting to the proxy {0}…</value></data>
+  <data name="Proxy_IncompleteTitle" xml:space="preserve"><value>The proxy’s address is missing or not valid</value></data>
+  <data name="Proxy_IncompleteText" xml:space="preserve"><value>Torrents do not connect without it. Enter the address and port in Settings, or turn the proxy off.</value></data>
+  <data name="Proxy_UnreachableTitle" xml:space="preserve"><value>The proxy {0} does not answer</value></data>
+  <data name="Proxy_WaitText" xml:space="preserve"><value>Torrents have stopped and will continue by themselves when it answers. Wintor does not connect without the proxy.</value></data>
+  <data name="Proxy_LoginTitle" xml:space="preserve"><value>The proxy {0} did not accept the user name or password</value></data>
+  <data name="Proxy_LoginText" xml:space="preserve"><value>Torrents have stopped. Check the user name and password in Settings.</value></data>
+  <data name="Proxy_NotSocksTitle" xml:space="preserve"><value>There is no SOCKS5 proxy at {0}</value></data>
+  <data name="Proxy_NotSocksText" xml:space="preserve"><value>Torrents have stopped. Check the address and port in Settings; HTTP proxies do not work here.</value></data>
+  <data name="IpFilterCard.Header" xml:space="preserve"><value>IP filter</value></data>
+  <data name="IpFilterSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>IP filter</value></data>
+  <data name="IpFilterChooseButton.Content" xml:space="preserve"><value>Choose file…</value></data>
+  <data name="IpFilterChooseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Choose another IP filter file</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Read the filter file again</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Read the filter file again</value></data>
+  <data name="IpFilter_Description" xml:space="preserve"><value>Torrents do not connect to the addresses in a list you choose: .dat, .p2p or CIDR. Trackers are not filtered.</value></data>
+  <data name="IpFilter_Loading" xml:space="preserve"><value>Reading the list…</value></data>
+  <data name="IpFilter_Lines" xml:space="preserve"><value>{0} · lines loaded: {1:N0}, skipped: {2:N0}</value></data>
+  <data name="IpFilter_NotTurnedOn" xml:space="preserve"><value>This file cannot be read or has no addresses in it. The filter is off.</value></data>
+  <data name="IpFilter_NotUpdated" xml:space="preserve"><value>The file cannot be read or has no addresses in it. The previous list still applies.</value></data>
+  <data name="IpFilter_NotLoadedTitle" xml:space="preserve"><value>The IP filter list could not be read</value></data>
+  <data name="IpFilter_NotLoadedText" xml:space="preserve"><value>Torrents do not connect to anyone without it. Choose the file again or turn the filter off.</value></data>
   <data name="SettingsWindowsHeader.Text" xml:space="preserve"><value>Windows</value></data>
   <data name="StartupCard.Header" xml:space="preserve"><value>Start with Windows</value></data>
   <data name="StartupCard.Description" xml:space="preserve"><value>Starts in the notification area when you sign in.</value></data>
@@ -463,6 +517,141 @@
   <data name="Menu_CheckFiles" xml:space="preserve"><value>Check files</value></data>
   <data name="Menu_StopChecking" xml:space="preserve"><value>Stop checking files</value></data>
   <data name="Status_CheckWaiting" xml:space="preserve"><value>Waiting to check files</value></data>
+  <data name="NavFeedsItem.Content" xml:space="preserve"><value>Feeds</value></data>
+  <data name="Search_Feeds" xml:space="preserve"><value>Search feeds</value></data>
+  <data name="Notification_FromFeeds" xml:space="preserve"><value>Added from your feeds: {0}</value></data>
+  <data name="FeedsTab.Text" xml:space="preserve"><value>Feeds</value></data>
+  <data name="FeedsRulesTab.Text" xml:space="preserve"><value>Automatic downloads</value></data>
+  <data name="FeedsCheckAll.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Check all feeds now</value></data>
+  <data name="FeedsCheckAll.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Check all feeds now</value></data>
+  <data name="FeedCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Check now</value></data>
+  <data name="FeedCheck.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Check now</value></data>
+  <data name="FeedMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>More</value></data>
+  <data name="FeedMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>More</value></data>
+  <data name="FeedItemDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Download</value></data>
+  <data name="FeedsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Feeds</value></data>
+  <data name="FeedItems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Items in this feed</value></data>
+  <data name="FeedsRuleList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Rules</value></data>
+  <data name="FeedsNothingFound.Text" xml:space="preserve"><value>Nothing in this feed matches your search.</value></data>
+  <data name="FeedsEmptyTitle.Text" xml:space="preserve"><value>Follow sites that publish torrents</value></data>
+  <data name="FeedsEmptyHint.Text" xml:space="preserve"><value>Many sites have a feed: a list of what is new, also called RSS. Find the “RSS” link on the site, copy its address and add it here. New items will show up by themselves, and Wintor can download the ones you choose.</value></data>
+  <data name="FeedsEmptyAdd.Content" xml:space="preserve"><value>Add a feed</value></data>
+  <data name="FeedProblemBar.Title" xml:space="preserve"><value>This feed could not be checked</value></data>
+  <data name="FeedWaitingBar.Title" xml:space="preserve"><value>Waiting for the network</value></data>
+  <data name="FeedsRuleOrder.Text" xml:space="preserve"><value>If several rules fit an item, the first one in this list decides.</value></data>
+  <data name="FeedsRulesEmptyTitle.Text" xml:space="preserve"><value>Let Wintor download new items</value></data>
+  <data name="FeedsRulesEmptyHint.Text" xml:space="preserve"><value>Make a rule with the words you are looking for, such as “ubuntu desktop”. When a feed gets an item with these words, Wintor downloads it by itself.</value></data>
+  <data name="FeedNameBox.Header" xml:space="preserve"><value>Name</value></data>
+  <data name="FeedAddressBox.Header" xml:space="preserve"><value>Address of the feed</value></data>
+  <data name="FeedAddressHint.Text" xml:space="preserve"><value>On the site, look for a link named “RSS” or “Feed”. If the address holds your personal key, Wintor shows it only here.</value></data>
+  <data name="FeedIntervalBox.Header" xml:space="preserve"><value>Check for new items</value></data>
+  <data name="FeedDialogChecking.Text" xml:space="preserve"><value>Checking the address…</value></data>
+  <data name="FeedDialog_AddTitle" xml:space="preserve"><value>Add a feed</value></data>
+  <data name="FeedDialog_EditTitle" xml:space="preserve"><value>Edit the feed</value></data>
+  <data name="FeedDialog_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="FeedDialog_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="FeedDialog_NotAnAddress" xml:space="preserve"><value>This is not a web address. It should start with https:// or http://.</value></data>
+  <data name="FeedInterval_Auto" xml:space="preserve"><value>Automatically</value></data>
+  <data name="FeedInterval_10" xml:space="preserve"><value>Every 10 minutes</value></data>
+  <data name="FeedInterval_30" xml:space="preserve"><value>Every 30 minutes</value></data>
+  <data name="FeedInterval_60" xml:space="preserve"><value>Every hour</value></data>
+  <data name="FeedInterval_180" xml:space="preserve"><value>Every 3 hours</value></data>
+  <data name="FeedInterval_360" xml:space="preserve"><value>Every 6 hours</value></data>
+  <data name="FeedInterval_720" xml:space="preserve"><value>Every 12 hours</value></data>
+  <data name="FeedInterval_1440" xml:space="preserve"><value>Once a day</value></data>
+  <data name="FeedRuleContains.Header" xml:space="preserve"><value>Words the name must have</value></data>
+  <data name="FeedRuleContains.PlaceholderText" xml:space="preserve"><value>For example: ubuntu desktop</value></data>
+  <data name="FeedRuleExcludes.Header" xml:space="preserve"><value>Words it must not have</value></data>
+  <data name="FeedRuleExcludes.PlaceholderText" xml:space="preserve"><value>For example: beta</value></data>
+  <data name="FeedRulePatternError.Text" xml:space="preserve"><value>There is a mistake in the regular expression.</value></data>
+  <data name="FeedRuleFeed.Header" xml:space="preserve"><value>Look in</value></data>
+  <data name="FeedRuleFeed.PlaceholderText" xml:space="preserve"><value>Choose a feed</value></data>
+  <data name="FeedRulePreview.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>What the rule finds now</value></data>
+  <data name="FeedRuleDefaultFolder.Content" xml:space="preserve"><value>Use the default</value></data>
+  <data name="FeedRuleLabel.Header" xml:space="preserve"><value>Label</value></data>
+  <data name="FeedRuleLabel.PlaceholderText" xml:space="preserve"><value>No label</value></data>
+  <data name="FeedRulePaused.Content" xml:space="preserve"><value>Add paused, I will start them myself</value></data>
+  <data name="FeedRuleMore.Header" xml:space="preserve"><value>More options</value></data>
+  <data name="FeedRuleName.Header" xml:space="preserve"><value>Name of the rule</value></data>
+  <data name="FeedRuleMinSize.Header" xml:space="preserve"><value>At least, GB</value></data>
+  <data name="FeedRuleMaxSize.Header" xml:space="preserve"><value>At most, GB</value></data>
+  <data name="FeedRuleOncePerEpisode.Content" xml:space="preserve"><value>Each episode of a show only once</value></data>
+  <data name="FeedRuleProper.Content" xml:space="preserve"><value>Replace an episode with a corrected release (PROPER, REPACK)</value></data>
+  <data name="FeedRuleRegex.Content" xml:space="preserve"><value>The words are regular expressions</value></data>
+  <data name="FeedRule_NewTitle" xml:space="preserve"><value>Download new items automatically</value></data>
+  <data name="FeedRule_EditTitle" xml:space="preserve"><value>Edit the rule</value></data>
+  <data name="FeedRule_Create" xml:space="preserve"><value>Create</value></data>
+  <data name="FeedRule_ChooseFeed" xml:space="preserve"><value>Choose a feed to see what the rule finds.</value></data>
+  <data name="FeedRule_PreviewNoItems" xml:space="preserve"><value>There are no items to try the rule on yet.</value></data>
+  <data name="FeedRule_PreviewNone" xml:space="preserve"><value>Nothing in the feeds fits now. New items will be checked too.</value></data>
+  <data name="FeedRule_Preview" xml:space="preserve"><value>Fits now: {0} of {1}</value></data>
+  <data name="FeedMatch_Matches" xml:space="preserve"><value>will be downloaded</value></data>
+  <data name="FeedMatch_MissingWord" xml:space="preserve"><value>Other words</value></data>
+  <data name="FeedMatch_HasExcludedWord" xml:space="preserve"><value>Excluded word</value></data>
+  <data name="FeedMatch_TooSmall" xml:space="preserve"><value>Too small</value></data>
+  <data name="FeedMatch_TooLarge" xml:space="preserve"><value>Too large</value></data>
+  <data name="FeedMatch_SizeUnknown" xml:space="preserve"><value>Size unknown</value></data>
+  <data name="FeedMatch_NothingToDownload" xml:space="preserve"><value>No torrent</value></data>
+  <data name="FeedMatch_InvalidPattern" xml:space="preserve"><value>Mistake in the expression</value></data>
+  <data name="FeedMatch_PatternTooSlow" xml:space="preserve"><value>Expression is too slow</value></data>
+  <data name="FeedMatch_AlreadyAdded" xml:space="preserve"><value>Already added</value></data>
+  <data name="FeedMatch_EpisodeAlreadyAdded" xml:space="preserve"><value>Episode already added</value></data>
+  <data name="FeedMatch_SameTorrent" xml:space="preserve"><value>Same torrent as another</value></data>
+  <data name="FeedMatch_TakenByAnotherRule" xml:space="preserve"><value>Another rule takes it</value></data>
+  <data name="FeedProblem_NetworkClosed" xml:space="preserve"><value>The network chosen for torrents, a VPN or proxy, is not connected. Feeds go on by themselves when it is back.</value></data>
+  <data name="FeedProblem_Unreachable" xml:space="preserve"><value>The site does not answer. Check the address and your internet connection.</value></data>
+  <data name="FeedProblem_InsecureConnection" xml:space="preserve"><value>A secure connection to the site is not possible: its certificate is not valid.</value></data>
+  <data name="FeedProblem_Timeout" xml:space="preserve"><value>The site takes too long to answer.</value></data>
+  <data name="FeedProblem_AccessDenied" xml:space="preserve"><value>The site refuses access. The address may need a new personal key.</value></data>
+  <data name="FeedProblem_NotFound" xml:space="preserve"><value>The site has nothing at this address.</value></data>
+  <data name="FeedProblem_TooManyRequests" xml:space="preserve"><value>The site asks Wintor to come back later.</value></data>
+  <data name="FeedProblem_ServerError" xml:space="preserve"><value>The site has a problem of its own right now.</value></data>
+  <data name="FeedProblem_BadRedirect" xml:space="preserve"><value>The site leads to an address Wintor does not open.</value></data>
+  <data name="FeedProblem_TooLarge" xml:space="preserve"><value>The site sent more than Wintor accepts.</value></data>
+  <data name="FeedProblem_NotAFeed" xml:space="preserve"><value>There is no feed at this address, maybe an ordinary page. Look for a link named “RSS” on it.</value></data>
+  <data name="FeedProblem_NotATorrent" xml:space="preserve"><value>The link does not lead to a torrent.</value></data>
+  <data name="FeedProblem_AddFailed" xml:space="preserve"><value>The torrent could not be added.</value></data>
+  <data name="Feeds_NextTry" xml:space="preserve"><value>Next try: {0}.</value></data>
+  <data name="Feeds_Checking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="Feeds_Waiting" xml:space="preserve"><value>Waiting for the network</value></data>
+  <data name="Feeds_NotChecked" xml:space="preserve"><value>Could not be checked</value></data>
+  <data name="Feeds_CheckedAt" xml:space="preserve"><value>Checked: {0}</value></data>
+  <data name="Feeds_NotYetChecked" xml:space="preserve"><value>Not checked yet</value></data>
+  <data name="Feeds_NoItems" xml:space="preserve"><value>There is nothing in this feed right now.</value></data>
+  <data name="Feeds_NoTorrent" xml:space="preserve"><value>No torrent to download</value></data>
+  <data name="Feeds_ItemAdded" xml:space="preserve"><value>Added</value></data>
+  <data name="Feeds_ItemWaiting" xml:space="preserve"><value>Waiting</value></data>
+  <data name="Feeds_ItemFailed" xml:space="preserve"><value>Not added</value></data>
+  <data name="Feeds_DownloadOf" xml:space="preserve"><value>Download {0}</value></data>
+  <data name="Feeds_MoreOf" xml:space="preserve"><value>More: {0}</value></data>
+  <data name="Feeds_Add" xml:space="preserve"><value>Add a feed</value></data>
+  <data name="Feeds_NewRule" xml:space="preserve"><value>New rule</value></data>
+  <data name="Feeds_CheckNow" xml:space="preserve"><value>Check now</value></data>
+  <data name="Feeds_Edit" xml:space="preserve"><value>Edit…</value></data>
+  <data name="Feeds_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Feeds_RemoveTitle" xml:space="preserve"><value>Remove the feed?</value></data>
+  <data name="Feeds_RemoveText" xml:space="preserve"><value>“{0}” will no longer be checked. Torrents already added from it stay.</value></data>
+  <data name="Feeds_RemoveRuleTitle" xml:space="preserve"><value>Remove the rule?</value></data>
+  <data name="Feeds_RemoveRuleText" xml:space="preserve"><value>“{0}” will no longer download anything. Torrents already added stay.</value></data>
+  <data name="Feeds_Download" xml:space="preserve"><value>Download</value></data>
+  <data name="Feeds_DownloadAgain" xml:space="preserve"><value>Download again</value></data>
+  <data name="Feeds_Similar" xml:space="preserve"><value>Download similar ones automatically…</value></data>
+  <data name="Feeds_OpenPage" xml:space="preserve"><value>Open the page in the browser</value></data>
+  <data name="Feeds_MoveUp" xml:space="preserve"><value>Move up</value></data>
+  <data name="Feeds_MoveDown" xml:space="preserve"><value>Move down</value></data>
+  <data name="Feeds_AllFeeds" xml:space="preserve"><value>All feeds</value></data>
+  <data name="Feeds_RuleAnything" xml:space="preserve"><value>Everything new</value></data>
+  <data name="Feeds_RuleNoFeed" xml:space="preserve"><value>No feed: it was removed</value></data>
+  <data name="Feeds_RuleWithout" xml:space="preserve"><value>without: {0}</value></data>
+  <data name="Feeds_RulePaused" xml:space="preserve"><value>added paused</value></data>
+  <data name="Feeds_SaveFailed" xml:space="preserve"><value>The change could not be saved. Check that there is free space on the disk.</value></data>
+  <data name="Feeds_LoadRestored" xml:space="preserve"><value>The saved feeds were damaged, so Wintor uses their last copy. Check that nothing is missing.</value></data>
+  <data name="Feeds_LoadLost" xml:space="preserve"><value>The saved feeds were damaged and could not be restored. Please add them again.</value></data>
+  <data name="Feeds_LoadUnavailable" xml:space="preserve"><value>The saved feeds cannot be read right now. Restart Wintor to try again.</value></data>
+  <data name="Feeds_AskTitle" xml:space="preserve"><value>Download the ones already there too?</value></data>
+  <data name="Feeds_AskText" xml:space="preserve"><value>Items that fit the rule now: {0}. Download them, or only the ones that appear later?</value></data>
+  <data name="Feeds_AskAll" xml:space="preserve"><value>Download ({0})</value></data>
+  <data name="Feeds_AskOnlyNew" xml:space="preserve"><value>Only new ones</value></data>
   <data name="Menu_Files" xml:space="preserve"><value>Files</value></data>
   <data name="Menu_MoveFiles" xml:space="preserve"><value>Move to another folder…</value></data>
   <data name="Menu_LocateFiles" xml:space="preserve"><value>Find moved files…</value></data>
@@ -496,4 +685,17 @@
   <data name="Info_LimitRatio" xml:space="preserve"><value>ratio {0}</value></data>
   <data name="Info_LimitEither" xml:space="preserve"><value>{0} or {1}</value></data>
   <data name="Info_LimitReached" xml:space="preserve"><value>Stopped: {0}</value></data>
+  <data name="SeedingLimit_Off" xml:space="preserve"><value>Off: finished torrents seed until you stop them. A limit also stops those already past it.</value></data>
+  <data name="SeedingLimit_On" xml:space="preserve"><value>Finished torrents stop at: {0}. Their files stay. A torrent’s own limit comes first.</value></data>
+  <data name="SeedingRatioCard.Description" xml:space="preserve"><value>1 = uploaded as much as its size; 0 means no limit.</value></data>
+  <data name="SeedingHoursCard.Description" xml:space="preserve"><value>0 means no limit. With both set, whichever comes first stops the torrent.</value></data>
+  <data name="SeedingDialog_AsSettings" xml:space="preserve"><value>As in Settings: {0}</value></data>
+  <data name="SeedingDialog_NoneInSettings" xml:space="preserve"><value>no limit</value></data>
+  <data name="SeedingDialog_NoLimit" xml:space="preserve"><value>No limit</value></data>
+  <data name="SeedingDialog_Own" xml:space="preserve"><value>Its own limit</value></data>
+  <data name="SeedingRatioCard.Header" xml:space="preserve"><value>Ratio</value></data>
+  <data name="SeedingLimitCard.Header" xml:space="preserve"><value>Seeding limit</value></data>
+  <data name="SeedingHoursCard.Header" xml:space="preserve"><value>Seeding time, hours</value></data>
+  <data name="SeedingRatioBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ratio</value></data>
+  <data name="SeedingHoursBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Seeding time, hours</value></data>
 </root>

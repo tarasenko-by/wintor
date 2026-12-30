@@ -5,7 +5,9 @@ using Windows.Storage;
 using Wintor.App.Services;
 using Wintor.App.ViewModels;
 using Wintor.Core;
+using Wintor.Core.Feeds;
 using Wintor.Engine.MonoTorrent;
+using Wintor.Engine.MonoTorrent.Network;
 
 namespace Wintor.App;
 
@@ -81,8 +83,11 @@ public partial class App : Application
 
     private static async Task StartAsync()
     {
+        // Side by side: a long list must not hold up the window. The engine blocks everyone until it is there.
+        _ = Services.GetRequiredService<IpFilterService>().StartAsync();
         await Services.GetRequiredService<TorrentsViewModel>().InitializeAsync();
         Services.GetRequiredService<WatchFolderService>().Start();
+        await Services.GetRequiredService<FeedHost>().StartAsync();
     }
 
     /// <summary>
@@ -156,8 +161,12 @@ public partial class App : Application
         DemoEngine? demo = Demo.IsOn ? new DemoEngine() : null;
         AppSettings settings = demo is null ? AppSettings.Load(dataDirectory) : Demo.CreateSettings(dataDirectory, demo);
 
+        settings.ProxyPassword = settings.ProxyHost.Length > 0 ? ProxyPassword.Load() : "";
+
         var history = new SpeedHistory();
         demo?.Prefill(history);
+
+        DemoFeeds? demoFeeds = demo is null ? null : new DemoFeeds();
 
         return new ServiceCollection()
             .AddSingleton(settings)
@@ -165,6 +174,9 @@ public partial class App : Application
             {
                 Log = (message, exception) => Log.Write("network", message, exception),
             })
+            .AddSingleton<INetworkAdapterList>(_ => demo is null ? new NetworkAdapterList() : new DemoAdapters())
+            .AddSingleton<IpFilterService>()
+            .AddSingleton<ConnectionService>()
             .AddSingleton<ITorrentCreator, MonoTorrentCreator>()
             .AddSingleton<NotificationService>()
             .AddSingleton<StoreReview>()
@@ -172,8 +184,19 @@ public partial class App : Application
             .AddSingleton<TorrentsViewModel>()
             .AddSingleton<WhenDoneService>()
             .AddSingleton<SpeedLimitsService>()
+            .AddSingleton<SeedingLimitService>()
             .AddSingleton<KeepAwakeService>()
             .AddSingleton<WatchFolderService>()
+            .AddSingleton<INetworkHttp>(s => demoFeeds ?? (INetworkHttp)new EngineHttp((MonoTorrentEngine)s.GetRequiredService<ITorrentEngine>()))
+            .AddSingleton<FeedTarget>()
+            .AddSingleton<IFeedTarget>(s => demoFeeds ?? (IFeedTarget)s.GetRequiredService<FeedTarget>())
+            .AddSingleton(s => new FeedService(
+                new FeedStore(Path.Combine(settings.DataDirectory, "feeds")),
+                new FeedDownloader(s.GetRequiredService<INetworkHttp>().GetClient),
+                s.GetRequiredService<IFeedTarget>(),
+                log: message => Log.Write("feeds", message)))
+            .AddSingleton<FeedHost>()
+            .AddSingleton<FeedsViewModel>()
             .AddTransient<TorrentDetailsViewModel>()
             .AddTransient<SettingsViewModel>()
             .BuildServiceProvider();

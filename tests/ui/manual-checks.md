@@ -5,10 +5,44 @@ while testing; tick them off after a look by hand. Newest on top.
 
 ## Open
 
+- [ ] **General seeding limit** — Settings → Downloads → Seeding limit, with two legal torrents seeding, one of them on "No
+      limit" (right-click → Seeding limit…): 0.01 hours stops the other one only. Restart: the same. Clear the box: it seeds
+      again. Hold the up button of the ratio box down to 5: no torrent with a lower ratio stops on the way.
 - [ ] **Seeding limit** — a legal torrent that is seeding: a limit of 0.01 hours stops it within a minute with "Limit
       reached"; restart, it still says so. Resume seeds again; the "Transfer" section shows ratio, time and limit.
 - [ ] **Trackers** — a private torrent of your own (Create torrent → Private): the Trackers tab has no "Add trackers…" and no
       remove buttons, and says why. A public legal torrent: remove its tracker, add it again, "Ask for peers now", restart.
+- [ ] **Feeds** — with a real feed of legal torrents (for example https://distrowatch.com/news/torrents.xml): a rule that
+      fits a few items, "Only new ones"; leave Wintor in the notification area for a day. New items arrive by themselves
+      with one notification per batch, a click on it opens Wintor. Restart, sleep and wake the PC: nothing comes twice.
+      Remove a torrent that a rule added: it does not come back.
+- [ ] **Feeds through a VPN or proxy** — disconnect the VPN: the feed says it waits for the network and Resource Monitor
+      shows no request to its site; connect it: the feed is checked within a minute.
+- [ ] **Feeds, how they look and sound** — high contrast, 200 % text size, and Narrator: feeds, items and rules are read
+      with their state once, a feed's error is announced, and the "what fits now" line of a rule is not read at every key.
+- [ ] **Feed texts in ten machine-translated languages** — the empty page, the rule dialog and the question about items
+      that are already there make sense to a native speaker.
+
+- [ ] **Torrents only through a VPN** — on a PC with a real VPN, with a legal torrent downloading. Settings → Connection →
+      Network adapter: the VPN is in the list under the name Windows shows. Choose it: the torrent goes on within a minute.
+      Disconnect the VPN: speeds drop to zero within seconds, the row says "Waiting for network…", the warning above every
+      page names the VPN, and Resource Monitor → Network shows no Wintor traffic. Connect it again: the torrent goes on by
+      itself. Restart Wintor with the VPN off: the adapter is still chosen, nothing is downloaded. The same with each kind
+      you have (WireGuard, OpenVPN, the VPN's own app) and after the PC slept. Compare the address a torrent IP check
+      page sees with the VPN's.
+- [ ] **SOCKS5 proxy** — with a real proxy that needs a login, and a legal torrent with an HTTP(S) tracker. Settings →
+      Connection → SOCKS5 proxy: enter the address, port, name and password, turn it on: the torrent goes on, a torrent IP
+      check page sees the proxy's address. A wrong password: the warning says so and nothing is downloaded; the right one:
+      it goes on. Restart Wintor: the password is still known. Clear the password: "Wintor SOCKS5
+      proxy" is gone from Credential Manager → Web Credentials. Stop the proxy or block its port: within about a minute the
+      warning says it does not answer, and Resource Monitor → Network shows Wintor connecting only to the proxy. A proxy on this
+      PC (127.0.0.1) together with a chosen network adapter does not work: torrents wait, that is expected.
+- [ ] **IP filter file** — Settings → Connection → IP filter: the picker opens, Cancel leaves it off; a real list (.dat or
+      .p2p, also one of a few hundred thousand lines) says how many lines were loaded and skipped, and the window stays
+      responsive meanwhile. "Read the filter file again" after editing the file changes the numbers. A photo renamed to .dat:
+      a warning, the numbers stay. Restart: still on.
+- [ ] **Connection cards in high contrast** — a contrast theme with a disconnected adapter chosen: the warning above the page
+      and the marked adapter are readable; Narrator reads the warning when it appears.
 - [ ] **Move files** — a seeding legal torrent with several files, right-click → Files → Move to another folder…: Cancel in
       the picker changes nothing. To a USB stick: a percentage, then seeding from there, the old folder is gone. Pull the
       stick out on the way: a message, the torrent goes on from the old folder. Play a video of it in VLC and move it on the

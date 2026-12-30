@@ -113,6 +113,7 @@ public sealed class DemoEngine : ITorrentEngine
 
     private readonly DateTime _start = DateTime.UtcNow;
     private double _lastSeconds;
+    private SeedingLimit _generalSeedingLimit = SeedingLimit.None;
 
     // A check or a move takes this long for every torrent, one after the other.
     private const double WorkSeconds = 20;
@@ -278,7 +279,24 @@ public sealed class DemoEngine : ITorrentEngine
         foreach (Item item in ids.Select(Get))
         {
             item.SeedingLimit = limit;
-            item.Stop = (limit ?? SeedingLimit.None).Check(Uploaded(item) / (double)Math.Max(item.Size, 1), item.Active);
+        }
+
+        ApplySeedingLimits(ids.Select(Get));
+        return Task.CompletedTask;
+    }
+
+    public Task SetGeneralSeedingLimitAsync(SeedingLimit limit)
+    {
+        _generalSeedingLimit = limit;
+        ApplySeedingLimits(_items.Where(i => i.SeedingLimit is null));
+        return Task.CompletedTask;
+    }
+
+    private void ApplySeedingLimits(IEnumerable<Item> items)
+    {
+        foreach (Item item in items)
+        {
+            item.Stop = (item.SeedingLimit ?? _generalSeedingLimit).Check(Uploaded(item) / (double)Math.Max(item.Size, 1), item.Active);
             if (item.Status == TorrentStatus.Seeding && item.Stop != SeedingStop.None)
             {
                 item.Status = TorrentStatus.Paused;
@@ -290,11 +308,7 @@ public sealed class DemoEngine : ITorrentEngine
                 item.IsLimited = false;
             }
         }
-
-        return Task.CompletedTask;
     }
-
-    public Task SetGeneralSeedingLimitAsync(SeedingLimit limit) => Task.CompletedTask;
 
     private static long Uploaded(Item item) => (long)(item.Size * item.Progress * (item.Progress >= 1 ? 1.8 : 0.12));
 
@@ -383,7 +397,7 @@ public sealed class DemoEngine : ITorrentEngine
 
     private Item Get(string id) => _items.First(i => i.Id == id);
 
-    private static TorrentSnapshot ToSnapshot(Item item, double seconds)
+    private TorrentSnapshot ToSnapshot(Item item, double seconds)
     {
         bool busy = item.WorkFrom is not null;
         bool downloading = !busy && item.Status == TorrentStatus.Downloading;
@@ -406,7 +420,7 @@ public sealed class DemoEngine : ITorrentEngine
             FileWork = item.WorkFrom is { } from
                 ? new FileWork(item.Work, seconds < from ? null : Math.Min((seconds - from) / WorkSeconds, 1), item.Status is not (TorrentStatus.Paused or TorrentStatus.Stopped or TorrentStatus.Queued))
                 : null,
-            Seeding = new SeedingInfo(Uploaded(item), item.Progress >= 1 ? item.Active : TimeSpan.Zero, item.SeedingLimit, item.SeedingLimit ?? SeedingLimit.None, item.IsLimited ? item.Stop : SeedingStop.None),
+            Seeding = new SeedingInfo(Uploaded(item), item.Progress >= 1 ? item.Active : TimeSpan.Zero, item.SeedingLimit, item.SeedingLimit ?? _generalSeedingLimit, item.IsLimited ? item.Stop : SeedingStop.None),
             Order = item.Order,
             MediaFileIndex = MediaFiles.MainFile(item.Files.Select((f, i) => (i, f.Path, (long)(item.Size * f.Share)))),
         };

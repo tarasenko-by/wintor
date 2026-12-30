@@ -69,6 +69,17 @@ public sealed class AppSettings
     public int MaxUploadKiB { get; set; }
 
     /// <summary>
+    /// Finished torrents without a limit of their own stop at this ratio (uploaded ÷ size) or after this many hours of
+    /// seeding, whichever comes first; 0 means no limit.
+    /// </summary>
+    public double SeedingRatio { get; set; }
+
+    public double SeedingHours { get; set; }
+
+    [JsonIgnore]
+    public SeedingLimit SeedingLimit => SeedingLimit.FromHours(SeedingRatio, SeedingHours);
+
+    /// <summary>
     /// The second pair of limits, KiB/s; 0 means unlimited. Not zero from the start: turning them on has to do something.
     /// </summary>
     public int AlternativeDownloadKiB { get; set; } = 1024;
@@ -86,6 +97,32 @@ public sealed class AppSettings
     public bool UsesAlternativeLimits => AlternativeLimits.IsOn(SpeedSchedule, SpeedSwitch, DateTimeOffset.UtcNow, TimeZoneInfo.Local);
 
     public int ListenPort { get; set; } = DefaultListenPort;
+
+    /// <summary>The only network adapter torrents may use, usually a VPN; null lets Windows choose. Only the user changes it.</summary>
+    public NetworkBinding? NetworkBinding { get; set; }
+
+    /// <summary>Torrents go only through the SOCKS5 proxy below, or nowhere while it is incomplete.</summary>
+    public bool ProxyIsOn { get; set; }
+
+    public string ProxyHost { get; set; } = "";
+
+    public int ProxyPort { get; set; } = 1080;
+
+    /// <summary>Empty when the proxy asks for no name and password.</summary>
+    public string ProxyUser { get; set; } = "";
+
+    /// <summary>Kept by Windows (Services/ProxyPassword), never in this file.</summary>
+    [JsonIgnore]
+    public string ProxyPassword { get; set; } = "";
+
+    public bool IpFilterIsOn { get; set; }
+
+    /// <summary>The list the user chose. Wintor reads its own copy (Core/IpFilterFile) and this one only when asked to.</summary>
+    public string IpFilterFile { get; set; } = "";
+
+    /// <summary>The list in use; null until Services/IpFilterService has read it.</summary>
+    [JsonIgnore]
+    public IpFilter? IpFilter { get; set; }
 
     /// <summary>Closing the window keeps Wintor seeding in the notification area.</summary>
     public bool CloseToTray { get; set; } = true;
@@ -171,29 +208,30 @@ public sealed class AppSettings
     [JsonIgnore]
     public string EngineDirectory { get; private set; } = "";
 
+    /// <summary>Wintor's private folder, where this file is too.</summary>
+    [JsonIgnore]
+    public string DataDirectory => Path.GetDirectoryName(_filePath)!;
+
     public EngineOptions ToEngineOptions() => new()
     {
         DataDirectory = EngineDirectory,
         ListenPort = ListenPort is >= 1 and <= 65535 ? ListenPort : DefaultListenPort,
         MaxDownloadRate = Math.Max(UsesAlternativeLimits ? AlternativeDownloadKiB : MaxDownloadKiB, 0) * 1024,
         MaxUploadRate = Math.Max(UsesAlternativeLimits ? AlternativeUploadKiB : MaxUploadKiB, 0) * 1024,
+        Binding = NetworkBinding,
+        Proxy = ProxyIsOn ? new ProxyOptions(ProxyHost, ProxyPort, ProxyUser, ProxyPassword) : null,
+
+        // Nobody until the list is there: torrents must not run without a filter that is on.
+        IpFilter = !IpFilterIsOn ? Core.IpFilter.Empty : IpFilter ?? Core.IpFilter.Everything,
     };
 
     public static AppSettings Load(string dataDirectory)
     {
         string path = Path.Combine(dataDirectory, "settings.json");
-        AppSettings settings;
-        bool existed = File.Exists(path);
-        try
-        {
-            settings = existed
-                ? JsonSerializer.Deserialize(File.ReadAllText(path), AppSettingsJsonContext.Default.AppSettings) ?? new()
-                : new();
-        }
-        catch (Exception e) when (e is IOException or JsonException)
-        {
-            settings = new();
-        }
+        bool existed = SafeFile.Exists(path);
+
+        // The version before rather than the defaults: they would forget the VPN and connect past it.
+        AppSettings settings = SafeFile.Read(path, text => JsonSerializer.Deserialize(text, AppSettingsJsonContext.Default.AppSettings)) ?? new();
 
         // An update must not suddenly hold back downloads the user has running: only a new install starts with a limit.
         settings.MaxActiveDownloads ??= existed ? 0 : DefaultMaxActiveDownloads;
@@ -211,9 +249,9 @@ public sealed class AppSettings
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(_filePath)!);
-            File.WriteAllText(_filePath, JsonSerializer.Serialize(this, AppSettingsJsonContext.Default.AppSettings));
+            SafeFile.Write(_filePath, JsonSerializer.Serialize(this, AppSettingsJsonContext.Default.AppSettings));
         }
-        catch (IOException)
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             // A settings file that cannot be written (disk full, locked) must not crash the app; the change still applies.
         }

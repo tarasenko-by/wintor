@@ -175,6 +175,60 @@
   <data name="PortCard.Header" xml:space="preserve"><value>Порт для входящих соединений</value></data>
   <data name="PortCard.Description" xml:space="preserve"><value>Через этот порт к вам подключаются другие пиры. Wintor сам просит роутер открыть его (UPnP).</value></data>
   <data name="PortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Порт для входящих соединений</value></data>
+  <data name="NetworkCard.Header" xml:space="preserve"><value>Сетевой адаптер</value></data>
+  <data name="NetworkBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Сетевой адаптер</value></data>
+  <data name="Network_Any" xml:space="preserve"><value>Любой</value></data>
+  <data name="Network_ItemOff" xml:space="preserve"><value>{0} — нет подключения</value></data>
+  <data name="Network_Description" xml:space="preserve"><value>Выберите здесь VPN, и торренты будут работать только через него. Если он отключится, они остановятся.</value></data>
+  <data name="Network_BoundText" xml:space="preserve"><value>Торренты работают только через этот адаптер. Открытие порта на роутере (UPnP) и поиск пиров в локальной сети выключены: они идут мимо него.</value></data>
+  <data name="Network_OffTitle" xml:space="preserve"><value>«{0}» не подключён</value></data>
+  <data name="Network_NoAddressTitle" xml:space="preserve"><value>«{0}» ещё не получил сетевой адрес</value></data>
+  <data name="Network_SettlingTitle" xml:space="preserve"><value>Подключаемся через «{0}»…</value></data>
+  <data name="Network_WaitText" xml:space="preserve"><value>Торренты остановлены и продолжат сами, когда он будет готов. На другую сеть Wintor не переключится.</value></data>
+  <data name="Network_SameAddressTitle" xml:space="preserve"><value>У «{0}» тот же адрес, что и у другого адаптера</value></data>
+  <data name="Network_SameAddressText" xml:space="preserve"><value>Wintor не может их различить, поэтому торренты остановлены. Они продолжат, когда другой адаптер отключится или сменит адрес.</value></data>
+  <data name="Network_WeakHostTitle" xml:space="preserve"><value>Windows может отправить трафик «{0}» через другой адаптер</value></data>
+  <data name="Network_WeakHostText" xml:space="preserve"><value>Поэтому торренты остановлены. Выключите для этого адаптера общий доступ к интернету (или параметр «weak host send»), и они продолжат.</value></data>
+  <data name="Network_LeaveTitle" xml:space="preserve"><value>Больше не ограничиваться «{0}»?</value></data>
+  <data name="Network_LeaveForAnyText" xml:space="preserve"><value>Торренты пойдут через ту сеть, которую выберет Windows, и другие смогут увидеть ваш настоящий IP-адрес.</value></data>
+  <data name="Network_LeaveText" xml:space="preserve"><value>Торренты пойдут через «{0}», и другие увидят IP-адрес этого подключения.</value></data>
+  <data name="Network_Leave" xml:space="preserve"><value>Переключить</value></data>
+  <data name="ConnectionBarButton.Content" xml:space="preserve"><value>Открыть параметры</value></data>
+  <data name="ProxyCard.Header" xml:space="preserve"><value>Прокси SOCKS5</value></data>
+  <data name="ProxySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Прокси SOCKS5</value></data>
+  <data name="Proxy_Description" xml:space="preserve"><value>Торренты работают только через прокси. DHT, UDP-трекеры и входящие соединения с ним выключены, поэтому пиров может быть меньше.</value></data>
+  <data name="ProxyHostCard.Header" xml:space="preserve"><value>Адрес</value></data>
+  <data name="ProxyHostBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Адрес прокси</value></data>
+  <data name="ProxyPortCard.Header" xml:space="preserve"><value>Порт</value></data>
+  <data name="ProxyPortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Порт прокси</value></data>
+  <data name="ProxyUserCard.Header" xml:space="preserve"><value>Имя пользователя</value></data>
+  <data name="ProxyUserCard.Description" xml:space="preserve"><value>Оставьте пустым, если прокси его не требует.</value></data>
+  <data name="ProxyUserBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Имя пользователя для прокси</value></data>
+  <data name="ProxyPasswordCard.Header" xml:space="preserve"><value>Пароль</value></data>
+  <data name="ProxyPasswordCard.Description" xml:space="preserve"><value>Хранится в Windows вместе с другими паролями, а не в Wintor.</value></data>
+  <data name="ProxyPasswordBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Пароль для прокси</value></data>
+  <data name="Proxy_ConnectingTitle" xml:space="preserve"><value>Подключение к прокси {0}…</value></data>
+  <data name="Proxy_IncompleteTitle" xml:space="preserve"><value>Адрес прокси не указан или неверен</value></data>
+  <data name="Proxy_IncompleteText" xml:space="preserve"><value>Без него торренты ни с кем не соединяются. Укажите адрес и порт в параметрах или выключите прокси.</value></data>
+  <data name="Proxy_UnreachableTitle" xml:space="preserve"><value>Прокси {0} не отвечает</value></data>
+  <data name="Proxy_WaitText" xml:space="preserve"><value>Торренты остановлены и продолжат сами, когда он ответит. Без прокси Wintor не соединяется.</value></data>
+  <data name="Proxy_LoginTitle" xml:space="preserve"><value>Прокси {0} не принял имя пользователя или пароль</value></data>
+  <data name="Proxy_LoginText" xml:space="preserve"><value>Торренты остановлены. Проверьте имя пользователя и пароль в параметрах.</value></data>
+  <data name="Proxy_NotSocksTitle" xml:space="preserve"><value>По адресу {0} нет прокси SOCKS5</value></data>
+  <data name="Proxy_NotSocksText" xml:space="preserve"><value>Торренты остановлены. Проверьте адрес и порт в параметрах; HTTP-прокси здесь не подходит.</value></data>
+  <data name="IpFilterCard.Header" xml:space="preserve"><value>IP-фильтр</value></data>
+  <data name="IpFilterSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>IP-фильтр</value></data>
+  <data name="IpFilterChooseButton.Content" xml:space="preserve"><value>Выбрать файл…</value></data>
+  <data name="IpFilterChooseButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Выбрать другой файл IP-фильтра</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Прочитать файл фильтра заново</value></data>
+  <data name="IpFilterRefreshButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Прочитать файл фильтра заново</value></data>
+  <data name="IpFilter_Description" xml:space="preserve"><value>Торренты не соединяются с адресами из выбранного списка: .dat, .p2p или CIDR. На трекеры фильтр не действует.</value></data>
+  <data name="IpFilter_Loading" xml:space="preserve"><value>Читаем список…</value></data>
+  <data name="IpFilter_Lines" xml:space="preserve"><value>{0} · загружено строк: {1:N0}, пропущено: {2:N0}</value></data>
+  <data name="IpFilter_NotTurnedOn" xml:space="preserve"><value>Файл не читается, или в нём нет адресов. Фильтр выключен.</value></data>
+  <data name="IpFilter_NotUpdated" xml:space="preserve"><value>Файл не читается, или в нём нет адресов. Действует прежний список.</value></data>
+  <data name="IpFilter_NotLoadedTitle" xml:space="preserve"><value>Не удалось прочитать список IP-фильтра</value></data>
+  <data name="IpFilter_NotLoadedText" xml:space="preserve"><value>Без него торренты ни с кем не соединяются. Выберите файл заново или выключите фильтр.</value></data>
   <data name="SettingsWindowsHeader.Text" xml:space="preserve"><value>Windows</value></data>
   <data name="StartupCard.Header" xml:space="preserve"><value>Запускать вместе с Windows</value></data>
   <data name="StartupCard.Description" xml:space="preserve"><value>При входе в систему Wintor запускается в области уведомлений.</value></data>
@@ -463,6 +517,141 @@
   <data name="Menu_CheckFiles" xml:space="preserve"><value>Проверить файлы</value></data>
   <data name="Menu_StopChecking" xml:space="preserve"><value>Остановить проверку файлов</value></data>
   <data name="Status_CheckWaiting" xml:space="preserve"><value>Ожидание проверки файлов</value></data>
+  <data name="NavFeedsItem.Content" xml:space="preserve"><value>Ленты</value></data>
+  <data name="Search_Feeds" xml:space="preserve"><value>Поиск в лентах</value></data>
+  <data name="Notification_FromFeeds" xml:space="preserve"><value>Добавлено из лент: {0}</value></data>
+  <data name="FeedsTab.Text" xml:space="preserve"><value>Ленты</value></data>
+  <data name="FeedsRulesTab.Text" xml:space="preserve"><value>Автозагрузка</value></data>
+  <data name="FeedsCheckAll.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Обновить все ленты</value></data>
+  <data name="FeedsCheckAll.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Обновить все ленты</value></data>
+  <data name="FeedCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Обновить сейчас</value></data>
+  <data name="FeedCheck.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Обновить сейчас</value></data>
+  <data name="FeedMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Ещё</value></data>
+  <data name="FeedMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ещё</value></data>
+  <data name="FeedItemDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Скачать</value></data>
+  <data name="FeedsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ленты</value></data>
+  <data name="FeedItems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Записи этой ленты</value></data>
+  <data name="FeedsRuleList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Правила</value></data>
+  <data name="FeedsNothingFound.Text" xml:space="preserve"><value>В этой ленте ничего не найдено.</value></data>
+  <data name="FeedsEmptyTitle.Text" xml:space="preserve"><value>Следите за сайтами с торрентами</value></data>
+  <data name="FeedsEmptyHint.Text" xml:space="preserve"><value>У многих сайтов есть лента: список новинок, её ещё называют RSS. Найдите на сайте ссылку «RSS», скопируйте её адрес и добавьте сюда. Новые записи будут появляться сами, а Wintor сможет скачивать те, что вы выберете.</value></data>
+  <data name="FeedsEmptyAdd.Content" xml:space="preserve"><value>Добавить ленту</value></data>
+  <data name="FeedProblemBar.Title" xml:space="preserve"><value>Не удалось обновить ленту</value></data>
+  <data name="FeedWaitingBar.Title" xml:space="preserve"><value>Ожидание сети</value></data>
+  <data name="FeedsRuleOrder.Text" xml:space="preserve"><value>Если записи подходят несколько правил, решает то, что выше в списке.</value></data>
+  <data name="FeedsRulesEmptyTitle.Text" xml:space="preserve"><value>Пусть Wintor сам скачивает новинки</value></data>
+  <data name="FeedsRulesEmptyHint.Text" xml:space="preserve"><value>Создайте правило со словами, которые вы ищете, например «ubuntu desktop». Когда в ленте появится запись с этими словами, Wintor сам её скачает.</value></data>
+  <data name="FeedNameBox.Header" xml:space="preserve"><value>Название</value></data>
+  <data name="FeedAddressBox.Header" xml:space="preserve"><value>Адрес ленты</value></data>
+  <data name="FeedAddressHint.Text" xml:space="preserve"><value>Ищите на сайте ссылку «RSS» или «Лента». Если в адресе есть ваш личный ключ, Wintor показывает его только здесь.</value></data>
+  <data name="FeedIntervalBox.Header" xml:space="preserve"><value>Проверять новые записи</value></data>
+  <data name="FeedDialogChecking.Text" xml:space="preserve"><value>Проверяем адрес…</value></data>
+  <data name="FeedDialog_AddTitle" xml:space="preserve"><value>Добавить ленту</value></data>
+  <data name="FeedDialog_EditTitle" xml:space="preserve"><value>Изменить ленту</value></data>
+  <data name="FeedDialog_Add" xml:space="preserve"><value>Добавить</value></data>
+  <data name="FeedDialog_Save" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="FeedDialog_NotAnAddress" xml:space="preserve"><value>Это не адрес сайта. Он должен начинаться с https:// или http://.</value></data>
+  <data name="FeedInterval_Auto" xml:space="preserve"><value>Автоматически</value></data>
+  <data name="FeedInterval_10" xml:space="preserve"><value>Каждые 10 минут</value></data>
+  <data name="FeedInterval_30" xml:space="preserve"><value>Каждые 30 минут</value></data>
+  <data name="FeedInterval_60" xml:space="preserve"><value>Каждый час</value></data>
+  <data name="FeedInterval_180" xml:space="preserve"><value>Каждые 3 часа</value></data>
+  <data name="FeedInterval_360" xml:space="preserve"><value>Каждые 6 часов</value></data>
+  <data name="FeedInterval_720" xml:space="preserve"><value>Каждые 12 часов</value></data>
+  <data name="FeedInterval_1440" xml:space="preserve"><value>Раз в день</value></data>
+  <data name="FeedRuleContains.Header" xml:space="preserve"><value>Слова, которые должны быть в названии</value></data>
+  <data name="FeedRuleContains.PlaceholderText" xml:space="preserve"><value>Например: ubuntu desktop</value></data>
+  <data name="FeedRuleExcludes.Header" xml:space="preserve"><value>Слова, которых быть не должно</value></data>
+  <data name="FeedRuleExcludes.PlaceholderText" xml:space="preserve"><value>Например: beta</value></data>
+  <data name="FeedRulePatternError.Text" xml:space="preserve"><value>В регулярном выражении ошибка.</value></data>
+  <data name="FeedRuleFeed.Header" xml:space="preserve"><value>Искать в</value></data>
+  <data name="FeedRuleFeed.PlaceholderText" xml:space="preserve"><value>Выберите ленту</value></data>
+  <data name="FeedRulePreview.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Что правило находит сейчас</value></data>
+  <data name="FeedRuleDefaultFolder.Content" xml:space="preserve"><value>По умолчанию</value></data>
+  <data name="FeedRuleLabel.Header" xml:space="preserve"><value>Метка</value></data>
+  <data name="FeedRuleLabel.PlaceholderText" xml:space="preserve"><value>Без метки</value></data>
+  <data name="FeedRulePaused.Content" xml:space="preserve"><value>Добавлять на паузе, запущу сам</value></data>
+  <data name="FeedRuleMore.Header" xml:space="preserve"><value>Дополнительно</value></data>
+  <data name="FeedRuleName.Header" xml:space="preserve"><value>Название правила</value></data>
+  <data name="FeedRuleMinSize.Header" xml:space="preserve"><value>Не меньше, ГБ</value></data>
+  <data name="FeedRuleMaxSize.Header" xml:space="preserve"><value>Не больше, ГБ</value></data>
+  <data name="FeedRuleOncePerEpisode.Content" xml:space="preserve"><value>Каждую серию сериала только один раз</value></data>
+  <data name="FeedRuleProper.Content" xml:space="preserve"><value>Заменять серию исправленным выпуском (PROPER, REPACK)</value></data>
+  <data name="FeedRuleRegex.Content" xml:space="preserve"><value>Слова являются регулярными выражениями</value></data>
+  <data name="FeedRule_NewTitle" xml:space="preserve"><value>Скачивать новинки автоматически</value></data>
+  <data name="FeedRule_EditTitle" xml:space="preserve"><value>Изменить правило</value></data>
+  <data name="FeedRule_Create" xml:space="preserve"><value>Создать</value></data>
+  <data name="FeedRule_ChooseFeed" xml:space="preserve"><value>Выберите ленту, чтобы увидеть, что найдёт правило.</value></data>
+  <data name="FeedRule_PreviewNoItems" xml:space="preserve"><value>Пока нет записей, чтобы проверить правило.</value></data>
+  <data name="FeedRule_PreviewNone" xml:space="preserve"><value>Сейчас ничего не подходит. Новые записи тоже будут проверяться.</value></data>
+  <data name="FeedRule_Preview" xml:space="preserve"><value>Подходит сейчас: {0} из {1}</value></data>
+  <data name="FeedMatch_Matches" xml:space="preserve"><value>будет скачано</value></data>
+  <data name="FeedMatch_MissingWord" xml:space="preserve"><value>Нет нужных слов</value></data>
+  <data name="FeedMatch_HasExcludedWord" xml:space="preserve"><value>Есть лишнее слово</value></data>
+  <data name="FeedMatch_TooSmall" xml:space="preserve"><value>Слишком маленький</value></data>
+  <data name="FeedMatch_TooLarge" xml:space="preserve"><value>Слишком большой</value></data>
+  <data name="FeedMatch_SizeUnknown" xml:space="preserve"><value>Размер неизвестен</value></data>
+  <data name="FeedMatch_NothingToDownload" xml:space="preserve"><value>Нет торрента</value></data>
+  <data name="FeedMatch_InvalidPattern" xml:space="preserve"><value>Ошибка в выражении</value></data>
+  <data name="FeedMatch_PatternTooSlow" xml:space="preserve"><value>Выражение слишком медленное</value></data>
+  <data name="FeedMatch_AlreadyAdded" xml:space="preserve"><value>Уже добавлен</value></data>
+  <data name="FeedMatch_EpisodeAlreadyAdded" xml:space="preserve"><value>Серия уже есть</value></data>
+  <data name="FeedMatch_SameTorrent" xml:space="preserve"><value>Тот же торрент</value></data>
+  <data name="FeedMatch_TakenByAnotherRule" xml:space="preserve"><value>Возьмёт другое правило</value></data>
+  <data name="FeedProblem_NetworkClosed" xml:space="preserve"><value>Сеть для торрентов (VPN или прокси) не подключена. Когда она вернётся, ленты продолжат обновляться сами.</value></data>
+  <data name="FeedProblem_Unreachable" xml:space="preserve"><value>Сайт не отвечает. Проверьте адрес и подключение к интернету.</value></data>
+  <data name="FeedProblem_InsecureConnection" xml:space="preserve"><value>Безопасное соединение с сайтом невозможно: его сертификат недействителен.</value></data>
+  <data name="FeedProblem_Timeout" xml:space="preserve"><value>Сайт слишком долго не отвечает.</value></data>
+  <data name="FeedProblem_AccessDenied" xml:space="preserve"><value>Сайт не пускает. Возможно, в адресе нужен новый личный ключ.</value></data>
+  <data name="FeedProblem_NotFound" xml:space="preserve"><value>По этому адресу на сайте ничего нет.</value></data>
+  <data name="FeedProblem_TooManyRequests" xml:space="preserve"><value>Сайт просит зайти позже.</value></data>
+  <data name="FeedProblem_ServerError" xml:space="preserve"><value>На сайте сейчас сбой.</value></data>
+  <data name="FeedProblem_BadRedirect" xml:space="preserve"><value>Сайт ведёт на адрес, который Wintor не открывает.</value></data>
+  <data name="FeedProblem_TooLarge" xml:space="preserve"><value>Сайт прислал больше данных, чем Wintor принимает.</value></data>
+  <data name="FeedProblem_NotAFeed" xml:space="preserve"><value>По этому адресу не лента, возможно, обычная страница. Поищите на ней ссылку «RSS».</value></data>
+  <data name="FeedProblem_NotATorrent" xml:space="preserve"><value>Ссылка ведёт не на торрент.</value></data>
+  <data name="FeedProblem_AddFailed" xml:space="preserve"><value>Не удалось добавить торрент.</value></data>
+  <data name="Feeds_NextTry" xml:space="preserve"><value>Следующая попытка: {0}.</value></data>
+  <data name="Feeds_Checking" xml:space="preserve"><value>Обновляется…</value></data>
+  <data name="Feeds_Waiting" xml:space="preserve"><value>Ждёт сеть</value></data>
+  <data name="Feeds_NotChecked" xml:space="preserve"><value>Не удалось обновить</value></data>
+  <data name="Feeds_CheckedAt" xml:space="preserve"><value>Обновлено: {0}</value></data>
+  <data name="Feeds_NotYetChecked" xml:space="preserve"><value>Ещё не обновлялась</value></data>
+  <data name="Feeds_NoItems" xml:space="preserve"><value>Сейчас в этой ленте ничего нет.</value></data>
+  <data name="Feeds_NoTorrent" xml:space="preserve"><value>Нет торрента для скачивания</value></data>
+  <data name="Feeds_ItemAdded" xml:space="preserve"><value>Добавлен</value></data>
+  <data name="Feeds_ItemWaiting" xml:space="preserve"><value>Ожидает</value></data>
+  <data name="Feeds_ItemFailed" xml:space="preserve"><value>Не добавлен</value></data>
+  <data name="Feeds_DownloadOf" xml:space="preserve"><value>Скачать {0}</value></data>
+  <data name="Feeds_MoreOf" xml:space="preserve"><value>Ещё: {0}</value></data>
+  <data name="Feeds_Add" xml:space="preserve"><value>Добавить ленту</value></data>
+  <data name="Feeds_NewRule" xml:space="preserve"><value>Новое правило</value></data>
+  <data name="Feeds_CheckNow" xml:space="preserve"><value>Обновить сейчас</value></data>
+  <data name="Feeds_Edit" xml:space="preserve"><value>Изменить…</value></data>
+  <data name="Feeds_Remove" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Feeds_RemoveTitle" xml:space="preserve"><value>Удалить ленту?</value></data>
+  <data name="Feeds_RemoveText" xml:space="preserve"><value>«{0}» больше не будет обновляться. Уже добавленные из неё торренты останутся.</value></data>
+  <data name="Feeds_RemoveRuleTitle" xml:space="preserve"><value>Удалить правило?</value></data>
+  <data name="Feeds_RemoveRuleText" xml:space="preserve"><value>Правило «{0}» больше ничего не скачает. Уже добавленные торренты останутся.</value></data>
+  <data name="Feeds_Download" xml:space="preserve"><value>Скачать</value></data>
+  <data name="Feeds_DownloadAgain" xml:space="preserve"><value>Скачать снова</value></data>
+  <data name="Feeds_Similar" xml:space="preserve"><value>Скачивать похожие автоматически…</value></data>
+  <data name="Feeds_OpenPage" xml:space="preserve"><value>Открыть страницу в браузере</value></data>
+  <data name="Feeds_MoveUp" xml:space="preserve"><value>Выше</value></data>
+  <data name="Feeds_MoveDown" xml:space="preserve"><value>Ниже</value></data>
+  <data name="Feeds_AllFeeds" xml:space="preserve"><value>Все ленты</value></data>
+  <data name="Feeds_RuleAnything" xml:space="preserve"><value>Всё новое</value></data>
+  <data name="Feeds_RuleNoFeed" xml:space="preserve"><value>Нет ленты: она удалена</value></data>
+  <data name="Feeds_RuleWithout" xml:space="preserve"><value>без: {0}</value></data>
+  <data name="Feeds_RulePaused" xml:space="preserve"><value>добавлять на паузе</value></data>
+  <data name="Feeds_SaveFailed" xml:space="preserve"><value>Не удалось сохранить изменение. Проверьте, есть ли место на диске.</value></data>
+  <data name="Feeds_LoadRestored" xml:space="preserve"><value>Сохранённые ленты были повреждены, Wintor взял их последнюю копию. Проверьте, всё ли на месте.</value></data>
+  <data name="Feeds_LoadLost" xml:space="preserve"><value>Сохранённые ленты повреждены, восстановить их не удалось. Добавьте их заново.</value></data>
+  <data name="Feeds_LoadUnavailable" xml:space="preserve"><value>Сейчас не удаётся прочитать сохранённые ленты. Перезапустите Wintor, чтобы попробовать снова.</value></data>
+  <data name="Feeds_AskTitle" xml:space="preserve"><value>Скачать и то, что уже есть в лентах?</value></data>
+  <data name="Feeds_AskText" xml:space="preserve"><value>Записей, которые подходят под правило сейчас: {0}. Скачать их или только те, что появятся потом?</value></data>
+  <data name="Feeds_AskAll" xml:space="preserve"><value>Скачать ({0})</value></data>
+  <data name="Feeds_AskOnlyNew" xml:space="preserve"><value>Только новые</value></data>
   <data name="Menu_Files" xml:space="preserve"><value>Файлы</value></data>
   <data name="Menu_MoveFiles" xml:space="preserve"><value>Перенести в другую папку…</value></data>
   <data name="Menu_LocateFiles" xml:space="preserve"><value>Указать, где теперь файлы…</value></data>
@@ -496,4 +685,17 @@
   <data name="Info_LimitRatio" xml:space="preserve"><value>рейтинг {0}</value></data>
   <data name="Info_LimitEither" xml:space="preserve"><value>{0} или {1}</value></data>
   <data name="Info_LimitReached" xml:space="preserve"><value>Остановлен: {0}</value></data>
+  <data name="SeedingLimit_Off" xml:space="preserve"><value>Выключен: готовые торренты раздаются, пока вы их не остановите. Лимит остановит и те, что его уже превысили.</value></data>
+  <data name="SeedingLimit_On" xml:space="preserve"><value>Готовые торренты останавливаются по лимиту: {0}. Файлы остаются. Свой лимит торрента важнее.</value></data>
+  <data name="SeedingRatioCard.Description" xml:space="preserve"><value>1 — отдано столько, сколько весит торрент; 0 — без лимита.</value></data>
+  <data name="SeedingHoursCard.Description" xml:space="preserve"><value>0 — без лимита. Если заданы оба, торрент остановится по тому, что наступит раньше.</value></data>
+  <data name="SeedingDialog_AsSettings" xml:space="preserve"><value>Как в настройках: {0}</value></data>
+  <data name="SeedingDialog_NoneInSettings" xml:space="preserve"><value>без лимита</value></data>
+  <data name="SeedingDialog_NoLimit" xml:space="preserve"><value>Без лимита</value></data>
+  <data name="SeedingDialog_Own" xml:space="preserve"><value>Свой лимит</value></data>
+  <data name="SeedingRatioCard.Header" xml:space="preserve"><value>Рейтинг</value></data>
+  <data name="SeedingLimitCard.Header" xml:space="preserve"><value>Лимит раздачи</value></data>
+  <data name="SeedingHoursCard.Header" xml:space="preserve"><value>Время раздачи, часов</value></data>
+  <data name="SeedingRatioBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Рейтинг</value></data>
+  <data name="SeedingHoursBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Время раздачи, часов</value></data>
 </root>

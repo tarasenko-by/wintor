@@ -1,6 +1,6 @@
 # Wintor privacy policy
 
-_Last updated: October 24, 2026_
+_Last updated: December 30, 2026_
 
 Wintor is a BitTorrent client. It is open source (GPL-3.0-or-later); you can read exactly what it does at
 <https://github.com/tarasenko-by/wintor>.
@@ -32,8 +32,20 @@ client:
 (`http://127.0.0.1:…`). It listens only on that local address, not on your network, and answers only the random link
 it gave the player.
 
-Wintor talks only to the peers, trackers and DHT nodes of the torrents you add. If you need your IP address hidden,
-use a VPN you trust; Wintor itself does not hide it.
+If you add a **feed**, Wintor asks its site for news from time to time, and downloads `.torrent` files from the addresses
+the feed gives. Those sites see your IP address, as when you visit them. Requests go through the same network adapter or
+proxy as your torrents, and none are sent while it is not connected. Feeds, rules and what was already downloaded from
+them are stored only on your device. An address with your personal key is stored there as you entered it; Wintor never
+writes it to its log.
+
+Wintor talks only to the peers, trackers and DHT nodes of the torrents you add, and to the sites of the feeds you add. If you need your IP address hidden,
+use a VPN you trust; Wintor itself does not hide it. In Settings → Connection you can tie torrents to the VPN's
+network adapter: when it disconnects, torrents stop instead of using another network. There you can also send torrents
+through a SOCKS5 proxy: they stop when it does not answer. The proxy's operator sees which trackers and peers Wintor
+connects to, and SOCKS5 sends your user name and password to the proxy unencrypted. The adapter's name, the proxy's
+address and user name and your IP filter list are stored only on your device; Windows keeps the proxy's password in its
+Credential Manager (Web Credentials, "Wintor SOCKS5 proxy"). It stays there when you uninstall Wintor: to remove it,
+clear the password box in Settings first, or delete the entry in Credential Manager.
 
 ## Links
 

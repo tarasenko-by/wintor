@@ -39,11 +39,15 @@ later, x64 and ARM64. The Store keeps it up to date. To build it yourself, see [
 - Status filters and colored labels in the side pane; search from the title bar
 - Details pane below the table: piece map and availability, files with per-file priority, peers, trackers,
   speed graph
+- Feeds (RSS): follow the news of sites you choose and download items by hand, or by simple rules that show what they
+  would fit before you turn them on
 - Select several torrents to pause, resume, label or remove them together; right-click menu on every row
 - A download queue: a few torrents download at a time (3 by default), the rest wait their turn in your order
 - Speed limits for everything and for each torrent; listening port, start with Windows
 - Keeps seeding in the notification area when the window is closed, with a color or monochrome icon;
   "download finished" notifications
+- Ties torrents to one network adapter, such as a VPN: when it disconnects, they stop and wait instead of using
+  another network; a SOCKS5 proxy with the same rule; an IP filter from a .dat, .p2p or CIDR list
 - Explains problems in plain words — files deleted, disk full, no network — and resumes when you fix them
 - Play a video or a song while it downloads, in your own player (VLC, mpv, …); download in order, or the first and
   last pieces first

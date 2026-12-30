@@ -152,6 +152,38 @@
                     SpinButtonPlacementMode="Compact"
                     Value="{x:Bind ViewModel.MaxActiveDownloads, Mode=TwoWay}" />
             </toolkit:SettingsCard>
+            <toolkit:SettingsExpander
+                x:Uid="SeedingLimitCard"
+                AutomationProperties.AutomationId="SeedingLimitCard"
+                Description="{x:Bind ViewModel.SeedingLimitText, Mode=OneWay}"
+                HeaderIcon="{icons:Huge Kind=Hourglass, Size=20}">
+                <toolkit:SettingsExpander.Items>
+                    <toolkit:SettingsCard x:Uid="SeedingRatioCard" Padding="58,8,16,8">
+                        <NumberBox
+                            x:Uid="SeedingRatioBox"
+                            MinWidth="200"
+                            AutomationProperties.AutomationId="SeedingRatioBox"
+                            LargeChange="1"
+                            Maximum="1000000"
+                            Minimum="0"
+                            SmallChange="0.5"
+                            SpinButtonPlacementMode="Compact"
+                            Value="{x:Bind ViewModel.SeedingRatio, Mode=TwoWay}" />
+                    </toolkit:SettingsCard>
+                    <toolkit:SettingsCard x:Uid="SeedingHoursCard" Padding="58,8,16,8">
+                        <NumberBox
+                            x:Uid="SeedingHoursBox"
+                            MinWidth="200"
+                            AutomationProperties.AutomationId="SeedingHoursBox"
+                            LargeChange="24"
+                            Maximum="1000000"
+                            Minimum="0"
+                            SmallChange="1"
+                            SpinButtonPlacementMode="Compact"
+                            Value="{x:Bind ViewModel.SeedingHours, Mode=TwoWay}" />
+                    </toolkit:SettingsCard>
+                </toolkit:SettingsExpander.Items>
+            </toolkit:SettingsExpander>
 
             <!--  Speed  -->
             <TextBlock x:Uid="SettingsSpeedHeader" Style="{StaticResource SectionHeaderStyle}" />
@@ -286,6 +318,122 @@
                     SpinButtonPlacementMode="Compact"
                     Value="{x:Bind ViewModel.ListenPort, Mode=TwoWay}" />
             </toolkit:SettingsCard>
+            <toolkit:SettingsCard
+                x:Name="NetworkCard"
+                x:Uid="NetworkCard"
+                AutomationProperties.AutomationId="NetworkCard"
+                Description="{x:Bind ViewModel.NetworkText, Mode=OneWay}"
+                HeaderIcon="{icons:Huge Kind=ComputerEthernet, Size=20}">
+                <ComboBox
+                    x:Name="NetworkBox"
+                    x:Uid="NetworkBox"
+                    Width="240"
+                    AutomationProperties.AutomationId="NetworkBox"
+                    DropDownClosed="NetworkBox_DropDownClosed"
+                    DropDownOpened="NetworkBox_DropDownOpened"
+                    SelectionChanged="NetworkBox_SelectionChanged">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:AdapterChoice">
+                            <TextBlock
+                                Text="{x:Bind Text, Mode=OneTime}"
+                                TextTrimming="CharacterEllipsis"
+                                ToolTipService.ToolTip="{x:Bind Details, Mode=OneTime}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </toolkit:SettingsCard>
+            <toolkit:SettingsExpander
+                x:Name="ProxyCard"
+                x:Uid="ProxyCard"
+                AutomationProperties.AutomationId="ProxyCard"
+                Description="{x:Bind ViewModel.ProxyText, Mode=OneWay}"
+                HeaderIcon="{icons:Huge Kind=Route01, Size=20}">
+                <ToggleSwitch
+                    x:Name="ProxySwitch"
+                    x:Uid="ProxySwitch"
+                    AutomationProperties.AutomationId="ProxySwitch"
+                    IsOn="{x:Bind ViewModel.ProxyIsOn, Mode=TwoWay}"
+                    Toggled="ProxySwitch_Toggled" />
+                <toolkit:SettingsExpander.Items>
+                    <toolkit:SettingsCard x:Uid="ProxyHostCard" Padding="58,8,16,8">
+                        <TextBox
+                            x:Name="ProxyHostBox"
+                            x:Uid="ProxyHostBox"
+                            Width="200"
+                            AutomationProperties.AutomationId="ProxyHostBox"
+                            InputScope="Url"
+                            IsSpellCheckEnabled="False"
+                            KeyDown="ProxyBox_KeyDown"
+                            Text="{x:Bind ViewModel.ProxyHost, Mode=TwoWay}" />
+                    </toolkit:SettingsCard>
+                    <toolkit:SettingsCard x:Uid="ProxyPortCard" Padding="58,8,16,8">
+                        <NumberBox
+                            x:Uid="ProxyPortBox"
+                            Width="200"
+                            AutomationProperties.AutomationId="ProxyPortBox"
+                            Maximum="65535"
+                            Minimum="1"
+                            SpinButtonPlacementMode="Hidden"
+                            Value="{x:Bind ViewModel.ProxyPort, Mode=TwoWay}" />
+                    </toolkit:SettingsCard>
+                    <toolkit:SettingsCard x:Uid="ProxyUserCard" Padding="58,8,16,8">
+                        <TextBox
+                            x:Name="ProxyUserBox"
+                            x:Uid="ProxyUserBox"
+                            Width="200"
+                            AutomationProperties.AutomationId="ProxyUserBox"
+                            IsSpellCheckEnabled="False"
+                            KeyDown="ProxyBox_KeyDown"
+                            MaxLength="255"
+                            Text="{x:Bind ViewModel.ProxyUser, Mode=TwoWay}" />
+                    </toolkit:SettingsCard>
+                    <toolkit:SettingsCard x:Uid="ProxyPasswordCard" Padding="58,8,16,8">
+                        <PasswordBox
+                            x:Name="ProxyPasswordBox"
+                            x:Uid="ProxyPasswordBox"
+                            Width="200"
+                            AutomationProperties.AutomationId="ProxyPasswordBox"
+                            KeyDown="ProxyPasswordBox_KeyDown"
+                            LostFocus="ProxyPasswordBox_LostFocus"
+                            MaxLength="255" />
+                    </toolkit:SettingsCard>
+                </toolkit:SettingsExpander.Items>
+            </toolkit:SettingsExpander>
+            <toolkit:SettingsCard
+                x:Uid="IpFilterCard"
+                AutomationProperties.AutomationId="IpFilterCard"
+                Description="{x:Bind ViewModel.IpFilterText, Mode=OneWay}"
+                HeaderIcon="{icons:Huge Kind=BrickWallShield, Size=20}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button
+                        x:Uid="IpFilterRefreshButton"
+                        AutomationProperties.AutomationId="IpFilterRefreshButton"
+                        Click="IpFilterRefresh_Click"
+                        Content="{icons:Huge Kind=Refresh01}"
+                        IsEnabled="{x:Bind ViewModel.IpFilterIsReady, Mode=OneWay}"
+                        Visibility="{x:Bind ViewModel.IpFilterIsOn, Mode=OneWay}" />
+                    <Button
+                        x:Uid="IpFilterChooseButton"
+                        AutomationProperties.AutomationId="IpFilterChooseButton"
+                        Click="IpFilterChoose_Click"
+                        IsEnabled="{x:Bind ViewModel.IpFilterIsReady, Mode=OneWay}"
+                        Visibility="{x:Bind ViewModel.IpFilterHasFile, Mode=OneWay}" />
+                    <ToggleSwitch
+                        x:Name="IpFilterSwitch"
+                        x:Uid="IpFilterSwitch"
+                        Margin="8,0,0,0"
+                        AutomationProperties.AutomationId="IpFilterSwitch"
+                        IsEnabled="{x:Bind ViewModel.IpFilterIsReady, Mode=OneWay}"
+                        IsOn="{x:Bind ViewModel.IpFilterIsOn, Mode=OneWay}"
+                        Toggled="IpFilterSwitch_Toggled" />
+                </StackPanel>
+            </toolkit:SettingsCard>
+            <InfoBar
+                AutomationProperties.AutomationId="IpFilterNote"
+                IsClosable="False"
+                IsOpen="{x:Bind local:SettingsPage.HasText(ViewModel.IpFilterNote), Mode=OneWay}"
+                Message="{x:Bind ViewModel.IpFilterNote, Mode=OneWay}"
+                Severity="Warning" />
 
             <!--  Windows integration  -->
             <TextBlock x:Uid="SettingsWindowsHeader" Style="{StaticResource SectionHeaderStyle}" />

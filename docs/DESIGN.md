@@ -68,6 +68,24 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
     then named once on the torrents page and in Settings until it is replaced or gone.
   - The folder gone, or its network: a warning under the card, nothing is forgotten, and Wintor keeps looking.
   - What a torrent itself downloads into the folder is never added.
+- **Network adapter** (Settings → Connection, "Any" by default; `Services/ConnectionService`): torrents use only the chosen
+  adapter, usually a VPN.
+  - The names are the ones Windows shows. A chosen adapter that is off or gone stays in the list, marked "not connected".
+    It never turns into "Any" by itself, and Wintor never switches to another network.
+  - While torrents have no network because of it, a warning above **every** page says why and that they continue by
+    themselves; the tray tooltip says it too. The second or two in which a VPN connects does not open the warning.
+  - Leaving a chosen adapter asks first: the mouse wheel or an arrow key over the box must not reveal the real IP address.
+  - Never promise "no leaks" in the interface; say what Wintor does.
+- **SOCKS5 proxy** (same place, off by default; `Services/ConnectionService`): torrents go through the proxy or not at all.
+  - The card says that DHT, UDP trackers and incoming connections do not work with it.
+  - No answer, a refused login or a missing address is the same warning above every page as a missing adapter, each with its
+    own words. Never offer to go on without the proxy there: only the switch does that.
+  - The boxes apply when left or on Enter, not on every letter: each try is a login at someone's server.
+- **IP filter** (same place, off by default; `Services/IpFilterService`): the switch asks for a file the first time, the card
+  then says how many lines were loaded and skipped. Trackers are not filtered.
+  - Torrents connect to no one until an enabled list is loaded. A list that cannot be read at launch is a warning above
+    every page, with the filter still on: only the user turns it off.
+  - A new file that cannot be read, or has no addresses in it, leaves the previous list in use and says so.
 - **Creating a torrent** (torrents page → … → Create torrent…; `Core/ITorrentCreator`): one dialog from the choice of a
   file or folder to the finished .torrent. It asks only what Wintor cannot know; the piece size is chosen by itself.
   - Trackers: one per line, a blank line starts the next tier. None is suggested: Wintor favors no one's tracker. A private
@@ -77,6 +95,20 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
   - Cancel while the files are read comes back to the form with everything still typed; no half-written file stays.
   - "Start seeding right away" is on. Wintor checks the files where they lie, past the download queue, and downloads
     nothing; no "Download finished" notification follows. Hidden files of a folder are left out.
+- **Feeds** (side pane → Feeds; `Core/Feeds`): written for someone who does not know the word RSS. No feed is suggested
+  and nothing is searched: only addresses the user adds.
+  - Two tabs: "Feeds" (feeds on the left, the chosen one's items on the right; one below the other in a narrow window)
+    and "Automatic downloads", the rules. The empty page says what a feed is and where to find one.
+  - A new address is tried before the dialog closes; the reason it does not work stands under the box, never with the
+    address, which may hold a personal key. It is shown only in that box.
+  - A feed that fails keeps its items and says why and when Wintor tries again. A closed network is not an error of the
+    feed: "Waiting for the network", in a neutral bar.
+  - A rule is words that must and must not be in the name; the list of what fits now changes while they are typed and says
+    why the others do not. Name, sizes, episodes and regular expressions are under "More options".
+  - A rule never downloads old items without asking. When it is created, changed or turned on and items fit already, Wintor
+    asks "Download (N) / Only new ones / Cancel". "Only new ones" is the default; Cancel leaves everything as it was.
+  - One torrent in two feeds is added once, and one the user removed comes back only by hand ("Download again").
+  - One notification for all that a check added, not one for each.
 - **Torrent list = table + details pane, no drill-in** (as in µTorrent / BitTorrent, Windows 11 look):
   - The table sits in a card. Column headers are quiet buttons: click sorts, again flips, the active one shows an
     arrow. Numbers are right-aligned, text left-aligned, one line per row (40 px, 32 in the compact density), names trimmed with a tooltip.
@@ -113,7 +145,10 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
     downloads, so that something waits). It is shown once.
     "Speed limit…" sets per-torrent download/upload limits in KB/s (0 = none); the global limit from Settings still
     applies. The Transfer section shows them.
-    "Seeding limit…" pauses finished torrents at a ratio or after a time, whichever comes first; off by default. The ratio
+    "Seeding limit…" pauses finished torrents at a ratio or after a time, whichever comes first; off by default. The general
+    limit is in Settings → Downloads; a torrent goes by it ("As in Settings", which names the value), or has no limit, or
+    one of its own, and its own choice always wins. With several torrents that differ, nothing is chosen beforehand. A
+    change in Settings applies once the box has stood still for a moment: on the way to 3, 1 must not stop torrents. The ratio
     is uploaded ÷ size over all sessions, so it means something for files the user already had. The status then reads
     "Limit reached" instead of "Done", and the Transfer section says which part. Files are never deleted. One past
     the limit already stops right away, as the dialog says. Started again by hand it seeds up to the limit once more;

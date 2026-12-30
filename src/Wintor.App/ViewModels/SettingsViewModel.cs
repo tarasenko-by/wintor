@@ -19,18 +19,25 @@ public partial class SettingsViewModel : ObservableObject
     private readonly AppSettings _settings;
     private readonly ITorrentEngine _engine;
     private readonly SpeedLimitsService _speedLimits;
+    private readonly SeedingLimitService _seedingLimit;
     private readonly KeepAwakeService _keepAwake;
     private readonly WatchFolderService _watchFolder;
+    private readonly ConnectionService _connection;
+    private readonly IpFilterService _ipFilter;
     private readonly int _startLanguageIndex;
     private bool _loading = true;
 
-    public SettingsViewModel(AppSettings settings, ITorrentEngine engine, SpeedLimitsService speedLimits, KeepAwakeService keepAwake, WatchFolderService watchFolder)
+    public SettingsViewModel(AppSettings settings, ITorrentEngine engine, SpeedLimitsService speedLimits, SeedingLimitService seedingLimit, KeepAwakeService keepAwake, WatchFolderService watchFolder,
+        ConnectionService connection, IpFilterService ipFilter)
     {
         _settings = settings;
         _engine = engine;
         _speedLimits = speedLimits;
+        _seedingLimit = seedingLimit;
         _keepAwake = keepAwake;
         _watchFolder = watchFolder;
+        _connection = connection;
+        _ipFilter = ipFilter;
         DownloadDirectory = settings.DownloadDirectory;
         ThemeIndex = settings.Theme switch { ElementTheme.Light => 1, ElementTheme.Dark => 2, _ => 0 };
         BackdropIndex = (int)settings.Backdrop;
@@ -48,8 +55,17 @@ public partial class SettingsViewModel : ObservableObject
             .ToList();
         UpdateLimitsText();
         UpdateWatchFolder();
+        UpdateConnection();
         MaxActiveDownloads = settings.MaxActiveDownloads ?? 0;
+        SeedingRatio = settings.SeedingRatio;
+        SeedingHours = settings.SeedingHours;
+        UpdateSeedingText();
         ListenPort = settings.ListenPort;
+        ProxyIsOn = settings.ProxyIsOn;
+        ProxyHost = settings.ProxyHost;
+        ProxyPort = settings.ProxyPort;
+        ProxyUser = settings.ProxyUser;
+        ProxyPassword = settings.ProxyPassword;
         KeepAwake = settings.KeepAwake;
         CloseToTray = settings.CloseToTray;
         TrayIconIndex = (int)settings.TrayIcon;
@@ -143,8 +159,61 @@ public partial class SettingsViewModel : ObservableObject
 
     public double MaxActiveDownloadsLimit => DownloadQueue.MaxLimit;
 
+    /// <summary>Uploaded ÷ size at which finished torrents stop; 0 means no limit.</summary>
+    [ObservableProperty]
+    public partial double SeedingRatio { get; set; }
+
+    [ObservableProperty]
+    public partial double SeedingHours { get; set; }
+
+    /// <summary>When finished torrents stop, or that they do not.</summary>
+    [ObservableProperty]
+    public partial string SeedingLimitText { get; set; } = "";
+
     [ObservableProperty]
     public partial double ListenPort { get; set; }
+
+    /// <summary>What tying torrents to an adapter does, or what is wrong with the chosen one.</summary>
+    [ObservableProperty]
+    public partial string NetworkText { get; set; } = "";
+
+    [ObservableProperty]
+    public partial bool IpFilterIsOn { get; set; }
+
+    /// <summary>A file was chosen before; it may be another one's turn, also while the filter is off.</summary>
+    [ObservableProperty]
+    public partial bool IpFilterHasFile { get; set; }
+
+    /// <summary>Not reading a list right now.</summary>
+    [ObservableProperty]
+    public partial bool IpFilterIsReady { get; set; } = true;
+
+    /// <summary>The list in use and how many of its lines make sense, or what the filter is for.</summary>
+    [ObservableProperty]
+    public partial string IpFilterText { get; set; } = "";
+
+    [ObservableProperty]
+    public partial bool ProxyIsOn { get; set; }
+
+    [ObservableProperty]
+    public partial string ProxyHost { get; set; } = "";
+
+    [ObservableProperty]
+    public partial double ProxyPort { get; set; }
+
+    [ObservableProperty]
+    public partial string ProxyUser { get; set; } = "";
+
+    [ObservableProperty]
+    public partial string ProxyPassword { get; set; } = "";
+
+    /// <summary>What does not work through a proxy, or why it does not work itself.</summary>
+    [ObservableProperty]
+    public partial string ProxyText { get; set; } = "";
+
+    /// <summary>What is wrong with the list.</summary>
+    [ObservableProperty]
+    public partial string? IpFilterNote { get; set; }
 
     [ObservableProperty]
     public partial bool KeepAwake { get; set; }
@@ -275,6 +344,27 @@ public partial class SettingsViewModel : ObservableObject
 
     partial void OnScheduleToChanged(TimeSpan value) => SaveSchedule();
 
+    partial void OnProxyIsOnChanged(bool value) => SaveProxy();
+
+    partial void OnProxyHostChanged(string value) => SaveProxy();
+
+    partial void OnProxyPortChanged(double value) => SaveProxy();
+
+    partial void OnProxyUserChanged(string value) => SaveProxy();
+
+    partial void OnProxyPasswordChanged(string value) => SaveProxy();
+
+    /// <summary>The boxes report when the user leaves them, so half an address does not count as a proxy.</summary>
+    private void SaveProxy()
+    {
+        if (!_loading)
+        {
+            // An empty port box is NaN.
+            int port = ProxyPort is >= 1 and <= 65535 ? (int)ProxyPort : 0;
+            _ = _connection.SetProxyAsync(ProxyIsOn, ProxyHost, port, ProxyUser, ProxyPassword);
+        }
+    }
+
     private void SaveSchedule()
     {
         if (_loading)
@@ -294,12 +384,68 @@ public partial class SettingsViewModel : ObservableObject
         UpdateLimitsText();
         _watchFolder.Changed += UpdateWatchFolder;
         UpdateWatchFolder();
+        _connection.Changed += UpdateConnection;
+        UpdateConnection();
     }
 
     public void Detach()
     {
         _speedLimits.Changed -= UpdateLimitsText;
         _watchFolder.Changed -= UpdateWatchFolder;
+        _connection.Changed -= UpdateConnection;
+    }
+
+    private void UpdateConnection()
+    {
+        ConnectionNotice? notice = _connection.Notice;
+        ProxyText = notice?.Source == ConnectionSource.Proxy ? notice.Title : Strings.Get("Proxy_Description");
+        NetworkText = notice?.Source == ConnectionSource.Adapter ? notice.Title
+            : Strings.Get(_connection.Binding is null ? "Network_Description" : "Network_BoundText");
+
+        IpFilterIsOn = _ipFilter.IsOn;
+        IpFilterHasFile = _ipFilter.HasFile;
+        IpFilterIsReady = !_ipFilter.IsLoading;
+        IpFilterText = _ipFilter.IsLoading ? Strings.Get("IpFilter_Loading")
+            : _ipFilter.IsOn && _ipFilter.Lines is { } lines ? Strings.Format("IpFilter_Lines", Path.GetFileName(_settings.IpFilterFile), lines.Loaded, lines.Skipped)
+            : Strings.Get("IpFilter_Description");
+        IpFilterNote = _ipFilter.Problem switch
+        {
+            IpFilterProblem.NotTurnedOn => Strings.Get("IpFilter_NotTurnedOn"),
+            IpFilterProblem.NotUpdated => Strings.Get("IpFilter_NotUpdated"),
+            // Also said above every page (MainWindow), unless a missing network takes that place.
+            IpFilterProblem.NotLoaded => Strings.Get("IpFilter_NotLoadedTitle") + "\n" + Strings.Get("IpFilter_NotLoadedText"),
+            _ => null,
+        };
+    }
+
+    /// <summary>"Any", every adapter of this PC, and the chosen one even if it is gone. Not for the UI thread's own pace: await it.</summary>
+    public async Task<IReadOnlyList<AdapterChoice>> GetAdapterChoicesAsync()
+    {
+        IReadOnlyList<NetworkAdapter> adapters = await _connection.GetAdaptersAsync();
+        NetworkBinding? binding = _connection.Binding;
+        NetworkAdapter? chosen = binding?.Find(adapters);
+        var choices = new List<AdapterChoice> { new(null, Strings.Get("Network_Any"), Strings.Get("Network_Any"), binding is null) };
+        choices.AddRange(adapters.Select(a => new AdapterChoice(
+            a == chosen ? binding : NetworkBinding.To(a),
+            a.IsUp ? a.Name : Strings.Format("Network_ItemOff", a.Name),
+            string.IsNullOrEmpty(a.Description) || a.Description == a.Name ? a.Name : $"{a.Name} · {a.Description}",
+            a == chosen)));
+        if (binding is not null && chosen is null)
+        {
+            choices.Add(new AdapterChoice(binding, Strings.Format("Network_ItemOff", binding.AdapterName), binding.AdapterName, true));
+        }
+
+        return choices;
+    }
+
+    public Task BindAsync(NetworkBinding? binding) => _connection.BindAsync(binding);
+
+    public NetworkBinding? Binding => _connection.Binding;
+
+    public event Action? AdaptersMayHaveChanged
+    {
+        add => _connection.Changed += value;
+        remove => _connection.Changed -= value;
     }
 
     private void UpdateWatchFolder()
@@ -327,6 +473,27 @@ public partial class SettingsViewModel : ObservableObject
     // The torrent list applies it on its next refresh, within a second (Core/DownloadQueue).
     partial void OnMaxActiveDownloadsChanged(double value) =>
         Save(s => s.MaxActiveDownloads = double.IsNaN(value) ? 0 : (int)Math.Clamp(value, 0, DownloadQueue.MaxLimit));
+
+    partial void OnSeedingRatioChanged(double value) => SaveSeedingLimit();
+
+    partial void OnSeedingHoursChanged(double value) => SaveSeedingLimit();
+
+    private void SaveSeedingLimit()
+    {
+        if (_loading)
+        {
+            return;
+        }
+
+        // An empty box is NaN, which the settings file cannot hold.
+        _seedingLimit.Set(double.IsNaN(SeedingRatio) ? 0 : SeedingRatio, double.IsNaN(SeedingHours) ? 0 : SeedingHours);
+        UpdateSeedingText();
+    }
+
+    private void UpdateSeedingText() =>
+        SeedingLimitText = SeedingLimitService.Describe(_settings.SeedingLimit) is { } limit
+            ? Strings.Format("SeedingLimit_On", limit)
+            : Strings.Get("SeedingLimit_Off");
 
     partial void OnListenPortChanged(double value)
     {

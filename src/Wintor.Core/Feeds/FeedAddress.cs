@@ -21,7 +21,8 @@ public static class FeedAddress
             value = value["feed:".Length..].TrimStart('/');
         }
 
-        if (value.Length == 0)
+        // Pasted into the wrong box: with "https://" in front it would pass for a site named "magnet".
+        if (value.Length == 0 || value.StartsWith("magnet:", StringComparison.OrdinalIgnoreCase))
         {
             return false;
         }
