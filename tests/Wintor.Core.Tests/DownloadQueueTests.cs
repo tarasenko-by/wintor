@@ -74,6 +74,21 @@ public class DownloadQueueTests
     }
 
     [Fact]
+    public void Plan_WithoutANetwork_StartsNothingInsteadOfTheWaitingOnes()
+    {
+        TorrentSnapshot[] torrents =
+        [
+            Torrent("a", TorrentStatus.WaitingForNetwork, 0.5),
+            Torrent("b", TorrentStatus.WaitingForNetwork, 1),
+            Torrent("c", TorrentStatus.Queued),
+        ];
+
+        Assert.True(DownloadQueue.Plan(torrents, ["a", "b", "c"], limit: 1, NoneForced).IsEmpty);
+        Assert.False(WhenDoneWatch.IsDone(torrents[1..2], WhenDoneCondition.AllFinished));
+        Assert.True(WhenDoneWatch.IsDone(torrents[1..2], WhenDoneCondition.DownloadsFinished));
+    }
+
+    [Fact]
     public void Plan_WithEverySlotTaken_DoesNothing()
     {
         TorrentSnapshot[] torrents =

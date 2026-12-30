@@ -50,6 +50,7 @@
   <data name="Status_Stopped" xml:space="preserve"><value>Beendet</value></data>
   <data name="Status_Paused" xml:space="preserve"><value>Pausiert</value></data>
   <data name="Status_Queued" xml:space="preserve"><value>In Warteschlange</value></data>
+  <data name="Status_WaitingForNetwork" xml:space="preserve"><value>Wartet auf Netzwerk…</value></data>
   <data name="Status_Starting" xml:space="preserve"><value>Wird gestartet…</value></data>
   <data name="Status_FetchingMetadata" xml:space="preserve"><value>Dateiliste wird abgerufen…</value></data>
   <data name="Status_Checking" xml:space="preserve"><value>Dateien werden geprüft…</value></data>
@@ -391,4 +392,72 @@
   <data name="WhatsNew_043_OtherApps" xml:space="preserve"><value>Reagiert eine andere App nicht mehr, während Sie eine Datei auf Wintor ziehen, eine Datei auswählen oder einen Link kopieren, bleibt Wintor jetzt geöffnet.</value></data>
   <data name="WhatsNew_044_Icon" xml:space="preserve"><value>Wintor hat ein neues Symbol, einen Blitz über einer Ablage: im Startmenü, in der Taskleiste und im Infobereich.</value></data>
   <data name="WhatsNew_044_Stability" xml:space="preserve"><value>Weniger unerwartetes Schließen: Wintor übersteht jetzt mehr Fehler in Windows und anderen Apps, und ein möglicher Absturz beim Beenden ist behoben.</value></data>
+  <data name="AltLimitsCard.Header" xml:space="preserve"><value>Alternative Geschwindigkeitslimits</value></data>
+  <data name="AltLimits_Description" xml:space="preserve"><value>Ein zweites Paar Limits. Einschalten über „Aktionen“, das Symbol im Infobereich oder nach Zeitplan.</value></data>
+  <data name="AltLimits_On" xml:space="preserve"><value>Alternative Geschwindigkeitslimits sind aktiv</value></data>
+  <data name="AltLimits_OnUntil" xml:space="preserve"><value>Alternative Geschwindigkeitslimits sind aktiv bis {0}</value></data>
+  <data name="AltDownloadCard.Header" xml:space="preserve"><value>Download-Limit</value></data>
+  <data name="AltDownloadCard.Description" xml:space="preserve"><value>KB/s; 0 bedeutet unbegrenzt.</value></data>
+  <data name="AltDownloadBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Alternatives Download-Limit, KB/s</value></data>
+  <data name="AltUploadCard.Header" xml:space="preserve"><value>Upload-Limit</value></data>
+  <data name="AltUploadCard.Description" xml:space="preserve"><value>KB/s; 0 bedeutet unbegrenzt.</value></data>
+  <data name="AltUploadBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Alternatives Upload-Limit, KB/s</value></data>
+  <data name="ScheduleCard.Header" xml:space="preserve"><value>Nach Zeitplan</value></data>
+  <data name="ScheduleSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Alternative Geschwindigkeitslimits nach Zeitplan einschalten</value></data>
+  <data name="Schedule_Description" xml:space="preserve"><value>Zu den gewählten Uhrzeiten und Tagen.</value></data>
+  <data name="Schedule_TurnsOn" xml:space="preserve"><value>Einschalten: {0}</value></data>
+  <data name="Schedule_TurnsOff" xml:space="preserve"><value>Ausschalten: {0}</value></data>
+  <data name="Schedule_Always" xml:space="preserve"><value>Immer aktiv: jeden Tag, rund um die Uhr.</value></data>
+  <data name="Schedule_NoDays" xml:space="preserve"><value>Wählen Sie mindestens einen Tag.</value></data>
+  <data name="ScheduleFromCard.Header" xml:space="preserve"><value>Von</value></data>
+  <data name="ScheduleFromPicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Alternative Limits einschalten um</value></data>
+  <data name="ScheduleToCard.Header" xml:space="preserve"><value>Bis</value></data>
+  <data name="ScheduleToPicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Alternative Limits ausschalten um</value></data>
+  <data name="Schedule_NextDay" xml:space="preserve"><value>Am nächsten Tag</value></data>
+  <data name="ScheduleDaysCard.Header" xml:space="preserve"><value>Tage</value></data>
+  <data name="Schedule_DaysStart" xml:space="preserve"><value>Die Tage, an denen der Zeitraum beginnt.</value></data>
+  <data name="Actions_AltLimitsTurnOn" xml:space="preserve"><value>Alternative Geschwindigkeitslimits einschalten</value></data>
+  <data name="Actions_AltLimitsTurnOff" xml:space="preserve"><value>Alternative Geschwindigkeitslimits ausschalten</value></data>
+  <data name="KeepAwakeCard.Header" xml:space="preserve"><value>PC beim Herunterladen wach halten</value></data>
+  <data name="KeepAwakeCard.Description" xml:space="preserve"><value>Der Bildschirm wird trotzdem ausgeschaltet. Im Akkubetrieb geht der PC wie gewohnt in den Energiesparmodus.</value></data>
+  <data name="KeepAwakeSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>PC beim Herunterladen wach halten</value></data>
+  <data name="KeepAwake_Reason" xml:space="preserve"><value>Torrents werden heruntergeladen</value></data>
+  <data name="WatchFolderCard.Header" xml:space="preserve"><value>Torrents aus einem Ordner hinzufügen</value></data>
+  <data name="WatchFolder_Description" xml:space="preserve"><value>Neue .torrent-Dateien im gewählten Ordner werden automatisch hinzugefügt. Die Dateien bleiben, wo sie sind.</value></data>
+  <data name="WatchFolderSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Torrents aus einem Ordner hinzufügen</value></data>
+  <data name="ChangeWatchFolderButton.Content" xml:space="preserve"><value>Ändern…</value></data>
+  <data name="ChangeWatchFolderButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ordner ändern, aus dem Torrents hinzugefügt werden</value></data>
+  <data name="WatchFolder_Missing" xml:space="preserve"><value>Der Ordner wurde nicht gefunden. Sobald er wieder da ist, fügt Wintor daraus wieder Torrents hinzu.</value></data>
+  <data name="WatchFolder_Bad" xml:space="preserve"><value>Beschädigt oder kein Torrent: {0}</value></data>
+  <data name="WatchFolder_AddFailed" xml:space="preserve"><value>{0} wurde noch nicht hinzugefügt, Wintor versucht es erneut: {1}</value></data>
+  <data name="WatchFolder_AskTitle" xml:space="preserve"><value>Bereits vorhandene Torrents hinzufügen?</value></data>
+  <data name="WatchFolder_AskText" xml:space="preserve"><value>.torrent-Dateien in diesem Ordner: {0}. Jetzt hinzufügen oder nur die, die später dazukommen?</value></data>
+  <data name="WatchFolder_AddAll" xml:space="preserve"><value>Hinzufügen</value></data>
+  <data name="WatchFolder_OnlyNew" xml:space="preserve"><value>Nur neue</value></data>
+  <data name="CreateTorrentButton.Label" xml:space="preserve"><value>Torrent erstellen…</value></data>
+  <data name="CreateDialog.Title" xml:space="preserve"><value>Torrent erstellen</value></data>
+  <data name="CreateDialog.PrimaryButtonText" xml:space="preserve"><value>Erstellen</value></data>
+  <data name="CreateDialog.CloseButtonText" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="CreateDialogSource.Header" xml:space="preserve"><value>Was geteilt wird</value></data>
+  <data name="CreateDialogSource.PlaceholderText" xml:space="preserve"><value>Pfad einer Datei oder eines Ordners</value></data>
+  <data name="CreateDialogFile.Content" xml:space="preserve"><value>Datei…</value></data>
+  <data name="CreateDialogFolder.Content" xml:space="preserve"><value>Ordner…</value></data>
+  <data name="CreateDialogTrackers.Header" xml:space="preserve"><value>Tracker</value></data>
+  <data name="CreateDialogTrackersHint.Text" xml:space="preserve"><value>Eine Adresse pro Zeile. Ohne Tracker finden sich Peers über DHT.</value></data>
+  <data name="CreateDialogPrivate.Content" xml:space="preserve"><value>Privat: Peers nur von diesen Trackern</value></data>
+  <data name="CreateDialogComment.Header" xml:space="preserve"><value>Kommentar (für alle sichtbar)</value></data>
+  <data name="CreateDialogSaveHeader.Text" xml:space="preserve"><value>.torrent-Datei speichern unter</value></data>
+  <data name="CreateDialogChangeSave.Content" xml:space="preserve"><value>Ändern…</value></data>
+  <data name="CreateDialogSeed.Content" xml:space="preserve"><value>Sofort mit dem Seeding beginnen</value></data>
+  <data name="CreateDialogProgress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Fortschritt</value></data>
+  <data name="CreateDialog_Working" xml:space="preserve"><value>Dateien werden gelesen: {0}</value></data>
+  <data name="CreateDialog_BadTracker" xml:space="preserve"><value>Keine Tracker-Adresse: {0}</value></data>
+  <data name="CreateDialog_PrivateNeedsTracker" xml:space="preserve"><value>Ein privater Torrent braucht mindestens einen Tracker, sonst findet ihn niemand.</value></data>
+  <data name="CreateDialog_NoSource" xml:space="preserve"><value>Wählen Sie eine vorhandene Datei oder einen Ordner, kein ganzes Laufwerk.</value></data>
+  <data name="CreateDialog_NothingToShare" xml:space="preserve"><value>Es gibt nichts zu teilen: keine Dateien oder nur leere.</value></data>
+  <data name="CreateDialog_SavedInsideSource" xml:space="preserve"><value>Speichern Sie die .torrent-Datei außerhalb des geteilten Ordners.</value></data>
+  <data name="CreateDialog_Failed" xml:space="preserve"><value>Der Torrent wurde nicht erstellt: {0}</value></data>
+  <data name="CreateDialog_Done" xml:space="preserve"><value>Torrent erstellt</value></data>
+  <data name="CreateDialog_Seeding" xml:space="preserve"><value>Wintor prüft die Dateien und teilt sie dann. Lassen Sie sie, wo sie sind.</value></data>
+  <data name="CreateDialog_SeedFailed" xml:space="preserve"><value>Das Seeding wurde nicht gestartet: {0}</value></data>
 </root>

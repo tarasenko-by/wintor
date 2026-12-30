@@ -41,6 +41,42 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
   are not waited for. When the time comes, the window comes back and a dialog counts down 60 s ("Windows will shut
   down in 60 s"), Cancel focused, "Shut down now" as the primary button; when the time runs out it goes ahead, as
   the PC may be unattended. Quit, Restart and Shut down first stop the torrents as `wintor --quit` does.
+  Below it, **"Turn on / off alternative speed limits"** (turtle icon; also in the notification area icon's menu) switches
+  to the second pair of limits from Settings → Speed. The text says what choosing it does, as menus here have no ticks.
+  While they are on, Actions wears the same dot and its tooltip says until when. The rules (`Core/SpeedSchedule`):
+  - The schedule is off by default. Its hours are wall-clock time where the PC is; "Until" at or before "From" means the
+    next day, and the chosen days are those on which the period starts.
+  - By hand without a schedule: stays until switched back, also after a restart.
+  - By hand with a schedule: holds until the schedule itself next turns the limits on or off. Turned off during the
+    period, they come back with the next period; turned on early, they run into the period and end with it.
+  - Changing the schedule drops the choice made by hand.
+- **Keeping the PC awake** (Settings → Windows, on by default; `Core/KeepAwakeWatch`): while something downloads or
+  waits in the download queue, the PC does not go to sleep by itself. The screen may turn off, and on battery the PC sleeps
+  as always, which is why one switch is enough. Paused, stopped and failed torrents and seeding do not count, and after 30
+  minutes without a byte the PC is let go: a torrent without seeds must not keep it on for good. "When done" is not
+  disturbed: the PC also stays up while it still waits for seeding with traffic and during its countdown, and is let go
+  before Wintor puts it to sleep.
+- **Adding torrents from a folder** (Settings → Downloads, off by default; `Core/FolderInbox`): a .torrent file that
+  appears in the chosen folder is added without a dialog to the download folder, by the rules of the queue; the view the
+  user is in stays. Subfolders are not looked at.
+  - The files are never moved, renamed or deleted: the folder is the user's, often the browser's Downloads. Wintor
+    remembers the ones it has seen instead (name, size, time and content) for as long as they lie there. So a torrent the
+    user removed does not come back, a copy under another name is not added twice, and a file taken away and put back is.
+  - Files already there when the folder is chosen: Wintor asks, "Add them" or "Only new ones". Files that came while Wintor
+    was closed are added at the next start.
+  - A file still being written is left until it stays the same for 2 seconds; one that is no torrent is tried for 30 seconds,
+    then named once on the torrents page and in Settings until it is replaced or gone.
+  - The folder gone, or its network: a warning under the card, nothing is forgotten, and Wintor keeps looking.
+  - What a torrent itself downloads into the folder is never added.
+- **Creating a torrent** (torrents page → … → Create torrent…; `Core/ITorrentCreator`): one dialog from the choice of a
+  file or folder to the finished .torrent. It asks only what Wintor cannot know; the piece size is chosen by itself.
+  - Trackers: one per line, a blank line starts the next tier. None is suggested: Wintor favors no one's tracker. A private
+    torrent without one is refused, since nobody could find it.
+  - The .torrent goes next to its files unless changed, never over an existing file without Windows asking, and not into
+    the folder being shared.
+  - Cancel while the files are read comes back to the form with everything still typed; no half-written file stays.
+  - "Start seeding right away" is on. Wintor checks the files where they lie, past the download queue, and downloads
+    nothing; no "Download finished" notification follows. Hidden files of a folder are left out.
 - **Torrent list = table + details pane, no drill-in** (as in µTorrent / BitTorrent, Windows 11 look):
   - The table sits in a card. Column headers are quiet buttons: click sorts, again flips, the active one shows an
     arrow. Numbers are right-aligned, text left-aligned, one line per row (40 px, 32 in the compact density), names trimmed with a tooltip.

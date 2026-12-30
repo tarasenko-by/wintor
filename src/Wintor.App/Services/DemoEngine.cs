@@ -121,6 +121,14 @@ public sealed class DemoEngine : ITorrentEngine
 
     public Task InitializeAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
 
+    public NetworkStatus NetworkStatus => NetworkStatus.Unrestricted;
+
+    public event Action<NetworkStatus>? NetworkStatusChanged
+    {
+        add { }
+        remove { }
+    }
+
     public Task ApplyOptionsAsync(EngineOptions options) => Task.CompletedTask;
 
     public Task<string> AddMagnetAsync(string magnetLink, string saveDirectory, bool queued = false) =>

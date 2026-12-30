@@ -8,6 +8,7 @@ public enum StatusGroup
 
     /// <summary>Waits in the download queue.</summary>
     Queued,
+    WaitingForNetwork,
 
     /// <summary>Starting, getting the file list or checking files: busy, but not downloading yet.</summary>
     Preparing,
@@ -26,6 +27,7 @@ public static class StatusGroups
         TorrentStatus.Downloading => StatusGroup.Downloading,
         TorrentStatus.Seeding => StatusGroup.Seeding,
         TorrentStatus.Queued => StatusGroup.Queued,
+        TorrentStatus.WaitingForNetwork => StatusGroup.WaitingForNetwork,
         TorrentStatus.Starting or TorrentStatus.FetchingMetadata or TorrentStatus.Checking => StatusGroup.Preparing,
         TorrentStatus.Paused or TorrentStatus.Stopped when torrent.IsComplete => StatusGroup.Done,
         TorrentStatus.Paused => StatusGroup.Paused,

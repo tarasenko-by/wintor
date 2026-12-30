@@ -50,6 +50,7 @@
   <data name="Status_Stopped" xml:space="preserve"><value>已停止</value></data>
   <data name="Status_Paused" xml:space="preserve"><value>已暂停</value></data>
   <data name="Status_Queued" xml:space="preserve"><value>排队中</value></data>
+  <data name="Status_WaitingForNetwork" xml:space="preserve"><value>正在等待网络…</value></data>
   <data name="Status_Starting" xml:space="preserve"><value>正在启动…</value></data>
   <data name="Status_FetchingMetadata" xml:space="preserve"><value>正在获取文件列表…</value></data>
   <data name="Status_Checking" xml:space="preserve"><value>正在检查文件…</value></data>
@@ -391,4 +392,72 @@
   <data name="WhatsNew_043_OtherApps" xml:space="preserve"><value>将文件拖到 Wintor、选择文件或复制链接时，即使其他应用停止响应，Wintor 现在也会保持打开。</value></data>
   <data name="WhatsNew_044_Icon" xml:space="preserve"><value>Wintor 换上了新图标：托盘上方的一道闪电，显示在“开始”菜单、任务栏和通知区域中。</value></data>
   <data name="WhatsNew_044_Stability" xml:space="preserve"><value>意外关闭的情况更少：Wintor 现在能承受更多来自 Windows 和其他应用的故障，并修复了退出时可能发生的一个崩溃问题。</value></data>
+  <data name="AltLimitsCard.Header" xml:space="preserve"><value>备用速度限制</value></data>
+  <data name="AltLimits_Description" xml:space="preserve"><value>第二组速度限制。可从“操作”、通知区域图标或按计划开启。</value></data>
+  <data name="AltLimits_On" xml:space="preserve"><value>备用速度限制已开启</value></data>
+  <data name="AltLimits_OnUntil" xml:space="preserve"><value>备用速度限制已开启，直到 {0}</value></data>
+  <data name="AltDownloadCard.Header" xml:space="preserve"><value>下载限速</value></data>
+  <data name="AltDownloadCard.Description" xml:space="preserve"><value>单位 KB/s；0 表示不限速。</value></data>
+  <data name="AltDownloadBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>备用下载限速，KB/s</value></data>
+  <data name="AltUploadCard.Header" xml:space="preserve"><value>上传限速</value></data>
+  <data name="AltUploadCard.Description" xml:space="preserve"><value>单位 KB/s；0 表示不限速。</value></data>
+  <data name="AltUploadBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>备用上传限速，KB/s</value></data>
+  <data name="ScheduleCard.Header" xml:space="preserve"><value>按计划开启</value></data>
+  <data name="ScheduleSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>按计划开启备用速度限制</value></data>
+  <data name="Schedule_Description" xml:space="preserve"><value>在所选的时间和日期。</value></data>
+  <data name="Schedule_TurnsOn" xml:space="preserve"><value>开启时间：{0}</value></data>
+  <data name="Schedule_TurnsOff" xml:space="preserve"><value>关闭时间：{0}</value></data>
+  <data name="Schedule_Always" xml:space="preserve"><value>始终开启：每天全天。</value></data>
+  <data name="Schedule_NoDays" xml:space="preserve"><value>请至少选择一天。</value></data>
+  <data name="ScheduleFromCard.Header" xml:space="preserve"><value>开始</value></data>
+  <data name="ScheduleFromPicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>备用限制的开启时间</value></data>
+  <data name="ScheduleToCard.Header" xml:space="preserve"><value>结束</value></data>
+  <data name="ScheduleToPicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>备用限制的关闭时间</value></data>
+  <data name="Schedule_NextDay" xml:space="preserve"><value>次日</value></data>
+  <data name="ScheduleDaysCard.Header" xml:space="preserve"><value>日期</value></data>
+  <data name="Schedule_DaysStart" xml:space="preserve"><value>该时段开始的日期。</value></data>
+  <data name="Actions_AltLimitsTurnOn" xml:space="preserve"><value>开启备用速度限制</value></data>
+  <data name="Actions_AltLimitsTurnOff" xml:space="preserve"><value>关闭备用速度限制</value></data>
+  <data name="KeepAwakeCard.Header" xml:space="preserve"><value>下载时防止电脑睡眠</value></data>
+  <data name="KeepAwakeCard.Description" xml:space="preserve"><value>屏幕仍会关闭。使用电池时，电脑照常睡眠。</value></data>
+  <data name="KeepAwakeSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>下载时防止电脑睡眠</value></data>
+  <data name="KeepAwake_Reason" xml:space="preserve"><value>正在下载种子</value></data>
+  <data name="WatchFolderCard.Header" xml:space="preserve"><value>从文件夹添加种子</value></data>
+  <data name="WatchFolder_Description" xml:space="preserve"><value>所选文件夹中的新 .torrent 文件会自动添加。文件保留在原处。</value></data>
+  <data name="WatchFolderSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>从文件夹添加种子</value></data>
+  <data name="ChangeWatchFolderButton.Content" xml:space="preserve"><value>更改…</value></data>
+  <data name="ChangeWatchFolderButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>更改用于添加种子的文件夹</value></data>
+  <data name="WatchFolder_Missing" xml:space="preserve"><value>找不到该文件夹。恢复后，Wintor 会继续从中添加种子。</value></data>
+  <data name="WatchFolder_Bad" xml:space="preserve"><value>已损坏或不是种子文件：{0}</value></data>
+  <data name="WatchFolder_AddFailed" xml:space="preserve"><value>{0} 尚未添加，Wintor 会重试：{1}</value></data>
+  <data name="WatchFolder_AskTitle" xml:space="preserve"><value>添加文件夹中已有的种子？</value></data>
+  <data name="WatchFolder_AskText" xml:space="preserve"><value>此文件夹中的 .torrent 文件：{0}。现在添加，还是只添加之后出现的？</value></data>
+  <data name="WatchFolder_AddAll" xml:space="preserve"><value>添加</value></data>
+  <data name="WatchFolder_OnlyNew" xml:space="preserve"><value>仅添加新的</value></data>
+  <data name="CreateTorrentButton.Label" xml:space="preserve"><value>创建种子…</value></data>
+  <data name="CreateDialog.Title" xml:space="preserve"><value>创建种子</value></data>
+  <data name="CreateDialog.PrimaryButtonText" xml:space="preserve"><value>创建</value></data>
+  <data name="CreateDialog.CloseButtonText" xml:space="preserve"><value>取消</value></data>
+  <data name="CreateDialogSource.Header" xml:space="preserve"><value>要分享的内容</value></data>
+  <data name="CreateDialogSource.PlaceholderText" xml:space="preserve"><value>文件或文件夹的路径</value></data>
+  <data name="CreateDialogFile.Content" xml:space="preserve"><value>文件…</value></data>
+  <data name="CreateDialogFolder.Content" xml:space="preserve"><value>文件夹…</value></data>
+  <data name="CreateDialogTrackers.Header" xml:space="preserve"><value>Tracker 服务器</value></data>
+  <data name="CreateDialogTrackersHint.Text" xml:space="preserve"><value>每行一个地址。没有 Tracker 时，用户通过 DHT 相互发现。</value></data>
+  <data name="CreateDialogPrivate.Content" xml:space="preserve"><value>私有：仅从这些 Tracker 获取用户</value></data>
+  <data name="CreateDialogComment.Header" xml:space="preserve"><value>备注（所有人可见）</value></data>
+  <data name="CreateDialogSaveHeader.Text" xml:space="preserve"><value>.torrent 文件保存到</value></data>
+  <data name="CreateDialogChangeSave.Content" xml:space="preserve"><value>更改…</value></data>
+  <data name="CreateDialogSeed.Content" xml:space="preserve"><value>立即开始做种</value></data>
+  <data name="CreateDialogProgress.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>进度</value></data>
+  <data name="CreateDialog_Working" xml:space="preserve"><value>正在读取文件：{0}</value></data>
+  <data name="CreateDialog_BadTracker" xml:space="preserve"><value>不是 Tracker 地址：{0}</value></data>
+  <data name="CreateDialog_PrivateNeedsTracker" xml:space="preserve"><value>私有种子至少需要一个 Tracker，否则没有人能找到它。</value></data>
+  <data name="CreateDialog_NoSource" xml:space="preserve"><value>请选择现有的文件或文件夹，而不是整个驱动器。</value></data>
+  <data name="CreateDialog_NothingToShare" xml:space="preserve"><value>没有可分享的内容：没有文件，或文件都是空的。</value></data>
+  <data name="CreateDialog_SavedInsideSource" xml:space="preserve"><value>请将 .torrent 文件保存在所分享的文件夹之外。</value></data>
+  <data name="CreateDialog_Failed" xml:space="preserve"><value>未创建种子：{0}</value></data>
+  <data name="CreateDialog_Done" xml:space="preserve"><value>种子已创建</value></data>
+  <data name="CreateDialog_Seeding" xml:space="preserve"><value>Wintor 会先校验文件，然后开始做种。请不要移动文件。</value></data>
+  <data name="CreateDialog_SeedFailed" xml:space="preserve"><value>做种未开始：{0}</value></data>
 </root>

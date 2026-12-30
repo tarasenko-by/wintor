@@ -5,6 +5,20 @@ while testing; tick them off after a look by hand. Newest on top.
 
 ## Open
 
+- [ ] **Torrents from a folder** — Settings → Downloads → Add torrents from a folder: the picker opens, Cancel leaves it
+      off; a folder with .torrent files asks "Add them / Only new ones / Cancel". Save a legal .torrent there from Edge,
+      Chrome and Firefox: it is added within seconds, the file stays. A folder on a network share and on a USB stick:
+      unplug it, a warning appears within half a minute; plug it in, the warning goes and new files are added.
+- [ ] **Keep the PC awake** — Settings → Windows, on. With a legal torrent downloading, `powercfg /requests` (as
+      administrator) lists Wintor under SYSTEM and nothing under DISPLAY; it is gone within seconds after Pause all, after
+      turning the setting off, after pulling the laptop's plug, and after quitting. On a PC you can spare, with sleep set to
+      1 minute: it stays on while downloading, the screen goes off, and it falls asleep after the download is done; "When
+      done → Sleep" still puts it to sleep (also a Modern Standby laptop), and it does not wake up again by itself.
+- [ ] **Alternative speed limits** — Settings → Speed → Alternative speed limits, 200 / 50 KB/s; with a legal torrent
+      downloading, Actions → "Turn on alternative speed limits": the speed drops within seconds, Actions gets a dot, its
+      tooltip says so; the notification area menu now offers to turn them off, and that works. Schedule from two minutes
+      from now until four: they go on and off by themselves, also when the PC slept through the start. Change the Windows
+      time zone while Settings is open: "Turns on / off" follows within seconds. High contrast: chosen days stand out.
 - [ ] **Compact density** — Settings → Appearance → Density → Compact, back to the torrents: rows, command bar and
       margins shrink at once, nothing flickers between light and dark, scrolling and the selection stay. Narrow window:
       commands in "…" have icon and label. Restart: still compact. High contrast and 200 % scaling look right.
@@ -136,6 +150,8 @@ while testing; tick them off after a look by hand. Newest on top.
 - [ ] **Download order** — right-click a downloading torrent → Download order → From start to end: the menu shows it
       ticked next time, the Downloaded bar fills from the left; it survives a restart. Several selected with mixed
       settings: unticked, clicking turns it on for all.
+- [ ] **Create torrent, pickers** — … → Create torrent…: File…, Folder… and Change… open the Windows pickers, and
+      Change… asks before it replaces a file. The new torrent opened in another client seeds from Wintor.
 - [ ] **Play, finished file** — right-click a finished torrent with a video → Play: it opens in the default player.
 - [ ] **Play while downloading, VLC** — with VLC installed (default or not), Play on a torrent at a few percent: VLC
       opens a 127.0.0.1 link and starts once the first pieces arrive; seeking forward waits a moment, then plays.

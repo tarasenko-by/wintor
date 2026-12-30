@@ -100,6 +100,16 @@ function Get-Slugs {
         ForEach-Object { $_.Matches.Groups[1].Value })
 }
 
+# Opens a settings card that expands. Its toggle is a template part without a stable id: the first button inside.
+function Expand-Card {
+    param([string]$Id)
+    $toggle = (Invoke-Ui @('inspect', $Id, '--depth', '2') -Window $hwnd | Select-String '^\s*(\S+) Button(.*)$' | Select-Object -First 1)
+    if (-not $toggle) { throw "No expander toggle in $Id." }
+    $slug = $toggle.Matches.Groups[1].Value
+    if ($toggle.Matches.Groups[2].Value -notmatch 'expanded') { Invoke-Ui @('invoke', $slug) -Window $hwnd | Out-Null }
+    Invoke-Ui @('wait-for', $slug, '-p', 'ExpandCollapseState', '--value', 'Expanded', '-t', '2000') -Window $hwnd | Out-Null
+}
+
 # ContentDialog buttons are template parts; their AutomationIds come from the template.
 function Close-Dialog { Invoke-Ui @('invoke', 'CloseButton'); Invoke-Ui @('wait-for', 'CloseButton', '--gone', '-t', '3000') }
 
@@ -340,6 +350,32 @@ try {
         }
     }
 
+    # --- Create a torrent (of a small file of our own, without seeding: the list stays as it is) ---
+    $shared = Join-Path $ArtifactDirectory 'create-torrent'
+    Test-UI 'Create a torrent of a file' {
+        Remove-Item $shared -Recurse -Force -ErrorAction SilentlyContinue
+        New-Item -ItemType Directory $shared | Out-Null
+        Set-Content (Join-Path $shared 'notes.txt') 'Wintor UI test'
+        $menu = Open-Popup @('invoke', 'MoreButton')
+        Invoke-Ui @('invoke', 'CreateTorrentButton') -Window $menu | Out-Null
+        Invoke-Ui @('wait-for', 'CreateDialogSource', '-t', '3000') | Out-Null
+        Invoke-Ui @('wait-for', 'PrimaryButton', '-p', 'IsEnabled', '--value', 'False', '-t', '2000') | Out-Null
+        Invoke-Ui @('set-value', 'CreateDialogSource', (Join-Path $shared 'notes.txt')) | Out-Null
+        Invoke-Ui @('wait-for', 'PrimaryButton', '-p', 'IsEnabled', '--value', 'True', '-t', '2000') | Out-Null
+        Invoke-Ui @('set-value', 'CreateDialogTrackers', 'not a tracker') | Out-Null
+        Invoke-Ui @('invoke', 'PrimaryButton') | Out-Null
+        Invoke-Ui @('wait-for', 'CreateDialogProblem', '-t', '3000') | Out-Null
+        Invoke-Ui @('set-value', 'CreateDialogTrackers', 'udp://tracker.example:1337/announce') | Out-Null
+        Invoke-Ui @('invoke', 'CreateDialogSeed') | Out-Null
+        Save-Screenshot '02-create-torrent.png'
+        Invoke-Ui @('invoke', 'PrimaryButton') | Out-Null
+        Invoke-Ui @('wait-for', 'CreateDialogDonePath', '-t', '10000') | Out-Null
+        Close-Dialog
+        $made = Get-Content (Join-Path $shared 'notes.txt.torrent') -Raw
+        if ($made -notmatch 'udp://tracker\.example:1337/announce' -or $made -notmatch '4:name9:notes\.txt') { throw 'The .torrent is not what was asked for.' }
+    }
+    Remove-Item $shared -Recurse -Force -ErrorAction SilentlyContinue
+
     # --- Add magnet dialog (validation only, nothing is added) ---------------------------
     Test-UI 'Magnet dialog opens' {
         Invoke-Ui @('invoke', 'AddMagnetButton')
@@ -388,7 +424,7 @@ try {
                 Start-Sleep -Milliseconds 400
                 # The submenu is a popup of its own, opened last.
                 $sub = @(Invoke-Ui @('list-windows', '--json') | ConvertFrom-Json | ForEach-Object { $_ } |
-                    Where-Object { $_.title -eq 'PopupHost' -and $_.height -gt 200 }) | Select-Object -Last 1
+                    Where-Object { $_.title -eq 'PopupHost' -and "$($_.hwnd)" -ne $popup -and $_.height -gt 200 }) | Select-Object -Last 1
                 if ($sub) { return [string]$sub.hwnd }
             }
             throw '"When done" submenu did not open.'
@@ -419,17 +455,45 @@ try {
         Invoke-Ui @('wait-for', 'SettingsNothingFound', '--gone', '-t', '3000') -Window $hwnd | Out-Null
     }
     Test-UI 'Settings has appearance, speed, connection and Windows sections' {
-        foreach ($id in 'ThemeBox', 'BackdropBox', 'NotifySwitch', 'QueueBox', 'DownloadLimitBox', 'UploadLimitBox', 'PortBox', 'StartupSwitch', 'TraySwitch', 'TrayIconBox') {
+        foreach ($id in 'ThemeBox', 'BackdropBox', 'WatchFolderSwitch', 'NotifySwitch', 'QueueBox', 'DownloadLimitBox', 'UploadLimitBox', 'PortBox', 'StartupSwitch', 'KeepAwakeSwitch', 'TraySwitch', 'TrayIconBox') {
             Invoke-Ui @('wait-for', $id, '-t', '2000') | Out-Null
         }
     }
+    if ($canChange) {
+        Test-UI 'Alternative speed limits: the schedule shows its hours and days, Actions switches them' {
+            function Get-CardText([string]$Id) { "$(Invoke-Ui @('inspect', $Id, '--depth', '3') -Window $hwnd)" -replace '\s+', ' ' }
+            function Switch-Limits([string]$Expected) {
+                $menu = Open-Popup @('invoke', 'NavActions')
+                $text = "$(Invoke-Ui @('inspect', 'ActionsAlternativeLimits', '--depth', '0') -Window $menu)"
+                if ($text -notmatch $Expected) { throw "Expected '$Expected', the menu says: $text" }
+                Invoke-Ui @('invoke', 'ActionsAlternativeLimits') -Window $menu | Out-Null
+                Start-Sleep -Milliseconds 500
+            }
+            Expand-Card 'AltLimitsCard'
+            Invoke-Ui @('wait-for', 'AltDownloadBox', '-t', '2000') -Window $hwnd | Out-Null
+            # A failed attempt may have left them on.
+            if ((Get-CardText 'ScheduleCard') -match 'Turns o') { Invoke-Ui @('invoke', 'ScheduleSwitch') -Window $hwnd | Out-Null }
+            if ((Get-CardText 'AltLimitsCard') -match 'limits are on') { Switch-Limits 'Turn off' }
+
+            Switch-Limits 'Turn on'
+            if ((Get-CardText 'AltLimitsCard') -notmatch 'limits are on') { throw 'The card does not say the limits are on.' }
+            Switch-Limits 'Turn off'
+            if ((Get-CardText 'AltLimitsCard') -match 'limits are on') { throw 'The card still says the limits are on.' }
+
+            Invoke-Ui @('wait-for', 'ScheduleDayMonday', '--gone', '-t', '1000') -Window $hwnd | Out-Null
+            Invoke-Ui @('invoke', 'ScheduleSwitch') -Window $hwnd | Out-Null
+            foreach ($id in 'ScheduleFromPicker', 'ScheduleToPicker', 'ScheduleDayMonday', 'ScheduleDaySunday') {
+                Invoke-Ui @('wait-for', $id, '-t', '2000') -Window $hwnd | Out-Null
+            }
+            if ((Get-CardText 'ScheduleCard') -notmatch 'Turns (on|off):') { throw "No next change in: $(Get-CardText 'ScheduleCard')" }
+            Invoke-Ui @('scroll-into-view', 'ScheduleDaySunday') -Window $hwnd | Out-Null
+            Start-Sleep -Milliseconds 400
+            Save-Screenshot "10-speed-schedule-$([guid]::NewGuid().ToString('N').Substring(0, 4)).png"
+            Invoke-Ui @('invoke', 'ScheduleSwitch') -Window $hwnd | Out-Null
+        } -Attempts 3
+    }
     Test-UI 'About expander opens' {
-        # The expander's toggle is a template part without a stable id: take the first button inside.
-        $toggle = (Invoke-Ui @('inspect', 'AboutCard', '--depth', '2') |
-            Select-String '^\s*(\S+) Button' | Select-Object -First 1).Matches.Groups[1].Value
-        if (-not $toggle) { throw 'About expander toggle not found.' }
-        Invoke-Ui @('invoke', $toggle)
-        Invoke-Ui @('wait-for', $toggle, '-p', 'ExpandCollapseState', '--value', 'Expanded', '-t', '2000')
+        Expand-Card 'AboutCard'
         foreach ($id in 'WhatsNewLink', 'GitHubLink', 'PrivacyLink', 'StoreLink', 'RateLink') {
             Invoke-Ui @('wait-for', $id, '-t', '2000') | Out-Null
         }
@@ -443,9 +507,14 @@ try {
 
     # --- Accessibility -------------------------------------------------------------------
     Test-UI 'App controls have AutomationIds' {
-        # The table changes every second; an element that goes while the tree is read fails the whole read.
+        # The table changes every second; an element that goes while the tree is read fails the whole read. Right after
+        # the page changed the tree can also come back empty.
         foreach ($attempt in 1..3) {
-            try { $inspection = Invoke-Ui @('inspect', '--interactive', '--json') -Window $hwnd | ConvertFrom-Json; break }
+            try {
+                $inspection = Invoke-Ui @('inspect', '--interactive', '--json') -Window $hwnd | ConvertFrom-Json
+                if (@($inspection.windows | ForEach-Object { $_.elements }).Count) { break }
+                Start-Sleep -Milliseconds 500
+            }
             catch { if ($attempt -eq 3 -or "$_" -notmatch 'stale') { throw } }
         }
         function Get-Elements($nodes) {

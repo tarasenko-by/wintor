@@ -48,6 +48,14 @@ public sealed class AppSettings
     public string DownloadDirectory { get; set; } =
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
 
+    /// <summary>.torrent files that appear in this folder are added by themselves; empty until the user picks one.</summary>
+    public string WatchFolder { get; set; } = "";
+
+    public bool WatchFolderIsOn { get; set; }
+
+    /// <summary>The files in <see cref="WatchFolder"/> that are dealt with (Core/FolderInbox).</summary>
+    public List<HandledFile> WatchedFiles { get; set; } = [];
+
     public ElementTheme Theme { get; set; } = ElementTheme.Default;
 
     public WindowBackdrop Backdrop { get; set; } = WindowBackdrop.None;
@@ -60,10 +68,33 @@ public sealed class AppSettings
     /// <summary>KiB/s; 0 means unlimited.</summary>
     public int MaxUploadKiB { get; set; }
 
+    /// <summary>
+    /// The second pair of limits, KiB/s; 0 means unlimited. Not zero from the start: turning them on has to do something.
+    /// </summary>
+    public int AlternativeDownloadKiB { get; set; } = 1024;
+
+    public int AlternativeUploadKiB { get; set; } = 256;
+
+    /// <summary>When the alternative limits apply by themselves. Services/SpeedLimitsService changes it.</summary>
+    public SpeedSchedule SpeedSchedule { get; set; } = SpeedSchedule.Default;
+
+    /// <summary>The alternative limits turned on or off by hand; null while the schedule decides, or they are just off.</summary>
+    public SpeedSwitch? SpeedSwitch { get; set; }
+
+    /// <summary>Which pair of limits applies right now.</summary>
+    [JsonIgnore]
+    public bool UsesAlternativeLimits => AlternativeLimits.IsOn(SpeedSchedule, SpeedSwitch, DateTimeOffset.UtcNow, TimeZoneInfo.Local);
+
     public int ListenPort { get; set; } = DefaultListenPort;
 
     /// <summary>Closing the window keeps Wintor seeding in the notification area.</summary>
     public bool CloseToTray { get; set; } = true;
+
+    /// <summary>
+    /// The PC does not go to sleep by itself while torrents download, unless it runs on battery. On by default: people
+    /// leave a download running overnight and expect it to be there in the morning.
+    /// </summary>
+    public bool KeepAwake { get; set; } = true;
 
     public TrayIconStyle TrayIcon { get; set; } = TrayIconStyle.Color;
 
@@ -144,8 +175,8 @@ public sealed class AppSettings
     {
         DataDirectory = EngineDirectory,
         ListenPort = ListenPort is >= 1 and <= 65535 ? ListenPort : DefaultListenPort,
-        MaxDownloadRate = Math.Max(MaxDownloadKiB, 0) * 1024,
-        MaxUploadRate = Math.Max(MaxUploadKiB, 0) * 1024,
+        MaxDownloadRate = Math.Max(UsesAlternativeLimits ? AlternativeDownloadKiB : MaxDownloadKiB, 0) * 1024,
+        MaxUploadRate = Math.Max(UsesAlternativeLimits ? AlternativeUploadKiB : MaxUploadKiB, 0) * 1024,
     };
 
     public static AppSettings Load(string dataDirectory)
