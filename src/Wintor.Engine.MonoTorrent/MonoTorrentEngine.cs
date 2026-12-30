@@ -48,6 +48,7 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
 
     // One writer at a time, and only what changed since the last time.
     private readonly SemaphoreSlim _filesLock = new(1, 1);
+    private readonly SemaphoreSlim _addLock = new(1, 1);
     private HashSet<string> _savedPausedIds = [];
     private HashSet<string> _savedQueuedIds = [];
 
@@ -309,21 +310,10 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         }
     }
 
-    public async Task<string> AddMagnetAsync(string magnetLink, string saveDirectory, bool queued = false)
+    public Task<string> AddMagnetAsync(string magnetLink, string saveDirectory, AddAs addAs = AddAs.Started)
     {
         MagnetLink magnet = MagnetLink.Parse(magnetLink.Trim());
-        TorrentManager? existing = await FindAsync(magnet.InfoHashes);
-        if (existing is not null)
-        {
-            return IdOf(existing);
-        }
-
-        Directory.CreateDirectory(saveDirectory);
-        TorrentManager manager = await Engine.AddAsync(magnet, saveDirectory);
-        HybridTorrents.DoWithoutV2Hashes(manager);
-        await StartOrQueueNewAsync(manager, queued);
-        await SaveStateAsync();
-        return IdOf(manager);
+        return AddAsync(magnet.InfoHashes, () => Engine.AddAsync(magnet, saveDirectory), saveDirectory, null, addAs);
     }
 
     public async Task ApplyOptionsAsync(EngineOptions options)
@@ -352,28 +342,91 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
             torrent.Files.Select((f, i) => new TorrentMetadataFile(i, f.Path, f.Length)).ToList());
     }
 
-    public async Task<string> AddTorrentFileAsync(string torrentFilePath, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities = null, bool queued = false)
+    public async Task<string> AddTorrentFileAsync(string torrentFilePath, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities = null, AddAs addAs = AddAs.Started)
     {
         Torrent torrent = await Torrent.LoadAsync(torrentFilePath);
-        TorrentManager? existing = await FindAsync(torrent.InfoHashes);
-        if (existing is not null)
-        {
-            return IdOf(existing);
-        }
 
-        Directory.CreateDirectory(saveDirectory);
         // By its path: MonoTorrent then keeps the whole file for the next launch. Of a loaded torrent it keeps only the
         // trackers and the files, and loses the v2 hashes, the web seeds and the comment.
-        TorrentManager manager = await Engine.AddAsync(torrentFilePath, saveDirectory);
-        HybridTorrents.DoWithoutV2Hashes(manager);
+        return await AddAsync(torrent.InfoHashes, () => Engine.AddAsync(torrentFilePath, saveDirectory), saveDirectory, priorities, addAs);
+    }
+
+    public async Task<string> AddTorrentFileAsync(ReadOnlyMemory<byte> torrentFile, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities = null, AddAs addAs = AddAs.Started)
+    {
+        string path = Path.Combine(_options.DataDirectory, $"adding-{Guid.NewGuid():N}.torrent");
+        try
+        {
+            await File.WriteAllBytesAsync(path, torrentFile);
+            return await AddTorrentFileAsync(path, saveDirectory, priorities, addAs);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    public bool HasTorrent(string id) => _engine is not null && !IsRemoving(id) && Managers().Any(m => IdOf(m) == id);
+
+    private async Task<string> AddAsync(
+        InfoHashes infoHashes, Func<Task<TorrentManager>> add, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities, AddAs addAs)
+    {
+        TorrentManager manager;
+        string id = infoHashes.V1OrV2.ToHex();
+
+        // One at a time, or the same torrent from a feed and from the user would both be new.
+        await _addLock.WaitAsync();
+        try
+        {
+            if (await FindAsync(infoHashes) is { } existing)
+            {
+                return IdOf(existing);
+            }
+
+            Directory.CreateDirectory(saveDirectory);
+
+            // Before it is there: a network that comes back starts whatever is not held back.
+            Want(id, addAs switch
+            {
+                AddAs.Queued => Wanted.Queued,
+                AddAs.Paused => Wanted.Paused,
+                _ => Wanted.Running,
+            });
+            try
+            {
+                manager = await add();
+            }
+            catch
+            {
+                Want(id, Wanted.Running);
+                throw;
+            }
+
+            HybridTorrents.DoWithoutV2Hashes(manager);
+        }
+        finally
+        {
+            _addLock.Release();
+        }
+
         foreach ((int index, FilePriority priority) in priorities ?? new Dictionary<int, FilePriority>())
         {
             await manager.SetFilePriorityAsync(manager.Files[index], ToEngine(priority));
         }
 
-        await StartOrQueueNewAsync(manager, queued);
+        await SaveIdsAsync();
+        SemaphoreSlim gate = GateOf(id);
+        await gate.WaitAsync();
+        try
+        {
+            await StartIfWantedAsync(id, manager);
+        }
+        finally
+        {
+            gate.Release();
+        }
+
         await SaveStateAsync();
-        return IdOf(manager);
+        return id;
     }
 
     public async Task SetFilePriorityAsync(string id, IReadOnlyCollection<int> fileIndexes, FilePriority priority)
@@ -1122,23 +1175,26 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
             DhtEndPoint = new IPEndPoint(IPAddress.Any, _options.ListenPort),
         }.ToSettings();
 
-    /// <summary>The torrent if it was already added. One that is just being removed is waited for: it is added anew.</summary>
+    /// <summary>
+    /// The torrent if it was already added. One that is just being removed is waited for, until nothing of it is left:
+    /// it is added anew.
+    /// </summary>
     private async Task<TorrentManager?> FindAsync(InfoHashes infoHashes)
     {
-        while (Managers().FirstOrDefault(t => t.InfoHashes.V1OrV2.Equals(infoHashes.V1OrV2)) is { } manager)
+        while (IsRemoving(infoHashes.V1OrV2.ToHex()))
         {
-            lock (_idsLock)
-            {
-                if (!_removingIds.Contains(IdOf(manager)))
-                {
-                    return manager;
-                }
-            }
-
             await Task.Delay(20);
         }
 
-        return null;
+        return Managers().FirstOrDefault(t => t.InfoHashes.V1OrV2.Equals(infoHashes.V1OrV2));
+    }
+
+    private bool IsRemoving(string id)
+    {
+        lock (_idsLock)
+        {
+            return _removingIds.Contains(id);
+        }
     }
 
     /// <summary>A copy: torrents come and go on MonoTorrent's own thread while others look through the list.</summary>
@@ -1202,34 +1258,6 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         finally
         {
             _filesLock.Release();
-        }
-    }
-
-    /// <summary>A torrent just added starts at once, or waits in the queue without ever having connected.</summary>
-    private async Task StartOrQueueNewAsync(TorrentManager manager, bool queued)
-    {
-        if (queued)
-        {
-            lock (_idsLock)
-            {
-                _queuedIds.Add(IdOf(manager));
-            }
-
-            await SaveIdsAsync();
-        }
-        else
-        {
-            string id = IdOf(manager);
-            SemaphoreSlim gate = GateOf(id);
-            await gate.WaitAsync();
-            try
-            {
-                await StartIfWantedAsync(id, manager);
-            }
-            finally
-            {
-                gate.Release();
-            }
         }
     }
 
