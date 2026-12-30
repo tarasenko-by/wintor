@@ -281,7 +281,12 @@ public sealed class MonoTorrentEngineTests : IDisposable
         }
 
         await WaitUntilAsync(() => leech.GetSnapshots().Single().IsComplete, TimeSpan.FromSeconds(30));
-        Assert.Equal(data, await File.ReadAllBytesAsync(Path.Combine(DownloadDir, "payload.bin")));
+
+        // MonoTorrent may still have it open for writing, which File.ReadAllBytes does not put up with.
+        await using var file = new FileStream(Path.Combine(DownloadDir, "payload.bin"), FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+        var copy = new MemoryStream();
+        await file.CopyToAsync(copy);
+        Assert.Equal(data, copy.ToArray());
     }
 
     [Fact]

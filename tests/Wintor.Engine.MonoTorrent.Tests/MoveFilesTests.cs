@@ -280,13 +280,10 @@ public sealed class MoveFilesTests : IDisposable
         await using (MonoTorrentEngine engine = await CreateEngineAsync())
         {
             id = await SeedAsync(engine, "Film");
-            await engine.PauseAsync(id);
-            Directory.CreateDirectory(New);
-            Directory.Move(Path.Combine(Old, "Film"), Path.Combine(New, folder));
-            await engine.StartAsync(id).ContinueWith(_ => { });
         }
 
-        // Starting it began anew in the old folder; that is not what this is about.
+        Directory.CreateDirectory(New);
+        Directory.Move(Path.Combine(Old, "Film"), Path.Combine(New, folder));
         Directory.Delete(Old, recursive: true);
         await using (MonoTorrentEngine engine = await CreateEngineAsync())
         {
