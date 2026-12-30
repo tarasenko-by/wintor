@@ -5,6 +5,7 @@
 #   powershell -ExecutionPolicy Bypass -File tools\screenshots.ps1
 param([string]$Out = (Join-Path $PSScriptRoot '..\docs\screenshots'))
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'row-menu.ps1')
 New-Item -ItemType Directory -Force $Out | Out-Null
 
 function Start-Demo([string]$Theme) {
@@ -92,56 +93,6 @@ function Move-ToScreenBottom([int]$DemoPid) {
     Start-Sleep -Milliseconds 300
 }
 
-# The row menu is a context flyout, which UI Automation opens with IUIAutomationElement3.ShowContextMenu. That
-# interface is not in System.Windows.Automation, so the UIAutomationClient type library is converted once.
-function Show-RowMenu([int]$DemoPid, [string]$Name) {
-    if (-not ('RowMenu' -as [type])) {
-        $dir = Join-Path $env:TEMP 'wintor-screenshots'
-        New-Item -ItemType Directory -Force $dir | Out-Null
-        $interop = Join-Path $dir 'Interop.UIAutomationClient.dll'
-        if (-not (Test-Path $interop)) {
-            Add-Type @'
-using System.Reflection;
-using System.Runtime.InteropServices;
-using System.Runtime.InteropServices.ComTypes;
-public class TypeLibSink : ITypeLibImporterNotifySink {
-    [DllImport("oleaut32.dll", CharSet = CharSet.Unicode, PreserveSig = false)]
-    static extern void LoadTypeLibEx(string file, int kind, out ITypeLib library);
-    public void ReportEvent(ImporterEventKind kind, int code, string message) { }
-    public Assembly ResolveRef(object library) { return null; }
-    public static void Convert(string source, string path) {
-        ITypeLib library;
-        LoadTypeLibEx(source, 2, out library); // REGKIND_NONE
-        var assembly = (System.Reflection.Emit.AssemblyBuilder)new TypeLibConverter().ConvertTypeLibToAssembly(
-            library, path, TypeLibImporterFlags.None, new TypeLibSink(), null, null, "Interop.UIAutomationClient", null);
-        assembly.Save(System.IO.Path.GetFileName(path));
-    }
-}
-'@
-            [TypeLibSink]::Convert("$env:windir\System32\UIAutomationCore.dll", $interop)
-        }
-        Add-Type -Path $interop
-        Add-Type -ReferencedAssemblies $interop @'
-using System;
-using Interop.UIAutomationClient;
-public static class RowMenu {
-    public static void Show(long window, string name) {
-        var automation = new CUIAutomation8();
-        var rows = automation.ElementFromHandle(new IntPtr(window)).FindAll(TreeScope.TreeScope_Descendants,
-            automation.CreatePropertyCondition(30003, 50007)); // ControlType = ListItem
-        for (int i = 0; i < rows.Length; i++) {
-            var row = rows.GetElement(i);
-            if (row.CurrentName != null && row.CurrentName.StartsWith(name)) { ((IUIAutomationElement3)row).ShowContextMenu(); return; }
-        }
-        throw new InvalidOperationException("No row " + name);
-    }
-}
-'@
-    }
-    [RowMenu]::Show([long](Get-MainWindow $DemoPid), $Name)
-    Start-Sleep -Milliseconds 600
-}
-
 function Close-Menus([int]$DemoPid, [int]$Levels) {
     for ($i = 0; $i -lt $Levels; $i++) {
         Ui $DemoPid @('send-keys', 'escape', '-w', (Get-MainWindow $DemoPid)) | Out-Null
@@ -174,7 +125,7 @@ foreach ($theme in 'light', 'dark') {
         Ui $demo @('invoke', 'Tears of Steel') | Out-Null
         Ui $demo @('invoke', 'TabGeneral') | Out-Null
         Start-Sleep -Milliseconds 800
-        Show-RowMenu $demo 'Tears of Steel'
+        Show-RowMenu (Get-MainWindow $demo) 'Tears of Steel'
         Ui $demo @('invoke', 'Menu_DownloadOrder', '-w', (Get-Popup $demo)) | Out-Null
         Start-Sleep -Milliseconds 600
         Shot $demo "row-menu-$theme" -WithMenus

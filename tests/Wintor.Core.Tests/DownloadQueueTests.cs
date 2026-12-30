@@ -27,6 +27,18 @@ public class DownloadQueueTests
         Assert.Equal(expected, DownloadQueue.IsActive(Torrent("a", status, progress)));
 
     [Fact]
+    public void PausedTorrentWhoseFilesAreChecked_TakesNoSlot()
+    {
+        TorrentSnapshot check = Torrent("b", TorrentStatus.Checking, 0.5) with { Recheck = new Recheck(0.1, ThenRuns: false) };
+
+        Assert.False(DownloadQueue.IsActive(check));
+        Assert.True(DownloadQueue.IsActive(check with { Recheck = new Recheck(null, ThenRuns: true) }));
+
+        // It must not push out the running one.
+        Assert.True(Plan([Torrent("a", TorrentStatus.Downloading, 0.5), check], 1).IsEmpty);
+    }
+
+    [Fact]
     public void Plan_StartsQueuedTorrentsInTheUsersOrderUntilTheLimit()
     {
         TorrentSnapshot[] torrents =

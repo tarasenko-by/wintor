@@ -98,6 +98,16 @@ public class WhenDoneTests
     }
 
     [Fact]
+    public void FilesOfAPausedTorrentBeingChecked_AreNotWaitedFor()
+    {
+        TorrentSnapshot check = Torrent("a", TorrentStatus.Checking, 1) with { Recheck = new Recheck(0.1, ThenRuns: false) };
+
+        Assert.True(WhenDoneWatch.IsDone([check], WhenDoneCondition.AllFinished));
+        Assert.False(WhenDoneWatch.IsDone([check with { Recheck = new Recheck(0.1, ThenRuns: true) }], WhenDoneCondition.AllFinished));
+        Assert.True(WhenDoneWatch.IsDone([check with { Progress = 0.5 }], WhenDoneCondition.DownloadsFinished));
+    }
+
+    [Fact]
     public void Check_WhenOff_NeverFires()
     {
         var watch = new WhenDoneWatch();

@@ -22,6 +22,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot '..\..\tools\row-menu.ps1')
 $PSNativeCommandUseErrorActionPreference = $false
 $AppProject = Join-Path $PSScriptRoot '..\..\src\Wintor.App'
 $ScopeArgs = @(if ($Target -eq 'sandbox') { '--on'; 'sandbox' })
@@ -91,6 +92,24 @@ function Open-Popup {
         if ($popup) { return [string]$popup.hwnd }
     }
     throw "No menu opened: $($Arguments -join ' ')"
+}
+
+# Opens the menu of the torrent whose name starts so, and returns its handle.
+function Open-RowMenu {
+    param([string]$Name)
+    foreach ($attempt in 1..4) {
+        Show-RowMenu $hwnd $Name
+        $popup = @(Invoke-Ui @('list-windows', '--json') | ConvertFrom-Json | ForEach-Object { $_ } |
+            Where-Object { $_.title -eq 'PopupHost' -and $_.height -gt 200 }) | Select-Object -Last 1
+        if ($popup) { return [string]$popup.hwnd }
+    }
+    throw "The menu of $Name did not open."
+}
+
+# The row of the torrent whose name starts so, as screen readers get it.
+function Get-Row {
+    param([string]$Name)
+    "$(Invoke-Ui @('inspect', 'TorrentList', '--depth', '1') -Window $hwnd | Select-String "ListItem .*$Name" | Select-Object -First 1)"
 }
 
 # Slugs of the elements of a type inside another one, top to bottom.
@@ -297,6 +316,21 @@ try {
                 $now = Invoke-Ui @('get-value', $box) -Window $hwnd
                 if ("$now" -notmatch 'High') { throw "The priority reads '$now'." }
                 Invoke-Ui @('invoke', 'TabGeneral') -Window $hwnd | Out-Null
+            } -Attempts 3
+            Test-UI 'Check files shows its progress, can be stopped, and the torrent goes back to what it did' {
+                if ((Get-Row 'Sintel') -match 'Checking') {
+                    Invoke-Ui @('invoke', 'Menu_StopChecking') -Window (Open-RowMenu 'Sintel') | Out-Null
+                    Start-Sleep -Milliseconds 1500
+                }
+                $before = Get-Row 'Sintel'
+                Invoke-Ui @('invoke', 'Menu_CheckFiles') -Window (Open-RowMenu 'Sintel') | Out-Null
+                Start-Sleep -Milliseconds 2500
+                if ((Get-Row 'Sintel') -notmatch 'Checking files') { throw "Not checking: $(Get-Row 'Sintel')" }
+                Save-Screenshot "11-check-files-$([guid]::NewGuid().ToString('N').Substring(0, 4)).png"
+                Invoke-Ui @('invoke', 'Menu_StopChecking') -Window (Open-RowMenu 'Sintel') | Out-Null
+                Start-Sleep -Milliseconds 1500
+                $status = 'Downloading', 'Seeding', 'Paused', 'Queued' | Where-Object { $before -match $_ } | Select-Object -First 1
+                if (-not $status -or (Get-Row 'Sintel') -notmatch $status) { throw "Before: $before After: $(Get-Row 'Sintel')" }
             } -Attempts 3
             Test-UI 'Compact density makes the command bar and the rows lower, and Normal brings them back' {
                 function Set-Density([string]$Name) {
