@@ -103,12 +103,14 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
 
     internal TimeSpan? CheckInterval { get; init; }
 
+    internal TimeSpan ProxyRetryDelay { get; init; } = TimeSpan.FromSeconds(10);
+
     internal NetworkGate? Gate => _network?.Gate;
 
     public event Action<NetworkStatus>? NetworkStatusChanged;
 
     public NetworkStatus NetworkStatus => _network?.Status
-        ?? (_options.Binding is { } binding ? new NetworkStatus(NetworkState.WaitingForAdapter, binding) : NetworkStatus.Unrestricted);
+        ?? (_options.Binding is null && _options.Proxy is null ? NetworkStatus.Unrestricted : new NetworkStatus(NetworkState.WaitingForAdapter, _options.Binding));
 
     private ClientEngine Engine =>
         _engine ?? throw new InvalidOperationException("Call InitializeAsync first.");
@@ -121,7 +123,7 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         }
 
         Directory.CreateDirectory(_options.DataDirectory);
-        var network = new EngineNetwork(HoldAllAsync, ResumeAllAsync, Adapters, Dns, Log, SettleTime, CheckInterval);
+        var network = new EngineNetwork(HoldAllAsync, ResumeAllAsync, Adapters, Dns, Log, SettleTime, CheckInterval) { ProxyRetryDelay = ProxyRetryDelay };
         network.StatusChanged += status => NetworkStatusChanged?.Invoke(status);
         _network = network;
         try
@@ -140,7 +142,7 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
     {
         // Before the engine exists: it must not do anything on a network that was not chosen.
         network.Gate.Filter = _options.IpFilter;
-        await network.ConfigureAsync(_options.Binding);
+        await network.ConfigureAsync(_options.Binding, _options.Proxy);
 
         EngineSettings settings = CreateSettings();
         ClientEngine engine;
@@ -326,7 +328,7 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
             // First: choosing an adapter closes the old network at once, and new settings may open new sockets. Also
             // while the engine is still loading, or it would go on with the old choice.
             network.Gate.Filter = options.IpFilter;
-            await network.ConfigureAsync(options.Binding);
+            await network.ConfigureAsync(options.Binding, options.Proxy);
         }
 
         if (_engine is not null)

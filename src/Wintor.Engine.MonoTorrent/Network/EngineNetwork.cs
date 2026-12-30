@@ -104,12 +104,12 @@ internal sealed class EngineNetwork : IAsyncDisposable
     public NetworkStatus Status => Volatile.Read(ref _status);
 
     /// <summary>
-    /// Ties torrents to an adapter, or with null lets Windows choose, and to a proxy, or with null to none. Closes the current network at once. Call it
-    /// before the engine exists: until the first call there is no network. Returns when the torrents run on the new
+    /// Ties torrents to an adapter, or with null lets Windows choose, and to a proxy, or with null to none. Closes the
+    /// current network at once. Call it before the engine exists: until the first call there is no network. Returns when the torrents run on the new
     /// network, or when it turned out that the adapter is not ready; Wintor then goes on waiting for it by itself. A
     /// proxy is never ready at once: it is asked in the background.
     /// </summary>
-    public async Task ConfigureAsync(NetworkBinding? binding, ProxyOptions? proxy = null)
+    public async Task ConfigureAsync(NetworkBinding? binding, ProxyOptions? proxy)
     {
         lock (_lock)
         {
