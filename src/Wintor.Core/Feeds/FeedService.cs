@@ -404,23 +404,37 @@ public sealed class FeedService
             }
         }
 
-        while (true)
+        try
         {
-            Task wake;
+            while (true)
+            {
+                Task wake;
+                lock (_lock)
+                {
+                    wake = _wake.Task;
+                }
+
+                await CheckDueAsync(cancellationToken).ConfigureAwait(false);
+                try
+                {
+                    // Never for long: after sleep or a changed clock the wait would not match the schedule any more.
+                    await wake.WaitAsync(GetWait(), _time, cancellationToken).ConfigureAwait(false);
+                }
+                catch (TimeoutException)
+                {
+                }
+            }
+        }
+        finally
+        {
+            // A check that has its answer may be saving it: stopped means that nothing is written any more.
+            Task[] checks;
             lock (_lock)
             {
-                wake = _wake.Task;
+                checks = [.. _checks.Values];
             }
 
-            await CheckDueAsync(cancellationToken).ConfigureAwait(false);
-            try
-            {
-                // Never for long: after sleep or a changed clock the wait would not match the schedule any more.
-                await wake.WaitAsync(GetWait(), _time, cancellationToken).ConfigureAwait(false);
-            }
-            catch (TimeoutException)
-            {
-            }
+            await Task.WhenAll(checks).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
         }
     }
 

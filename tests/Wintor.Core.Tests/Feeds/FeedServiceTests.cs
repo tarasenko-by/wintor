@@ -588,6 +588,31 @@ public sealed class FeedServiceTests : IDisposable
     }
 
     [Fact]
+    public async Task Run_StopsOnlyWhenItsChecksAreOver()
+    {
+        await SubscribeAsync();
+        var asked = new SemaphoreSlim(0);
+        var answer = new TaskCompletionSource<HttpResponseMessage>(TaskCreationOptions.RunContinuationsAsynchronously);
+        _web.SetAsync(Url, (_, _) =>
+        {
+            asked.Release();
+            return answer.Task;
+        });
+        using var stop = new CancellationTokenSource();
+        Task run = _service.RunAsync(stop.Token);
+        await UntilAsync(() => _time.TimerCount > 0);
+        _time.Advance(TimeSpan.FromDays(1));
+        await asked.WaitAsync();
+
+        await stop.CancelAsync();
+        await Task.Delay(100);
+        Assert.False(run.IsCompleted);
+
+        answer.SetResult(new HttpResponseMessage());
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => run);
+    }
+
+    [Fact]
     public async Task Run_SurvivesACheckSomeoneElseCancelled()
     {
         FeedSubscription feed = await SubscribeAsync();
