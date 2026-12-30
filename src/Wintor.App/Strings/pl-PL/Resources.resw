@@ -517,4 +517,139 @@
   <data name="Menu_CheckFiles" xml:space="preserve"><value>Sprawdź pliki</value></data>
   <data name="Menu_StopChecking" xml:space="preserve"><value>Przerwij sprawdzanie</value></data>
   <data name="Status_CheckWaiting" xml:space="preserve"><value>Czeka na sprawdzenie plików</value></data>
+  <data name="NavFeedsItem.Content" xml:space="preserve"><value>Kanały</value></data>
+  <data name="Search_Feeds" xml:space="preserve"><value>Szukaj w kanałach</value></data>
+  <data name="Notification_FromFeeds" xml:space="preserve"><value>Dodano z kanałów: {0}</value></data>
+  <data name="FeedsTab.Text" xml:space="preserve"><value>Kanały</value></data>
+  <data name="FeedsRulesTab.Text" xml:space="preserve"><value>Automatyczne pobieranie</value></data>
+  <data name="FeedsCheckAll.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sprawdź teraz wszystkie kanały</value></data>
+  <data name="FeedsCheckAll.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sprawdź teraz wszystkie kanały</value></data>
+  <data name="FeedCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Sprawdź teraz</value></data>
+  <data name="FeedCheck.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Sprawdź teraz</value></data>
+  <data name="FeedMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Więcej</value></data>
+  <data name="FeedMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Więcej</value></data>
+  <data name="FeedItemDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Pobierz</value></data>
+  <data name="FeedsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kanały</value></data>
+  <data name="FeedItems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Pozycje w tym kanale</value></data>
+  <data name="FeedsRuleList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Reguły</value></data>
+  <data name="FeedsNothingFound.Text" xml:space="preserve"><value>Nic w tym kanale nie pasuje do wyszukiwania.</value></data>
+  <data name="FeedsEmptyTitle.Text" xml:space="preserve"><value>Śledź strony, które publikują torrenty</value></data>
+  <data name="FeedsEmptyHint.Text" xml:space="preserve"><value>Wiele stron ma kanał: listę nowości, zwaną też RSS. Znajdź na stronie link „RSS”, skopiuj jego adres i dodaj go tutaj. Nowości będą pojawiać się same, a Wintor może pobierać te, które wybierzesz.</value></data>
+  <data name="FeedsEmptyAdd.Content" xml:space="preserve"><value>Dodaj kanał</value></data>
+  <data name="FeedProblemBar.Title" xml:space="preserve"><value>Nie udało się sprawdzić tego kanału</value></data>
+  <data name="FeedWaitingBar.Title" xml:space="preserve"><value>Oczekiwanie na sieć</value></data>
+  <data name="FeedsRuleOrder.Text" xml:space="preserve"><value>Jeśli pasuje kilka reguł, decyduje pierwsza na liście.</value></data>
+  <data name="FeedsRulesEmptyTitle.Text" xml:space="preserve"><value>Niech Wintor pobiera nowości</value></data>
+  <data name="FeedsRulesEmptyHint.Text" xml:space="preserve"><value>Utwórz regułę ze słowami, których szukasz, na przykład „ubuntu desktop”. Gdy w kanale pojawi się pozycja z tymi słowami, Wintor sam ją pobierze.</value></data>
+  <data name="FeedNameBox.Header" xml:space="preserve"><value>Nazwa</value></data>
+  <data name="FeedAddressBox.Header" xml:space="preserve"><value>Adres kanału</value></data>
+  <data name="FeedAddressHint.Text" xml:space="preserve"><value>Poszukaj na stronie linku „RSS” lub „Kanał”. Jeśli adres zawiera twój klucz osobisty, Wintor pokazuje go tylko tutaj.</value></data>
+  <data name="FeedIntervalBox.Header" xml:space="preserve"><value>Sprawdzaj nowości</value></data>
+  <data name="FeedDialogChecking.Text" xml:space="preserve"><value>Sprawdzanie adresu…</value></data>
+  <data name="FeedDialog_AddTitle" xml:space="preserve"><value>Dodaj kanał</value></data>
+  <data name="FeedDialog_EditTitle" xml:space="preserve"><value>Edytuj kanał</value></data>
+  <data name="FeedDialog_Add" xml:space="preserve"><value>Dodaj</value></data>
+  <data name="FeedDialog_Save" xml:space="preserve"><value>Zapisz</value></data>
+  <data name="FeedDialog_NotAnAddress" xml:space="preserve"><value>To nie jest adres internetowy. Powinien zaczynać się od https:// lub http://.</value></data>
+  <data name="FeedInterval_Auto" xml:space="preserve"><value>Automatycznie</value></data>
+  <data name="FeedInterval_10" xml:space="preserve"><value>Co 10 minut</value></data>
+  <data name="FeedInterval_30" xml:space="preserve"><value>Co 30 minut</value></data>
+  <data name="FeedInterval_60" xml:space="preserve"><value>Co godzinę</value></data>
+  <data name="FeedInterval_180" xml:space="preserve"><value>Co 3 godziny</value></data>
+  <data name="FeedInterval_360" xml:space="preserve"><value>Co 6 godzin</value></data>
+  <data name="FeedInterval_720" xml:space="preserve"><value>Co 12 godzin</value></data>
+  <data name="FeedInterval_1440" xml:space="preserve"><value>Raz dziennie</value></data>
+  <data name="FeedRuleContains.Header" xml:space="preserve"><value>Słowa, które musi zawierać nazwa</value></data>
+  <data name="FeedRuleContains.PlaceholderText" xml:space="preserve"><value>Na przykład: ubuntu desktop</value></data>
+  <data name="FeedRuleExcludes.Header" xml:space="preserve"><value>Słowa, których nie może zawierać</value></data>
+  <data name="FeedRuleExcludes.PlaceholderText" xml:space="preserve"><value>Na przykład: beta</value></data>
+  <data name="FeedRulePatternError.Text" xml:space="preserve"><value>W wyrażeniu regularnym jest błąd.</value></data>
+  <data name="FeedRuleFeed.Header" xml:space="preserve"><value>Szukaj w</value></data>
+  <data name="FeedRuleFeed.PlaceholderText" xml:space="preserve"><value>Wybierz kanał</value></data>
+  <data name="FeedRulePreview.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Co reguła znajduje teraz</value></data>
+  <data name="FeedRuleDefaultFolder.Content" xml:space="preserve"><value>Użyj domyślnego</value></data>
+  <data name="FeedRuleLabel.Header" xml:space="preserve"><value>Etykieta</value></data>
+  <data name="FeedRuleLabel.PlaceholderText" xml:space="preserve"><value>Bez etykiety</value></data>
+  <data name="FeedRulePaused.Content" xml:space="preserve"><value>Dodawaj wstrzymane, uruchomię je ręcznie</value></data>
+  <data name="FeedRuleMore.Header" xml:space="preserve"><value>Więcej opcji</value></data>
+  <data name="FeedRuleName.Header" xml:space="preserve"><value>Nazwa reguły</value></data>
+  <data name="FeedRuleMinSize.Header" xml:space="preserve"><value>Co najmniej, GB</value></data>
+  <data name="FeedRuleMaxSize.Header" xml:space="preserve"><value>Co najwyżej, GB</value></data>
+  <data name="FeedRuleOncePerEpisode.Content" xml:space="preserve"><value>Każdy odcinek serialu tylko raz</value></data>
+  <data name="FeedRuleProper.Content" xml:space="preserve"><value>Zastępuj odcinek poprawionym wydaniem (PROPER, REPACK)</value></data>
+  <data name="FeedRuleRegex.Content" xml:space="preserve"><value>Słowa są wyrażeniami regularnymi</value></data>
+  <data name="FeedRule_NewTitle" xml:space="preserve"><value>Pobieraj nowości automatycznie</value></data>
+  <data name="FeedRule_EditTitle" xml:space="preserve"><value>Edytuj regułę</value></data>
+  <data name="FeedRule_Create" xml:space="preserve"><value>Utwórz</value></data>
+  <data name="FeedRule_ChooseFeed" xml:space="preserve"><value>Wybierz kanał, aby zobaczyć, co znajdzie reguła.</value></data>
+  <data name="FeedRule_PreviewNoItems" xml:space="preserve"><value>Nie ma jeszcze pozycji, na których można wypróbować regułę.</value></data>
+  <data name="FeedRule_PreviewNone" xml:space="preserve"><value>Teraz nic nie pasuje. Nowe pozycje też będą sprawdzane.</value></data>
+  <data name="FeedRule_Preview" xml:space="preserve"><value>Pasuje teraz: {0} z {1}</value></data>
+  <data name="FeedMatch_Matches" xml:space="preserve"><value>zostanie pobrane</value></data>
+  <data name="FeedMatch_MissingWord" xml:space="preserve"><value>Inne słowa</value></data>
+  <data name="FeedMatch_HasExcludedWord" xml:space="preserve"><value>Wykluczone słowo</value></data>
+  <data name="FeedMatch_TooSmall" xml:space="preserve"><value>Za mały</value></data>
+  <data name="FeedMatch_TooLarge" xml:space="preserve"><value>Za duży</value></data>
+  <data name="FeedMatch_SizeUnknown" xml:space="preserve"><value>Nieznany rozmiar</value></data>
+  <data name="FeedMatch_NothingToDownload" xml:space="preserve"><value>Brak torrenta</value></data>
+  <data name="FeedMatch_InvalidPattern" xml:space="preserve"><value>Błąd w wyrażeniu</value></data>
+  <data name="FeedMatch_PatternTooSlow" xml:space="preserve"><value>Zbyt wolne wyrażenie</value></data>
+  <data name="FeedMatch_AlreadyAdded" xml:space="preserve"><value>Już dodano</value></data>
+  <data name="FeedMatch_EpisodeAlreadyAdded" xml:space="preserve"><value>Odcinek już dodany</value></data>
+  <data name="FeedMatch_SameTorrent" xml:space="preserve"><value>Ten sam torrent</value></data>
+  <data name="FeedMatch_TakenByAnotherRule" xml:space="preserve"><value>Bierze inna reguła</value></data>
+  <data name="FeedProblem_NetworkClosed" xml:space="preserve"><value>Sieć wybrana dla torrentów (VPN lub proxy) nie jest połączona. Gdy wróci, kanały wznowią się same.</value></data>
+  <data name="FeedProblem_Unreachable" xml:space="preserve"><value>Strona nie odpowiada. Sprawdź adres i połączenie z internetem.</value></data>
+  <data name="FeedProblem_InsecureConnection" xml:space="preserve"><value>Bezpieczne połączenie nie jest możliwe: certyfikat strony jest nieważny.</value></data>
+  <data name="FeedProblem_Timeout" xml:space="preserve"><value>Strona zbyt długo nie odpowiada.</value></data>
+  <data name="FeedProblem_AccessDenied" xml:space="preserve"><value>Strona odmawia dostępu. Adres może wymagać nowego klucza osobistego.</value></data>
+  <data name="FeedProblem_NotFound" xml:space="preserve"><value>Pod tym adresem na stronie nic nie ma.</value></data>
+  <data name="FeedProblem_TooManyRequests" xml:space="preserve"><value>Strona prosi, by wrócić później.</value></data>
+  <data name="FeedProblem_ServerError" xml:space="preserve"><value>Strona ma teraz własny problem.</value></data>
+  <data name="FeedProblem_BadRedirect" xml:space="preserve"><value>Strona prowadzi do adresu, którego Wintor nie otwiera.</value></data>
+  <data name="FeedProblem_TooLarge" xml:space="preserve"><value>Strona wysłała więcej, niż Wintor przyjmuje.</value></data>
+  <data name="FeedProblem_NotAFeed" xml:space="preserve"><value>Pod tym adresem nie ma kanału, może to zwykła strona. Poszukaj na niej linku „RSS”.</value></data>
+  <data name="FeedProblem_NotATorrent" xml:space="preserve"><value>Link nie prowadzi do torrenta.</value></data>
+  <data name="FeedProblem_AddFailed" xml:space="preserve"><value>Nie udało się dodać torrenta.</value></data>
+  <data name="Feeds_NextTry" xml:space="preserve"><value>Następna próba: {0}.</value></data>
+  <data name="Feeds_Checking" xml:space="preserve"><value>Sprawdzanie…</value></data>
+  <data name="Feeds_Waiting" xml:space="preserve"><value>Czeka na sieć</value></data>
+  <data name="Feeds_NotChecked" xml:space="preserve"><value>Nie udało się sprawdzić</value></data>
+  <data name="Feeds_CheckedAt" xml:space="preserve"><value>Sprawdzono: {0}</value></data>
+  <data name="Feeds_NotYetChecked" xml:space="preserve"><value>Jeszcze nie sprawdzono</value></data>
+  <data name="Feeds_NoItems" xml:space="preserve"><value>W tym kanale nic teraz nie ma.</value></data>
+  <data name="Feeds_NoTorrent" xml:space="preserve"><value>Brak torrenta do pobrania</value></data>
+  <data name="Feeds_ItemAdded" xml:space="preserve"><value>Dodano</value></data>
+  <data name="Feeds_ItemWaiting" xml:space="preserve"><value>Oczekuje</value></data>
+  <data name="Feeds_ItemFailed" xml:space="preserve"><value>Nie dodano</value></data>
+  <data name="Feeds_DownloadOf" xml:space="preserve"><value>Pobierz {0}</value></data>
+  <data name="Feeds_MoreOf" xml:space="preserve"><value>Więcej: {0}</value></data>
+  <data name="Feeds_Add" xml:space="preserve"><value>Dodaj kanał</value></data>
+  <data name="Feeds_NewRule" xml:space="preserve"><value>Nowa reguła</value></data>
+  <data name="Feeds_CheckNow" xml:space="preserve"><value>Sprawdź teraz</value></data>
+  <data name="Feeds_Edit" xml:space="preserve"><value>Edytuj…</value></data>
+  <data name="Feeds_Remove" xml:space="preserve"><value>Usuń</value></data>
+  <data name="Feeds_RemoveTitle" xml:space="preserve"><value>Usunąć kanał?</value></data>
+  <data name="Feeds_RemoveText" xml:space="preserve"><value>„{0}” nie będzie już sprawdzany. Dodane z niego torrenty pozostaną.</value></data>
+  <data name="Feeds_RemoveRuleTitle" xml:space="preserve"><value>Usunąć regułę?</value></data>
+  <data name="Feeds_RemoveRuleText" xml:space="preserve"><value>„{0}” nie będzie już niczego pobierać. Dodane torrenty pozostaną.</value></data>
+  <data name="Feeds_Download" xml:space="preserve"><value>Pobierz</value></data>
+  <data name="Feeds_DownloadAgain" xml:space="preserve"><value>Pobierz ponownie</value></data>
+  <data name="Feeds_Similar" xml:space="preserve"><value>Pobieraj podobne automatycznie…</value></data>
+  <data name="Feeds_OpenPage" xml:space="preserve"><value>Otwórz stronę w przeglądarce</value></data>
+  <data name="Feeds_MoveUp" xml:space="preserve"><value>Przenieś w górę</value></data>
+  <data name="Feeds_MoveDown" xml:space="preserve"><value>Przenieś w dół</value></data>
+  <data name="Feeds_AllFeeds" xml:space="preserve"><value>Wszystkie kanały</value></data>
+  <data name="Feeds_RuleAnything" xml:space="preserve"><value>Wszystko nowe</value></data>
+  <data name="Feeds_RuleNoFeed" xml:space="preserve"><value>Brak kanału: został usunięty</value></data>
+  <data name="Feeds_RuleWithout" xml:space="preserve"><value>bez: {0}</value></data>
+  <data name="Feeds_RulePaused" xml:space="preserve"><value>dodawane jako wstrzymane</value></data>
+  <data name="Feeds_SaveFailed" xml:space="preserve"><value>Nie udało się zapisać zmiany. Sprawdź, czy na dysku jest miejsce.</value></data>
+  <data name="Feeds_LoadRestored" xml:space="preserve"><value>Zapisane kanały były uszkodzone, więc Wintor używa ostatniej kopii. Sprawdź, czy niczego nie brakuje.</value></data>
+  <data name="Feeds_LoadLost" xml:space="preserve"><value>Zapisane kanały były uszkodzone i nie udało się ich odzyskać. Dodaj je ponownie.</value></data>
+  <data name="Feeds_LoadUnavailable" xml:space="preserve"><value>Nie można teraz odczytać zapisanych kanałów. Uruchom Wintor ponownie, aby spróbować jeszcze raz.</value></data>
+  <data name="Feeds_AskTitle" xml:space="preserve"><value>Pobrać też to, co już jest?</value></data>
+  <data name="Feeds_AskText" xml:space="preserve"><value>Pozycje pasujące teraz do reguły: {0}. Pobrać je czy tylko te, które pojawią się później?</value></data>
+  <data name="Feeds_AskAll" xml:space="preserve"><value>Pobierz ({0})</value></data>
+  <data name="Feeds_AskOnlyNew" xml:space="preserve"><value>Tylko nowe</value></data>
 </root>

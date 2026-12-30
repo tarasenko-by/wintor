@@ -32,7 +32,13 @@ client:
 (`http://127.0.0.1:…`). It listens only on that local address, not on your network, and answers only the random link
 it gave the player.
 
-Wintor talks only to the peers, trackers and DHT nodes of the torrents you add. If you need your IP address hidden,
+If you add a **feed**, Wintor asks its site for news from time to time, and downloads `.torrent` files from the addresses
+the feed gives. Those sites see your IP address, as when you visit them. Requests go through the same network adapter or
+proxy as your torrents, and none are sent while it is not connected. Feeds, rules and what was already downloaded from
+them are stored only on your device. An address with your personal key is stored there as you entered it; Wintor never
+writes it to its log.
+
+Wintor talks only to the peers, trackers and DHT nodes of the torrents you add, and to the sites of the feeds you add. If you need your IP address hidden,
 use a VPN you trust; Wintor itself does not hide it. In Settings → Connection you can tie torrents to the VPN's
 network adapter: when it disconnects, torrents stop instead of using another network. There you can also send torrents
 through a SOCKS5 proxy: they stop when it does not answer. The proxy's operator sees which trackers and peers Wintor

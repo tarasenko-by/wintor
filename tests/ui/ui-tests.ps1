@@ -132,6 +132,37 @@ function Expand-Card {
 # ContentDialog buttons are template parts; their AutomationIds come from the template.
 function Close-Dialog { Invoke-Ui @('invoke', 'CloseButton'); Invoke-Ui @('wait-for', 'CloseButton', '--gone', '-t', '3000') }
 
+# Every control an app user can operate must be found by the tests.
+function Assert-AutomationIds {
+    # The table changes every second; an element that goes while the tree is read fails the whole read. Right after
+    # the page changed the tree can also come back empty.
+    foreach ($attempt in 1..3) {
+        try {
+            $inspection = Invoke-Ui @('inspect', '--interactive', '--json') -Window $hwnd | ConvertFrom-Json
+            if (@($inspection.windows | ForEach-Object { $_.elements }).Count) { break }
+            Start-Sleep -Milliseconds 500
+        }
+        catch { if ($attempt -eq 3 -or "$_" -notmatch 'stale') { throw } }
+    }
+    function Get-Elements($nodes) {
+        foreach ($node in $nodes) {
+            if ($null -ne $node) { $node; Get-Elements $node.children }
+        }
+    }
+    $allElements = @(Get-Elements @($inspection.windows | ForEach-Object { $_.elements }))
+    if (-not $allElements.Count) { throw 'Inspection returned no elements; not an accessibility PASS.' }
+    $appElements = @($allElements | Where-Object {
+        $_.type -match 'Button|TextBox|ComboBox|CheckBox|ToggleSwitch|TabItem|Edit' -and
+        $_.name -notmatch 'Minimize|Maximize|Close|System' -and
+        $_.className -notmatch 'PickerHost|#32770|CabinetWClass'
+    })
+    if (-not $appElements.Count) { throw 'No app controls were audited; adjust selectors rather than passing.' }
+    $missingId = @($appElements | Where-Object { -not $_.automationId })
+    if ($missingId.Count) {
+        throw "Missing AutomationIds: $(($missingId | ForEach-Object { "$($_.type) '$($_.name)'" }) -join ', ')"
+    }
+}
+
 try {
     $ArtifactDirectory = [IO.Path]::GetFullPath($ArtifactDirectory)
     New-Item -ItemType Directory -Force -Path $ArtifactDirectory | Out-Null
@@ -615,35 +646,101 @@ try {
         Invoke-Ui @('wait-for', 'AddMagnetButton', '-t', '3000')
     }
 
+    # --- Feeds ---------------------------------------------------------------------------
+    Test-UI 'Feeds page opens' {
+        Invoke-Ui @('invoke', 'NavFeeds') -Window $hwnd | Out-Null
+        # The list of feeds, or what feeds are and how to add the first one.
+        try { Invoke-Ui @('wait-for', 'FeedsList', '-t', '4000') -Window $hwnd | Out-Null }
+        catch { Invoke-Ui @('wait-for', 'FeedsEmptyAdd', '-t', '1000') -Window $hwnd | Out-Null }
+        Save-Screenshot '10-feeds.png'
+    }
+    if ($Demo) {
+        # DemoFeeds answers these addresses without a network: page.html is no feed, moved.xml is one only the first time.
+        function Get-Tree([string]$Id, [int]$Depth = 4) { "$(Invoke-Ui @('inspect', $Id, '--depth', "$Depth") -Window $hwnd)" }
+        function Wait-Tree([string]$Id, [string]$Pattern) {
+            foreach ($i in 1..12) {
+                $tree = Get-Tree $Id
+                if ($tree -match $Pattern) { return }
+                Start-Sleep -Milliseconds 300
+            }
+            throw "'$Pattern' did not appear in $Id`: $tree"
+        }
+        Test-UI 'A wrong feed address is explained in the dialog, without the address' {
+            Invoke-Ui @('invoke', 'FeedsAdd') -Window $hwnd | Out-Null
+            Invoke-Ui @('wait-for', 'FeedAddressBox', '-t', '3000') -Window $hwnd | Out-Null
+            foreach ($case in @(
+                @('magnet:?xt=urn:btih:0', 'not a web address'),
+                @('feeds.example.org/page.html?passkey=SECRET', 'no feed at this address'),
+                @('https://feeds.example.org/none.xml', 'nothing at this address'))) {
+                Invoke-Ui @('set-value', 'FeedAddressBox', $case[0]) -Window $hwnd | Out-Null
+                Invoke-Ui @('invoke', 'PrimaryButton') -Window $hwnd | Out-Null
+                Wait-Tree 'FeedDialogError' $case[1]
+                if ((Get-Tree 'FeedDialogError') -match 'SECRET') { throw 'The message shows the key in the address.' }
+            }
+            Close-Dialog
+        }
+        Test-UI 'A feed is added, its failure is shown, it is renamed and removed; the others stay' {
+            Invoke-Ui @('invoke', 'FeedsAdd') -Window $hwnd | Out-Null
+            Invoke-Ui @('wait-for', 'FeedAddressBox', '-t', '3000') -Window $hwnd | Out-Null
+            Invoke-Ui @('set-value', 'FeedAddressBox', 'https://feeds.example.org/moved.xml') -Window $hwnd | Out-Null
+            Invoke-Ui @('invoke', 'PrimaryButton') -Window $hwnd | Out-Null
+            Wait-Tree 'FeedsList' 'Moved feed'
+            Invoke-Ui @('invoke', 'FeedCheck') -Window $hwnd | Out-Null
+            Invoke-Ui @('wait-for', 'FeedProblemBar', '-t', '3000') -Window $hwnd | Out-Null
+            Wait-Tree 'FeedItems' 'Big Buck Bunny'
+            Save-Screenshot '11-feed-problem.png'
+
+            $menu = Open-Popup @('invoke', 'FeedMore')
+            Invoke-Ui @('invoke', 'Feeds_Edit') -Window $menu | Out-Null
+            Invoke-Ui @('wait-for', 'FeedNameBox', '-t', '3000') -Window $hwnd | Out-Null
+            Invoke-Ui @('set-value', 'FeedNameBox', 'Renamed feed') -Window $hwnd | Out-Null
+            Invoke-Ui @('invoke', 'PrimaryButton') -Window $hwnd | Out-Null
+            Wait-Tree 'FeedsList' 'Renamed feed'
+
+            $menu = Open-Popup @('invoke', 'FeedMore')
+            Invoke-Ui @('invoke', 'Feeds_Remove') -Window $menu | Out-Null
+            Invoke-Ui @('wait-for', 'PrimaryButton', '-t', '3000') -Window $hwnd | Out-Null
+            Invoke-Ui @('invoke', 'PrimaryButton') -Window $hwnd | Out-Null
+            Start-Sleep -Milliseconds 800
+            $tree = Get-Tree 'FeedsList'
+            if ($tree -match 'Renamed feed' -or $tree -notmatch 'Linux releases') { throw "After removing: $tree" }
+        }
+        Test-UI 'An item is downloaded by hand and says so' {
+            Invoke-Ui @('invoke', @(Get-Slugs 'FeedsList' 'ListItem')[0]) -Window $hwnd | Out-Null
+            Wait-Tree 'FeedItems' 'Debian'
+            $before = ([regex]::Matches((Get-Tree 'FeedItems' 5), '"Added"')).Count
+            Invoke-Ui @('invoke', 'FeedItemDownload') -Window $hwnd | Out-Null
+            Start-Sleep -Milliseconds 1000
+            $after = ([regex]::Matches((Get-Tree 'FeedItems' 5), '"Added"')).Count
+            if ($after -ne $before + 1) { throw "Added items: $before before, $after after." }
+        }
+        Test-UI 'A rule shows what fits while it is written, and asks before it downloads what is there' {
+            Invoke-Ui @('invoke', 'FeedsRulesTab') -Window $hwnd | Out-Null
+            Invoke-Ui @('wait-for', 'FeedsRuleList', '-t', '3000') -Window $hwnd | Out-Null
+            Invoke-Ui @('invoke', 'FeedsAdd') -Window $hwnd | Out-Null
+            Invoke-Ui @('wait-for', 'FeedRuleContains', '-t', '3000') -Window $hwnd | Out-Null
+            Invoke-Ui @('set-value', 'FeedRuleContains', 'zz-nothing') -Window $hwnd | Out-Null
+            Wait-Tree 'FeedRulePreviewSummary' 'Nothing in the feeds fits'
+            Invoke-Ui @('set-value', 'FeedRuleContains', 'mint') -Window $hwnd | Out-Null
+            Wait-Tree 'FeedRulePreviewSummary' 'Fits now: 1 of 8'
+            Save-Screenshot '12-feed-rule.png'
+            Invoke-Ui @('invoke', 'PrimaryButton') -Window $hwnd | Out-Null
+            Invoke-Ui @('wait-for', 'SecondaryButton', '-t', '3000') -Window $hwnd | Out-Null
+            Wait-Tree 'FeedAskDialog' 'Linux Mint'
+            Invoke-Ui @('invoke', 'SecondaryButton') -Window $hwnd | Out-Null
+            Wait-Tree 'FeedsRuleList' '"mint'
+            Invoke-Ui @('invoke', 'FeedsTab') -Window $hwnd | Out-Null
+            Start-Sleep -Milliseconds 500
+            if ((Get-Tree 'FeedItems' 2) -match 'Linux Mint[^"]*, Added') { throw 'It was downloaded without consent.' }
+        }
+    }
+
     # --- Accessibility -------------------------------------------------------------------
+    Test-UI 'Controls of the feeds page have AutomationIds' { Assert-AutomationIds }
     Test-UI 'App controls have AutomationIds' {
-        # The table changes every second; an element that goes while the tree is read fails the whole read. Right after
-        # the page changed the tree can also come back empty.
-        foreach ($attempt in 1..3) {
-            try {
-                $inspection = Invoke-Ui @('inspect', '--interactive', '--json') -Window $hwnd | ConvertFrom-Json
-                if (@($inspection.windows | ForEach-Object { $_.elements }).Count) { break }
-                Start-Sleep -Milliseconds 500
-            }
-            catch { if ($attempt -eq 3 -or "$_" -notmatch 'stale') { throw } }
-        }
-        function Get-Elements($nodes) {
-            foreach ($node in $nodes) {
-                if ($null -ne $node) { $node; Get-Elements $node.children }
-            }
-        }
-        $allElements = @(Get-Elements @($inspection.windows | ForEach-Object { $_.elements }))
-        if (-not $allElements.Count) { throw 'Inspection returned no elements; not an accessibility PASS.' }
-        $appElements = @($allElements | Where-Object {
-            $_.type -match 'Button|TextBox|ComboBox|CheckBox|ToggleSwitch|TabItem|Edit' -and
-            $_.name -notmatch 'Minimize|Maximize|Close|System' -and
-            $_.className -notmatch 'PickerHost|#32770|CabinetWClass'
-        })
-        if (-not $appElements.Count) { throw 'No app controls were audited; adjust selectors rather than passing.' }
-        $missingId = @($appElements | Where-Object { -not $_.automationId })
-        if ($missingId.Count) {
-            throw "Missing AutomationIds: $(($missingId | ForEach-Object { "$($_.type) '$($_.name)'" }) -join ', ')"
-        }
+        Invoke-Ui @('invoke', 'NavTorrents') -Window $hwnd | Out-Null
+        Invoke-Ui @('wait-for', 'AddMagnetButton', '-t', '3000') -Window $hwnd | Out-Null
+        Assert-AutomationIds
     }
 } catch {
     $results.Add(@{ name = 'Target setup / test execution'; status = 'FAIL'; detail = "$_" })

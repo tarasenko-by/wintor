@@ -5,6 +5,17 @@ while testing; tick them off after a look by hand. Newest on top.
 
 ## Open
 
+- [ ] **Feeds** — with a real feed of legal torrents (for example https://distrowatch.com/news/torrents.xml): a rule that
+      fits a few items, "Only new ones"; leave Wintor in the notification area for a day. New items arrive by themselves
+      with one notification per batch, a click on it opens Wintor. Restart, sleep and wake the PC: nothing comes twice.
+      Remove a torrent that a rule added: it does not come back.
+- [ ] **Feeds through a VPN or proxy** — disconnect the VPN: the feed says it waits for the network and Resource Monitor
+      shows no request to its site; connect it: the feed is checked within a minute.
+- [ ] **Feeds, how they look and sound** — high contrast, 200 % text size, and Narrator: feeds, items and rules are read
+      with their state once, a feed's error is announced, and the "what fits now" line of a rule is not read at every key.
+- [ ] **Feed texts in ten machine-translated languages** — the empty page, the rule dialog and the question about items
+      that are already there make sense to a native speaker.
+
 - [ ] **Torrents only through a VPN** — on a PC with a real VPN, with a legal torrent downloading. Settings → Connection →
       Network adapter: the VPN is in the list under the name Windows shows. Choose it: the torrent goes on within a minute.
       Disconnect the VPN: speeds drop to zero within seconds, the row says "Waiting for network…", the warning above every

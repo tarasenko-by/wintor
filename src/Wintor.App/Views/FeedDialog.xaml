@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog
+    x:Class="Wintor.App.Views.FeedDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    AutomationProperties.AutomationId="FeedDialog"
+    Closed="Dialog_Closed"
+    DefaultButton="Primary"
+    PrimaryButtonClick="Primary_Click"
+    Style="{StaticResource DefaultContentDialogStyle}">
+
+    <StackPanel MinWidth="440" Spacing="16">
+        <TextBox
+            x:Name="NameBox"
+            x:Uid="FeedNameBox"
+            AutomationProperties.AutomationId="FeedNameBox"
+            TextChanged="Box_TextChanged"
+            Visibility="Collapsed" />
+        <StackPanel Spacing="6">
+            <TextBox
+                x:Name="AddressBox"
+                x:Uid="FeedAddressBox"
+                AutomationProperties.AutomationId="FeedAddressBox"
+                InputScope="Url"
+                IsSpellCheckEnabled="False"
+                PlaceholderText="https://example.org/feed.xml"
+                TextChanged="Box_TextChanged" />
+            <TextBlock
+                x:Uid="FeedAddressHint"
+                Style="{StaticResource SecondaryCaptionStyle}"
+                TextWrapping="Wrap" />
+        </StackPanel>
+        <ComboBox
+            x:Name="IntervalBox"
+            x:Uid="FeedIntervalBox"
+            HorizontalAlignment="Stretch"
+            AutomationProperties.AutomationId="FeedIntervalBox"
+            Visibility="Collapsed" />
+        <StackPanel
+            x:Name="Progress"
+            Orientation="Horizontal"
+            Spacing="8"
+            Visibility="Collapsed">
+            <ProgressRing Width="16" Height="16" />
+            <TextBlock x:Uid="FeedDialogChecking" AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+        <InfoBar
+            x:Name="ErrorBar"
+            AutomationProperties.AutomationId="FeedDialogError"
+            IsClosable="False"
+            Severity="Error" />
+    </StackPanel>
+</ContentDialog>

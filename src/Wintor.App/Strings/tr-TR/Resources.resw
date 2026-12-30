@@ -517,4 +517,139 @@
   <data name="Menu_CheckFiles" xml:space="preserve"><value>Dosyaları denetle</value></data>
   <data name="Menu_StopChecking" xml:space="preserve"><value>Dosya denetimini durdur</value></data>
   <data name="Status_CheckWaiting" xml:space="preserve"><value>Dosya denetimi bekleniyor</value></data>
+  <data name="NavFeedsItem.Content" xml:space="preserve"><value>Akışlar</value></data>
+  <data name="Search_Feeds" xml:space="preserve"><value>Akışlarda ara</value></data>
+  <data name="Notification_FromFeeds" xml:space="preserve"><value>Akışlarından eklenen: {0}</value></data>
+  <data name="FeedsTab.Text" xml:space="preserve"><value>Akışlar</value></data>
+  <data name="FeedsRulesTab.Text" xml:space="preserve"><value>Otomatik indirmeler</value></data>
+  <data name="FeedsCheckAll.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Tüm akışları şimdi denetle</value></data>
+  <data name="FeedsCheckAll.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Tüm akışları şimdi denetle</value></data>
+  <data name="FeedCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Şimdi denetle</value></data>
+  <data name="FeedCheck.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Şimdi denetle</value></data>
+  <data name="FeedMore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Daha fazla</value></data>
+  <data name="FeedMore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Daha fazla</value></data>
+  <data name="FeedItemDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>İndir</value></data>
+  <data name="FeedsList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Akışlar</value></data>
+  <data name="FeedItems.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Bu akıştaki öğeler</value></data>
+  <data name="FeedsRuleList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kurallar</value></data>
+  <data name="FeedsNothingFound.Text" xml:space="preserve"><value>Bu akışta aramanla eşleşen bir şey yok.</value></data>
+  <data name="FeedsEmptyTitle.Text" xml:space="preserve"><value>Torrent yayımlayan siteleri takip et</value></data>
+  <data name="FeedsEmptyHint.Text" xml:space="preserve"><value>Birçok sitenin bir akışı vardır: RSS de denen, yeniliklerin listesi. Sitede “RSS” bağlantısını bul, adresini kopyala ve buraya ekle. Yeni öğeler kendiliğinden görünür, Wintor da seçtiklerini indirebilir.</value></data>
+  <data name="FeedsEmptyAdd.Content" xml:space="preserve"><value>Akış ekle</value></data>
+  <data name="FeedProblemBar.Title" xml:space="preserve"><value>Bu akış denetlenemedi</value></data>
+  <data name="FeedWaitingBar.Title" xml:space="preserve"><value>Ağ bekleniyor</value></data>
+  <data name="FeedsRuleOrder.Text" xml:space="preserve"><value>Birden çok kural uyarsa listedeki ilk kural geçerli olur.</value></data>
+  <data name="FeedsRulesEmptyTitle.Text" xml:space="preserve"><value>Yenileri Wintor indirsin</value></data>
+  <data name="FeedsRulesEmptyHint.Text" xml:space="preserve"><value>Aradığın sözcüklerle bir kural oluştur, örneğin “ubuntu desktop”. Bir akışta bu sözcükleri içeren bir öğe çıkınca Wintor onu kendiliğinden indirir.</value></data>
+  <data name="FeedNameBox.Header" xml:space="preserve"><value>Ad</value></data>
+  <data name="FeedAddressBox.Header" xml:space="preserve"><value>Akışın adresi</value></data>
+  <data name="FeedAddressHint.Text" xml:space="preserve"><value>Sitede “RSS” ya da “Feed” adlı bir bağlantı ara. Adres kişisel anahtarını içeriyorsa Wintor onu yalnızca burada gösterir.</value></data>
+  <data name="FeedIntervalBox.Header" xml:space="preserve"><value>Yeni öğeleri denetle</value></data>
+  <data name="FeedDialogChecking.Text" xml:space="preserve"><value>Adres denetleniyor…</value></data>
+  <data name="FeedDialog_AddTitle" xml:space="preserve"><value>Akış ekle</value></data>
+  <data name="FeedDialog_EditTitle" xml:space="preserve"><value>Akışı düzenle</value></data>
+  <data name="FeedDialog_Add" xml:space="preserve"><value>Ekle</value></data>
+  <data name="FeedDialog_Save" xml:space="preserve"><value>Kaydet</value></data>
+  <data name="FeedDialog_NotAnAddress" xml:space="preserve"><value>Bu bir web adresi değil. https:// ya da http:// ile başlamalı.</value></data>
+  <data name="FeedInterval_Auto" xml:space="preserve"><value>Otomatik</value></data>
+  <data name="FeedInterval_10" xml:space="preserve"><value>10 dakikada bir</value></data>
+  <data name="FeedInterval_30" xml:space="preserve"><value>30 dakikada bir</value></data>
+  <data name="FeedInterval_60" xml:space="preserve"><value>Saatte bir</value></data>
+  <data name="FeedInterval_180" xml:space="preserve"><value>3 saatte bir</value></data>
+  <data name="FeedInterval_360" xml:space="preserve"><value>6 saatte bir</value></data>
+  <data name="FeedInterval_720" xml:space="preserve"><value>12 saatte bir</value></data>
+  <data name="FeedInterval_1440" xml:space="preserve"><value>Günde bir</value></data>
+  <data name="FeedRuleContains.Header" xml:space="preserve"><value>Adda bulunması gereken sözcükler</value></data>
+  <data name="FeedRuleContains.PlaceholderText" xml:space="preserve"><value>Örneğin: ubuntu desktop</value></data>
+  <data name="FeedRuleExcludes.Header" xml:space="preserve"><value>Bulunmaması gereken sözcükler</value></data>
+  <data name="FeedRuleExcludes.PlaceholderText" xml:space="preserve"><value>Örneğin: beta</value></data>
+  <data name="FeedRulePatternError.Text" xml:space="preserve"><value>Düzenli ifadede bir hata var.</value></data>
+  <data name="FeedRuleFeed.Header" xml:space="preserve"><value>Şurada ara</value></data>
+  <data name="FeedRuleFeed.PlaceholderText" xml:space="preserve"><value>Akış seç</value></data>
+  <data name="FeedRulePreview.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Kuralın şu anda buldukları</value></data>
+  <data name="FeedRuleDefaultFolder.Content" xml:space="preserve"><value>Varsayılanı kullan</value></data>
+  <data name="FeedRuleLabel.Header" xml:space="preserve"><value>Etiket</value></data>
+  <data name="FeedRuleLabel.PlaceholderText" xml:space="preserve"><value>Etiket yok</value></data>
+  <data name="FeedRulePaused.Content" xml:space="preserve"><value>Duraklatılmış ekle, kendim başlatırım</value></data>
+  <data name="FeedRuleMore.Header" xml:space="preserve"><value>Diğer seçenekler</value></data>
+  <data name="FeedRuleName.Header" xml:space="preserve"><value>Kuralın adı</value></data>
+  <data name="FeedRuleMinSize.Header" xml:space="preserve"><value>En az, GB</value></data>
+  <data name="FeedRuleMaxSize.Header" xml:space="preserve"><value>En çok, GB</value></data>
+  <data name="FeedRuleOncePerEpisode.Content" xml:space="preserve"><value>Bir dizinin her bölümü yalnızca bir kez</value></data>
+  <data name="FeedRuleProper.Content" xml:space="preserve"><value>Bölümü düzeltilmiş sürümle değiştir (PROPER, REPACK)</value></data>
+  <data name="FeedRuleRegex.Content" xml:space="preserve"><value>Sözcükler düzenli ifadelerdir</value></data>
+  <data name="FeedRule_NewTitle" xml:space="preserve"><value>Yenileri otomatik indir</value></data>
+  <data name="FeedRule_EditTitle" xml:space="preserve"><value>Kuralı düzenle</value></data>
+  <data name="FeedRule_Create" xml:space="preserve"><value>Oluştur</value></data>
+  <data name="FeedRule_ChooseFeed" xml:space="preserve"><value>Kuralın ne bulduğunu görmek için bir akış seç.</value></data>
+  <data name="FeedRule_PreviewNoItems" xml:space="preserve"><value>Kuralı deneyecek öğe henüz yok.</value></data>
+  <data name="FeedRule_PreviewNone" xml:space="preserve"><value>Şu anda uyan bir şey yok. Yeni öğeler de denetlenecek.</value></data>
+  <data name="FeedRule_Preview" xml:space="preserve"><value>Şu anda uyan: {0} / {1}</value></data>
+  <data name="FeedMatch_Matches" xml:space="preserve"><value>indirilecek</value></data>
+  <data name="FeedMatch_MissingWord" xml:space="preserve"><value>Başka sözcükler</value></data>
+  <data name="FeedMatch_HasExcludedWord" xml:space="preserve"><value>Dışlanan sözcük</value></data>
+  <data name="FeedMatch_TooSmall" xml:space="preserve"><value>Çok küçük</value></data>
+  <data name="FeedMatch_TooLarge" xml:space="preserve"><value>Çok büyük</value></data>
+  <data name="FeedMatch_SizeUnknown" xml:space="preserve"><value>Boyut bilinmiyor</value></data>
+  <data name="FeedMatch_NothingToDownload" xml:space="preserve"><value>Torrent yok</value></data>
+  <data name="FeedMatch_InvalidPattern" xml:space="preserve"><value>İfadede hata</value></data>
+  <data name="FeedMatch_PatternTooSlow" xml:space="preserve"><value>İfade çok yavaş</value></data>
+  <data name="FeedMatch_AlreadyAdded" xml:space="preserve"><value>Zaten eklendi</value></data>
+  <data name="FeedMatch_EpisodeAlreadyAdded" xml:space="preserve"><value>Bölüm zaten eklendi</value></data>
+  <data name="FeedMatch_SameTorrent" xml:space="preserve"><value>Aynı torrent</value></data>
+  <data name="FeedMatch_TakenByAnotherRule" xml:space="preserve"><value>Başka kural alıyor</value></data>
+  <data name="FeedProblem_NetworkClosed" xml:space="preserve"><value>Torrentler için seçilen ağ (VPN ya da vekil sunucu) bağlı değil. Geri geldiğinde akışlar kendiliğinden sürer.</value></data>
+  <data name="FeedProblem_Unreachable" xml:space="preserve"><value>Site yanıt vermiyor. Adresi ve internet bağlantını denetle.</value></data>
+  <data name="FeedProblem_InsecureConnection" xml:space="preserve"><value>Güvenli bağlantı kurulamıyor: sitenin sertifikası geçerli değil.</value></data>
+  <data name="FeedProblem_Timeout" xml:space="preserve"><value>Site çok geç yanıt veriyor.</value></data>
+  <data name="FeedProblem_AccessDenied" xml:space="preserve"><value>Site erişimi reddediyor. Adres yeni bir kişisel anahtar gerektiriyor olabilir.</value></data>
+  <data name="FeedProblem_NotFound" xml:space="preserve"><value>Sitede bu adreste bir şey yok.</value></data>
+  <data name="FeedProblem_TooManyRequests" xml:space="preserve"><value>Site, Wintor’dan daha sonra gelmesini istiyor.</value></data>
+  <data name="FeedProblem_ServerError" xml:space="preserve"><value>Sitenin şu anda kendi sorunu var.</value></data>
+  <data name="FeedProblem_BadRedirect" xml:space="preserve"><value>Site, Wintor’un açmadığı bir adrese yönlendiriyor.</value></data>
+  <data name="FeedProblem_TooLarge" xml:space="preserve"><value>Site, Wintor’un kabul ettiğinden fazlasını gönderdi.</value></data>
+  <data name="FeedProblem_NotAFeed" xml:space="preserve"><value>Bu adreste bir akış yok, belki sıradan bir sayfa. İçinde “RSS” bağlantısını ara.</value></data>
+  <data name="FeedProblem_NotATorrent" xml:space="preserve"><value>Bağlantı bir torrente gitmiyor.</value></data>
+  <data name="FeedProblem_AddFailed" xml:space="preserve"><value>Torrent eklenemedi.</value></data>
+  <data name="Feeds_NextTry" xml:space="preserve"><value>Sonraki deneme: {0}.</value></data>
+  <data name="Feeds_Checking" xml:space="preserve"><value>Denetleniyor…</value></data>
+  <data name="Feeds_Waiting" xml:space="preserve"><value>Ağı bekliyor</value></data>
+  <data name="Feeds_NotChecked" xml:space="preserve"><value>Denetlenemedi</value></data>
+  <data name="Feeds_CheckedAt" xml:space="preserve"><value>Denetlendi: {0}</value></data>
+  <data name="Feeds_NotYetChecked" xml:space="preserve"><value>Henüz denetlenmedi</value></data>
+  <data name="Feeds_NoItems" xml:space="preserve"><value>Bu akışta şu anda bir şey yok.</value></data>
+  <data name="Feeds_NoTorrent" xml:space="preserve"><value>İndirilecek torrent yok</value></data>
+  <data name="Feeds_ItemAdded" xml:space="preserve"><value>Eklendi</value></data>
+  <data name="Feeds_ItemWaiting" xml:space="preserve"><value>Bekliyor</value></data>
+  <data name="Feeds_ItemFailed" xml:space="preserve"><value>Eklenmedi</value></data>
+  <data name="Feeds_DownloadOf" xml:space="preserve"><value>İndir: {0}</value></data>
+  <data name="Feeds_MoreOf" xml:space="preserve"><value>Daha fazla: {0}</value></data>
+  <data name="Feeds_Add" xml:space="preserve"><value>Akış ekle</value></data>
+  <data name="Feeds_NewRule" xml:space="preserve"><value>Yeni kural</value></data>
+  <data name="Feeds_CheckNow" xml:space="preserve"><value>Şimdi denetle</value></data>
+  <data name="Feeds_Edit" xml:space="preserve"><value>Düzenle…</value></data>
+  <data name="Feeds_Remove" xml:space="preserve"><value>Kaldır</value></data>
+  <data name="Feeds_RemoveTitle" xml:space="preserve"><value>Akış kaldırılsın mı?</value></data>
+  <data name="Feeds_RemoveText" xml:space="preserve"><value>“{0}” artık denetlenmeyecek. Ondan eklenen torrentler kalır.</value></data>
+  <data name="Feeds_RemoveRuleTitle" xml:space="preserve"><value>Kural kaldırılsın mı?</value></data>
+  <data name="Feeds_RemoveRuleText" xml:space="preserve"><value>“{0}” artık bir şey indirmeyecek. Eklenen torrentler kalır.</value></data>
+  <data name="Feeds_Download" xml:space="preserve"><value>İndir</value></data>
+  <data name="Feeds_DownloadAgain" xml:space="preserve"><value>Yeniden indir</value></data>
+  <data name="Feeds_Similar" xml:space="preserve"><value>Benzerlerini otomatik indir…</value></data>
+  <data name="Feeds_OpenPage" xml:space="preserve"><value>Sayfayı tarayıcıda aç</value></data>
+  <data name="Feeds_MoveUp" xml:space="preserve"><value>Yukarı taşı</value></data>
+  <data name="Feeds_MoveDown" xml:space="preserve"><value>Aşağı taşı</value></data>
+  <data name="Feeds_AllFeeds" xml:space="preserve"><value>Tüm akışlar</value></data>
+  <data name="Feeds_RuleAnything" xml:space="preserve"><value>Yeni olan her şey</value></data>
+  <data name="Feeds_RuleNoFeed" xml:space="preserve"><value>Akış yok: kaldırıldı</value></data>
+  <data name="Feeds_RuleWithout" xml:space="preserve"><value>hariç: {0}</value></data>
+  <data name="Feeds_RulePaused" xml:space="preserve"><value>duraklatılmış eklenir</value></data>
+  <data name="Feeds_SaveFailed" xml:space="preserve"><value>Değişiklik kaydedilemedi. Diskte boş yer olduğunu denetle.</value></data>
+  <data name="Feeds_LoadRestored" xml:space="preserve"><value>Kayıtlı akışlar hasarlıydı, Wintor son kopyayı kullanıyor. Eksik olup olmadığını denetle.</value></data>
+  <data name="Feeds_LoadLost" xml:space="preserve"><value>Kayıtlı akışlar hasarlıydı ve geri yüklenemedi. Lütfen yeniden ekle.</value></data>
+  <data name="Feeds_LoadUnavailable" xml:space="preserve"><value>Kayıtlı akışlar şu anda okunamıyor. Yeniden denemek için Wintor’u yeniden başlat.</value></data>
+  <data name="Feeds_AskTitle" xml:space="preserve"><value>Zaten orada olanlar da indirilsin mi?</value></data>
+  <data name="Feeds_AskText" xml:space="preserve"><value>Şu anda kurala uyan öğeler: {0}. Bunlar mı indirilsin, yoksa yalnızca sonradan gelenler mi?</value></data>
+  <data name="Feeds_AskAll" xml:space="preserve"><value>İndir ({0})</value></data>
+  <data name="Feeds_AskOnlyNew" xml:space="preserve"><value>Yalnızca yeniler</value></data>
 </root>

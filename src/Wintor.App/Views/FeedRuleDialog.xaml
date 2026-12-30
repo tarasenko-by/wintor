@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog
+    x:Class="Wintor.App.Views.FeedRuleDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:icons="using:Wintor.App.Icons"
+    xmlns:local="using:Wintor.App.Views"
+    AutomationProperties.AutomationId="FeedRuleDialog"
+    Closed="Dialog_Closed"
+    DefaultButton="Primary"
+    Style="{StaticResource DefaultContentDialogStyle}">
+
+    <!--  The scroll bar runs beside the boxes, in the dialog's own margin, not over them.  -->
+    <ScrollViewer Margin="0,0,-16,0">
+        <StackPanel
+            MinWidth="440"
+            Padding="0,0,16,0"
+            Spacing="16">
+            <TextBox
+                x:Name="ContainsBox"
+                x:Uid="FeedRuleContains"
+                AutomationProperties.AutomationId="FeedRuleContains"
+                TextChanged="Text_Changed" />
+            <TextBox
+                x:Name="ExcludesBox"
+                x:Uid="FeedRuleExcludes"
+                AutomationProperties.AutomationId="FeedRuleExcludes"
+                TextChanged="Text_Changed" />
+            <TextBlock
+                x:Name="PatternError"
+                x:Uid="FeedRulePatternError"
+                AutomationProperties.AutomationId="FeedRulePatternError"
+                AutomationProperties.LiveSetting="Polite"
+                Foreground="{ThemeResource SystemFillColorCriticalBrush}"
+                Style="{StaticResource CaptionTextBlockStyle}"
+                TextWrapping="Wrap"
+                Visibility="Collapsed" />
+            <ComboBox
+                x:Name="FeedBox"
+                x:Uid="FeedRuleFeed"
+                HorizontalAlignment="Stretch"
+                AutomationProperties.AutomationId="FeedRuleFeed"
+                SelectionChanged="Feed_Changed" />
+
+            <!--  What the rule does with the items there are now  -->
+            <StackPanel Spacing="6">
+                <TextBlock
+                    x:Name="PreviewSummary"
+                    AutomationProperties.AutomationId="FeedRulePreviewSummary"
+                    AutomationProperties.LiveSetting="Polite"
+                    TextWrapping="Wrap" />
+                <ListView
+                    x:Name="PreviewList"
+                    x:Uid="FeedRulePreview"
+                    MaxHeight="184"
+                    AutomationProperties.AutomationId="FeedRulePreview"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource ControlCornerRadius}"
+                    SelectionMode="None">
+                    <ListView.ItemContainerStyle>
+                        <Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            <Setter Property="MinHeight" Value="32" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="local:FeedPreviewRow">
+                            <Grid
+                                AutomationProperties.Name="{x:Bind FullText, Mode=OneTime}"
+                                ColumnSpacing="8"
+                                Opacity="{x:Bind Opacity, Mode=OneTime}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="16" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <ContentPresenter
+                                    VerticalAlignment="Center"
+                                    AutomationProperties.AccessibilityView="Raw"
+                                    Content="{icons:Huge Kind=Download01}"
+                                    Visibility="{x:Bind Matches, Mode=OneTime}" />
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    Text="{x:Bind Title, Mode=OneTime}"
+                                    TextTrimming="CharacterEllipsis"
+                                    ToolTipService.ToolTip="{x:Bind Title, Mode=OneTime}" />
+                                <TextBlock
+                                    Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    Style="{StaticResource SecondaryCaptionStyle}"
+                                    Text="{x:Bind Reason, Mode=OneTime}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackPanel>
+
+            <StackPanel Spacing="6">
+                <TextBlock x:Uid="AddDialogFolderHeader" Style="{StaticResource BodyTextBlockStyle}" />
+                <Grid ColumnSpacing="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Border
+                        Padding="10,6"
+                        Background="{ThemeResource ControlAltFillColorTertiaryBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="{StaticResource ControlCornerRadius}">
+                        <TextBlock
+                            x:Name="FolderText"
+                            VerticalAlignment="Center"
+                            AutomationProperties.AutomationId="FeedRuleFolder"
+                            TextTrimming="CharacterEllipsis" />
+                    </Border>
+                    <Button
+                        x:Name="DefaultFolderButton"
+                        x:Uid="FeedRuleDefaultFolder"
+                        Grid.Column="1"
+                        AutomationProperties.AutomationId="FeedRuleDefaultFolder"
+                        Click="DefaultFolder_Click" />
+                    <Button
+                        x:Uid="AddDialogChangeFolder"
+                        Grid.Column="2"
+                        AutomationProperties.AutomationId="FeedRuleChangeFolder"
+                        Click="ChangeFolder_Click" />
+                </Grid>
+            </StackPanel>
+
+            <ComboBox
+                x:Name="LabelBox"
+                x:Uid="FeedRuleLabel"
+                HorizontalAlignment="Stretch"
+                AutomationProperties.AutomationId="FeedRuleLabel"
+                IsEditable="True" />
+            <CheckBox
+                x:Name="PausedBox"
+                x:Uid="FeedRulePaused"
+                AutomationProperties.AutomationId="FeedRulePaused" />
+
+            <Expander
+                x:Uid="FeedRuleMore"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                AutomationProperties.AutomationId="FeedRuleOptions">
+                <StackPanel Spacing="12">
+                    <TextBox
+                        x:Name="NameBox"
+                        x:Uid="FeedRuleName"
+                        AutomationProperties.AutomationId="FeedRuleName" />
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <NumberBox
+                            x:Name="MinSizeBox"
+                            x:Uid="FeedRuleMinSize"
+                            AutomationProperties.AutomationId="FeedRuleMinSize"
+                            Minimum="0"
+                            ValueChanged="Size_Changed" />
+                        <NumberBox
+                            x:Name="MaxSizeBox"
+                            x:Uid="FeedRuleMaxSize"
+                            Grid.Column="1"
+                            AutomationProperties.AutomationId="FeedRuleMaxSize"
+                            Minimum="0"
+                            ValueChanged="Size_Changed" />
+                    </Grid>
+                    <CheckBox
+                        x:Name="EpisodeBox"
+                        x:Uid="FeedRuleOncePerEpisode"
+                        AutomationProperties.AutomationId="FeedRuleOncePerEpisode"
+                        Click="Option_Click" />
+                    <CheckBox
+                        x:Name="ProperBox"
+                        x:Uid="FeedRuleProper"
+                        AutomationProperties.AutomationId="FeedRuleProper"
+                        Click="Option_Click" />
+                    <CheckBox
+                        x:Name="RegexBox"
+                        x:Uid="FeedRuleRegex"
+                        AutomationProperties.AutomationId="FeedRuleRegex"
+                        Click="Option_Click" />
+                </StackPanel>
+            </Expander>
+        </StackPanel>
+    </ScrollViewer>
+</ContentDialog>
