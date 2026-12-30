@@ -224,6 +224,16 @@
   <data name="Menu_NewLabel" xml:space="preserve"><value>Nuova etichetta…</value></data>
   <data name="Menu_NoLabel" xml:space="preserve"><value>Rimuovi etichetta</value></data>
   <data name="Menu_Order" xml:space="preserve"><value>Ordine</value></data>
+  <data name="Menu_DownloadFirst" xml:space="preserve"><value>Scarica per primo</value></data>
+  <data name="AddDialogPriorityLow.Content" xml:space="preserve"><value>Bassa</value></data>
+  <data name="AddDialogPriorityHigh.Content" xml:space="preserve"><value>Alta</value></data>
+  <data name="AddDialog_PriorityOf" xml:space="preserve"><value>Priorità: {0}</value></data>
+  <data name="DragTip_Title" xml:space="preserve"><value>Si trascina nell’ordine {0}</value></data>
+  <data name="DragTip_Text" xml:space="preserve"><value>La tabella è ordinata per un’altra colonna. Ordinala per {0} per disporre i torrent come preferisci.</value></data>
+  <data name="LimitTip_Title" xml:space="preserve"><value>L’ordine non ha ancora effetto</value></data>
+  <data name="LimitTip_Text" xml:space="preserve"><value>Tutti i torrent si scaricano insieme. Con un limite si scaricano i primi e gli altri aspettano il loro turno. Puoi cambiarlo nelle impostazioni.</value></data>
+  <data name="LimitTip_Action" xml:space="preserve"><value>Limita a {0}</value></data>
+  <data name="LimitTip_Close" xml:space="preserve"><value>Non ora</value></data>
   <data name="Menu_MoveTop" xml:space="preserve"><value>Sposta in alto</value></data>
   <data name="Menu_MoveUp" xml:space="preserve"><value>Sposta su</value></data>
   <data name="Menu_MoveDown" xml:space="preserve"><value>Sposta giù</value></data>

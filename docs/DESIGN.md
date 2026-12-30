@@ -62,8 +62,15 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
     The icon is hidden from screen readers: the row's name already says the status. In a narrow column the text is
     trimmed (full text in the tooltip) and the icon stays.
   - Click selects (Ctrl/Shift for several, Ctrl+A, Esc clears); the selected torrent shows in the pane below.
-    Right-click menu acts on the whole selection when the row is part of it. № order: Alt+↑/↓, the "Order" menu, or the command bar
-    (Move up / Move down, and Move to top / bottom under "…").
+    Right-click menu acts on the whole selection when the row is part of it. № order: dragging rows, Alt+↑/↓, the
+    "Order" menu, or the command bar (Move up / Move down, and Move to top / bottom under "…"). "Download first" in the
+    row menu is the one-click way: it puts unfinished torrents on top, and is greyed when they already are.
+  - Rows can be dragged only while the table is sorted by № (either way, in any view or search: a row lands next to its
+    new visible neighbour, `Core/QueueOrder`). Sorted by anything else, they would jump right back, so the drag does not
+    start and a `TeachingTip` offers "Sort by №". Files and links dropped on the table are still added.
+  - Order is the only priority a torrent has; there is no high/low scale next to it. Without a download limit it does
+    nothing, so the first change of the order then offers one in a `TeachingTip` (the usual 3, or fewer with few
+    downloads, so that something waits). It is shown once.
     "Speed limit…" sets per-torrent download/upload limits in KB/s (0 = none); the global limit from Settings still
     applies. The Transfer section shows them.
   - **Download queue** (`Core/DownloadQueue`): at most N torrents download at a time (Settings → Downloads →
@@ -79,6 +86,9 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
     of the Files tab have a Play button. A finished file opens in its default app; one still downloading streams to
     a player that takes links (the default one if it does, else VLC, mpv, MPC or PotPlayer), or a dialog offers the
     link.
+  - **File priorities** (Don't download, Low, Normal, High; Normal unless the user says otherwise): a box on every row of
+    the Files tab and the row menu, both for the whole selection when the row is part of it. In the add dialog the
+    tick is "download or not" and a quiet box next to the size has the other three.
   - Problems are said in plain words with the way out, not as exception text: "Files not found — resume to
     download them again", "Not enough disk space — free some and resume" (`TorrentProblem`). Resume fixes each
     of them. No network shows one warning `InfoBar` above the table instead of every row looking stuck.

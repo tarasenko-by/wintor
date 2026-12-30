@@ -25,6 +25,9 @@ public partial class TorrentsViewModel : ObservableObject
     private int _userActions;
     private bool _runningQueue;
 
+    // Rows are being dragged: the list itself moves them in Torrents, so a refresh must not put them back meanwhile.
+    private bool _dragging;
+
     public TorrentsViewModel(ITorrentEngine engine, AppSettings settings, SpeedHistory speedHistory)
     {
         _engine = engine;
@@ -182,8 +185,8 @@ public partial class TorrentsViewModel : ObservableObject
     public async Task AddMagnetAsync(string magnetLink, string? folder = null) =>
         await RunAsync(async () => Reveal(await _engine.AddMagnetAsync(magnetLink, folder ?? _settings.DownloadDirectory, HasQueueLimit)));
 
-    public async Task AddTorrentFileAsync(string path, string? folder = null, IReadOnlySet<int>? skippedFiles = null) =>
-        await RunAsync(async () => Reveal(await _engine.AddTorrentFileAsync(path, folder ?? _settings.DownloadDirectory, skippedFiles, HasQueueLimit)));
+    public async Task AddTorrentFileAsync(string path, string? folder = null, IReadOnlyDictionary<int, FilePriority>? priorities = null) =>
+        await RunAsync(async () => Reveal(await _engine.AddTorrentFileAsync(path, folder ?? _settings.DownloadDirectory, priorities, HasQueueLimit)));
 
     // --- Actions ---
 
@@ -332,7 +335,8 @@ public partial class TorrentsViewModel : ObservableObject
     public void Move(IReadOnlyList<TorrentItemViewModel> items, int step)
     {
         List<string> queue = _settings.Queue;
-        var moving = items.Select(i => i.Id).Where(queue.Contains).ToList();
+        var ids = items.Select(i => i.Id).ToHashSet();
+        var moving = queue.Where(ids.Contains).ToList();
         if (moving.Count == 0)
         {
             return;
@@ -346,8 +350,7 @@ public partial class TorrentsViewModel : ObservableObject
         else
         {
             // Move one at a time, nearest to the destination first, so a selected block keeps its shape.
-            IEnumerable<string> order = step < 0 ? moving.OrderBy(queue.IndexOf) : moving.OrderByDescending(queue.IndexOf);
-            foreach (string id in order)
+            foreach (string id in step < 0 ? moving : Enumerable.Reverse(moving))
             {
                 int from = queue.IndexOf(id);
                 int to = Math.Clamp(from + step, 0, queue.Count - 1);
@@ -359,6 +362,72 @@ public partial class TorrentsViewModel : ObservableObject
         _settings.Save();
         Sort = TorrentSort.Queue;
         SortDescending = false;
+        Refresh();
+    }
+
+    /// <summary>"Download first" has something to do: an unfinished torrent that others are ahead of.</summary>
+    public bool CanDownloadFirst(IReadOnlyList<TorrentItemViewModel> items)
+    {
+        var ids = Unfinished(items).Select(i => i.Id).ToHashSet();
+        return ids.Count > 0 && !QueueOrder.AreFirst(_snapshots, _settings.Queue, ids);
+    }
+
+    /// <summary>The part of a selection that still downloads: finished torrents have no use for "Download first".</summary>
+    public static IReadOnlyList<TorrentItemViewModel> Unfinished(IReadOnlyList<TorrentItemViewModel> items) =>
+        items.Where(i => !i.IsComplete).ToList();
+
+    /// <summary>The user starts dragging rows; only in the № order. <see cref="EndDrag"/> must follow.</summary>
+    public void BeginDrag() => _dragging = true;
+
+    /// <summary>
+    /// The drag is over and the list has moved the rows in <see cref="Torrents"/>: the user's order takes that over.
+    /// Returns false when nothing moved (dropped in place, or cancelled).
+    /// </summary>
+    public bool EndDrag(IReadOnlyList<TorrentItemViewModel> dragged)
+    {
+        if (!_dragging)
+        {
+            return false;
+        }
+
+        _dragging = false;
+        var shown = Torrents.Select(t => t.Id).ToList();
+        if (SortDescending)
+        {
+            shown.Reverse();
+        }
+
+        bool moved = QueueOrder.ApplyDrag(_settings.Queue, shown, dragged.Select(t => t.Id).ToHashSet());
+        if (moved)
+        {
+            _settings.Save();
+        }
+
+        Refresh();
+        return moved;
+    }
+
+    /// <summary>
+    /// After a change of the order: the download limit to offer when there is none, because without it the order does
+    /// nothing. Offered once, then never again.
+    /// </summary>
+    public int? TakeLimitOffer()
+    {
+        if (_settings.OrderHintShown
+            || QueueOrder.LimitToOffer(_snapshots, _settings.MaxActiveDownloads ?? 0, AppSettings.DefaultMaxActiveDownloads) is not { } limit)
+        {
+            return null;
+        }
+
+        _settings.OrderHintShown = true;
+        _settings.Save();
+        return limit;
+    }
+
+    public void SetDownloadLimit(int limit)
+    {
+        _settings.MaxActiveDownloads = limit;
+        _settings.Save();
         Refresh();
     }
 
@@ -646,6 +715,11 @@ public partial class TorrentsViewModel : ObservableObject
     /// <summary>Updates the visible list in place (moves, inserts, removes) so selection and scroll survive.</summary>
     private void SyncVisible()
     {
+        if (_dragging)
+        {
+            return; // EndDrag catches up
+        }
+
         List<TorrentItemViewModel> wanted = TorrentQuery.Sort(_snapshots.Where(InView).ToList(), Sort, SortDescending, _settings.Queue)
             .Select(s => _items[s.Id])
             .ToList();

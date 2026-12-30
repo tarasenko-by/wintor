@@ -155,7 +155,7 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
             torrent.Files.Select((f, i) => new TorrentMetadataFile(i, f.Path, f.Length)).ToList());
     }
 
-    public async Task<string> AddTorrentFileAsync(string torrentFilePath, string saveDirectory, IReadOnlySet<int>? skippedFiles = null, bool queued = false)
+    public async Task<string> AddTorrentFileAsync(string torrentFilePath, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities = null, bool queued = false)
     {
         Torrent torrent = await Torrent.LoadAsync(torrentFilePath);
         TorrentManager? existing = Find(torrent.InfoHashes);
@@ -166,15 +166,9 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
 
         Directory.CreateDirectory(saveDirectory);
         TorrentManager manager = await Engine.AddAsync(torrent, saveDirectory);
-        if (skippedFiles is { Count: > 0 })
+        foreach ((int index, FilePriority priority) in priorities ?? new Dictionary<int, FilePriority>())
         {
-            for (int i = 0; i < manager.Files.Count; i++)
-            {
-                if (skippedFiles.Contains(i))
-                {
-                    await manager.SetFilePriorityAsync(manager.Files[i], Priority.DoNotDownload);
-                }
-            }
+            await manager.SetFilePriorityAsync(manager.Files[index], ToEngine(priority));
         }
 
         await StartOrQueueNewAsync(manager, queued);
@@ -182,23 +176,29 @@ public sealed class MonoTorrentEngine(EngineOptions options) : ITorrentEngine
         return IdOf(manager);
     }
 
-    public async Task SetFilePriorityAsync(string id, int fileIndex, FilePriority priority)
+    public async Task SetFilePriorityAsync(string id, IReadOnlyCollection<int> fileIndexes, FilePriority priority)
     {
         TorrentManager manager = Get(id);
-        if (fileIndex < 0 || fileIndex >= manager.Files.Count)
+        if (fileIndexes.Any(i => i < 0 || i >= manager.Files.Count))
         {
-            throw new ArgumentOutOfRangeException(nameof(fileIndex));
+            throw new ArgumentOutOfRangeException(nameof(fileIndexes));
         }
 
-        await manager.SetFilePriorityAsync(manager.Files[fileIndex], priority switch
+        foreach (int index in fileIndexes)
         {
-            FilePriority.Skip => Priority.DoNotDownload,
-            FilePriority.Low => Priority.Low,
-            FilePriority.High => Priority.High,
-            _ => Priority.Normal,
-        });
+            await manager.SetFilePriorityAsync(manager.Files[index], ToEngine(priority));
+        }
+
         await SaveStateAsync();
     }
+
+    private static Priority ToEngine(FilePriority priority) => priority switch
+    {
+        FilePriority.Skip => Priority.DoNotDownload,
+        FilePriority.Low => Priority.Low,
+        FilePriority.High => Priority.High,
+        _ => Priority.Normal,
+    };
 
     public async Task SetSpeedLimitsAsync(string id, int maxDownloadRate, int maxUploadRate)
     {

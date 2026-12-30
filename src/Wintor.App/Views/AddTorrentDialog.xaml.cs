@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Wintor.App.Services;
@@ -5,14 +6,33 @@ using Wintor.Core;
 
 namespace Wintor.App.Views;
 
-public sealed record AddDialogFile(int Index, string Path, long Size)
+public sealed partial class AddDialogFile(int index, string path, long size) : ObservableObject
 {
+    public int Index { get; } = index;
+
+    public string Path { get; } = path;
+
+    public long Size { get; } = size;
+
     public string SizeText => Formatting.Bytes(Size);
+
+    /// <summary>The priority box's name for screen readers.</summary>
+    public string PriorityName => Strings.Format("AddDialog_PriorityOf", Path);
+
+    /// <summary>Ticked: it will be downloaded, so its priority means something.</summary>
+    [ObservableProperty]
+    public partial bool IsChosen { get; set; }
+
+    /// <summary>ComboBox index: 0 low, 1 normal, 2 high.</summary>
+    [ObservableProperty]
+    public partial int PriorityIndex { get; set; } = 1;
+
+    public FilePriority Priority => !IsChosen ? FilePriority.Skip : (FilePriority)(PriorityIndex + 1);
 }
 
 /// <summary>
 /// Confirms a torrent before it is added: the magnet link (or the .torrent's name and size), the folder to save
-/// to and, for .torrent files, which files to download.
+/// to and, for .torrent files, which files to download and their priorities.
 /// </summary>
 public sealed partial class AddTorrentDialog : ContentDialog
 {
@@ -31,9 +51,9 @@ public sealed partial class AddTorrentDialog : ContentDialog
 
     public string MagnetLink => MagnetBox.Text.Trim();
 
-    /// <summary>Indexes of the files the user unticked.</summary>
-    public IReadOnlySet<int> SkippedFiles =>
-        _files.Where(f => !FilesList.SelectedItems.Contains(f)).Select(f => f.Index).ToHashSet();
+    /// <summary>The files that are not simply downloaded, by index: unticked ones and those with another priority.</summary>
+    public IReadOnlyDictionary<int, FilePriority> Priorities =>
+        _files.Where(f => f.Priority != FilePriority.Normal).ToDictionary(f => f.Index, f => f.Priority);
 
     public static AddTorrentDialog ForMagnet(string folder, string? magnetLink)
     {
@@ -142,8 +162,14 @@ public sealed partial class AddTorrentDialog : ContentDialog
 
     private void UpdateSelection()
     {
-        int selected = FilesList.SelectedItems.Count;
-        long size = FilesList.SelectedItems.OfType<AddDialogFile>().Sum(f => f.Size);
+        HashSet<AddDialogFile> chosen = FilesList.SelectedItems.OfType<AddDialogFile>().ToHashSet();
+        foreach (AddDialogFile file in _files)
+        {
+            file.IsChosen = chosen.Contains(file);
+        }
+
+        int selected = chosen.Count;
+        long size = chosen.Sum(f => f.Size);
         SelectionSummary.Text = Strings.Format("AddDialog_Selection", selected, _files.Count, Formatting.Bytes(size));
         SelectAllBox.IsChecked = selected == _files.Count ? true : selected == 0 ? false : null;
         IsPrimaryButtonEnabled = selected > 0;

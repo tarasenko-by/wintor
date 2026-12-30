@@ -45,6 +45,20 @@ while testing; tick them off after a look by hand. Newest on top.
 - [ ] **Table** — hover highlights a row; click selects and fills the pane below; Ctrl/Shift-click selects several;
       column headers sort (arrow shows the direction, click again flips); narrow the window — Seeds/Peers, Time left,
       Up, Status, Size, № disappear in that order and come back.
+- [ ] **Drag rows (№ order)** — sorted by №, drag a row up and down with the mouse: a gap opens where it lands, it stays
+      there after the drop and after a restart, and the numbers follow; hold it for a few seconds before dropping (the
+      table refreshes every second meanwhile). Also: several selected rows, a row dropped where it was, Esc during the
+      drag, № sorted backwards, the Downloading view, and a drag near the edge of a long list (it scrolls). Sorted by Name:
+      the row does not move and a tip offers "Sort by №". With touch: press, hold and drag.
+- [ ] **Drop from Explorer on the rows** — drop a `.torrent` file and a magnet text right on the table's rows, on its
+      header and on the details pane: the "Drop" caption appears and the add dialog opens in all three places, also after
+      a row was dragged.
+- [ ] **Order without a limit** — Settings → "Downloads at a time" = 0, `"OrderHintShown": false` in settings.json, two or
+      more torrents downloading: moving one shows "The order has no effect yet" once; "Limit to N" sets the limit and the
+      last ones read "Queued"; "Not now" closes it for good. "Download first" is greyed on the first download.
+- [ ] **File priorities** — Files tab: Ctrl/Shift-click several files, then right-click → a priority, or the box of a
+      selected row: all of them change; the box of a row outside the selection changes only that row. Add dialog:
+      unticking a file greys its box; the chosen priorities show in the Files tab after adding.
 - [ ] **Status icons** — each status has its icon in the text's grey; an error row (delete a finished torrent's
       folder, restart) has a red icon and text; dragging the Status column to its minimum keeps the icon and trims the text.
 - [ ] **Progress colors** — downloading green, seeding blue, paused / stopped grey, error red.

@@ -224,6 +224,16 @@
   <data name="Menu_NewLabel" xml:space="preserve"><value>Новая метка…</value></data>
   <data name="Menu_NoLabel" xml:space="preserve"><value>Убрать метку</value></data>
   <data name="Menu_Order" xml:space="preserve"><value>Порядок</value></data>
+  <data name="Menu_DownloadFirst" xml:space="preserve"><value>Качать первым</value></data>
+  <data name="AddDialogPriorityLow.Content" xml:space="preserve"><value>Низкий</value></data>
+  <data name="AddDialogPriorityHigh.Content" xml:space="preserve"><value>Высокий</value></data>
+  <data name="AddDialog_PriorityOf" xml:space="preserve"><value>Приоритет: {0}</value></data>
+  <data name="DragTip_Title" xml:space="preserve"><value>Перетаскивать можно в порядке {0}</value></data>
+  <data name="DragTip_Text" xml:space="preserve"><value>Сейчас таблица отсортирована по другому столбцу. Отсортируйте её по {0}, чтобы расставить торренты по-своему.</value></data>
+  <data name="LimitTip_Title" xml:space="preserve"><value>Порядок пока ни на что не влияет</value></data>
+  <data name="LimitTip_Text" xml:space="preserve"><value>Все торренты качаются одновременно. С ограничением качаются первые, а остальные ждут своей очереди. Изменить его можно в параметрах.</value></data>
+  <data name="LimitTip_Action" xml:space="preserve"><value>Качать по {0}</value></data>
+  <data name="LimitTip_Close" xml:space="preserve"><value>Не сейчас</value></data>
   <data name="Menu_MoveTop" xml:space="preserve"><value>В начало</value></data>
   <data name="Menu_MoveUp" xml:space="preserve"><value>Выше</value></data>
   <data name="Menu_MoveDown" xml:space="preserve"><value>Ниже</value></data>

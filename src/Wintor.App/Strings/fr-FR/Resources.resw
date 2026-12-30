@@ -224,6 +224,16 @@
   <data name="Menu_NewLabel" xml:space="preserve"><value>Nouvelle étiquette…</value></data>
   <data name="Menu_NoLabel" xml:space="preserve"><value>Retirer l’étiquette</value></data>
   <data name="Menu_Order" xml:space="preserve"><value>Ordre</value></data>
+  <data name="Menu_DownloadFirst" xml:space="preserve"><value>Télécharger en premier</value></data>
+  <data name="AddDialogPriorityLow.Content" xml:space="preserve"><value>Basse</value></data>
+  <data name="AddDialogPriorityHigh.Content" xml:space="preserve"><value>Haute</value></data>
+  <data name="AddDialog_PriorityOf" xml:space="preserve"><value>Priorité : {0}</value></data>
+  <data name="DragTip_Title" xml:space="preserve"><value>Le glisser fonctionne dans l’ordre {0}</value></data>
+  <data name="DragTip_Text" xml:space="preserve"><value>Le tableau est trié selon une autre colonne. Triez-le par {0} pour placer les torrents dans votre ordre.</value></data>
+  <data name="LimitTip_Title" xml:space="preserve"><value>L’ordre n’a pas encore d’effet</value></data>
+  <data name="LimitTip_Text" xml:space="preserve"><value>Tous les torrents se téléchargent en même temps. Avec une limite, les premiers se téléchargent et les autres attendent leur tour. Vous pouvez la modifier dans les paramètres.</value></data>
+  <data name="LimitTip_Action" xml:space="preserve"><value>Limiter à {0}</value></data>
+  <data name="LimitTip_Close" xml:space="preserve"><value>Pas maintenant</value></data>
   <data name="Menu_MoveTop" xml:space="preserve"><value>Tout en haut</value></data>
   <data name="Menu_MoveUp" xml:space="preserve"><value>Monter</value></data>
   <data name="Menu_MoveDown" xml:space="preserve"><value>Descendre</value></data>

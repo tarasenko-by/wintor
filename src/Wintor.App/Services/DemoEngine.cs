@@ -32,6 +32,7 @@ public sealed class DemoEngine : ITorrentEngine
         public string? Label { get; init; }
         public TimeSpan Active { get; init; } = TimeSpan.FromHours(2);
         public DownloadOrder Order { get; set; } = DownloadOrder.Default;
+        public Dictionary<int, FilePriority> Priorities { get; } = [];
     }
 
     private readonly List<Item> _items =
@@ -125,10 +126,17 @@ public sealed class DemoEngine : ITorrentEngine
     public Task<string> AddMagnetAsync(string magnetLink, string saveDirectory, bool queued = false) =>
         throw new InvalidOperationException("The demo does not add torrents.");
 
-    public Task<TorrentMetadata> ReadTorrentFileAsync(string torrentFilePath) =>
-        throw new InvalidOperationException("The demo does not add torrents.");
+    /// <summary>Whatever file is picked, the add dialog shows this one; adding it fails like any other.</summary>
+    public Task<TorrentMetadata> ReadTorrentFileAsync(string torrentFilePath)
+    {
+        Item sintel = _items.First(i => i.Files.Length > 3);
+        return Task.FromResult(new TorrentMetadata(
+            sintel.Name,
+            sintel.Size,
+            sintel.Files.Select((f, i) => new TorrentMetadataFile(i, f.Path, (long)(sintel.Size * f.Share))).ToList()));
+    }
 
-    public Task<string> AddTorrentFileAsync(string torrentFilePath, string saveDirectory, IReadOnlySet<int>? skippedFiles = null, bool queued = false) =>
+    public Task<string> AddTorrentFileAsync(string torrentFilePath, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities = null, bool queued = false) =>
         throw new InvalidOperationException("The demo does not add torrents.");
 
     public Task StartAsync(string id)
@@ -159,7 +167,15 @@ public sealed class DemoEngine : ITorrentEngine
         return Task.CompletedTask;
     }
 
-    public Task SetFilePriorityAsync(string id, int fileIndex, FilePriority priority) => Task.CompletedTask;
+    public Task SetFilePriorityAsync(string id, IReadOnlyCollection<int> fileIndexes, FilePriority priority)
+    {
+        foreach (int index in fileIndexes)
+        {
+            Get(id).Priorities[index] = priority;
+        }
+
+        return Task.CompletedTask;
+    }
 
     public Task SetSpeedLimitsAsync(string id, int maxDownloadRate, int maxUploadRate) => Task.CompletedTask;
 
@@ -202,7 +218,7 @@ public sealed class DemoEngine : ITorrentEngine
         int pieces = item.Size > 0 ? (int)Math.Max(1, item.Size / pieceLength) : 0;
 
         var files = item.Size > 0
-            ? item.Files.Select((f, i) => new TorrentFileEntry(i, f.Path, (long)(item.Size * f.Share), item.Progress, FilePriority.Normal)).ToList()
+            ? item.Files.Select((f, i) => new TorrentFileEntry(i, f.Path, (long)(item.Size * f.Share), item.Progress, item.Priorities.GetValueOrDefault(i, FilePriority.Normal))).ToList()
             : [];
         var peers = running
             ? Enumerable.Range(0, 7 + random.Next(6)).Select(_ => Peer(random, item)).OrderByDescending(p => p.DownloadRate + p.UploadRate).ToList()

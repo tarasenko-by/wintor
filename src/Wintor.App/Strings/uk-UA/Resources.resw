@@ -224,6 +224,16 @@
   <data name="Menu_NewLabel" xml:space="preserve"><value>Нова мітка…</value></data>
   <data name="Menu_NoLabel" xml:space="preserve"><value>Прибрати мітку</value></data>
   <data name="Menu_Order" xml:space="preserve"><value>Порядок</value></data>
+  <data name="Menu_DownloadFirst" xml:space="preserve"><value>Завантажити першим</value></data>
+  <data name="AddDialogPriorityLow.Content" xml:space="preserve"><value>Низький</value></data>
+  <data name="AddDialogPriorityHigh.Content" xml:space="preserve"><value>Високий</value></data>
+  <data name="AddDialog_PriorityOf" xml:space="preserve"><value>Пріоритет: {0}</value></data>
+  <data name="DragTip_Title" xml:space="preserve"><value>Перетягувати можна в порядку {0}</value></data>
+  <data name="DragTip_Text" xml:space="preserve"><value>Зараз таблицю відсортовано за іншим стовпцем. Відсортуйте її за {0}, щоб розставити торенти по-своєму.</value></data>
+  <data name="LimitTip_Title" xml:space="preserve"><value>Порядок поки ні на що не впливає</value></data>
+  <data name="LimitTip_Text" xml:space="preserve"><value>Усі торенти завантажуються одночасно. З обмеженням завантажуються перші, а решта чекають своєї черги. Змінити його можна в параметрах.</value></data>
+  <data name="LimitTip_Action" xml:space="preserve"><value>Обмежити до {0}</value></data>
+  <data name="LimitTip_Close" xml:space="preserve"><value>Не зараз</value></data>
   <data name="Menu_MoveTop" xml:space="preserve"><value>На початок</value></data>
   <data name="Menu_MoveUp" xml:space="preserve"><value>Вище</value></data>
   <data name="Menu_MoveDown" xml:space="preserve"><value>Нижче</value></data>

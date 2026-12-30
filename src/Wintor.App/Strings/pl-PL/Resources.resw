@@ -224,6 +224,16 @@
   <data name="Menu_NewLabel" xml:space="preserve"><value>Nowa etykieta…</value></data>
   <data name="Menu_NoLabel" xml:space="preserve"><value>Usuń etykietę</value></data>
   <data name="Menu_Order" xml:space="preserve"><value>Kolejność</value></data>
+  <data name="Menu_DownloadFirst" xml:space="preserve"><value>Pobierz najpierw</value></data>
+  <data name="AddDialogPriorityLow.Content" xml:space="preserve"><value>Niski</value></data>
+  <data name="AddDialogPriorityHigh.Content" xml:space="preserve"><value>Wysoki</value></data>
+  <data name="AddDialog_PriorityOf" xml:space="preserve"><value>Priorytet: {0}</value></data>
+  <data name="DragTip_Title" xml:space="preserve"><value>Przeciąganie działa w kolejności {0}</value></data>
+  <data name="DragTip_Text" xml:space="preserve"><value>Tabela jest teraz posortowana według innej kolumny. Posortuj ją według {0}, aby ułożyć torrenty po swojemu.</value></data>
+  <data name="LimitTip_Title" xml:space="preserve"><value>Kolejność jeszcze na nic nie wpływa</value></data>
+  <data name="LimitTip_Text" xml:space="preserve"><value>Wszystkie torrenty pobierają się jednocześnie. Z limitem pobierają się pierwsze, a pozostałe czekają na swoją kolej. Limit można zmienić w ustawieniach.</value></data>
+  <data name="LimitTip_Action" xml:space="preserve"><value>Ogranicz do {0}</value></data>
+  <data name="LimitTip_Close" xml:space="preserve"><value>Nie teraz</value></data>
   <data name="Menu_MoveTop" xml:space="preserve"><value>Przenieś na początek</value></data>
   <data name="Menu_MoveUp" xml:space="preserve"><value>Przenieś w górę</value></data>
   <data name="Menu_MoveDown" xml:space="preserve"><value>Przenieś w dół</value></data>
