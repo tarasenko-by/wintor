@@ -194,6 +194,28 @@
   <data name="Network_LeaveText" xml:space="preserve"><value>Torrentler “{0}” üzerinden çalışır ve başkaları bu bağlantının IP adresini görür.</value></data>
   <data name="Network_Leave" xml:space="preserve"><value>Değiştir</value></data>
   <data name="ConnectionBarButton.Content" xml:space="preserve"><value>Ayarları aç</value></data>
+  <data name="ProxyCard.Header" xml:space="preserve"><value>SOCKS5 proxy</value></data>
+  <data name="ProxySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>SOCKS5 proxy</value></data>
+  <data name="Proxy_Description" xml:space="preserve"><value>Torrentler yalnızca proxy üzerinden çalışır. DHT, UDP izleyiciler ve gelen bağlantılar onunla çalışmaz; bu yüzden daha az eş olabilir.</value></data>
+  <data name="ProxyHostCard.Header" xml:space="preserve"><value>Adres</value></data>
+  <data name="ProxyHostBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Proxy adresi</value></data>
+  <data name="ProxyPortCard.Header" xml:space="preserve"><value>Bağlantı noktası</value></data>
+  <data name="ProxyPortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Proxy bağlantı noktası</value></data>
+  <data name="ProxyUserCard.Header" xml:space="preserve"><value>Kullanıcı adı</value></data>
+  <data name="ProxyUserCard.Description" xml:space="preserve"><value>Proxy istemiyorsa boş bırakın.</value></data>
+  <data name="ProxyUserBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Proxy kullanıcı adı</value></data>
+  <data name="ProxyPasswordCard.Header" xml:space="preserve"><value>Parola</value></data>
+  <data name="ProxyPasswordCard.Description" xml:space="preserve"><value>Wintor değil, Windows diğer parolalarınızla birlikte saklar.</value></data>
+  <data name="ProxyPasswordBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Proxy parolası</value></data>
+  <data name="Proxy_ConnectingTitle" xml:space="preserve"><value>{0} proxy’sine bağlanılıyor…</value></data>
+  <data name="Proxy_IncompleteTitle" xml:space="preserve"><value>Proxy adresi eksik veya geçersiz</value></data>
+  <data name="Proxy_IncompleteText" xml:space="preserve"><value>O olmadan torrentler bağlanmaz. Ayarlar’da adresi ve bağlantı noktasını girin veya proxy’yi kapatın.</value></data>
+  <data name="Proxy_UnreachableTitle" xml:space="preserve"><value>{0} proxy’si yanıt vermiyor</value></data>
+  <data name="Proxy_WaitText" xml:space="preserve"><value>Torrentler durdu ve proxy yanıt verince kendiliğinden devam edecek. Wintor proxy olmadan bağlanmaz.</value></data>
+  <data name="Proxy_LoginTitle" xml:space="preserve"><value>{0} proxy’si kullanıcı adını veya parolayı kabul etmedi</value></data>
+  <data name="Proxy_LoginText" xml:space="preserve"><value>Torrentler durdu. Ayarlar’da kullanıcı adını ve parolayı kontrol edin.</value></data>
+  <data name="Proxy_NotSocksTitle" xml:space="preserve"><value>{0} adresinde SOCKS5 proxy yok</value></data>
+  <data name="Proxy_NotSocksText" xml:space="preserve"><value>Torrentler durdu. Ayarlar’da adresi ve bağlantı noktasını kontrol edin; HTTP proxy’leri burada çalışmaz.</value></data>
   <data name="IpFilterCard.Header" xml:space="preserve"><value>IP filtresi</value></data>
   <data name="IpFilterSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>IP filtresi</value></data>
   <data name="IpFilterChooseButton.Content" xml:space="preserve"><value>Dosya seç…</value></data>

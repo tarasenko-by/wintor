@@ -34,8 +34,12 @@ it gave the player.
 
 Wintor talks only to the peers, trackers and DHT nodes of the torrents you add. If you need your IP address hidden,
 use a VPN you trust; Wintor itself does not hide it. In Settings → Connection you can tie torrents to the VPN's
-network adapter: when it disconnects, torrents stop instead of using another network. The adapter's name and your IP
-filter list are stored only on your device.
+network adapter: when it disconnects, torrents stop instead of using another network. There you can also send torrents
+through a SOCKS5 proxy: they stop when it does not answer. The proxy's operator sees which trackers and peers Wintor
+connects to, and SOCKS5 sends your user name and password to the proxy unencrypted. The adapter's name, the proxy's
+address and user name and your IP filter list are stored only on your device; Windows keeps the proxy's password in its
+Credential Manager (Web Credentials, "Wintor SOCKS5 proxy"). It stays there when you uninstall Wintor: to remove it,
+clear the password box in Settings first, or delete the entry in Credential Manager.
 
 ## Links
 

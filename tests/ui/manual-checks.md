@@ -12,6 +12,13 @@ while testing; tick them off after a look by hand. Newest on top.
       itself. Restart Wintor with the VPN off: the adapter is still chosen, nothing is downloaded. The same with each kind
       you have (WireGuard, OpenVPN, the VPN's own app) and after the PC slept. Compare the address a torrent IP check
       page sees with the VPN's.
+- [ ] **SOCKS5 proxy** — with a real proxy that needs a login, and a legal torrent with an HTTP(S) tracker. Settings →
+      Connection → SOCKS5 proxy: enter the address, port, name and password, turn it on: the torrent goes on, a torrent IP
+      check page sees the proxy's address. A wrong password: the warning says so and nothing is downloaded; the right one:
+      it goes on. Restart Wintor: the password is still known. Clear the password: "Wintor SOCKS5
+      proxy" is gone from Credential Manager → Web Credentials. Stop the proxy or block its port: within about a minute the
+      warning says it does not answer, and Resource Monitor → Network shows Wintor connecting only to the proxy. A proxy on this
+      PC (127.0.0.1) together with a chosen network adapter does not work: torrents wait, that is expected.
 - [ ] **IP filter file** — Settings → Connection → IP filter: the picker opens, Cancel leaves it off; a real list (.dat or
       .p2p, also one of a few hundred thousand lines) says how many lines were loaded and skipped, and the window stays
       responsive meanwhile. "Read the filter file again" after editing the file changes the numbers. A photo renamed to .dat:

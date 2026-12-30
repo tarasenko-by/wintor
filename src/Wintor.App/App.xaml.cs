@@ -159,6 +159,8 @@ public partial class App : Application
         DemoEngine? demo = Demo.IsOn ? new DemoEngine() : null;
         AppSettings settings = demo is null ? AppSettings.Load(dataDirectory) : Demo.CreateSettings(dataDirectory, demo);
 
+        settings.ProxyPassword = settings.ProxyHost.Length > 0 ? ProxyPassword.Load() : "";
+
         var history = new SpeedHistory();
         demo?.Prefill(history);
 

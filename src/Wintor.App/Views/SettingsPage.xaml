@@ -310,6 +310,63 @@
                     </ComboBox.ItemTemplate>
                 </ComboBox>
             </toolkit:SettingsCard>
+            <toolkit:SettingsExpander
+                x:Name="ProxyCard"
+                x:Uid="ProxyCard"
+                AutomationProperties.AutomationId="ProxyCard"
+                Description="{x:Bind ViewModel.ProxyText, Mode=OneWay}"
+                HeaderIcon="{icons:Huge Kind=Route01, Size=20}">
+                <ToggleSwitch
+                    x:Name="ProxySwitch"
+                    x:Uid="ProxySwitch"
+                    AutomationProperties.AutomationId="ProxySwitch"
+                    IsOn="{x:Bind ViewModel.ProxyIsOn, Mode=TwoWay}"
+                    Toggled="ProxySwitch_Toggled" />
+                <toolkit:SettingsExpander.Items>
+                    <toolkit:SettingsCard x:Uid="ProxyHostCard" Padding="58,8,16,8">
+                        <TextBox
+                            x:Name="ProxyHostBox"
+                            x:Uid="ProxyHostBox"
+                            Width="200"
+                            AutomationProperties.AutomationId="ProxyHostBox"
+                            InputScope="Url"
+                            IsSpellCheckEnabled="False"
+                            KeyDown="ProxyBox_KeyDown"
+                            Text="{x:Bind ViewModel.ProxyHost, Mode=TwoWay}" />
+                    </toolkit:SettingsCard>
+                    <toolkit:SettingsCard x:Uid="ProxyPortCard" Padding="58,8,16,8">
+                        <NumberBox
+                            x:Uid="ProxyPortBox"
+                            Width="200"
+                            AutomationProperties.AutomationId="ProxyPortBox"
+                            Maximum="65535"
+                            Minimum="1"
+                            SpinButtonPlacementMode="Hidden"
+                            Value="{x:Bind ViewModel.ProxyPort, Mode=TwoWay}" />
+                    </toolkit:SettingsCard>
+                    <toolkit:SettingsCard x:Uid="ProxyUserCard" Padding="58,8,16,8">
+                        <TextBox
+                            x:Name="ProxyUserBox"
+                            x:Uid="ProxyUserBox"
+                            Width="200"
+                            AutomationProperties.AutomationId="ProxyUserBox"
+                            IsSpellCheckEnabled="False"
+                            KeyDown="ProxyBox_KeyDown"
+                            MaxLength="255"
+                            Text="{x:Bind ViewModel.ProxyUser, Mode=TwoWay}" />
+                    </toolkit:SettingsCard>
+                    <toolkit:SettingsCard x:Uid="ProxyPasswordCard" Padding="58,8,16,8">
+                        <PasswordBox
+                            x:Name="ProxyPasswordBox"
+                            x:Uid="ProxyPasswordBox"
+                            Width="200"
+                            AutomationProperties.AutomationId="ProxyPasswordBox"
+                            KeyDown="ProxyPasswordBox_KeyDown"
+                            LostFocus="ProxyPasswordBox_LostFocus"
+                            MaxLength="255" />
+                    </toolkit:SettingsCard>
+                </toolkit:SettingsExpander.Items>
+            </toolkit:SettingsExpander>
             <toolkit:SettingsCard
                 x:Uid="IpFilterCard"
                 AutomationProperties.AutomationId="IpFilterCard"

@@ -5,10 +5,18 @@ namespace Wintor.App.Services;
 
 /// <summary>Why torrents do not connect to anyone, in words for the user.</summary>
 /// <param name="IsBrief">It will be over in a moment by itself: not worth opening a message for.</param>
-public sealed record ConnectionNotice(string Title, string Message, bool IsBrief = false);
+/// <param name="Source">Which setting it is about.</param>
+public sealed record ConnectionNotice(string Title, string Message, ConnectionSource Source, bool IsBrief = false);
+
+public enum ConnectionSource
+{
+    Adapter,
+    Proxy,
+    IpFilter,
+}
 
 /// <summary>
-/// The network adapter torrents are tied to, and what to tell the user when they have no network. Lives on the UI
+/// The network adapter and the proxy torrents are tied to, and what to tell the user when they have no network. Lives on the UI
 /// thread.
 /// </summary>
 public sealed class ConnectionService
@@ -36,18 +44,42 @@ public sealed class ConnectionService
 
     public NetworkBinding? Binding => _settings.NetworkBinding;
 
-    public NetworkStatus Status => _adapters is DemoAdapters demo ? demo.StatusOf(Binding) : _engine.NetworkStatus;
+    public NetworkStatus Status => _adapters is DemoAdapters demo ? demo.StatusOf(Binding, _settings.ToEngineOptions().Proxy) : _engine.NetworkStatus;
 
     public ConnectionNotice? Notice => Describe(Status) ?? (_filter.IsOn && _filter.Problem == IpFilterProblem.NotLoaded
-        ? new ConnectionNotice(Strings.Get("IpFilter_NotLoadedTitle"), Strings.Get("IpFilter_NotLoadedText"))
+        ? new ConnectionNotice(Strings.Get("IpFilter_NotLoadedTitle"), Strings.Get("IpFilter_NotLoadedText"), ConnectionSource.IpFilter)
         : null);
 
     public Task<IReadOnlyList<NetworkAdapter>> GetAdaptersAsync() => Task.Run(_adapters.GetAll);
 
     /// <summary>Ties torrents to an adapter; null lets Windows choose. The old network is closed by the time this returns its task.</summary>
-    public async Task BindAsync(NetworkBinding? binding)
+    public Task BindAsync(NetworkBinding? binding)
     {
         _settings.NetworkBinding = binding;
+        return ApplyAsync();
+    }
+
+    /// <summary>Takes over a proxy, on or off. The password goes to Windows, everything else into the settings.</summary>
+    public Task SetProxyAsync(bool isOn, string host, int port, string user, string password)
+    {
+        host = host.Trim();
+        user = user.Trim();
+        if (password != _settings.ProxyPassword)
+        {
+            _settings.ProxyPassword = password;
+            ProxyPassword.Save(password);
+        }
+        else if ((isOn, host, port, user) == (_settings.ProxyIsOn, _settings.ProxyHost, _settings.ProxyPort, _settings.ProxyUser))
+        {
+            return Task.CompletedTask;
+        }
+
+        (_settings.ProxyIsOn, _settings.ProxyHost, _settings.ProxyPort, _settings.ProxyUser) = (isOn, host, port, user);
+        return ApplyAsync();
+    }
+
+    private async Task ApplyAsync()
+    {
         _settings.Save();
         Task applying = _engine.ApplyOptionsAsync(_settings.ToEngineOptions());
         Changed?.Invoke();
@@ -57,27 +89,45 @@ public sealed class ConnectionService
         }
         catch (Exception ex)
         {
-            Log.Write("network", "Could not apply the network adapter", ex);
+            Log.Write("network", "Could not apply the network settings", ex);
         }
 
         Changed?.Invoke();
     }
 
-    private static ConnectionNotice? Describe(NetworkStatus status)
+    private ConnectionNotice? Describe(NetworkStatus status)
     {
-        if (status is not { State: NetworkState.WaitingForAdapter, Binding: { } binding })
+        if (status.State != NetworkState.WaitingForAdapter)
         {
             return null;
+        }
+
+        string proxy = $"{_settings.ProxyHost}:{_settings.ProxyPort}";
+        switch (status.Reason)
+        {
+            case NetworkWaitReason.ProxyIncomplete:
+                return new(Strings.Get("Proxy_IncompleteTitle"), Strings.Get("Proxy_IncompleteText"), ConnectionSource.Proxy);
+            case NetworkWaitReason.ProxyUnreachable:
+                return new(Strings.Format("Proxy_UnreachableTitle", proxy), Strings.Get("Proxy_WaitText"), ConnectionSource.Proxy);
+            case NetworkWaitReason.ProxyLoginRefused:
+                return new(Strings.Format("Proxy_LoginTitle", proxy), Strings.Get("Proxy_LoginText"), ConnectionSource.Proxy);
+            case NetworkWaitReason.ProxyNotSocks5:
+                return new(Strings.Format("Proxy_NotSocksTitle", proxy), Strings.Get("Proxy_NotSocksText"), ConnectionSource.Proxy);
+        }
+
+        if (status.Binding is not { } binding)
+        {
+            return new(Strings.Format("Proxy_ConnectingTitle", proxy), Strings.Get("Proxy_WaitText"), ConnectionSource.Proxy, IsBrief: true);
         }
 
         string Title(string key) => Strings.Format(key, binding.AdapterName);
         return status.Reason switch
         {
-            NetworkWaitReason.AdapterMissing or NetworkWaitReason.AdapterDown => new(Title("Network_OffTitle"), Strings.Get("Network_WaitText")),
-            NetworkWaitReason.NoAddress => new(Title("Network_NoAddressTitle"), Strings.Get("Network_WaitText")),
-            NetworkWaitReason.AddressNotUnique => new(Title("Network_SameAddressTitle"), Strings.Get("Network_SameAddressText")),
-            NetworkWaitReason.WeakHostSend => new(Title("Network_WeakHostTitle"), Strings.Get("Network_WeakHostText")),
-            _ => new(Title("Network_SettlingTitle"), Strings.Get("Network_WaitText"), IsBrief: true),
+            NetworkWaitReason.AdapterMissing or NetworkWaitReason.AdapterDown => new(Title("Network_OffTitle"), Strings.Get("Network_WaitText"), ConnectionSource.Adapter),
+            NetworkWaitReason.NoAddress => new(Title("Network_NoAddressTitle"), Strings.Get("Network_WaitText"), ConnectionSource.Adapter),
+            NetworkWaitReason.AddressNotUnique => new(Title("Network_SameAddressTitle"), Strings.Get("Network_SameAddressText"), ConnectionSource.Adapter),
+            NetworkWaitReason.WeakHostSend => new(Title("Network_WeakHostTitle"), Strings.Get("Network_WeakHostText"), ConnectionSource.Adapter),
+            _ => new(Title("Network_SettlingTitle"), Strings.Get("Network_WaitText"), ConnectionSource.Adapter, IsBrief: true),
         };
     }
 

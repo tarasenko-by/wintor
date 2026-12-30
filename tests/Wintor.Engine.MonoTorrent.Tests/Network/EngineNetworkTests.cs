@@ -45,7 +45,7 @@ public sealed class EngineNetworkTests : IAsyncLifetime
     [Fact]
     public async Task NoAdapterChosen_OpensAtOnceAndIgnoresAdapters()
     {
-        await _network.ConfigureAsync(null);
+        await _network.ConfigureAsync(null, null);
 
         Assert.True(_network.Gate.IsUnrestricted);
         Assert.Equal(NetworkStatus.Unrestricted, _network.Status);
@@ -57,7 +57,7 @@ public sealed class EngineNetworkTests : IAsyncLifetime
     [Fact]
     public async Task BeforeTheVpn_WaitsClosed_ThenOpens()
     {
-        await _network.ConfigureAsync(FakeAdapters.Vpn);
+        await _network.ConfigureAsync(FakeAdapters.Vpn, null);
 
         Assert.Null(_network.Gate.Current);
         Assert.Equal(new NetworkStatus(NetworkState.WaitingForAdapter, FakeAdapters.Vpn, NetworkWaitReason.AdapterMissing), _network.Status);
@@ -78,7 +78,7 @@ public sealed class EngineNetworkTests : IAsyncLifetime
         _adapters.Set(FakeAdapters.VpnAdapter("127.0.0.2"));
         var time = Stopwatch.StartNew();
 
-        await _network.ConfigureAsync(FakeAdapters.Vpn);
+        await _network.ConfigureAsync(FakeAdapters.Vpn, null);
 
         Assert.True(time.Elapsed < Settle);
         Assert.Equal(NetworkState.Bound, _network.Status.State);
@@ -88,7 +88,7 @@ public sealed class EngineNetworkTests : IAsyncLifetime
     public async Task AdapterGone_ClosesTheGateBeforeStoppingTorrents_AndNeverFallsBack()
     {
         _adapters.Set(FakeAdapters.VpnAdapter("127.0.0.2"), FakeAdapters.Ethernet("127.0.0.3"));
-        await _network.ConfigureAsync(FakeAdapters.Vpn);
+        await _network.ConfigureAsync(FakeAdapters.Vpn, null);
         bool? openWhileStopping = null;
         _suspend = () =>
         {
@@ -110,7 +110,7 @@ public sealed class EngineNetworkTests : IAsyncLifetime
     [Fact]
     public async Task FlappingAdapter_OpensOnlyAfterItSettles()
     {
-        await _network.ConfigureAsync(FakeAdapters.Vpn);
+        await _network.ConfigureAsync(FakeAdapters.Vpn, null);
         _adapters.Set(FakeAdapters.VpnAdapter("127.0.0.2"));
         await WaitAsync(() => _network.Status.Reason == NetworkWaitReason.Settling, 5);
 
@@ -124,7 +124,7 @@ public sealed class EngineNetworkTests : IAsyncLifetime
     public async Task VpnReturnsWhileTorrentsStop_TheyStopFirst()
     {
         _adapters.Set(FakeAdapters.VpnAdapter("127.0.0.2"));
-        await _network.ConfigureAsync(FakeAdapters.Vpn);
+        await _network.ConfigureAsync(FakeAdapters.Vpn, null);
         var stopped = new TaskCompletionSource();
         _suspend = () => stopped.Task;
 
@@ -144,7 +144,7 @@ public sealed class EngineNetworkTests : IAsyncLifetime
         _adapters.Set(FakeAdapters.VpnAdapter("127.0.0.2"));
         _suspend = _resume = () => throw new InvalidOperationException();
         _network.StatusChanged += _ => throw new InvalidOperationException();
-        await _network.ConfigureAsync(FakeAdapters.Vpn);
+        await _network.ConfigureAsync(FakeAdapters.Vpn, null);
 
         _adapters.Set(FakeAdapters.VpnAdapter("127.0.0.3"));
 
@@ -154,10 +154,10 @@ public sealed class EngineNetworkTests : IAsyncLifetime
     [Fact]
     public async Task ChoosingAnotherNetwork_ClosesTheOldOneAtOnce()
     {
-        await _network.ConfigureAsync(null);
+        await _network.ConfigureAsync(null, null);
         GateSession old = _network.Gate.Session;
 
-        Task switching = _network.ConfigureAsync(FakeAdapters.Vpn);
+        Task switching = _network.ConfigureAsync(FakeAdapters.Vpn, null);
 
         Assert.True(old.Closing.IsCancellationRequested);
         Assert.True(DhtBootstrap.IsSuppressed);
@@ -171,7 +171,7 @@ public sealed class EngineNetworkTests : IAsyncLifetime
     {
         await using LocalSwarm swarm = await StartAsync(size: 8 << 20, seederRate: 1 << 20);
         _adapters.Set(FakeAdapters.VpnAdapter("127.0.0.2"));
-        await _network.ConfigureAsync(FakeAdapters.Vpn);
+        await _network.ConfigureAsync(FakeAdapters.Vpn, null);
         (ClientEngine engine, TorrentManager torrent) = await swarm.AddEngineAsync("a", _network.Factories, swarm.Settings("a", FreePort(), dht: true));
         TorrentManager paused = await engine.AddAsync(global::MonoTorrent.MagnetLink.Parse("magnet:?xt=urn:btih:dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c"), swarm.Root);
         _suspend = () => engine.StopAllAsync(TimeSpan.FromSeconds(2));
