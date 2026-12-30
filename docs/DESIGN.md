@@ -76,6 +76,11 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
     themselves; the tray tooltip says it too. The second or two in which a VPN connects does not open the warning.
   - Leaving a chosen adapter asks first: the mouse wheel or an arrow key over the box must not reveal the real IP address.
   - Never promise "no leaks" in the interface; say what Wintor does.
+- **SOCKS5 proxy** (same place, off by default; `Services/ConnectionService`): torrents go through the proxy or not at all.
+  - The card says that DHT, UDP trackers and incoming connections do not work with it.
+  - No answer, a refused login or a missing address is the same warning above every page as a missing adapter, each with its
+    own words. Never offer to go on without the proxy there: only the switch does that.
+  - The boxes apply when left or on Enter, not on every letter: each try is a login at someone's server.
 - **IP filter** (same place, off by default; `Services/IpFilterService`): the switch asks for a file the first time, the card
   then says how many lines were loaded and skipped. Trackers are not filtered.
   - Torrents connect to no one until an enabled list is loaded. A list that cannot be read at launch is a warning above

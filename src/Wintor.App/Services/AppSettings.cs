@@ -90,6 +90,20 @@ public sealed class AppSettings
     /// <summary>The only network adapter torrents may use, usually a VPN; null lets Windows choose. Only the user changes it.</summary>
     public NetworkBinding? NetworkBinding { get; set; }
 
+    /// <summary>Torrents go only through the SOCKS5 proxy below, or nowhere while it is incomplete.</summary>
+    public bool ProxyIsOn { get; set; }
+
+    public string ProxyHost { get; set; } = "";
+
+    public int ProxyPort { get; set; } = 1080;
+
+    /// <summary>Empty when the proxy asks for no name and password.</summary>
+    public string ProxyUser { get; set; } = "";
+
+    /// <summary>Kept by Windows (Services/ProxyPassword), never in this file.</summary>
+    [JsonIgnore]
+    public string ProxyPassword { get; set; } = "";
+
     public bool IpFilterIsOn { get; set; }
 
     /// <summary>The list the user chose. Wintor reads its own copy (Core/IpFilterFile) and this one only when asked to.</summary>
@@ -194,6 +208,7 @@ public sealed class AppSettings
         MaxDownloadRate = Math.Max(UsesAlternativeLimits ? AlternativeDownloadKiB : MaxDownloadKiB, 0) * 1024,
         MaxUploadRate = Math.Max(UsesAlternativeLimits ? AlternativeUploadKiB : MaxUploadKiB, 0) * 1024,
         Binding = NetworkBinding,
+        Proxy = ProxyIsOn ? new ProxyOptions(ProxyHost, ProxyPort, ProxyUser, ProxyPassword) : null,
 
         // Nobody until the list is there: torrents must not run without a filter that is on.
         IpFilter = !IpFilterIsOn ? Core.IpFilter.Empty : IpFilter ?? Core.IpFilter.Everything,

@@ -455,7 +455,7 @@ try {
         Invoke-Ui @('wait-for', 'SettingsNothingFound', '--gone', '-t', '3000') -Window $hwnd | Out-Null
     }
     Test-UI 'Settings has appearance, speed, connection and Windows sections' {
-        foreach ($id in 'ThemeBox', 'BackdropBox', 'WatchFolderSwitch', 'NotifySwitch', 'QueueBox', 'DownloadLimitBox', 'UploadLimitBox', 'PortBox', 'NetworkBox', 'IpFilterSwitch', 'StartupSwitch', 'KeepAwakeSwitch', 'TraySwitch', 'TrayIconBox') {
+        foreach ($id in 'ThemeBox', 'BackdropBox', 'WatchFolderSwitch', 'NotifySwitch', 'QueueBox', 'DownloadLimitBox', 'UploadLimitBox', 'PortBox', 'NetworkBox', 'ProxySwitch', 'IpFilterSwitch', 'StartupSwitch', 'KeepAwakeSwitch', 'TraySwitch', 'TrayIconBox') {
             Invoke-Ui @('wait-for', $id, '-t', '2000') | Out-Null
         }
     }
@@ -536,6 +536,37 @@ try {
             Invoke-Ui @('wait-for', 'ConnectionBar', '--gone', '-t', '3000') -Window $hwnd | Out-Null
             Assert-Chosen 'Any'
         } -Attempts 2
+        Test-UI 'SOCKS5 proxy: without an address or an answer torrents stop, and every page says so' {
+            function Set-Proxy([bool]$On) {
+                Invoke-Ui @('scroll-into-view', 'ProxySwitch') -Window $hwnd | Out-Null
+                $isOn = "$(Invoke-Ui @('inspect', 'ProxySwitch', '--depth', '0') -Window $hwnd)" -match '\[on\]'
+                if ($isOn -ne $On) { Invoke-Ui @('invoke', 'ProxySwitch') -Window $hwnd | Out-Null }
+                Start-Sleep -Milliseconds 800
+            }
+            function Assert-Bar([string]$Expected) {
+                $text = "$(Invoke-Ui @('inspect', 'ConnectionBar', '--depth', '2') -Window $hwnd)"
+                if ($text -notmatch $Expected) { throw "Expected '$Expected' above the page: $text" }
+            }
+
+            # Turning it on opens the card: the address is the next thing to enter.
+            Set-Proxy $false
+            Set-Proxy $true
+            Invoke-Ui @('wait-for', 'ProxyHostBox', '-t', '3000') -Window $hwnd | Out-Null
+            foreach ($id in 'ProxyPortBox', 'ProxyUserBox', 'ProxyPasswordBox') {
+                Invoke-Ui @('wait-for', $id, '-t', '2000') -Window $hwnd | Out-Null
+            }
+            Invoke-Ui @('set-value', 'ProxyHostBox', 'proxy.invalid') -Window $hwnd | Out-Null
+            Invoke-Ui @('invoke', 'NavTorrents') -Window $hwnd | Out-Null
+            Invoke-Ui @('wait-for', 'ConnectionBarButton', '-t', '3000') -Window $hwnd | Out-Null
+            Assert-Bar 'proxy\.invalid:1080 does not answer'
+            Invoke-Ui @('invoke', 'ConnectionBarButton') -Window $hwnd | Out-Null
+            Invoke-Ui @('wait-for', 'ProxySwitch', '-t', '3000') -Window $hwnd | Out-Null
+            Set-Proxy $false
+            Set-Proxy $true
+            if ("$(Invoke-Ui @('inspect', 'ConnectionBar', '--depth', '2') -Window $hwnd)" -notmatch 'proxy\.invalid') { throw 'The address was forgotten.' }
+            Set-Proxy $false
+            Invoke-Ui @('wait-for', 'ConnectionBar', '--gone', '-t', '3000') -Window $hwnd | Out-Null
+        } -Attempts 1
     }
     Test-UI 'About expander opens' {
         Expand-Card 'AboutCard'

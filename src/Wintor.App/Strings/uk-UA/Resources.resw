@@ -194,6 +194,28 @@
   <data name="Network_LeaveText" xml:space="preserve"><value>Торенти підуть через «{0}», і інші побачать IP-адресу цього підключення.</value></data>
   <data name="Network_Leave" xml:space="preserve"><value>Перемкнути</value></data>
   <data name="ConnectionBarButton.Content" xml:space="preserve"><value>Відкрити параметри</value></data>
+  <data name="ProxyCard.Header" xml:space="preserve"><value>Проксі SOCKS5</value></data>
+  <data name="ProxySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Проксі SOCKS5</value></data>
+  <data name="Proxy_Description" xml:space="preserve"><value>Торенти працюють лише через проксі. DHT, UDP-трекери та вхідні з’єднання з ним вимкнено, тому пірів може бути менше.</value></data>
+  <data name="ProxyHostCard.Header" xml:space="preserve"><value>Адреса</value></data>
+  <data name="ProxyHostBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Адреса проксі</value></data>
+  <data name="ProxyPortCard.Header" xml:space="preserve"><value>Порт</value></data>
+  <data name="ProxyPortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Порт проксі</value></data>
+  <data name="ProxyUserCard.Header" xml:space="preserve"><value>Ім’я користувача</value></data>
+  <data name="ProxyUserCard.Description" xml:space="preserve"><value>Залиште порожнім, якщо проксі його не вимагає.</value></data>
+  <data name="ProxyUserBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Ім’я користувача для проксі</value></data>
+  <data name="ProxyPasswordCard.Header" xml:space="preserve"><value>Пароль</value></data>
+  <data name="ProxyPasswordCard.Description" xml:space="preserve"><value>Зберігається у Windows разом з іншими паролями, а не у Wintor.</value></data>
+  <data name="ProxyPasswordBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Пароль для проксі</value></data>
+  <data name="Proxy_ConnectingTitle" xml:space="preserve"><value>Підключення до проксі {0}…</value></data>
+  <data name="Proxy_IncompleteTitle" xml:space="preserve"><value>Адресу проксі не вказано або вона неправильна</value></data>
+  <data name="Proxy_IncompleteText" xml:space="preserve"><value>Без неї торенти ні з ким не з’єднуються. Вкажіть адресу й порт у параметрах або вимкніть проксі.</value></data>
+  <data name="Proxy_UnreachableTitle" xml:space="preserve"><value>Проксі {0} не відповідає</value></data>
+  <data name="Proxy_WaitText" xml:space="preserve"><value>Торенти зупинено; вони продовжать самі, коли він відповість. Без проксі Wintor не з’єднується.</value></data>
+  <data name="Proxy_LoginTitle" xml:space="preserve"><value>Проксі {0} не прийняв ім’я користувача або пароль</value></data>
+  <data name="Proxy_LoginText" xml:space="preserve"><value>Торенти зупинено. Перевірте ім’я користувача й пароль у параметрах.</value></data>
+  <data name="Proxy_NotSocksTitle" xml:space="preserve"><value>За адресою {0} немає проксі SOCKS5</value></data>
+  <data name="Proxy_NotSocksText" xml:space="preserve"><value>Торенти зупинено. Перевірте адресу й порт у параметрах; HTTP-проксі тут не підходить.</value></data>
   <data name="IpFilterCard.Header" xml:space="preserve"><value>IP-фільтр</value></data>
   <data name="IpFilterSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>IP-фільтр</value></data>
   <data name="IpFilterChooseButton.Content" xml:space="preserve"><value>Вибрати файл…</value></data>

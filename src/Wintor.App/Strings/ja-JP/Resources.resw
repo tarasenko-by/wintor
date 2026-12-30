@@ -194,6 +194,28 @@
   <data name="Network_LeaveText" xml:space="preserve"><value>トレントは「{0}」を経由し、その接続の IP アドレスが他の人に見えます。</value></data>
   <data name="Network_Leave" xml:space="preserve"><value>切り替える</value></data>
   <data name="ConnectionBarButton.Content" xml:space="preserve"><value>設定を開く</value></data>
+  <data name="ProxyCard.Header" xml:space="preserve"><value>SOCKS5 プロキシ</value></data>
+  <data name="ProxySwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>SOCKS5 プロキシ</value></data>
+  <data name="Proxy_Description" xml:space="preserve"><value>Torrent はプロキシだけを通ります。DHT、UDP トラッカー、着信接続は使えないため、ピアが少なくなることがあります。</value></data>
+  <data name="ProxyHostCard.Header" xml:space="preserve"><value>アドレス</value></data>
+  <data name="ProxyHostBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>プロキシのアドレス</value></data>
+  <data name="ProxyPortCard.Header" xml:space="preserve"><value>ポート</value></data>
+  <data name="ProxyPortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>プロキシのポート</value></data>
+  <data name="ProxyUserCard.Header" xml:space="preserve"><value>ユーザー名</value></data>
+  <data name="ProxyUserCard.Description" xml:space="preserve"><value>プロキシが求めない場合は空のままにします。</value></data>
+  <data name="ProxyUserBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>プロキシのユーザー名</value></data>
+  <data name="ProxyPasswordCard.Header" xml:space="preserve"><value>パスワード</value></data>
+  <data name="ProxyPasswordCard.Description" xml:space="preserve"><value>Wintor ではなく、Windows がほかのパスワードと一緒に保管します。</value></data>
+  <data name="ProxyPasswordBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>プロキシのパスワード</value></data>
+  <data name="Proxy_ConnectingTitle" xml:space="preserve"><value>プロキシ {0} に接続しています…</value></data>
+  <data name="Proxy_IncompleteTitle" xml:space="preserve"><value>プロキシのアドレスがないか、正しくありません</value></data>
+  <data name="Proxy_IncompleteText" xml:space="preserve"><value>これがないと Torrent は接続しません。設定でアドレスとポートを入力するか、プロキシをオフにしてください。</value></data>
+  <data name="Proxy_UnreachableTitle" xml:space="preserve"><value>プロキシ {0} が応答しません</value></data>
+  <data name="Proxy_WaitText" xml:space="preserve"><value>Torrent は停止しました。プロキシが応答すると自動的に再開します。Wintor はプロキシなしでは接続しません。</value></data>
+  <data name="Proxy_LoginTitle" xml:space="preserve"><value>プロキシ {0} がユーザー名またはパスワードを受け付けませんでした</value></data>
+  <data name="Proxy_LoginText" xml:space="preserve"><value>Torrent は停止しました。設定でユーザー名とパスワードを確認してください。</value></data>
+  <data name="Proxy_NotSocksTitle" xml:space="preserve"><value>{0} に SOCKS5 プロキシはありません</value></data>
+  <data name="Proxy_NotSocksText" xml:space="preserve"><value>Torrent は停止しました。設定でアドレスとポートを確認してください。HTTP プロキシはここでは使えません。</value></data>
   <data name="IpFilterCard.Header" xml:space="preserve"><value>IP フィルター</value></data>
   <data name="IpFilterSwitch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>IP フィルター</value></data>
   <data name="IpFilterChooseButton.Content" xml:space="preserve"><value>ファイルを選択…</value></data>

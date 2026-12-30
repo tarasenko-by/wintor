@@ -17,7 +17,14 @@ public sealed class DemoAdapters : INetworkAdapterList
     public IReadOnlyList<NetworkAdapter> GetAll() => Adapters;
 
     /// <summary>What the engine would say about a choice: the demo has no engine that could.</summary>
-    public NetworkStatus StatusOf(NetworkBinding? binding) => binding is null ? NetworkStatus.Unrestricted
-        : binding.Find(Adapters)?.IsUp == true ? new NetworkStatus(NetworkState.Bound, binding)
-        : new NetworkStatus(NetworkState.WaitingForAdapter, binding, NetworkWaitReason.AdapterDown);
+    public NetworkStatus StatusOf(NetworkBinding? binding, ProxyOptions? proxy)
+    {
+        NetworkWaitReason reason = binding is not null && binding.Find(Adapters)?.IsUp != true ? NetworkWaitReason.AdapterDown
+            : proxy is { IsComplete: false } ? NetworkWaitReason.ProxyIncomplete
+            : proxy?.Host.EndsWith(".invalid", StringComparison.OrdinalIgnoreCase) == true ? NetworkWaitReason.ProxyUnreachable
+            : NetworkWaitReason.None;
+        return reason != NetworkWaitReason.None ? new NetworkStatus(NetworkState.WaitingForAdapter, binding, reason)
+            : binding is null ? NetworkStatus.Unrestricted
+            : new NetworkStatus(NetworkState.Bound, binding);
+    }
 }
