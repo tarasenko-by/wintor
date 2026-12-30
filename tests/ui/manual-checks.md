@@ -22,6 +22,9 @@ while testing; tick them off after a look by hand. Newest on top.
       Hovering the "Availability" label explains it. Light and dark theme, narrow and wide window.
 - [ ] **Resume after pause** — pause a torrent in the middle of a download and resume it: it reconnects within a
       few seconds and finishes, never sitting at 99 % with seeds connected and 0 B/s.
+- [ ] **Many at once** — select all of 20+ torrents (some with a dead tracker) and press Pause, then Resume: every
+      row changes right after the click, none waits for another. Pause, Resume and Pause again quickly: all end up
+      paused. The same with "Resume all" / "Pause all" in the tray menu, and Remove with several selected.
 
 - [ ] **Download queue** — Settings → Downloads → "Downloads at a time" = 2, then add four small legal torrents (or
       resume four paused ones with Actions → Resume all): two download, two read "Queued" with a grey bar and show

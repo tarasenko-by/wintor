@@ -28,19 +28,24 @@ public interface ITorrentEngine : IAsyncDisposable
     /// </summary>
     Task<string> AddTorrentFileAsync(string torrentFilePath, string saveDirectory, IReadOnlyDictionary<int, FilePriority>? priorities = null, bool queued = false);
 
-    /// <summary>Starts a paused, stopped, queued or failed torrent.</summary>
-    Task StartAsync(string id);
+    // Start, pause, queue and remove take any number of torrents and handle them side by side. By the time the call
+    // returns its task, GetSnapshots already shows what was asked for; the task ends when the torrents got there. Of
+    // several calls for one torrent the last wins. One that fails does not hold up or undo the others: a
+    // TorrentActionException names the failed ones at the end. For a single torrent see TorrentEngineExtensions.
 
-    Task PauseAsync(string id);
+    /// <summary>Starts paused, stopped, queued or failed torrents.</summary>
+    Task StartAsync(IReadOnlyCollection<string> ids);
+
+    Task PauseAsync(IReadOnlyCollection<string> ids);
 
     /// <summary>
-    /// Holds a torrent back in the download queue: it stops, shows as <see cref="TorrentStatus.Queued"/> and stays
-    /// stopped across restarts until <see cref="StartAsync"/> starts it. The app decides when (<see cref="DownloadQueue"/>).
+    /// Holds torrents back in the download queue: they stop, show as <see cref="TorrentStatus.Queued"/> and stay
+    /// stopped across restarts until started. The app decides when (<see cref="DownloadQueue"/>).
     /// </summary>
-    Task QueueAsync(string id);
+    Task QueueAsync(IReadOnlyCollection<string> ids);
 
-    /// <summary>Stops and removes a torrent, optionally deleting the downloaded files.</summary>
-    Task RemoveAsync(string id, bool deleteFiles);
+    /// <summary>Stops and removes torrents, optionally deleting the downloaded files.</summary>
+    Task RemoveAsync(IReadOnlyCollection<string> ids, bool deleteFiles);
 
     /// <summary>Gives one or several files of a torrent the same priority.</summary>
     Task SetFilePriorityAsync(string id, IReadOnlyCollection<int> fileIndexes, FilePriority priority);

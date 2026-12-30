@@ -62,6 +62,7 @@
   <data name="Size_Progress" xml:space="preserve"><value>{0} di {1} · {2}%</value></data>
   <data name="Peers" xml:space="preserve"><value>Seed {0} · Peer {1}</value></data>
   <data name="Error_EngineStart" xml:space="preserve"><value>Impossibile avviare il motore torrent: {0}</value></data>
+  <data name="Error_MoreTorrents" xml:space="preserve"><value>Altri torrent con errori: {0}</value></data>
   <data name="MagnetDialog_Title" xml:space="preserve"><value>Aggiungi link magnet</value></data>
   <data name="MagnetDialog_Header" xml:space="preserve"><value>Link magnet</value></data>
   <data name="MagnetDialog_Add" xml:space="preserve"><value>Aggiungi</value></data>
