@@ -57,5 +57,5 @@ public sealed class KeepAwakeWatch
     }
 
     private static bool MakesProgress(TorrentSnapshot t) =>
-        t.Status == TorrentStatus.Checking || t.DownloadRate > 0 || (t.IsComplete && t.UploadRate > 0);
+        t.Status is TorrentStatus.Checking or TorrentStatus.Moving || t.DownloadRate > 0 || (t.IsComplete && t.UploadRate > 0);
 }

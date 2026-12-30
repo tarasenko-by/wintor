@@ -463,4 +463,17 @@
   <data name="Menu_CheckFiles" xml:space="preserve"><value>Проверить файлы</value></data>
   <data name="Menu_StopChecking" xml:space="preserve"><value>Остановить проверку файлов</value></data>
   <data name="Status_CheckWaiting" xml:space="preserve"><value>Ожидание проверки файлов</value></data>
+  <data name="Menu_Files" xml:space="preserve"><value>Файлы</value></data>
+  <data name="Menu_MoveFiles" xml:space="preserve"><value>Перенести в другую папку…</value></data>
+  <data name="Menu_LocateFiles" xml:space="preserve"><value>Указать, где теперь файлы…</value></data>
+  <data name="Menu_StopMoving" xml:space="preserve"><value>Остановить перенос файлов</value></data>
+  <data name="Status_Moving" xml:space="preserve"><value>Перенос файлов…</value></data>
+  <data name="Status_MoveWaiting" xml:space="preserve"><value>Ожидание переноса файлов</value></data>
+  <data name="FilesMove_AlreadyThere" xml:space="preserve"><value>«{0}» уже есть, а Wintor не заменяет файлы. Если это файл этого торрента, выберите «Файлы → Указать, где теперь файлы».</value></data>
+  <data name="FilesMove_DiskFull" xml:space="preserve"><value>На диске не осталось места. Файлы остались на прежнем месте.</value></data>
+  <data name="FilesMove_InUse" xml:space="preserve"><value>«{0}» открыт в другой программе. Закройте его там и попробуйте снова.</value></data>
+  <data name="FilesMove_NoAccess" xml:space="preserve"><value>Нет доступа к «{0}»</value></data>
+  <data name="FilesMove_NotFound" xml:space="preserve"><value>Файлов этого торрента нет в «{0}»</value></data>
+  <data name="FilesMove_Different" xml:space="preserve"><value>«{0}» — другой файл: его размер не подходит к этому торренту</value></data>
+  <data name="Error_PlayWhileMoving" xml:space="preserve"><value>Файлы переносятся. Их можно будет открыть, когда перенос закончится.</value></data>
 </root>

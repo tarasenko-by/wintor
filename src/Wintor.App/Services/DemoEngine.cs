@@ -34,8 +34,14 @@ public sealed class DemoEngine : ITorrentEngine
         public DownloadOrder Order { get; set; } = DownloadOrder.Default;
         public Dictionary<int, FilePriority> Priorities { get; } = [];
 
-        /// <summary>When its turn to be checked came, or comes (see RecheckAsync).</summary>
-        public double? CheckedFrom { get; set; }
+        public string Folder { get; set; } = DemoEngine.Folder;
+
+        /// <summary>What is done with its files, and when its turn came or comes (see Begin).</summary>
+        public FileWorkKind Work { get; set; }
+
+        public double? WorkFrom { get; set; }
+
+        public string? MovesTo { get; set; }
     }
 
     private readonly List<Item> _items =
@@ -101,8 +107,8 @@ public sealed class DemoEngine : ITorrentEngine
     private readonly DateTime _start = DateTime.UtcNow;
     private double _lastSeconds;
 
-    // A check takes this long for every torrent, one after the other.
-    private const double CheckSeconds = 20;
+    // A check or a move takes this long for every torrent, one after the other.
+    private const double WorkSeconds = 20;
 
     /// <summary>Downloads at a time in the demo: the five running ones, so the last torrent waits in the queue.</summary>
     public const int MaxActiveDownloads = 5;
@@ -166,23 +172,41 @@ public sealed class DemoEngine : ITorrentEngine
 
     public Task PauseAsync(IReadOnlyCollection<string> ids) => SetStatus(ids, _ => TorrentStatus.Paused);
 
-    public Task RecheckAsync(IReadOnlyCollection<string> ids)
+    public Task RecheckAsync(IReadOnlyCollection<string> ids) => Begin(ids, FileWorkKind.Check);
+
+    public Task CancelRecheckAsync(IReadOnlyCollection<string> ids) => End(ids, FileWorkKind.Check);
+
+    public Task MoveAsync(IReadOnlyCollection<string> ids, string saveDirectory) => Begin(ids, FileWorkKind.Move, saveDirectory);
+
+    public Task CancelMoveAsync(IReadOnlyCollection<string> ids) => End(ids, FileWorkKind.Move);
+
+    public Task LocateFilesAsync(IReadOnlyCollection<string> ids, string directory)
     {
-        double turn = Math.Max(Now, _items.Max(i => i.CheckedFrom + CheckSeconds) ?? 0);
+        foreach (string id in ids)
+        {
+            Get(id).Folder = directory;
+        }
+
+        return RecheckAsync(ids);
+    }
+
+    private Task Begin(IReadOnlyCollection<string> ids, FileWorkKind work, string? movesTo = null)
+    {
+        double turn = Math.Max(Now, _items.Where(i => i.Work == work).Max(i => i.WorkFrom + WorkSeconds) ?? 0);
         foreach (Item item in _items.Where(i => ids.Contains(i.Id)))
         {
-            item.CheckedFrom = turn;
-            turn += CheckSeconds;
+            (item.Work, item.WorkFrom, item.MovesTo) = (work, turn, movesTo);
+            turn += WorkSeconds;
         }
 
         return Task.CompletedTask;
     }
 
-    public Task CancelRecheckAsync(IReadOnlyCollection<string> ids)
+    private Task End(IReadOnlyCollection<string> ids, FileWorkKind work)
     {
-        foreach (Item item in _items.Where(i => ids.Contains(i.Id)))
+        foreach (Item item in _items.Where(i => ids.Contains(i.Id) && i.Work == work))
         {
-            item.CheckedFrom = null;
+            item.WorkFrom = null;
         }
 
         return Task.CompletedTask;
@@ -232,14 +256,15 @@ public sealed class DemoEngine : ITorrentEngine
     public IReadOnlyList<TorrentSnapshot> GetSnapshots()
     {
         double now = Now;
-        foreach (Item item in _items.Where(i => i.CheckedFrom + CheckSeconds < now))
+        foreach (Item item in _items.Where(i => i.WorkFrom + WorkSeconds < now))
         {
-            item.CheckedFrom = null;
+            item.WorkFrom = null;
+            item.Folder = item.Work == FileWorkKind.Move ? item.MovesTo ?? item.Folder : item.Folder;
         }
 
         double elapsed = Math.Clamp(now - _lastSeconds, 0, 5);
         _lastSeconds = now;
-        foreach (Item item in _items.Where(i => i.Status == TorrentStatus.Downloading && i.CheckedFrom is null))
+        foreach (Item item in _items.Where(i => i.Status == TorrentStatus.Downloading && i.WorkFrom is null))
         {
             // Downloads creep forward but never finish: a "download finished" notification would spoil a screenshot.
             item.Progress = Math.Min(0.985, item.Progress + Rate(item.BaseDown, item, now) * elapsed / item.Size);
@@ -259,7 +284,7 @@ public sealed class DemoEngine : ITorrentEngine
         double now = Now;
         TorrentSnapshot summary = ToSnapshot(item, now);
         var random = new Random(item.Id.GetHashCode());
-        bool running = item.CheckedFrom is null && item.Status is TorrentStatus.Downloading or TorrentStatus.Seeding;
+        bool running = item.WorkFrom is null && item.Status is TorrentStatus.Downloading or TorrentStatus.Seeding;
         long pieceLength = item.Size > 4 * GiB ? 8 * MiB : 4 * MiB;
         int pieces = item.Size > 0 ? (int)Math.Max(1, item.Size / pieceLength) : 0;
 
@@ -306,26 +331,26 @@ public sealed class DemoEngine : ITorrentEngine
 
     private static TorrentSnapshot ToSnapshot(Item item, double seconds)
     {
-        bool checking = item.CheckedFrom is not null;
-        bool downloading = !checking && item.Status == TorrentStatus.Downloading;
-        bool transferring = downloading || (!checking && item.Status == TorrentStatus.Seeding);
+        bool busy = item.WorkFrom is not null;
+        bool downloading = !busy && item.Status == TorrentStatus.Downloading;
+        bool transferring = downloading || (!busy && item.Status == TorrentStatus.Seeding);
         return new TorrentSnapshot(
             item.Id,
             item.Name,
-            checking ? TorrentStatus.Checking : item.Status,
+            !busy ? item.Status : item.Work == FileWorkKind.Move ? TorrentStatus.Moving : TorrentStatus.Checking,
             item.Progress,
             item.Size,
             downloading ? Rate(item.BaseDown, item, seconds) : 0,
             transferring ? Rate(item.BaseUp, item, seconds + 40) : 0,
             transferring ? item.Seeds : 0,
             transferring ? item.Leechers : 0,
-            Folder,
+            item.Folder,
             null)
         {
-            ContentPath = Path.Combine(Folder, item.Name),
+            ContentPath = Path.Combine(item.Folder, item.Name),
             HasMetadata = item.Size > 0,
-            Recheck = item.CheckedFrom is { } from
-                ? new Recheck(seconds < from ? null : Math.Min((seconds - from) / CheckSeconds, 1), item.Status is not (TorrentStatus.Paused or TorrentStatus.Stopped or TorrentStatus.Queued))
+            FileWork = item.WorkFrom is { } from
+                ? new FileWork(item.Work, seconds < from ? null : Math.Min((seconds - from) / WorkSeconds, 1), item.Status is not (TorrentStatus.Paused or TorrentStatus.Stopped or TorrentStatus.Queued))
                 : null,
             Order = item.Order,
             MediaFileIndex = MediaFiles.MainFile(item.Files.Select((f, i) => (i, f.Path, (long)(item.Size * f.Share)))),

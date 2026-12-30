@@ -84,6 +84,24 @@ public interface ITorrentEngine : IAsyncDisposable
     /// <summary>Ends checks: the torrents go on as before them, with what they had.</summary>
     Task CancelRecheckAsync(IReadOnlyCollection<string> ids);
 
+    /// <summary>
+    /// Moves what torrents have on disk to another folder, one torrent after the other, and lets them go on from there as
+    /// they were: running, queued or paused. Nothing in the new folder is replaced, and a torrent whose files cannot be
+    /// moved keeps them all in the old place (<see cref="FilesMoveException"/> says why). A move that Wintor's end broke
+    /// off goes on at the next launch.
+    /// </summary>
+    Task MoveAsync(IReadOnlyCollection<string> ids, string saveDirectory);
+
+    /// <summary>Ends moves that are not done yet: the files stay where they were.</summary>
+    Task CancelMoveAsync(IReadOnlyCollection<string> ids);
+
+    /// <summary>
+    /// The user moved the files of torrents: uses them from <paramref name="directory"/>, which holds them or the
+    /// torrent's folder, and checks them. Refused with a <see cref="FilesMoveException"/> when none is there or one is
+    /// clearly another file, so that nothing gets overwritten.
+    /// </summary>
+    Task LocateFilesAsync(IReadOnlyCollection<string> ids, string directory);
+
     /// <summary>Gives one or several files of a torrent the same priority.</summary>
     Task SetFilePriorityAsync(string id, IReadOnlyCollection<int> fileIndexes, FilePriority priority);
 

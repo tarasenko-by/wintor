@@ -463,4 +463,17 @@
   <data name="Menu_CheckFiles" xml:space="preserve"><value>检查文件</value></data>
   <data name="Menu_StopChecking" xml:space="preserve"><value>停止检查文件</value></data>
   <data name="Status_CheckWaiting" xml:space="preserve"><value>等待检查文件</value></data>
+  <data name="Menu_Files" xml:space="preserve"><value>文件</value></data>
+  <data name="Menu_MoveFiles" xml:space="preserve"><value>移动到其他文件夹…</value></data>
+  <data name="Menu_LocateFiles" xml:space="preserve"><value>查找已移动的文件…</value></data>
+  <data name="Menu_StopMoving" xml:space="preserve"><value>停止移动文件</value></data>
+  <data name="Status_Moving" xml:space="preserve"><value>正在移动文件…</value></data>
+  <data name="Status_MoveWaiting" xml:space="preserve"><value>等待移动文件</value></data>
+  <data name="FilesMove_AlreadyThere" xml:space="preserve"><value>“{0}”已存在，Wintor 不会替换文件。如果它属于此种子，请选择“文件 → 查找已移动的文件”。</value></data>
+  <data name="FilesMove_DiskFull" xml:space="preserve"><value>驱动器已满。文件仍在原处。</value></data>
+  <data name="FilesMove_InUse" xml:space="preserve"><value>“{0}”已在其他程序中打开。请在该程序中关闭后重试。</value></data>
+  <data name="FilesMove_NoAccess" xml:space="preserve"><value>无法访问“{0}”</value></data>
+  <data name="FilesMove_NotFound" xml:space="preserve"><value>此种子的文件不在“{0}”中</value></data>
+  <data name="FilesMove_Different" xml:space="preserve"><value>“{0}”是另一个文件：其大小与此种子不符</value></data>
+  <data name="Error_PlayWhileMoving" xml:space="preserve"><value>文件正在移动，完成后即可播放。</value></data>
 </root>

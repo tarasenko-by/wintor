@@ -915,7 +915,9 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
 
         if (targets.Count == 1 && item.MediaFileIndex is int media)
         {
-            _itemMenu.Items.Add(Entry("Menu_Play", HugeIconKind.PlayCircle, () => _ = PlayAsync(item.Id, media)));
+            MenuFlyoutItem play = Entry("Menu_Play", HugeIconKind.PlayCircle, () => _ = PlayAsync(item.Id, media));
+            play.IsEnabled = !item.IsMoving;
+            _itemMenu.Items.Add(play);
         }
 
         _itemMenu.Items.Add(Entry("Menu_OpenFolder", HugeIconKind.FolderOpen, () => Shell.OpenFolder(item.ContentPath)));
@@ -924,17 +926,21 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
             _itemMenu.Items.Add(Entry("Menu_CopyMagnet", HugeIconKind.Link01, () => _ = CopyMagnetAsync(item.Id)));
         }
 
+        // What is going on, or the way out of a problem, is not hidden in the submenu.
         if (targets.All(t => t.IsRechecking))
         {
             _itemMenu.Items.Add(Entry("Menu_StopChecking", HugeIconKind.Cancel01, () => _ = ViewModel.CancelRecheckAsync(targets)));
         }
-        else
+        else if (targets.All(t => t.IsMoving))
         {
-            MenuFlyoutItem check = Entry("Menu_CheckFiles", HugeIconKind.FileSearch, () => _ = ViewModel.RecheckAsync(targets));
-            check.IsEnabled = targets.Any(TorrentsViewModel.CanRecheck);
-            _itemMenu.Items.Add(check);
+            _itemMenu.Items.Add(Entry("Menu_StopMoving", HugeIconKind.Cancel01, () => _ = ViewModel.CancelMoveAsync(targets)));
+        }
+        else if (targets.All(t => t.IsMissingFiles))
+        {
+            _itemMenu.Items.Add(LocateEntry(targets));
         }
 
+        _itemMenu.Items.Add(FilesMenu(targets));
         _itemMenu.Items.Add(Entry("Menu_SpeedLimit", HugeIconKind.DashboardSpeed01, () => _ = AskSpeedLimitsAsync(targets)));
         _itemMenu.Items.Add(DownloadOrderMenu(targets));
         _itemMenu.Items.Add(new MenuFlyoutSeparator());
@@ -986,6 +992,48 @@ public sealed partial class TorrentsPage : Page, ISearchablePage
         }
 
         return menu;
+    }
+
+    /// <summary>What can be done with the files on disk. Rarely needed, so in a submenu.</summary>
+    private MenuFlyoutSubItem FilesMenu(IReadOnlyList<TorrentItemViewModel> targets)
+    {
+        var menu = new MenuFlyoutSubItem { Text = Strings.Get("Menu_Files"), Icon = HugeIcons.Create(HugeIconKind.Folder01) };
+        AutomationProperties.SetAutomationId(menu, "Menu_Files");
+
+        MenuFlyoutItem check = Entry("Menu_CheckFiles", HugeIconKind.FileSearch, () => _ = ViewModel.RecheckAsync(targets));
+        check.IsEnabled = targets.Any(TorrentsViewModel.CanRecheck);
+        menu.Items.Add(check);
+        MenuFlyoutItem move = Entry("Menu_MoveFiles", HugeIconKind.FolderTransfer, async () =>
+        {
+            if (await PickFilesFolderAsync() is { } folder)
+            {
+                await ViewModel.MoveFilesAsync(targets, folder);
+            }
+        });
+        move.IsEnabled = targets.Any(TorrentsViewModel.CanMoveFiles);
+        menu.Items.Add(move);
+        if (!targets.All(t => t.IsMissingFiles))
+        {
+            menu.Items.Add(LocateEntry(targets));
+        }
+
+        return menu;
+    }
+
+    // The demo has no real files, and the UI tests cannot use the system's picker without taking over the desktop.
+    private static async Task<string?> PickFilesFolderAsync() => Demo.IsOn ? @"D:\Videos" : await Shell.PickFolderAsync();
+
+    private MenuFlyoutItem LocateEntry(IReadOnlyList<TorrentItemViewModel> targets)
+    {
+        MenuFlyoutItem locate = Entry("Menu_LocateFiles", HugeIconKind.FolderSearch, async () =>
+        {
+            if (await PickFilesFolderAsync() is { } folder)
+            {
+                await ViewModel.LocateFilesAsync(targets, folder);
+            }
+        });
+        locate.IsEnabled = targets.Any(TorrentsViewModel.CanLocateFiles);
+        return locate;
     }
 
     /// <summary>

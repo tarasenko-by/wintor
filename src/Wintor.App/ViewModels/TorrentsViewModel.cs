@@ -289,7 +289,22 @@ public partial class TorrentsViewModel : ObservableObject
         RunAsync(() => _engine.CancelRecheckAsync([.. items.Where(i => i.IsRechecking).Select(i => i.Id)]));
 
     /// <summary>Its files are known, and nobody has asked for it yet.</summary>
-    public static bool CanRecheck(TorrentItemViewModel item) => item.HasMetadata && !item.IsRechecking;
+    public static bool CanRecheck(TorrentItemViewModel item) => item.HasMetadata && !item.IsRechecking && !item.IsMoving;
+
+    /// <summary>Moves what was downloaded, and what is still to come goes there too.</summary>
+    public Task MoveFilesAsync(IReadOnlyList<TorrentItemViewModel> items, string folder) =>
+        RunAsync(() => _engine.MoveAsync([.. items.Where(CanMoveFiles).Select(i => i.Id)], folder));
+
+    public Task CancelMoveAsync(IReadOnlyList<TorrentItemViewModel> items) =>
+        RunAsync(() => _engine.CancelMoveAsync([.. items.Where(i => i.IsMoving).Select(i => i.Id)]));
+
+    public static bool CanMoveFiles(TorrentItemViewModel item) => !item.IsMoving && !item.IsMissingFiles;
+
+    /// <summary>The user moved the files: uses them from there.</summary>
+    public Task LocateFilesAsync(IReadOnlyList<TorrentItemViewModel> items, string folder) =>
+        RunAsync(() => _engine.LocateFilesAsync([.. items.Where(CanLocateFiles).Select(i => i.Id)], folder));
+
+    public static bool CanLocateFiles(TorrentItemViewModel item) => item.HasMetadata && !item.IsMoving;
 
     /// <summary>Per-torrent limits in KiB/s; 0 = none of its own (the global limit from Settings still applies).</summary>
     public Task SetSpeedLimitsAsync(IReadOnlyList<TorrentItemViewModel> items, int downloadKiB, int uploadKiB) =>
@@ -318,6 +333,12 @@ public partial class TorrentsViewModel : ObservableObject
     public async Task<Uri?> PlayAsync(string id, int fileIndex)
     {
         Uri? link = null;
+        if (_items.GetValueOrDefault(id)?.IsMoving == true)
+        {
+            ErrorMessage = Strings.Get("Error_PlayWhileMoving");
+            return null;
+        }
+
         await RunAsync(async () =>
         {
             // Playing starts the torrent: the user asked for it, so it does not wait in the queue.
@@ -674,7 +695,7 @@ public partial class TorrentsViewModel : ObservableObject
         }
 
         var lines = failed.Failures.Take(Shown)
-            .Select(f => _items.TryGetValue(f.Id, out TorrentItemViewModel? item) ? $"{item.Name}: {f.Error.Message}" : f.Error.Message)
+            .Select(f => _items.TryGetValue(f.Id, out TorrentItemViewModel? item) ? $"{item.Name}: {TextOf(f.Error)}" : TextOf(f.Error))
             .ToList();
         if (failed.Failures.Count > Shown)
         {
@@ -683,6 +704,15 @@ public partial class TorrentsViewModel : ObservableObject
 
         return string.Join(Environment.NewLine, lines);
     }
+
+    private static string TextOf(Exception e) => e is not FilesMoveException move ? e.Message : move.Problem switch
+    {
+        FilesMoveProblem.Other => move.Message,
+        FilesMoveProblem.NotEnoughSpace when move.Needed > 0 =>
+            Strings.Format("AddDialog_NotEnoughSpace", Formatting.Bytes(move.Free), Formatting.Bytes(move.Needed)),
+        FilesMoveProblem.NotEnoughSpace => Strings.Get("FilesMove_DiskFull"),
+        _ => Strings.Format("FilesMove_" + move.Problem, move.Path),
+    };
 
     /// <summary>A new torrent should be visible: drop a view or search that would hide it.</summary>
     private void Reveal(string id)

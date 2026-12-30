@@ -87,15 +87,20 @@ public partial class TorrentItemViewModel(string id) : ObservableObject
     [ObservableProperty]
     public partial string AccessibleName { get; set; } = "";
 
-    /// <summary>A paused torrent whose files are being checked is still paused. Pausing a running one ends its check.</summary>
+    /// <summary>A paused torrent whose files are being checked or moved is still paused. Pausing a running one ends its check.</summary>
     public bool CanPause =>
-        Status is not (TorrentStatus.Paused or TorrentStatus.Stopped or TorrentStatus.Stopping) && Snapshot?.Recheck is not { ThenRuns: false };
+        Status is not (TorrentStatus.Paused or TorrentStatus.Stopped or TorrentStatus.Stopping) && Snapshot?.FileWork is not { ThenRuns: false };
 
     /// <summary>Stopped, or waiting in the queue: resuming starts it now. A queued torrent can be paused too.</summary>
     public bool CanResume => !CanPause || IsQueued;
 
     /// <summary>The user asked for a check of its files (<see cref="ITorrentEngine.RecheckAsync"/>).</summary>
-    public bool IsRechecking => Snapshot?.Recheck is not null;
+    public bool IsRechecking => Snapshot?.FileWork?.Kind == FileWorkKind.Check;
+
+    /// <summary>Its files are going to another folder (<see cref="ITorrentEngine.MoveAsync"/>).</summary>
+    public bool IsMoving => Snapshot?.FileWork?.Kind == FileWorkKind.Move;
+
+    public bool IsMissingFiles => Snapshot?.Problem == TorrentProblem.FilesMissing;
 
     public bool HasMetadata => Snapshot?.HasMetadata == true;
 
@@ -129,17 +134,18 @@ public partial class TorrentItemViewModel(string id) : ObservableObject
         IsIndeterminate = s.Status is TorrentStatus.FetchingMetadata or TorrentStatus.Starting;
         IsError = s.Status == TorrentStatus.Error;
 
-        bool moving = s.Status is TorrentStatus.Downloading or TorrentStatus.Seeding or TorrentStatus.FetchingMetadata
-            or TorrentStatus.Starting or TorrentStatus.Checking;
-        ShowSeedingBar = moving && s.IsComplete;
-        ShowDownloadingBar = moving && !s.IsComplete;
-        ShowInactiveBar = !moving;
+        bool active = s.Status is TorrentStatus.Downloading or TorrentStatus.Seeding or TorrentStatus.FetchingMetadata
+            or TorrentStatus.Starting or TorrentStatus.Checking or TorrentStatus.Moving;
+        ShowSeedingBar = active && s.IsComplete;
+        ShowDownloadingBar = active && !s.IsComplete;
+        ShowInactiveBar = !active;
 
         StatusText = s.Status switch
         {
             TorrentStatus.Error when s.Problem is not (TorrentProblem.None or TorrentProblem.Other) => Strings.Get("Problem_" + s.Problem),
             TorrentStatus.Error when s.ErrorMessage is not null => Strings.Format("Status_ErrorDetails", s.ErrorMessage),
-            TorrentStatus.Checking when s.Recheck is { Progress: null } => Strings.Get("Status_CheckWaiting"),
+            TorrentStatus.Checking when s.FileWork is { Progress: null } => Strings.Get("Status_CheckWaiting"),
+            TorrentStatus.Moving when s.FileWork is { Progress: null } => Strings.Get("Status_MoveWaiting"),
             TorrentStatus.Stopped or TorrentStatus.Paused when s.IsComplete => Strings.Get("Status_Done"),
             _ => Strings.Get("Status_" + s.Status),
         };
