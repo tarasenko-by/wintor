@@ -33,6 +33,7 @@ You can work on one layer without knowing the others. A new engine feature is: a
 | `Engine.MonoTorrent/MonoTorrentEngine.Checking.cs` | "Check files": one torrent at a time, back to its earlier state afterwards |
 | `Core/FilesMove.cs`, `Engine.MonoTorrent/MonoTorrentEngine.Moving.cs`, `TorrentPaths.cs` | "Move to another folder": what happens to the files, the order of steps with the torrent, and MonoTorrent's paths (set by reflection: its own `MoveFilesAsync` loses the folder and hides errors) |
 | `Engine.MonoTorrent/MonoTorrentEngine.Trackers.cs` | Trackers the user added or removed, made again at every launch. Addresses may hold personal keys and never go into the log |
+| `Core/SeedingLimit.cs`, `Engine.MonoTorrent/MonoTorrentEngine.Seeding.cs` | Counts what torrents seeded over all sessions and pauses them at their limit |
 | `Engine.MonoTorrent/Network` | `NetworkGate`: the only source of the engine's sockets and DNS answers, tied to the chosen adapter or not. `EngineNetwork` watches the adapter, closes the gate at once when it goes away and has the adapter hold and resume its torrents. Never create a `ClientEngine` without its `Factories` |
 | `App/ViewModels` | `TorrentsViewModel` (the table, filters, labels, queue), `TorrentDetailsViewModel`, `SettingsViewModel` |
 | `App/Views` | Pages and dialogs; dialogs and pickers live in code-behind |
@@ -63,6 +64,7 @@ All under the app's local data folder (`AppSettings` knows the path):
 | `queued.txt` | engine adapter | Ids waiting in the download queue, kept stopped on launch (the app's `DownloadQueue` decides when they start) |
 | `checks.txt` | engine adapter | Ids whose files are being checked at the user's wish; the check starts again on launch |
 | `trackers.json` | engine adapter | Trackers added to or removed from a torrent by the user — MonoTorrent reads them from the .torrent at every launch |
+| `seeding.json` | engine adapter | Bytes uploaded and time seeded per torrent, its own seeding limit and whether that stopped it. Saved every minute |
 | `moves.json` | engine adapter | Files on their way to another folder: written before each step, so that the next launch finishes the move or takes it back |
 | `had-data.txt` | engine adapter | Ids that had downloaded data, to notice when their files were deleted |
 | `download-order.txt` | engine adapter | Torrents set to download in order or first and last pieces first — MonoTorrent does not save it |

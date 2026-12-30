@@ -146,6 +146,7 @@ public partial class TorrentItemViewModel(string id) : ObservableObject
             TorrentStatus.Error when s.ErrorMessage is not null => Strings.Format("Status_ErrorDetails", s.ErrorMessage),
             TorrentStatus.Checking when s.FileWork is { Progress: null } => Strings.Get("Status_CheckWaiting"),
             TorrentStatus.Moving when s.FileWork is { Progress: null } => Strings.Get("Status_MoveWaiting"),
+            _ when s.IsSeedingLimitReached => Strings.Get("Status_SeedingLimit"),
             TorrentStatus.Stopped or TorrentStatus.Paused when s.IsComplete => Strings.Get("Status_Done"),
             _ => Strings.Get("Status_" + s.Status),
         };

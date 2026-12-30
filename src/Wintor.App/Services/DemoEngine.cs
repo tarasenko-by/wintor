@@ -28,6 +28,13 @@ public sealed class DemoEngine : ITorrentEngine
         public int Leechers { get; } = leechers;
         public double Phase { get; } = name.Length % 7;
         public (string Path, double Share)[] Files { get; init; } = [(name, 1)];
+        public SeedingLimit? SeedingLimit { get; set; }
+
+        public SeedingStop Stop { get; set; }
+
+        /// <summary>Paused by its limit, not by the user.</summary>
+        public bool IsLimited { get; set; }
+
         public string[] Trackers { get; set; } = ["udp://tracker.opentrackr.org:1337/announce"];
         public string? Label { get; init; }
         public TimeSpan Active { get; init; } = TimeSpan.FromHours(2);
@@ -165,10 +172,18 @@ public sealed class DemoEngine : ITorrentEngine
     public bool HasTorrent(string id) => _items.Any(i => i.Id == id);
 
     // A magnet link whose files are not known yet goes back to getting them.
-    public Task StartAsync(IReadOnlyCollection<string> ids) =>
-        SetStatus(ids, item => item.Progress >= 1 ? TorrentStatus.Seeding
+    public Task StartAsync(IReadOnlyCollection<string> ids)
+    {
+        foreach (Item item in ids.Select(Get))
+        {
+            item.Stop = SeedingStop.None;
+            item.IsLimited = false;
+        }
+
+        return SetStatus(ids, item => item.Progress >= 1 ? TorrentStatus.Seeding
             : item.Size == 0 ? TorrentStatus.FetchingMetadata
             : TorrentStatus.Downloading);
+    }
 
     public Task PauseAsync(IReadOnlyCollection<string> ids) => SetStatus(ids, _ => TorrentStatus.Paused);
 
@@ -258,6 +273,31 @@ public sealed class DemoEngine : ITorrentEngine
 
     public Task SetSpeedLimitsAsync(string id, int maxDownloadRate, int maxUploadRate) => Task.CompletedTask;
 
+    public Task SetSeedingLimitAsync(IReadOnlyCollection<string> ids, SeedingLimit? limit)
+    {
+        foreach (Item item in ids.Select(Get))
+        {
+            item.SeedingLimit = limit;
+            item.Stop = (limit ?? SeedingLimit.None).Check(Uploaded(item) / (double)Math.Max(item.Size, 1), item.Active);
+            if (item.Status == TorrentStatus.Seeding && item.Stop != SeedingStop.None)
+            {
+                item.Status = TorrentStatus.Paused;
+                item.IsLimited = true;
+            }
+            else if (item.IsLimited && item.Stop == SeedingStop.None)
+            {
+                item.Status = TorrentStatus.Seeding;
+                item.IsLimited = false;
+            }
+        }
+
+        return Task.CompletedTask;
+    }
+
+    public Task SetGeneralSeedingLimitAsync(SeedingLimit limit) => Task.CompletedTask;
+
+    private static long Uploaded(Item item) => (long)(item.Size * item.Progress * (item.Progress >= 1 ? 1.8 : 0.12));
+
     public Task SetDownloadOrderAsync(string id, DownloadOrder order)
     {
         Get(id).Order = order;
@@ -324,7 +364,7 @@ public sealed class DemoEngine : ITorrentEngine
             Transfer = new TransferInfo(
                 item.Active,
                 (long)(item.Size * item.Progress),
-                (long)(item.Size * item.Progress * (item.Progress >= 1 ? 1.8 : 0.12)),
+                Uploaded(item),
                 (long)(item.Size * (1 - item.Progress)),
                 item.Size / 2000,
                 pieces,
@@ -366,6 +406,7 @@ public sealed class DemoEngine : ITorrentEngine
             FileWork = item.WorkFrom is { } from
                 ? new FileWork(item.Work, seconds < from ? null : Math.Min((seconds - from) / WorkSeconds, 1), item.Status is not (TorrentStatus.Paused or TorrentStatus.Stopped or TorrentStatus.Queued))
                 : null,
+            Seeding = new SeedingInfo(Uploaded(item), item.Progress >= 1 ? item.Active : TimeSpan.Zero, item.SeedingLimit, item.SeedingLimit ?? SeedingLimit.None, item.IsLimited ? item.Stop : SeedingStop.None),
             Order = item.Order,
             MediaFileIndex = MediaFiles.MainFile(item.Files.Select((f, i) => (i, f.Path, (long)(item.Size * f.Share)))),
         };

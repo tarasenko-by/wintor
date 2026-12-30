@@ -113,6 +113,11 @@ They are binding for all UI changes (see [AGENTS.md](../AGENTS.md)).
     downloads, so that something waits). It is shown once.
     "Speed limit…" sets per-torrent download/upload limits in KB/s (0 = none); the global limit from Settings still
     applies. The Transfer section shows them.
+    "Seeding limit…" pauses finished torrents at a ratio or after a time, whichever comes first; off by default. The ratio
+    is uploaded ÷ size over all sessions, so it means something for files the user already had. The status then reads
+    "Limit reached" instead of "Done", and the Transfer section says which part. Files are never deleted. One past
+    the limit already stops right away, as the dialog says. Started again by hand it seeds up to the limit once more;
+    a higher limit lets it go on by itself. "Resume all" leaves it alone: it is done, not waiting.
   - **Download queue** (`Core/DownloadQueue`): at most N torrents download at a time (Settings → Downloads →
     "Downloads at a time"; 3 on a new install, 0 = no limit, which is what an install from before the queue keeps so
     an update never stops a running download). The rest read "Queued" and start in № order as downloads finish, are

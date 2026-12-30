@@ -485,4 +485,15 @@
   <data name="TrackersDialog_Header" xml:space="preserve"><value>Adresses, une par ligne</value></data>
   <data name="TrackersDialog_Add" xml:space="preserve"><value>Ajouter</value></data>
   <data name="RemoveTrackerDialog_Title" xml:space="preserve"><value>Supprimer ce tracker ?</value></data>
+  <data name="Status_SeedingLimit" xml:space="preserve"><value>Limite atteinte</value></data>
+  <data name="Menu_SeedingLimit" xml:space="preserve"><value>Limite de partage…</value></data>
+  <data name="SeedingDialog_Title" xml:space="preserve"><value>Limite de partage</value></data>
+  <data name="SeedingDialog_Ratio" xml:space="preserve"><value>Ratio (1 = autant envoyé que sa taille)</value></data>
+  <data name="SeedingDialog_Hours" xml:space="preserve"><value>Durée de partage, heures</value></data>
+  <data name="SeedingDialog_Hint" xml:space="preserve"><value>0 signifie aucune limite. La première atteinte arrête le torrent ; ses fichiers restent. S’il a déjà partagé autant, il s’arrête aussitôt. Relancé, il partage de nouveau jusqu’à la limite.</value></data>
+  <data name="Info_SeedingTime" xml:space="preserve"><value>Durée de partage</value></data>
+  <data name="Info_SeedingLimit" xml:space="preserve"><value>Limite de partage</value></data>
+  <data name="Info_LimitRatio" xml:space="preserve"><value>ratio {0}</value></data>
+  <data name="Info_LimitEither" xml:space="preserve"><value>{0} ou {1}</value></data>
+  <data name="Info_LimitReached" xml:space="preserve"><value>Arrêté : {0}</value></data>
 </root>
