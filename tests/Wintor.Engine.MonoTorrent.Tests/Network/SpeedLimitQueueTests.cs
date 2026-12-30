@@ -73,7 +73,9 @@ public sealed class SpeedLimitQueueTests : IAsyncDisposable
             Directory.CreateDirectory(source);
             string file = Path.Combine(source, $"{i}.bin");
             var data = new byte[Size];
-            new Random(i).NextBytes(data);
+
+            // Different every time: test runs side by side would find each other's copy in the local network and share the limit.
+            Random.Shared.NextBytes(data);
             await File.WriteAllBytesAsync(file, data);
             string torrent = Path.Combine(_root, $"{i}.torrent");
             await new TorrentCreator(TorrentType.V1Only).CreateAsync(new TorrentFileSource(file), torrent);
